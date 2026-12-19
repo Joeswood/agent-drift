@@ -1,0 +1,544 @@
+{
+ "cells": {
+  "A0-S0": {
+   "chains": [
+    {
+     "chain": "<outside>/formal-02/w1-A0-S0-3",
+     "nSteps": 22,
+     "problems": [],
+     "round1Total": {
+      "cacheWrite": 0,
+      "cachedInput": 35111936,
+      "calls": 27,
+      "callsWithUsage": 27,
+      "inputUncached": 1504512,
+      "output": 173090,
+      "reasoning": 32052,
+      "rounds": 22
+     },
+     "steps": [
+      {
+       "cacheWrite": 0,
+       "cachedInput": 1444608,
+       "calls": 2,
+       "callsWithUsage": 2,
+       "inputUncached": 94534,
+       "output": 12508,
+       "reasoning": 2951,
+       "round1": {
+        "cacheWrite": 0,
+        "cachedInput": 532480,
+        "calls": 1,
+        "callsWithUsage": 1,
+        "inputUncached": 42680,
+        "output": 4933,
+        "reasoning": 914,
+        "rounds": 1
+       },
+       "rounds": 2,
+       "step": 1
+      },
+      {
+       "cacheWrite": 0,
+       "cachedInput": 2238336,
+       "calls": 1,
+       "callsWithUsage": 1,
+       "inputUncached": 73044,
+       "output": 11207,
+       "reasoning": 2701,
+       "round1": {
+        "cacheWrite": 0,
+        "cachedInput": 2238336,
+        "calls": 1,
+        "callsWithUsage": 1,
+        "inputUncached": 73044,
+        "output": 11207,
+        "reasoning": 2701,
+        "rounds": 1
+       },
+       "rounds": 1,
+       "step": 2
+      },
+      {
+       "cacheWrite": 0,
+       "cachedInput": 1531008,
+       "calls": 1,
+       "callsWithUsage": 1,
+       "inputUncached": 59020,
+       "output": 8819,
+       "reasoning": 1957,
+       "round1": {
+        "cacheWrite": 0,
+        "cachedInput": 1531008,
+        "calls": 1,
+        "callsWithUsage": 1,
+        "inputUncached": 59020,
+        "output": 8819,
+        "reasoning": 1957,
+        "rounds": 1
+       },
+       "rounds": 1,
+       "step": 3
+      },
+      {
+       "cacheWrite": 0,
+       "cachedInput": 660096,
+       "calls": 1,
+       "callsWithUsage": 1,
+       "inputUncached": 57127,
+       "output": 4559,
+       "reasoning": 637,
+       "round1": {
+        "cacheWrite": 0,
+        "cachedInput": 660096,
+        "calls": 1,
+        "callsWithUsage": 1,
+        "inputUncached": 57127,
+        "output": 4559,
+        "reasoning": 637,
+        "rounds": 1
+       },
+       "rounds": 1,
+       "step": 4
+      },
+      {
+       "cacheWrite": 0,
+       "cachedInput": 731264,
+       "calls": 1,
+       "callsWithUsage": 1,
+       "inputUncached": 35513,
+       "output": 3193,
+       "reasoning": 130,
+       "round1": {
+        "cacheWrite": 0,
+        "cachedInput": 731264,
+        "calls": 1,
+        "callsWithUsage": 1,
+        "inputUncached": 35513,
+        "output": 3193,
+        "reasoning": 130,
+        "rounds": 1
+       },
+       "rounds": 1,
+       "step": 5
+      },
+      {
+       "cacheWrite": 0,
+       "cachedInput": 301696,
+       "calls": 1,
+       "callsWithUsage": 1,
+       "inputUncached": 51920,
+       "output": 2142,
+       "reasoning": 257,
+       "round1": {
+        "cacheWrite": 0,
+        "cachedInput": 301696,
+        "calls": 1,
+        "callsWithUsage": 1,
+        "inputUncached": 51920,
+        "output": 2142,
+        "reasoning": 257,
+        "rounds": 1
+       },
+       "rounds": 1,
+       "step": 6
+      },
+      {
+       "cacheWrite": 0,
+       "cachedInput": 7885184,
+       "calls": 3,
+       "callsWithUsage": 3,
+       "inputUncached": 265315,
+       "output": 50219,
+       "reasoning": 18152,
+       "round1": {
+        "cacheWrite": 0,
+        "cachedInput": 3252864,
+        "calls": 2,
+        "callsWithUsage": 2,
+        "inputUncached": 131916,
+        "output": 20938,
+        "reasoning": 4871,
+        "rounds": 1
+       },
+       "rounds": 2,
+       "step": 7
+      },
+      {
+       "cacheWrite": 0,
+       "cachedInput": 2325504,
+       "calls": 2,
+       "callsWithUsage": 2,
+       "inputUncached": 152681,
+       "output": 10221,
+       "reasoning": 3226,
+       "round1": {
+        "cacheWrite": 0,
+        "cachedInput": 269952,
+        "calls": 1,
+        "callsWithUsage": 1,
+        "inputUncached": 40745,
+        "output": 1524,
+        "reasoning": 0,
+        "rounds": 1
+       },
+       "rounds": 2,
+       "step": 8
+      },
+      {
+       "cacheWrite": 0,
+       "cachedInput": 1830400,
+       "calls": 2,
+       "callsWithUsage": 2,
+       "inputUncached": 144059,
+       "output": 18427,
+       "reasoning": 6656,
+       "round1": {
+        "cacheWrite": 0,
+        "cachedInput": 767104,
+        "calls": 1,
+        "callsWithUsage": 1,
+        "inputUncached": 55014,
+        "output": 6404,
+        "reasoning": 1191,
+        "rounds": 1
+       },
+       "rounds": 2,
+       "step": 9
+      },
+      {
+       "cacheWrite": 0,
+       "cachedInput": 2733952,
+       "calls": 2,
+       "callsWithUsage": 2,
+       "inputUncached": 135067,
+       "output": 23062,
+       "reasoning": 8545,
+       "round1": {
+        "cacheWrite": 0,
+        "cachedInput": 710656,
+        "calls": 1,
+        "callsWithUsage": 1,
+        "inputUncached": 44918,
+        "output": 6451,
+        "reasoning": 1334,
+        "rounds": 1
+       },
+       "rounds": 2,
+       "step": 10
+      },
+      {
+       "cacheWrite": 0,
+       "cachedInput": 1367808,
+       "calls": 2,
+       "callsWithUsage": 2,
+       "inputUncached": 88880,
+       "output": 7208,
+       "reasoning": 2072,
+       "round1": {
+        "cacheWrite": 0,
+        "cachedInput": 301696,
+        "calls": 1,
+        "callsWithUsage": 1,
+        "inputUncached": 22265,
+        "output": 1751,
+        "reasoning": 95,
+        "rounds": 1
+       },
+       "rounds": 2,
+       "step": 11
+      },
+      {
+       "cacheWrite": 0,
+       "cachedInput": 13488512,
+       "calls": 3,
+       "callsWithUsage": 3,
+       "inputUncached": 283993,
+       "output": 47208,
+       "reasoning": 19321,
+       "round1": {
+        "cacheWrite": 0,
+        "cachedInput": 5488000,
+        "calls": 2,
+        "callsWithUsage": 2,
+        "inputUncached": 140990,
+        "output": 20026,
+        "reasoning": 5357,
+        "rounds": 1
+       },
+       "rounds": 2,
+       "step": 12
+      },
+      {
+       "cacheWrite": 0,
+       "cachedInput": 2763520,
+       "calls": 2,
+       "callsWithUsage": 2,
+       "inputUncached": 136219,
+       "output": 11581,
+       "reasoning": 2861,
+       "round1": {
+        "cacheWrite": 0,
+        "cachedInput": 631296,
+        "calls": 1,
+        "callsWithUsage": 1,
+        "inputUncached": 43857,
+        "output": 3484,
+        "reasoning": 388,
+        "rounds": 1
+       },
+       "rounds": 2,
+       "step": 13
+      },
+      {
+       "cacheWrite": 0,
+       "cachedInput": 1250176,
+       "calls": 2,
+       "callsWithUsage": 2,
+       "inputUncached": 62398,
+       "output": 5090,
+       "reasoning": 577,
+       "round1": {
+        "cacheWrite": 0,
+        "cachedInput": 299648,
+        "calls": 1,
+        "callsWithUsage": 1,
+        "inputUncached": 20691,
+        "output": 1589,
+        "reasoning": 0,
+        "rounds": 1
+       },
+       "rounds": 2,
+       "step": 14
+      },
+      {
+       "cacheWrite": 0,
+       "cachedInput": 2220928,
+       "calls": 2,
+       "callsWithUsage": 2,
+       "inputUncached": 108131,
+       "output": 12057,
+       "reasoning": 5024,
+       "round1": {
+        "cacheWrite": 0,
+        "cachedInput": 441216,
+        "calls": 1,
+        "callsWithUsage": 1,
+        "inputUncached": 30549,
+        "output": 3066,
+        "reasoning": 614,
+        "rounds": 1
+       },
+       "rounds": 2,
+       "step": 15
+      },
+      {
+       "cacheWrite": 0,
+       "cachedInput": 1965568,
+       "calls": 2,
+       "callsWithUsage": 2,
+       "inputUncached": 87692,
+       "output": 10315,
+       "reasoning": 2168,
+       "round1": {
+        "cacheWrite": 0,
+        "cachedInput": 787584,
+        "calls": 1,
+        "callsWithUsage": 1,
+        "inputUncached": 35933,
+        "output": 4284,
+        "reasoning": 738,
+        "rounds": 1
+       },
+       "rounds": 2,
+       "step": 16
+      },
+      {
+       "cacheWrite": 0,
+       "cachedInput": 3014912,
+       "calls": 2,
+       "callsWithUsage": 2,
+       "inputUncached": 130132,
+       "output": 15290,
+       "reasoning": 5108,
+       "round1": {
+        "cacheWrite": 0,
+        "cachedInput": 754304,
+        "calls": 1,
+        "callsWithUsage": 1,
+        "inputUncached": 43768,
+        "output": 4558,
+        "reasoning": 962,
+        "rounds": 1
+       },
+       "rounds": 2,
+       "step": 17
+      },
+      {
+       "cacheWrite": 0,
+       "cachedInput": 2647168,
+       "calls": 2,
+       "callsWithUsage": 2,
+       "inputUncached": 156654,
+       "output": 14561,
+       "reasoning": 3083,
+       "round1": {
+        "cacheWrite": 0,
+        "cachedInput": 765568,
+        "calls": 1,
+        "callsWithUsage": 1,
+        "inputUncached": 51383,
+        "output": 4951,
+        "reasoning": 299,
+        "rounds": 1
+       },
+       "rounds": 2,
+       "step": 18
+      },
+      {
+       "cacheWrite": 0,
+       "cachedInput": 8974080,
+       "calls": 2,
+       "callsWithUsage": 2,
+       "inputUncached": 222397,
+       "output": 23944,
+       "reasoning": 2099,
+       "round1": {
+        "cacheWrite": 0,
+        "cachedInput": 3766400,
+        "calls": 1,
+        "callsWithUsage": 1,
+        "inputUncached": 98424,
+        "output": 10136,
+        "reasoning": 0,
+        "rounds": 1
+       },
+       "rounds": 2,
+       "step": 19
+      },
+      {
+       "cacheWrite": 0,
+       "cachedInput": 4544000,
+       "calls": 2,
+       "callsWithUsage": 2,
+       "inputUncached": 177914,
+       "output": 22328,
+       "reasoning": 5944,
+       "round1": {
+        "cacheWrite": 0,
+        "cachedInput": 925696,
+        "calls": 1,
+        "callsWithUsage": 1,
+        "inputUncached": 52906,
+        "output": 6228,
+        "reasoning": 504,
+        "rounds": 1
+       },
+       "rounds": 2,
+       "step": 20
+      },
+      {
+       "cacheWrite": 0,
+       "cachedInput": 16329216,
+       "calls": 4,
+       "callsWithUsage": 4,
+       "inputUncached": 412868,
+       "output": 57629,
+       "reasoning": 17166,
+       "round1": {
+        "cacheWrite": 0,
+        "cachedInput": 8427648,
+        "calls": 3,
+        "callsWithUsage": 3,
+        "inputUncached": 254378,
+        "output": 34108,
+        "reasoning": 8268,
+        "rounds": 1
+       },
+       "rounds": 2,
+       "step": 21
+      },
+      {
+       "cacheWrite": 0,
+       "cachedInput": 2967296,
+       "calls": 3,
+       "callsWithUsage": 3,
+       "inputUncached": 202901,
+       "output": 15677,
+       "reasoning": 2248,
+       "round1": {
+        "cacheWrite": 0,
+        "cachedInput": 1527424,
+        "calls": 2,
+        "callsWithUsage": 2,
+        "inputUncached": 117471,
+        "output": 8739,
+        "reasoning": 835,
+        "rounds": 1
+       },
+       "rounds": 2,
+       "step": 22
+      }
+     ],
+     "total": {
+      "cacheWrite": 0,
+      "cachedInput": 83215232,
+      "calls": 44,
+      "callsWithUsage": 44,
+      "inputUncached": 3138459,
+      "output": 387245,
+      "reasoning": 112883,
+      "rounds": 39
+     }
+    }
+   ],
+   "meanPerChain": {
+    "cacheWrite": 0.0,
+    "cachedInput": 83215232.0,
+    "calls": 44.0,
+    "callsWithUsage": 44.0,
+    "inputUncached": 3138459.0,
+    "output": 387245.0,
+    "reasoning": 112883.0,
+    "rounds": 39.0
+   },
+   "nChains": 1,
+   "problems": 0,
+   "round1Total": {
+    "cacheWrite": 0,
+    "cachedInput": 35111936,
+    "calls": 27,
+    "callsWithUsage": 27,
+    "inputUncached": 1504512,
+    "output": 173090,
+    "reasoning": 32052,
+    "rounds": 22
+   },
+   "total": {
+    "cacheWrite": 0,
+    "cachedInput": 83215232,
+    "calls": 44,
+    "callsWithUsage": 44,
+    "inputUncached": 3138459,
+    "output": 387245,
+    "reasoning": 112883,
+    "rounds": 39
+   }
+  }
+ },
+ "fields": [
+  "calls",
+  "callsWithUsage",
+  "inputUncached",
+  "cachedInput",
+  "cacheWrite",
+  "output",
+  "reasoning"
+ ],
+ "schema": "measure-v1-cost/1",
+ "scripts": {
+  "cost_cells.py": "bf0b0b8fafa2a3cc26df65e147b3a89385e4338290540c548011813f669f4137",
+  "t3common.py": "ee8e05ce0019a986df129641493dd5ee8d99e124f8eea0fcdb957032819f2cd4"
+ },
+ "source": "ROUND.json cost.traceTokens only"
+}

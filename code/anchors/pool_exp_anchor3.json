@@ -1,0 +1,13 @@
+{
+  "exp": "anchor3-checkmate",
+  "maxConcurrent": null,
+  "priority": "normal",
+  "need": {
+    "memGiB": 2.0,
+    "diskGiB": 1.5,
+    "heavy": 0,
+    "codex": 1
+  },
+  "_needFrom": "Checkmate ShareLink 2x2 ran at concurrency 6 on Mac mini with 0 OOM (RESULTS_2X2_SHARELINK.v2.md line 5). memGiB=2.0 with mini 12.93 GiB budget yields up to 6 concurrent runs automatically; maxConcurrent=null and heavy=0 let Pool fill the machine continuously without artificial slot caps.",
+  "archive": null
+}

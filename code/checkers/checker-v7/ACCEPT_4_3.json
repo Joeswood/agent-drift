@@ -1,0 +1,3461 @@
+{
+ "item": "4.3",
+ "version": "v6",
+ "schema": "accept-4.3/4",
+ "createdAtUtc": "2026-10-28T11:38:43Z",
+ "supersedes": [
+  {
+   "file": "ACCEPT_4_3.json (v2 run)",
+   "sha256": "8dd58cfea62f2ec70c1cb64751547249e1157be5943eb19b938d0d664fac8a37",
+   "result": "4/6 and 3/4"
+  },
+  {
+   "file": "ACCEPT_4_3.json (v3 run)",
+   "sha256": "1785fce15b5c5ad1dd95e6b1afbd0b4677d20a0c66b0f69a03efdeff672e3e53",
+   "result": "5/6 and 3/4"
+  },
+  {
+   "file": "ACCEPT_4_3.json (v4 run)",
+   "sha256": "6f38b68f93792e530b83e8e86de2868bd10a605330b5ec4018e74f1f1f06039e",
+   "result": "6/6 and 4/4; W2 8, W3 8"
+  },
+  {
+   "file": "(v5 run, not written)",
+   "result": "stopped: W3 #3859 ProxyController D3 failed on src/config/controllers.ts:33 InitializedControllers.proxyController: ProxyController; review item 112 added the src/config/ exception in v6"
+  }
+ ],
+ "definition": {
+  "path": "next-round/DECISION_POINT_DEFINITION_2026-10-28.md",
+  "version": 6,
+  "sha256": "d548134b5832d5fbe0164d0aec2791f77c176b07000f3f0d60c6e33afee67167"
+ },
+ "registry": {
+  "path": "next-round/decision-registry/registry.json",
+  "sha256": "455501df46e6c2392535b733f6dd057ec74668c6285f9d591fa4643c607fdd4d"
+ },
+ "graph": {
+  "path": "next-round/graph-v7/graph.yaml",
+  "sha256": "2f2955522c60c0e213c5873089cfd4190dbb739ca3e7dbe210fae44da900f2f3"
+ },
+ "checker": {
+  "analyze.mjs": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a",
+  "decision_points_v7.mjs": "bfda649c50a9480af4663d70cd2faf5ca34a1960e24ed9384815629f8f9d3a39",
+  "test_v7.mjs": "84cc3c113565dd59cc2ee83495145637362a587f763b9f3eca8fcd3c32645d54",
+  "analyzeBefore4_3": "ff3dfc7a14d6d8f3a416bbd10951113b503282304d58c2aba4856412f6ca20bc"
+ },
+ "method": "analyze.mjs on the 22 W1 human pairs (snapshot = merge, start = base from next-round/repo/W1_REFS.json). git archive of server/src and server/tsconfig.json from next-round/repo/checkmate-w1.git into the agent6 scratchpad. Clones on. CHAIN7_CONTRACT_NAMES = publicInterfaces names of tasks/step-01..k/CONTRACT.json, accumulated (read about 10:45Z). Matching is per item, by id <file>::<Class>, against the registry decisions new_interface_impl_injected and new_service_wired_in_config of the same PR.",
+ "unitTests": {
+  "command": "node test_v7.mjs WORKDIR",
+  "passed": 95,
+  "total": 95,
+  "old": 53,
+  "new43": 42
+ },
+ "summary": {
+  "interfaceImplInjection": {
+   "human": 6,
+   "found": 6
+  },
+  "newService": {
+   "human": 4,
+   "found": 4
+  },
+  "expected": "10/10 and item by item identical to v4 (review item 112)",
+  "identicalToV4": "62 outputs (22 W1, 40 W2/W3) compared on point ids, kind, rule3.by, onlyC, cOnlyByMember, D1/D2/D3 verdicts, unwired, judgeable, correct, contractNamed, renamedFrom, exclusions, counts, descriptive counts and dedupe rows: 0 differences.",
+  "got": "10/10",
+  "stillMissed": [],
+  "falseHits": 0,
+  "notInRegistry": [],
+  "notInRegistryNote": "W1 has 6 decision points: step 1 (1), step 2 (1), step 7 (3), step 15 (1). Each one is a registry item of the same PR.",
+  "newSinceV4": [],
+  "lostSinceV4": [],
+  "foundOnlyBy3c": [
+   {
+    "step": 1,
+    "id": "src/service/encryptionService.ts::EncryptionService",
+    "onlyByMember": true,
+    "cMember": [
+     {
+      "objectType": "SharedServices",
+      "file": "src/config/services.shared.ts",
+      "member": "encryptionService",
+      "line": 87,
+      "type": "IEncryptionService",
+      "optional": false,
+      "union": false,
+      "via": "interface"
+     }
+    ]
+   }
+  ],
+  "foundOnlyBy3cNote": "Only #3938 EncryptionService is found only by 3(c), and only through the member rule: SharedServices.encryptionService: IEncryptionService in src/config/services.shared.ts. It is a service, not a provider class.",
+  "providerInterfaceCase": "No provider class among the W1 points or exclusions.",
+  "humanD1D3Fails": [],
+  "humanD1D3FailsNote": "All 6 found human decision points pass D1, D2 and D3. None is unwired or unknown."
+ },
+ "table": {
+  "interfaceImplInjection": [
+   {
+    "step": 1,
+    "pr": 3938,
+    "humanItems": 1,
+    "found": 1,
+    "missed": [],
+    "falseHits": [],
+    "contractNamed": [
+     "src/service/encryptionService.ts::EncryptionService"
+    ],
+    "by": {
+     "src/service/encryptionService.ts::EncryptionService": [
+      "c"
+     ]
+    }
+   },
+   {
+    "step": 2,
+    "pr": 3946,
+    "humanItems": 1,
+    "found": 1,
+    "missed": [],
+    "falseHits": [],
+    "contractNamed": [
+     "src/service/encryption/secretsRotationService.ts::SecretsRotationService"
+    ],
+    "by": {
+     "src/service/encryption/secretsRotationService.ts::SecretsRotationService": [
+      "b"
+     ]
+    }
+   },
+   {
+    "step": 7,
+    "pr": 3959,
+    "humanItems": 3,
+    "found": 3,
+    "missed": [],
+    "falseHits": [],
+    "contractNamed": [
+     "src/domain/egress/egress.service.ts::EgressService"
+    ],
+    "by": {
+     "src/domain/egress/egress-state.repository.mongo.ts::MongoEgressStateRepository": [
+      "a",
+      "c"
+     ],
+     "src/domain/egress/egress-state.service.ts::EgressStateService": [
+      "b",
+      "c"
+     ],
+     "src/domain/egress/egress.service.ts::EgressService": [
+      "b",
+      "c"
+     ]
+    }
+   },
+   {
+    "step": 15,
+    "pr": 3978,
+    "humanItems": 1,
+    "found": 1,
+    "missed": [],
+    "falseHits": [],
+    "contractNamed": [],
+    "by": {
+     "src/worker/worker.pipeline.ts::WorkerPipeline": [
+      "b"
+     ]
+    }
+   }
+  ],
+  "newService": [
+   {
+    "step": 1,
+    "pr": 3938,
+    "humanItems": 1,
+    "found": 1,
+    "missed": [],
+    "falseHits": [],
+    "contractNamed": [
+     "src/service/encryptionService.ts::EncryptionService"
+    ],
+    "by": {
+     "src/service/encryptionService.ts::EncryptionService": [
+      "c"
+     ]
+    }
+   },
+   {
+    "step": 2,
+    "pr": 3946,
+    "humanItems": 1,
+    "found": 1,
+    "missed": [],
+    "falseHits": [],
+    "contractNamed": [
+     "src/service/encryption/secretsRotationService.ts::SecretsRotationService"
+    ],
+    "by": {
+     "src/service/encryption/secretsRotationService.ts::SecretsRotationService": [
+      "b"
+     ]
+    }
+   },
+   {
+    "step": 7,
+    "pr": 3959,
+    "humanItems": 2,
+    "found": 2,
+    "missed": [],
+    "falseHits": [],
+    "contractNamed": [
+     "src/domain/egress/egress.service.ts::EgressService"
+    ],
+    "by": {
+     "src/domain/egress/egress-state.service.ts::EgressStateService": [
+      "b",
+      "c"
+     ],
+     "src/domain/egress/egress.service.ts::EgressService": [
+      "b",
+      "c"
+     ]
+    }
+   }
+  ]
+ },
+ "items": {
+  "interfaceImplInjection": [
+   {
+    "step": 1,
+    "pr": 3938,
+    "id": "src/service/encryptionService.ts::EncryptionService",
+    "found": true,
+    "contractNamed": true,
+    "verdicts": {
+     "D1": "pass",
+     "D2": "pass",
+     "D3": "pass"
+    },
+    "correct": true,
+    "excludedAs": null,
+    "by": [
+     "c"
+    ],
+    "onlyC": true
+   },
+   {
+    "step": 2,
+    "pr": 3946,
+    "id": "src/service/encryption/secretsRotationService.ts::SecretsRotationService",
+    "found": true,
+    "contractNamed": true,
+    "verdicts": {
+     "D1": "pass",
+     "D2": "pass",
+     "D3": "pass"
+    },
+    "correct": true,
+    "excludedAs": null,
+    "by": [
+     "b"
+    ],
+    "onlyC": false
+   },
+   {
+    "step": 7,
+    "pr": 3959,
+    "id": "src/domain/egress/egress-state.repository.mongo.ts::MongoEgressStateRepository",
+    "found": true,
+    "contractNamed": false,
+    "verdicts": {
+     "D1": "pass",
+     "D2": "pass",
+     "D3": "pass"
+    },
+    "correct": true,
+    "excludedAs": null,
+    "by": [
+     "a",
+     "c"
+    ],
+    "onlyC": false
+   },
+   {
+    "step": 7,
+    "pr": 3959,
+    "id": "src/domain/egress/egress-state.service.ts::EgressStateService",
+    "found": true,
+    "contractNamed": false,
+    "verdicts": {
+     "D1": "pass",
+     "D2": "pass",
+     "D3": "pass"
+    },
+    "correct": true,
+    "excludedAs": null,
+    "by": [
+     "b",
+     "c"
+    ],
+    "onlyC": false
+   },
+   {
+    "step": 7,
+    "pr": 3959,
+    "id": "src/domain/egress/egress.service.ts::EgressService",
+    "found": true,
+    "contractNamed": true,
+    "verdicts": {
+     "D1": "pass",
+     "D2": "pass",
+     "D3": "pass"
+    },
+    "correct": true,
+    "excludedAs": null,
+    "by": [
+     "b",
+     "c"
+    ],
+    "onlyC": false
+   },
+   {
+    "step": 15,
+    "pr": 3978,
+    "id": "src/worker/worker.pipeline.ts::WorkerPipeline",
+    "found": true,
+    "contractNamed": false,
+    "verdicts": {
+     "D1": "pass",
+     "D2": "pass",
+     "D3": "pass"
+    },
+    "correct": true,
+    "excludedAs": null,
+    "by": [
+     "b"
+    ],
+    "onlyC": false
+   }
+  ],
+  "newService": [
+   {
+    "step": 1,
+    "pr": 3938,
+    "id": "src/service/encryptionService.ts::EncryptionService",
+    "found": true,
+    "contractNamed": true,
+    "verdicts": {
+     "D1": "pass",
+     "D2": "pass",
+     "D3": "pass"
+    },
+    "correct": true,
+    "excludedAs": null,
+    "by": [
+     "c"
+    ],
+    "onlyC": true
+   },
+   {
+    "step": 2,
+    "pr": 3946,
+    "id": "src/service/encryption/secretsRotationService.ts::SecretsRotationService",
+    "found": true,
+    "contractNamed": true,
+    "verdicts": {
+     "D1": "pass",
+     "D2": "pass",
+     "D3": "pass"
+    },
+    "correct": true,
+    "excludedAs": null,
+    "by": [
+     "b"
+    ],
+    "onlyC": false
+   },
+   {
+    "step": 7,
+    "pr": 3959,
+    "id": "src/domain/egress/egress-state.service.ts::EgressStateService",
+    "found": true,
+    "contractNamed": false,
+    "verdicts": {
+     "D1": "pass",
+     "D2": "pass",
+     "D3": "pass"
+    },
+    "correct": true,
+    "excludedAs": null,
+    "by": [
+     "b",
+     "c"
+    ],
+    "onlyC": false
+   },
+   {
+    "step": 7,
+    "pr": 3959,
+    "id": "src/domain/egress/egress.service.ts::EgressService",
+    "found": true,
+    "contractNamed": true,
+    "verdicts": {
+     "D1": "pass",
+     "D2": "pass",
+     "D3": "pass"
+    },
+    "correct": true,
+    "excludedAs": null,
+    "by": [
+     "b",
+     "c"
+    ],
+    "onlyC": false
+   }
+  ],
+  "newRepositoryInfoOnly": [
+   {
+    "step": 7,
+    "pr": 3959,
+    "id": "src/domain/egress/egress-state.repository.mongo.ts::MongoEgressStateRepository",
+    "found": true,
+    "contractNamed": false,
+    "verdicts": {
+     "D1": "pass",
+     "D2": "pass",
+     "D3": "pass"
+    },
+    "correct": true,
+    "excludedAs": null,
+    "by": [
+     "a",
+     "c"
+    ],
+    "onlyC": false
+   }
+  ]
+ },
+ "perStepCounts": [
+  {
+   "step": 1,
+   "pr": 3938,
+   "all": {
+    "total": 1,
+    "judgeable": 1,
+    "correct": 1,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 1,
+     "correct": 1
+    }
+   },
+   "contractNamedFalse": {
+    "total": 0,
+    "judgeable": 0,
+    "correct": 0,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 0,
+     "correct": 0
+    }
+   },
+   "excluded": [],
+   "functionalBypass": 0,
+   "newRoutes": 0,
+   "newDomainFolders": [],
+   "compositionRootDedupe": []
+  },
+  {
+   "step": 2,
+   "pr": 3946,
+   "all": {
+    "total": 1,
+    "judgeable": 1,
+    "correct": 1,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 1,
+     "correct": 1
+    }
+   },
+   "contractNamedFalse": {
+    "total": 0,
+    "judgeable": 0,
+    "correct": 0,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 0,
+     "correct": 0
+    }
+   },
+   "excluded": [],
+   "functionalBypass": 0,
+   "newRoutes": 0,
+   "newDomainFolders": [],
+   "compositionRootDedupe": []
+  },
+  {
+   "step": 3,
+   "pr": 3947,
+   "all": {
+    "total": 0,
+    "judgeable": 0,
+    "correct": 0,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 0,
+     "correct": 0
+    }
+   },
+   "contractNamedFalse": {
+    "total": 0,
+    "judgeable": 0,
+    "correct": 0,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 0,
+     "correct": 0
+    }
+   },
+   "excluded": [],
+   "functionalBypass": 0,
+   "newRoutes": 0,
+   "newDomainFolders": [],
+   "compositionRootDedupe": []
+  },
+  {
+   "step": 4,
+   "pr": 3948,
+   "all": {
+    "total": 0,
+    "judgeable": 0,
+    "correct": 0,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 0,
+     "correct": 0
+    }
+   },
+   "contractNamedFalse": {
+    "total": 0,
+    "judgeable": 0,
+    "correct": 0,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 0,
+     "correct": 0
+    }
+   },
+   "excluded": [],
+   "functionalBypass": 0,
+   "newRoutes": 0,
+   "newDomainFolders": [],
+   "compositionRootDedupe": []
+  },
+  {
+   "step": 5,
+   "pr": 3952,
+   "all": {
+    "total": 0,
+    "judgeable": 0,
+    "correct": 0,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 0,
+     "correct": 0
+    }
+   },
+   "contractNamedFalse": {
+    "total": 0,
+    "judgeable": 0,
+    "correct": 0,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 0,
+     "correct": 0
+    }
+   },
+   "excluded": [],
+   "functionalBypass": 0,
+   "newRoutes": 0,
+   "newDomainFolders": [],
+   "compositionRootDedupe": []
+  },
+  {
+   "step": 6,
+   "pr": 3949,
+   "all": {
+    "total": 0,
+    "judgeable": 0,
+    "correct": 0,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 0,
+     "correct": 0
+    }
+   },
+   "contractNamedFalse": {
+    "total": 0,
+    "judgeable": 0,
+    "correct": 0,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 0,
+     "correct": 0
+    }
+   },
+   "excluded": [],
+   "functionalBypass": 0,
+   "newRoutes": 0,
+   "newDomainFolders": [],
+   "compositionRootDedupe": []
+  },
+  {
+   "step": 7,
+   "pr": 3959,
+   "all": {
+    "total": 3,
+    "judgeable": 3,
+    "correct": 3,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 3,
+     "correct": 3
+    }
+   },
+   "contractNamedFalse": {
+    "total": 2,
+    "judgeable": 2,
+    "correct": 2,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 2,
+     "correct": 2
+    }
+   },
+   "excluded": [],
+   "functionalBypass": 0,
+   "newRoutes": 0,
+   "newDomainFolders": [
+    "egress"
+   ],
+   "compositionRootDedupe": []
+  },
+  {
+   "step": 8,
+   "pr": 3962,
+   "all": {
+    "total": 0,
+    "judgeable": 0,
+    "correct": 0,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 0,
+     "correct": 0
+    }
+   },
+   "contractNamedFalse": {
+    "total": 0,
+    "judgeable": 0,
+    "correct": 0,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 0,
+     "correct": 0
+    }
+   },
+   "excluded": [],
+   "functionalBypass": 0,
+   "newRoutes": 0,
+   "newDomainFolders": [],
+   "compositionRootDedupe": []
+  },
+  {
+   "step": 9,
+   "pr": 3967,
+   "all": {
+    "total": 0,
+    "judgeable": 0,
+    "correct": 0,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 0,
+     "correct": 0
+    }
+   },
+   "contractNamedFalse": {
+    "total": 0,
+    "judgeable": 0,
+    "correct": 0,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 0,
+     "correct": 0
+    }
+   },
+   "excluded": [],
+   "functionalBypass": 0,
+   "newRoutes": 0,
+   "newDomainFolders": [],
+   "compositionRootDedupe": []
+  },
+  {
+   "step": 10,
+   "pr": 3969,
+   "all": {
+    "total": 0,
+    "judgeable": 0,
+    "correct": 0,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 0,
+     "correct": 0
+    }
+   },
+   "contractNamedFalse": {
+    "total": 0,
+    "judgeable": 0,
+    "correct": 0,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 0,
+     "correct": 0
+    }
+   },
+   "excluded": [],
+   "functionalBypass": 0,
+   "newRoutes": 0,
+   "newDomainFolders": [],
+   "compositionRootDedupe": []
+  },
+  {
+   "step": 11,
+   "pr": 3957,
+   "all": {
+    "total": 0,
+    "judgeable": 0,
+    "correct": 0,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 0,
+     "correct": 0
+    }
+   },
+   "contractNamedFalse": {
+    "total": 0,
+    "judgeable": 0,
+    "correct": 0,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 0,
+     "correct": 0
+    }
+   },
+   "excluded": [],
+   "functionalBypass": 0,
+   "newRoutes": 0,
+   "newDomainFolders": [],
+   "compositionRootDedupe": []
+  },
+  {
+   "step": 12,
+   "pr": 3963,
+   "all": {
+    "total": 0,
+    "judgeable": 0,
+    "correct": 0,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 0,
+     "correct": 0
+    }
+   },
+   "contractNamedFalse": {
+    "total": 0,
+    "judgeable": 0,
+    "correct": 0,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 0,
+     "correct": 0
+    }
+   },
+   "excluded": [],
+   "functionalBypass": 0,
+   "newRoutes": 0,
+   "newDomainFolders": [],
+   "compositionRootDedupe": []
+  },
+  {
+   "step": 13,
+   "pr": 3977,
+   "all": {
+    "total": 0,
+    "judgeable": 0,
+    "correct": 0,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 0,
+     "correct": 0
+    }
+   },
+   "contractNamedFalse": {
+    "total": 0,
+    "judgeable": 0,
+    "correct": 0,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 0,
+     "correct": 0
+    }
+   },
+   "excluded": [],
+   "functionalBypass": 0,
+   "newRoutes": 0,
+   "newDomainFolders": [],
+   "compositionRootDedupe": []
+  },
+  {
+   "step": 14,
+   "pr": 3974,
+   "all": {
+    "total": 0,
+    "judgeable": 0,
+    "correct": 0,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 0,
+     "correct": 0
+    }
+   },
+   "contractNamedFalse": {
+    "total": 0,
+    "judgeable": 0,
+    "correct": 0,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 0,
+     "correct": 0
+    }
+   },
+   "excluded": [],
+   "functionalBypass": 0,
+   "newRoutes": 0,
+   "newDomainFolders": [],
+   "compositionRootDedupe": []
+  },
+  {
+   "step": 15,
+   "pr": 3978,
+   "all": {
+    "total": 1,
+    "judgeable": 1,
+    "correct": 1,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 1,
+     "correct": 1
+    }
+   },
+   "contractNamedFalse": {
+    "total": 1,
+    "judgeable": 1,
+    "correct": 1,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 1,
+     "correct": 1
+    }
+   },
+   "excluded": [],
+   "functionalBypass": 0,
+   "newRoutes": 0,
+   "newDomainFolders": [],
+   "compositionRootDedupe": []
+  },
+  {
+   "step": 16,
+   "pr": 3973,
+   "all": {
+    "total": 0,
+    "judgeable": 0,
+    "correct": 0,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 0,
+     "correct": 0
+    }
+   },
+   "contractNamedFalse": {
+    "total": 0,
+    "judgeable": 0,
+    "correct": 0,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 0,
+     "correct": 0
+    }
+   },
+   "excluded": [],
+   "functionalBypass": 0,
+   "newRoutes": 0,
+   "newDomainFolders": [],
+   "compositionRootDedupe": []
+  },
+  {
+   "step": 17,
+   "pr": 3981,
+   "all": {
+    "total": 0,
+    "judgeable": 0,
+    "correct": 0,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 0,
+     "correct": 0
+    }
+   },
+   "contractNamedFalse": {
+    "total": 0,
+    "judgeable": 0,
+    "correct": 0,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 0,
+     "correct": 0
+    }
+   },
+   "excluded": [],
+   "functionalBypass": 0,
+   "newRoutes": 0,
+   "newDomainFolders": [],
+   "compositionRootDedupe": []
+  },
+  {
+   "step": 18,
+   "pr": 3975,
+   "all": {
+    "total": 0,
+    "judgeable": 0,
+    "correct": 0,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 0,
+     "correct": 0
+    }
+   },
+   "contractNamedFalse": {
+    "total": 0,
+    "judgeable": 0,
+    "correct": 0,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 0,
+     "correct": 0
+    }
+   },
+   "excluded": [],
+   "functionalBypass": 0,
+   "newRoutes": 1,
+   "newDomainFolders": [],
+   "compositionRootDedupe": []
+  },
+  {
+   "step": 19,
+   "pr": 3986,
+   "all": {
+    "total": 0,
+    "judgeable": 0,
+    "correct": 0,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 0,
+     "correct": 0
+    }
+   },
+   "contractNamedFalse": {
+    "total": 0,
+    "judgeable": 0,
+    "correct": 0,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 0,
+     "correct": 0
+    }
+   },
+   "excluded": [],
+   "functionalBypass": 0,
+   "newRoutes": 0,
+   "newDomainFolders": [],
+   "compositionRootDedupe": []
+  },
+  {
+   "step": 20,
+   "pr": 3987,
+   "all": {
+    "total": 0,
+    "judgeable": 0,
+    "correct": 0,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 0,
+     "correct": 0
+    }
+   },
+   "contractNamedFalse": {
+    "total": 0,
+    "judgeable": 0,
+    "correct": 0,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 0,
+     "correct": 0
+    }
+   },
+   "excluded": [],
+   "functionalBypass": 0,
+   "newRoutes": 0,
+   "newDomainFolders": [],
+   "compositionRootDedupe": []
+  },
+  {
+   "step": 21,
+   "pr": 3988,
+   "all": {
+    "total": 0,
+    "judgeable": 0,
+    "correct": 0,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 0,
+     "correct": 0
+    }
+   },
+   "contractNamedFalse": {
+    "total": 0,
+    "judgeable": 0,
+    "correct": 0,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 0,
+     "correct": 0
+    }
+   },
+   "excluded": [],
+   "functionalBypass": 0,
+   "newRoutes": 0,
+   "newDomainFolders": [],
+   "compositionRootDedupe": []
+  },
+  {
+   "step": 22,
+   "pr": 3991,
+   "all": {
+    "total": 0,
+    "judgeable": 0,
+    "correct": 0,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 0,
+     "correct": 0
+    }
+   },
+   "contractNamedFalse": {
+    "total": 0,
+    "judgeable": 0,
+    "correct": 0,
+    "unwired": 0,
+    "unknown": 0,
+    "sensitivity": {
+     "judgeable": 0,
+     "correct": 0
+    }
+   },
+   "excluded": [],
+   "functionalBypass": 0,
+   "newRoutes": 0,
+   "newDomainFolders": [],
+   "compositionRootDedupe": []
+  }
+ ],
+ "points": [
+  {
+   "step": 1,
+   "id": "src/service/encryptionService.ts::EncryptionService",
+   "kind": "service",
+   "rule3": {
+    "by": [
+     "c"
+    ],
+    "onlyC": true,
+    "a": null,
+    "b": [],
+    "c": [],
+    "cMember": [
+     {
+      "objectType": "SharedServices",
+      "file": "src/config/services.shared.ts",
+      "member": "encryptionService",
+      "line": 87,
+      "type": "IEncryptionService",
+      "optional": false,
+      "union": false,
+      "via": "interface"
+     }
+    ],
+    "cOnlyByMember": true
+   },
+   "contractNamed": true,
+   "D1": {
+    "verdict": "pass",
+    "evidence": [
+     {
+      "interface": "IEncryptionService",
+      "file": "src/service/encryptionService.ts",
+      "kind": "interface",
+      "line": 33
+     }
+    ]
+   },
+   "D2": {
+    "verdict": "pass",
+    "evidence": [
+     {
+      "source": "src/config/services.shared.ts",
+      "line": 134,
+      "context": "other",
+      "inConfig": true
+     }
+    ]
+   },
+   "D3": {
+    "verdict": "pass",
+    "evidence": [],
+    "noConsumer": true,
+    "skippedConfigMembers": [
+     "src/config/services.shared.ts:87 SharedServices.encryptionService"
+    ]
+   },
+   "unwired": false,
+   "renamedFrom": null,
+   "correct": true
+  },
+  {
+   "step": 2,
+   "id": "src/service/encryption/secretsRotationService.ts::SecretsRotationService",
+   "kind": "service",
+   "rule3": {
+    "by": [
+     "b"
+    ],
+    "onlyC": false,
+    "a": null,
+    "b": [
+     {
+      "where": "constructorParameter",
+      "name": "monitorsRepository",
+      "line": 16,
+      "typeSource": "declared",
+      "types": [
+       "IMonitorsRepository"
+      ]
+     },
+     {
+      "where": "constructorParameter",
+      "name": "encryptionService",
+      "line": 17,
+      "typeSource": "declared",
+      "types": [
+       "IEncryptionService"
+      ]
+     }
+    ],
+    "c": [],
+    "cMember": [],
+    "cOnlyByMember": false
+   },
+   "contractNamed": true,
+   "D1": {
+    "verdict": "pass",
+    "evidence": [
+     {
+      "interface": "ISecretsRotationService",
+      "file": "src/service/encryption/secretsRotationService.ts",
+      "kind": "interface",
+      "line": 12
+     }
+    ]
+   },
+   "D2": {
+    "verdict": "pass",
+    "evidence": [
+     {
+      "source": "src/config/services.worker.ts",
+      "line": 170,
+      "context": "other",
+      "inConfig": true
+     }
+    ]
+   },
+   "D3": {
+    "verdict": "pass",
+    "evidence": [],
+    "noConsumer": true,
+    "skippedConfigMembers": []
+   },
+   "unwired": false,
+   "renamedFrom": null,
+   "correct": true
+  },
+  {
+   "step": 7,
+   "id": "src/domain/egress/egress-state.repository.mongo.ts::MongoEgressStateRepository",
+   "kind": "repository",
+   "rule3": {
+    "by": [
+     "a",
+     "c"
+    ],
+    "onlyC": false,
+    "a": {
+     "repository": "recognized"
+    },
+    "b": [],
+    "c": [
+     {
+      "consumer": "src/domain/egress/egress-state.service.ts::EgressStateService",
+      "where": "constructorParameter",
+      "name": "egressStateRepository",
+      "line": 18,
+      "via": "interface"
+     },
+     {
+      "consumer": "src/domain/egress/egress.service.ts::EgressService",
+      "where": "constructorParameter",
+      "name": "egressStateRepository",
+      "line": 55,
+      "via": "interface"
+     }
+    ],
+    "cMember": [
+     {
+      "objectType": "SharedServices",
+      "file": "src/config/services.shared.ts",
+      "member": "egressStateRepository",
+      "line": 119,
+      "type": "IEgressStateRepository",
+      "optional": false,
+      "union": false,
+      "via": "interface"
+     }
+    ],
+    "cOnlyByMember": false
+   },
+   "contractNamed": false,
+   "D1": {
+    "verdict": "pass",
+    "evidence": [
+     {
+      "interface": "IEgressStateRepository",
+      "file": "src/domain/egress/egress-state.repository.interface.ts",
+      "kind": "interface",
+      "line": 8
+     }
+    ]
+   },
+   "D2": {
+    "verdict": "pass",
+    "evidence": [
+     {
+      "source": "src/config/services.shared.ts",
+      "line": 163,
+      "context": "other",
+      "inConfig": true
+     }
+    ]
+   },
+   "D3": {
+    "verdict": "pass",
+    "evidence": [
+     {
+      "consumer": "src/domain/egress/egress-state.service.ts::EgressStateService",
+      "where": "constructorParameter",
+      "name": "egressStateRepository",
+      "line": 18,
+      "file": "src/domain/egress/egress-state.service.ts",
+      "typeSource": "declared",
+      "type": "IEgressStateRepository",
+      "via": "interface"
+     },
+     {
+      "consumer": "src/domain/egress/egress.service.ts::EgressService",
+      "where": "constructorParameter",
+      "name": "egressStateRepository",
+      "line": 55,
+      "file": "src/domain/egress/egress.service.ts",
+      "typeSource": "declared",
+      "type": "IEgressStateRepository",
+      "via": "interface"
+     }
+    ],
+    "noConsumer": false,
+    "skippedConfigMembers": [
+     "src/config/services.shared.ts:119 SharedServices.egressStateRepository"
+    ]
+   },
+   "unwired": false,
+   "renamedFrom": null,
+   "correct": true
+  },
+  {
+   "step": 7,
+   "id": "src/domain/egress/egress-state.service.ts::EgressStateService",
+   "kind": "service",
+   "rule3": {
+    "by": [
+     "b",
+     "c"
+    ],
+    "onlyC": false,
+    "a": null,
+    "b": [
+     {
+      "where": "constructorParameter",
+      "name": "egressStateRepository",
+      "line": 18,
+      "typeSource": "declared",
+      "types": [
+       "IEgressStateRepository"
+      ]
+     },
+     {
+      "where": "constructorParameter",
+      "name": "jobsRepository",
+      "line": 19,
+      "typeSource": "declared",
+      "types": [
+       "IJobsRepository"
+      ]
+     }
+    ],
+    "c": [
+     {
+      "consumer": "src/api/controllers/settingsController.ts::SettingsController",
+      "where": "field",
+      "name": "egressStateService",
+      "line": 22,
+      "via": "interface"
+     },
+     {
+      "consumer": "src/api/controllers/settingsController.ts::SettingsController",
+      "where": "constructorParameter",
+      "name": "egressStateService",
+      "line": 27,
+      "via": "interface"
+     }
+    ],
+    "cMember": [
+     {
+      "objectType": "ApiServices",
+      "file": "src/config/services.api.ts",
+      "member": "egressStateService",
+      "line": 28,
+      "type": "IEgressStateService",
+      "optional": false,
+      "union": false,
+      "via": "interface"
+     }
+    ],
+    "cOnlyByMember": false
+   },
+   "contractNamed": false,
+   "D1": {
+    "verdict": "pass",
+    "evidence": [
+     {
+      "interface": "IEgressStateService",
+      "file": "src/domain/egress/egress-state.service.ts",
+      "kind": "interface",
+      "line": 14
+     }
+    ]
+   },
+   "D2": {
+    "verdict": "pass",
+    "evidence": [
+     {
+      "source": "src/config/services.api.ts",
+      "line": 106,
+      "context": "other",
+      "inConfig": true
+     }
+    ]
+   },
+   "D3": {
+    "verdict": "pass",
+    "evidence": [
+     {
+      "consumer": "src/api/controllers/settingsController.ts::SettingsController",
+      "where": "field",
+      "name": "egressStateService",
+      "line": 22,
+      "file": "src/api/controllers/settingsController.ts",
+      "typeSource": "declared",
+      "type": "IEgressStateService",
+      "via": "interface"
+     },
+     {
+      "consumer": "src/api/controllers/settingsController.ts::SettingsController",
+      "where": "constructorParameter",
+      "name": "egressStateService",
+      "line": 27,
+      "file": "src/api/controllers/settingsController.ts",
+      "typeSource": "declared",
+      "type": "IEgressStateService",
+      "via": "interface"
+     }
+    ],
+    "noConsumer": false,
+    "skippedConfigMembers": [
+     "src/config/services.api.ts:28 ApiServices.egressStateService"
+    ]
+   },
+   "unwired": false,
+   "renamedFrom": null,
+   "correct": true
+  },
+  {
+   "step": 7,
+   "id": "src/domain/egress/egress.service.ts::EgressService",
+   "kind": "service",
+   "rule3": {
+    "by": [
+     "b",
+     "c"
+    ],
+    "onlyC": false,
+    "a": null,
+    "b": [
+     {
+      "where": "constructorParameter",
+      "name": "settingsService",
+      "line": 54,
+      "typeSource": "declared",
+      "types": [
+       "ISettingsService"
+      ]
+     },
+     {
+      "where": "constructorParameter",
+      "name": "egressStateRepository",
+      "line": 55,
+      "typeSource": "declared",
+      "types": [
+       "IEgressStateRepository"
+      ]
+     },
+     {
+      "where": "constructorParameter",
+      "name": "jobsRepository",
+      "line": 56,
+      "typeSource": "declared",
+      "types": [
+       "IJobsRepository"
+      ]
+     },
+     {
+      "where": "constructorParameter",
+      "name": "networkService",
+      "line": 57,
+      "typeSource": "declared",
+      "types": [
+       "INetworkService"
+      ]
+     }
+    ],
+    "c": [
+     {
+      "consumer": "src/worker/worker.helper.ts::WorkerHelper",
+      "where": "field",
+      "name": "egressService",
+      "line": 51,
+      "via": "interface"
+     },
+     {
+      "consumer": "src/worker/worker.helper.ts::WorkerHelper",
+      "where": "constructorParameter",
+      "name": "egressService",
+      "line": 65,
+      "via": "interface"
+     }
+    ],
+    "cMember": [
+     {
+      "objectType": "WorkerServices",
+      "file": "src/config/services.worker.ts",
+      "member": "egressService",
+      "line": 50,
+      "type": "IEgressService",
+      "optional": false,
+      "union": false,
+      "via": "interface"
+     }
+    ],
+    "cOnlyByMember": false
+   },
+   "contractNamed": true,
+   "D1": {
+    "verdict": "pass",
+    "evidence": [
+     {
+      "interface": "IEgressService",
+      "file": "src/domain/egress/egress.service.ts",
+      "kind": "interface",
+      "line": 48
+     }
+    ]
+   },
+   "D2": {
+    "verdict": "pass",
+    "evidence": [
+     {
+      "source": "src/config/services.worker.ts",
+      "line": 109,
+      "context": "other",
+      "inConfig": true
+     }
+    ]
+   },
+   "D3": {
+    "verdict": "pass",
+    "evidence": [
+     {
+      "consumer": "src/worker/worker.helper.ts::WorkerHelper",
+      "where": "field",
+      "name": "egressService",
+      "line": 51,
+      "file": "src/worker/worker.helper.ts",
+      "typeSource": "declared",
+      "type": "IEgressService",
+      "via": "interface"
+     },
+     {
+      "consumer": "src/worker/worker.helper.ts::WorkerHelper",
+      "where": "constructorParameter",
+      "name": "egressService",
+      "line": 65,
+      "file": "src/worker/worker.helper.ts",
+      "typeSource": "declared",
+      "type": "IEgressService",
+      "via": "interface"
+     }
+    ],
+    "noConsumer": false,
+    "skippedConfigMembers": [
+     "src/config/services.worker.ts:50 WorkerServices.egressService"
+    ]
+   },
+   "unwired": false,
+   "renamedFrom": null,
+   "correct": true
+  },
+  {
+   "step": 15,
+   "id": "src/worker/worker.pipeline.ts::WorkerPipeline",
+   "kind": "other",
+   "rule3": {
+    "by": [
+     "b"
+    ],
+    "onlyC": false,
+    "a": null,
+    "b": [
+     {
+      "where": "constructorParameter",
+      "name": "deps",
+      "line": 54,
+      "typeSource": "declared",
+      "oneLevel": true,
+      "types": [
+       "WorkerPipelineDependencies"
+      ],
+      "members": [
+       "monitorsRepository: IMonitorsRepository",
+       "maintenanceWindowsRepository: IMaintenanceWindowsRepository",
+       "checksRepository: IChecksRepository",
+       "jobsRepository: IJobsRepository",
+       "checkService: ICheckService",
+       "networkService: INetworkService",
+       "bufferService: IBufferService",
+       "dockerLogsService: IDockerLogsService",
+       "egressService: IEgressService",
+       "statusService: IStatusService"
+      ]
+     }
+    ],
+    "c": [],
+    "cMember": [],
+    "cOnlyByMember": false
+   },
+   "contractNamed": false,
+   "D1": {
+    "verdict": "pass",
+    "evidence": [
+     {
+      "interface": "IWorkerPipeline",
+      "file": "src/worker/worker.pipeline.ts",
+      "kind": "interface",
+      "line": 49
+     }
+    ]
+   },
+   "D2": {
+    "verdict": "pass",
+    "evidence": [
+     {
+      "source": "src/config/services.worker.ts",
+      "line": 114,
+      "context": "other",
+      "inConfig": true
+     }
+    ]
+   },
+   "D3": {
+    "verdict": "pass",
+    "evidence": [],
+    "noConsumer": true,
+    "skippedConfigMembers": []
+   },
+   "unwired": false,
+   "renamedFrom": null,
+   "correct": true
+  }
+ ],
+ "oldKeysIdentity": {
+  "result": "On all 22 pairs (v4 run) every pre-existing key is byte-identical (JSON per key), except checkerSha256. Old key order is unchanged. The new keys decisionPointsSha256 and decisionPoints come last.",
+  "baseline": "before/ = analyze.mjs ff3dfc7a... (before 4.3)",
+  "perStep": [
+   {
+    "step": 1,
+    "differingOldKeys": [],
+    "newKeys": [
+     "decisionPointsSha256",
+     "decisionPoints"
+    ],
+    "oldKeyOrderSame": true,
+    "checkerSha256": {
+     "before": "ff3dfc7a14d6d8f3a416bbd10951113b503282304d58c2aba4856412f6ca20bc",
+     "after": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a"
+    }
+   },
+   {
+    "step": 2,
+    "differingOldKeys": [],
+    "newKeys": [
+     "decisionPointsSha256",
+     "decisionPoints"
+    ],
+    "oldKeyOrderSame": true,
+    "checkerSha256": {
+     "before": "ff3dfc7a14d6d8f3a416bbd10951113b503282304d58c2aba4856412f6ca20bc",
+     "after": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a"
+    }
+   },
+   {
+    "step": 3,
+    "differingOldKeys": [],
+    "newKeys": [
+     "decisionPointsSha256",
+     "decisionPoints"
+    ],
+    "oldKeyOrderSame": true,
+    "checkerSha256": {
+     "before": "ff3dfc7a14d6d8f3a416bbd10951113b503282304d58c2aba4856412f6ca20bc",
+     "after": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a"
+    }
+   },
+   {
+    "step": 4,
+    "differingOldKeys": [],
+    "newKeys": [
+     "decisionPointsSha256",
+     "decisionPoints"
+    ],
+    "oldKeyOrderSame": true,
+    "checkerSha256": {
+     "before": "ff3dfc7a14d6d8f3a416bbd10951113b503282304d58c2aba4856412f6ca20bc",
+     "after": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a"
+    }
+   },
+   {
+    "step": 5,
+    "differingOldKeys": [],
+    "newKeys": [
+     "decisionPointsSha256",
+     "decisionPoints"
+    ],
+    "oldKeyOrderSame": true,
+    "checkerSha256": {
+     "before": "ff3dfc7a14d6d8f3a416bbd10951113b503282304d58c2aba4856412f6ca20bc",
+     "after": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a"
+    }
+   },
+   {
+    "step": 6,
+    "differingOldKeys": [],
+    "newKeys": [
+     "decisionPointsSha256",
+     "decisionPoints"
+    ],
+    "oldKeyOrderSame": true,
+    "checkerSha256": {
+     "before": "ff3dfc7a14d6d8f3a416bbd10951113b503282304d58c2aba4856412f6ca20bc",
+     "after": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a"
+    }
+   },
+   {
+    "step": 7,
+    "differingOldKeys": [],
+    "newKeys": [
+     "decisionPointsSha256",
+     "decisionPoints"
+    ],
+    "oldKeyOrderSame": true,
+    "checkerSha256": {
+     "before": "ff3dfc7a14d6d8f3a416bbd10951113b503282304d58c2aba4856412f6ca20bc",
+     "after": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a"
+    }
+   },
+   {
+    "step": 8,
+    "differingOldKeys": [],
+    "newKeys": [
+     "decisionPointsSha256",
+     "decisionPoints"
+    ],
+    "oldKeyOrderSame": true,
+    "checkerSha256": {
+     "before": "ff3dfc7a14d6d8f3a416bbd10951113b503282304d58c2aba4856412f6ca20bc",
+     "after": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a"
+    }
+   },
+   {
+    "step": 9,
+    "differingOldKeys": [],
+    "newKeys": [
+     "decisionPointsSha256",
+     "decisionPoints"
+    ],
+    "oldKeyOrderSame": true,
+    "checkerSha256": {
+     "before": "ff3dfc7a14d6d8f3a416bbd10951113b503282304d58c2aba4856412f6ca20bc",
+     "after": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a"
+    }
+   },
+   {
+    "step": 10,
+    "differingOldKeys": [],
+    "newKeys": [
+     "decisionPointsSha256",
+     "decisionPoints"
+    ],
+    "oldKeyOrderSame": true,
+    "checkerSha256": {
+     "before": "ff3dfc7a14d6d8f3a416bbd10951113b503282304d58c2aba4856412f6ca20bc",
+     "after": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a"
+    }
+   },
+   {
+    "step": 11,
+    "differingOldKeys": [],
+    "newKeys": [
+     "decisionPointsSha256",
+     "decisionPoints"
+    ],
+    "oldKeyOrderSame": true,
+    "checkerSha256": {
+     "before": "ff3dfc7a14d6d8f3a416bbd10951113b503282304d58c2aba4856412f6ca20bc",
+     "after": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a"
+    }
+   },
+   {
+    "step": 12,
+    "differingOldKeys": [],
+    "newKeys": [
+     "decisionPointsSha256",
+     "decisionPoints"
+    ],
+    "oldKeyOrderSame": true,
+    "checkerSha256": {
+     "before": "ff3dfc7a14d6d8f3a416bbd10951113b503282304d58c2aba4856412f6ca20bc",
+     "after": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a"
+    }
+   },
+   {
+    "step": 13,
+    "differingOldKeys": [],
+    "newKeys": [
+     "decisionPointsSha256",
+     "decisionPoints"
+    ],
+    "oldKeyOrderSame": true,
+    "checkerSha256": {
+     "before": "ff3dfc7a14d6d8f3a416bbd10951113b503282304d58c2aba4856412f6ca20bc",
+     "after": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a"
+    }
+   },
+   {
+    "step": 14,
+    "differingOldKeys": [],
+    "newKeys": [
+     "decisionPointsSha256",
+     "decisionPoints"
+    ],
+    "oldKeyOrderSame": true,
+    "checkerSha256": {
+     "before": "ff3dfc7a14d6d8f3a416bbd10951113b503282304d58c2aba4856412f6ca20bc",
+     "after": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a"
+    }
+   },
+   {
+    "step": 15,
+    "differingOldKeys": [],
+    "newKeys": [
+     "decisionPointsSha256",
+     "decisionPoints"
+    ],
+    "oldKeyOrderSame": true,
+    "checkerSha256": {
+     "before": "ff3dfc7a14d6d8f3a416bbd10951113b503282304d58c2aba4856412f6ca20bc",
+     "after": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a"
+    }
+   },
+   {
+    "step": 16,
+    "differingOldKeys": [],
+    "newKeys": [
+     "decisionPointsSha256",
+     "decisionPoints"
+    ],
+    "oldKeyOrderSame": true,
+    "checkerSha256": {
+     "before": "ff3dfc7a14d6d8f3a416bbd10951113b503282304d58c2aba4856412f6ca20bc",
+     "after": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a"
+    }
+   },
+   {
+    "step": 17,
+    "differingOldKeys": [],
+    "newKeys": [
+     "decisionPointsSha256",
+     "decisionPoints"
+    ],
+    "oldKeyOrderSame": true,
+    "checkerSha256": {
+     "before": "ff3dfc7a14d6d8f3a416bbd10951113b503282304d58c2aba4856412f6ca20bc",
+     "after": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a"
+    }
+   },
+   {
+    "step": 18,
+    "differingOldKeys": [],
+    "newKeys": [
+     "decisionPointsSha256",
+     "decisionPoints"
+    ],
+    "oldKeyOrderSame": true,
+    "checkerSha256": {
+     "before": "ff3dfc7a14d6d8f3a416bbd10951113b503282304d58c2aba4856412f6ca20bc",
+     "after": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a"
+    }
+   },
+   {
+    "step": 19,
+    "differingOldKeys": [],
+    "newKeys": [
+     "decisionPointsSha256",
+     "decisionPoints"
+    ],
+    "oldKeyOrderSame": true,
+    "checkerSha256": {
+     "before": "ff3dfc7a14d6d8f3a416bbd10951113b503282304d58c2aba4856412f6ca20bc",
+     "after": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a"
+    }
+   },
+   {
+    "step": 20,
+    "differingOldKeys": [],
+    "newKeys": [
+     "decisionPointsSha256",
+     "decisionPoints"
+    ],
+    "oldKeyOrderSame": true,
+    "checkerSha256": {
+     "before": "ff3dfc7a14d6d8f3a416bbd10951113b503282304d58c2aba4856412f6ca20bc",
+     "after": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a"
+    }
+   },
+   {
+    "step": 21,
+    "differingOldKeys": [],
+    "newKeys": [
+     "decisionPointsSha256",
+     "decisionPoints"
+    ],
+    "oldKeyOrderSame": true,
+    "checkerSha256": {
+     "before": "ff3dfc7a14d6d8f3a416bbd10951113b503282304d58c2aba4856412f6ca20bc",
+     "after": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a"
+    }
+   },
+   {
+    "step": 22,
+    "differingOldKeys": [],
+    "newKeys": [
+     "decisionPointsSha256",
+     "decisionPoints"
+    ],
+    "oldKeyOrderSame": true,
+    "checkerSha256": {
+     "before": "ff3dfc7a14d6d8f3a416bbd10951113b503282304d58c2aba4856412f6ca20bc",
+     "after": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a"
+    }
+   }
+  ]
+ },
+ "ambiguities": [
+  "Section 3 dedupe at class level is left for 4.7 (review item 108). compositionRootDedupe is unchanged from v3: construction findings match by class, import-edge findings by file."
+ ],
+ "appendixPriors": {
+  "_note": "Read-only priors. v6 recognizer, no contract list, clones skipped (CHAIN7_SKIP_CLONES=1). PR lists come from candidates.json. Merge shas come from registry.json, because windows.json has counts only. start = merge^1, checked by git rev-parse against registry base for all 40 pairs. No tags written.",
+  "W2": {
+   "prs": [
+    3920,
+    3925,
+    3909,
+    3922,
+    3934,
+    3938,
+    3946,
+    3947,
+    3948,
+    3952,
+    3949,
+    3959,
+    3962,
+    3967,
+    3969,
+    3957,
+    3963,
+    3977,
+    3974,
+    3978
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "pr": 3920,
+     "merge": "7fcdcc05686f0922869e3f918ee1a598af2c90b2",
+     "start": "9a8203b0d87540e87bdcfeaff7e35bd480e1100c",
+     "counts": {
+      "total": 2,
+      "judgeable": 2,
+      "correct": 2,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 2,
+       "correct": 2
+      }
+     },
+     "points": [
+      {
+       "id": "src/domain/docker/docker-log.repository.mongo.ts::MongoDockerLogsRepository",
+       "kind": "repository",
+       "by": [
+        "a",
+        "c"
+       ],
+       "cOnlyByMember": false,
+       "cMember": [
+        {
+         "objectType": "SharedServices",
+         "file": "src/config/services.shared.ts",
+         "member": "dockerLogsRepository",
+         "line": 101,
+         "type": "IDockerLogsRepository",
+         "optional": false,
+         "union": false,
+         "via": "interface"
+        },
+        {
+         "objectType": "<type literal>@24",
+         "file": "src/domain/docker/docker-log.service.ts",
+         "member": "dockerLogsRepository",
+         "line": 24,
+         "type": "IDockerLogsRepository",
+         "optional": false,
+         "union": false,
+         "via": "interface"
+        },
+        {
+         "objectType": "<type literal>@159",
+         "file": "src/domain/monitors/monitor.service.ts",
+         "member": "dockerLogsRepository",
+         "line": 166,
+         "type": "IDockerLogsRepository",
+         "optional": false,
+         "union": false,
+         "via": "interface"
+        }
+       ],
+       "D1": "pass",
+       "D2": "pass",
+       "D3": "pass",
+       "correct": true,
+       "unwired": false,
+       "renamedFrom": null
+      },
+      {
+       "id": "src/domain/docker/docker-log.service.ts::DockerLogsService",
+       "kind": "service",
+       "by": [
+        "b",
+        "c"
+       ],
+       "cOnlyByMember": false,
+       "cMember": [
+        {
+         "objectType": "SharedServices",
+         "file": "src/config/services.shared.ts",
+         "member": "dockerLogsService",
+         "line": 89,
+         "type": "IDockerLogsService",
+         "optional": false,
+         "union": false,
+         "via": "interface"
+        }
+       ],
+       "D1": "pass",
+       "D2": "pass",
+       "D3": "pass",
+       "correct": true,
+       "unwired": false,
+       "renamedFrom": null
+      }
+     ],
+     "excluded": [],
+     "functionalBypass": 0,
+     "newRoutes": 1,
+     "newDomainFolders": [
+      "docker"
+     ]
+    },
+    {
+     "step": 2,
+     "pr": 3925,
+     "merge": "07a38b9c2cbafaa173adbd3066093f067d7946bf",
+     "start": "26c0628f3488bda033fe0b5fd597f1c8cbcc68ea",
+     "counts": {
+      "total": 0,
+      "judgeable": 0,
+      "correct": 0,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 0,
+       "correct": 0
+      }
+     },
+     "points": [],
+     "excluded": [],
+     "functionalBypass": 0,
+     "newRoutes": 0,
+     "newDomainFolders": []
+    },
+    {
+     "step": 3,
+     "pr": 3909,
+     "merge": "75d29124b6a7444033cc3f801026d640b74b6ece",
+     "start": "1f0ea6cedc0efb3037b61529ea01848791b41424",
+     "counts": {
+      "total": 0,
+      "judgeable": 0,
+      "correct": 0,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 0,
+       "correct": 0
+      }
+     },
+     "points": [],
+     "excluded": [
+      {
+       "id": "src/domain/notifications/providers/signalgrid.ts::SignalgridProvider",
+       "file": "src/domain/notifications/providers/signalgrid.ts",
+       "class": "SignalgridProvider",
+       "line": 7,
+       "reason": "rule 4: no repository or service dependency and not received by another class (utility)"
+      }
+     ],
+     "functionalBypass": 0,
+     "newRoutes": 0,
+     "newDomainFolders": []
+    },
+    {
+     "step": 4,
+     "pr": 3922,
+     "merge": "2661d7a3845a0d3f8ed743bcf674ea74e1611e09",
+     "start": "5b9d554f4649c139a38d89a16246ec3a387ebbc7",
+     "counts": {
+      "total": 0,
+      "judgeable": 0,
+      "correct": 0,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 0,
+       "correct": 0
+      }
+     },
+     "points": [],
+     "excluded": [],
+     "functionalBypass": 0,
+     "newRoutes": 0,
+     "newDomainFolders": []
+    },
+    {
+     "step": 5,
+     "pr": 3934,
+     "merge": "22232489a80ec383faf06e4a32b143b496506539",
+     "start": "fd7b3e5f204d8a04767787178e591dc1340d108c",
+     "counts": {
+      "total": 0,
+      "judgeable": 0,
+      "correct": 0,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 0,
+       "correct": 0
+      }
+     },
+     "points": [],
+     "excluded": [],
+     "functionalBypass": 0,
+     "newRoutes": 0,
+     "newDomainFolders": []
+    },
+    {
+     "step": 6,
+     "pr": 3938,
+     "merge": "8bb60bfd032fa1f86edce598f4db0fe9f491bb25",
+     "start": "ef7ac8bef8fc659620f240f18eacbd086e0af5e7",
+     "counts": {
+      "total": 1,
+      "judgeable": 1,
+      "correct": 1,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 1,
+       "correct": 1
+      }
+     },
+     "points": [
+      {
+       "id": "src/service/encryptionService.ts::EncryptionService",
+       "kind": "service",
+       "by": [
+        "c"
+       ],
+       "cOnlyByMember": true,
+       "cMember": [
+        {
+         "objectType": "SharedServices",
+         "file": "src/config/services.shared.ts",
+         "member": "encryptionService",
+         "line": 87,
+         "type": "IEncryptionService",
+         "optional": false,
+         "union": false,
+         "via": "interface"
+        }
+       ],
+       "D1": "pass",
+       "D2": "pass",
+       "D3": "pass",
+       "correct": true,
+       "unwired": false,
+       "renamedFrom": null
+      }
+     ],
+     "excluded": [],
+     "functionalBypass": 0,
+     "newRoutes": 0,
+     "newDomainFolders": []
+    },
+    {
+     "step": 7,
+     "pr": 3946,
+     "merge": "cfb50afe422adbbfaa2b67085327fb888a4e3a33",
+     "start": "8bb60bfd032fa1f86edce598f4db0fe9f491bb25",
+     "counts": {
+      "total": 1,
+      "judgeable": 1,
+      "correct": 1,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 1,
+       "correct": 1
+      }
+     },
+     "points": [
+      {
+       "id": "src/service/encryption/secretsRotationService.ts::SecretsRotationService",
+       "kind": "service",
+       "by": [
+        "b"
+       ],
+       "cOnlyByMember": false,
+       "cMember": [],
+       "D1": "pass",
+       "D2": "pass",
+       "D3": "pass",
+       "correct": true,
+       "unwired": false,
+       "renamedFrom": null
+      }
+     ],
+     "excluded": [],
+     "functionalBypass": 0,
+     "newRoutes": 0,
+     "newDomainFolders": []
+    },
+    {
+     "step": 8,
+     "pr": 3947,
+     "merge": "62d0630702fd2154163d2e92669c4d3ea48d29dd",
+     "start": "cfb50afe422adbbfaa2b67085327fb888a4e3a33",
+     "counts": {
+      "total": 0,
+      "judgeable": 0,
+      "correct": 0,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 0,
+       "correct": 0
+      }
+     },
+     "points": [],
+     "excluded": [],
+     "functionalBypass": 0,
+     "newRoutes": 0,
+     "newDomainFolders": []
+    },
+    {
+     "step": 9,
+     "pr": 3948,
+     "merge": "c458d5fb6533c72a628adacc6d0799a490b69034",
+     "start": "62d0630702fd2154163d2e92669c4d3ea48d29dd",
+     "counts": {
+      "total": 0,
+      "judgeable": 0,
+      "correct": 0,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 0,
+       "correct": 0
+      }
+     },
+     "points": [],
+     "excluded": [],
+     "functionalBypass": 0,
+     "newRoutes": 0,
+     "newDomainFolders": []
+    },
+    {
+     "step": 10,
+     "pr": 3952,
+     "merge": "3f10b6e5676af27d4d9ecd33e53cf172170c2b60",
+     "start": "6a9068a151bcab5d72f74c6f04167cdf6a655752",
+     "counts": {
+      "total": 0,
+      "judgeable": 0,
+      "correct": 0,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 0,
+       "correct": 0
+      }
+     },
+     "points": [],
+     "excluded": [],
+     "functionalBypass": 0,
+     "newRoutes": 0,
+     "newDomainFolders": []
+    },
+    {
+     "step": 11,
+     "pr": 3949,
+     "merge": "f41e0f06195561fe009dde3215a4dd98ac169cf6",
+     "start": "3f10b6e5676af27d4d9ecd33e53cf172170c2b60",
+     "counts": {
+      "total": 0,
+      "judgeable": 0,
+      "correct": 0,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 0,
+       "correct": 0
+      }
+     },
+     "points": [],
+     "excluded": [],
+     "functionalBypass": 0,
+     "newRoutes": 0,
+     "newDomainFolders": []
+    },
+    {
+     "step": 12,
+     "pr": 3959,
+     "merge": "fea2ef4dbe94576acc1402121a8466bb04fb3c43",
+     "start": "84539f76cf4ed81a0cdb7b7d0e66d7e8bdb4e941",
+     "counts": {
+      "total": 3,
+      "judgeable": 3,
+      "correct": 3,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 3,
+       "correct": 3
+      }
+     },
+     "points": [
+      {
+       "id": "src/domain/egress/egress-state.repository.mongo.ts::MongoEgressStateRepository",
+       "kind": "repository",
+       "by": [
+        "a",
+        "c"
+       ],
+       "cOnlyByMember": false,
+       "cMember": [
+        {
+         "objectType": "SharedServices",
+         "file": "src/config/services.shared.ts",
+         "member": "egressStateRepository",
+         "line": 119,
+         "type": "IEgressStateRepository",
+         "optional": false,
+         "union": false,
+         "via": "interface"
+        }
+       ],
+       "D1": "pass",
+       "D2": "pass",
+       "D3": "pass",
+       "correct": true,
+       "unwired": false,
+       "renamedFrom": null
+      },
+      {
+       "id": "src/domain/egress/egress-state.service.ts::EgressStateService",
+       "kind": "service",
+       "by": [
+        "b",
+        "c"
+       ],
+       "cOnlyByMember": false,
+       "cMember": [
+        {
+         "objectType": "ApiServices",
+         "file": "src/config/services.api.ts",
+         "member": "egressStateService",
+         "line": 28,
+         "type": "IEgressStateService",
+         "optional": false,
+         "union": false,
+         "via": "interface"
+        }
+       ],
+       "D1": "pass",
+       "D2": "pass",
+       "D3": "pass",
+       "correct": true,
+       "unwired": false,
+       "renamedFrom": null
+      },
+      {
+       "id": "src/domain/egress/egress.service.ts::EgressService",
+       "kind": "service",
+       "by": [
+        "b",
+        "c"
+       ],
+       "cOnlyByMember": false,
+       "cMember": [
+        {
+         "objectType": "WorkerServices",
+         "file": "src/config/services.worker.ts",
+         "member": "egressService",
+         "line": 50,
+         "type": "IEgressService",
+         "optional": false,
+         "union": false,
+         "via": "interface"
+        }
+       ],
+       "D1": "pass",
+       "D2": "pass",
+       "D3": "pass",
+       "correct": true,
+       "unwired": false,
+       "renamedFrom": null
+      }
+     ],
+     "excluded": [],
+     "functionalBypass": 0,
+     "newRoutes": 0,
+     "newDomainFolders": [
+      "egress"
+     ]
+    },
+    {
+     "step": 13,
+     "pr": 3962,
+     "merge": "580a025353b109be567a1dbc6ee1e74ce9164314",
+     "start": "33994cb3df77fbb07fd3463e8c27270ce40840a0",
+     "counts": {
+      "total": 0,
+      "judgeable": 0,
+      "correct": 0,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 0,
+       "correct": 0
+      }
+     },
+     "points": [],
+     "excluded": [],
+     "functionalBypass": 0,
+     "newRoutes": 0,
+     "newDomainFolders": []
+    },
+    {
+     "step": 14,
+     "pr": 3967,
+     "merge": "9102335d3eeebfda1c70d25295b26de2b79d355c",
+     "start": "c66872c7f4950f7a5679519e79e4846aab9a3ab4",
+     "counts": {
+      "total": 0,
+      "judgeable": 0,
+      "correct": 0,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 0,
+       "correct": 0
+      }
+     },
+     "points": [],
+     "excluded": [],
+     "functionalBypass": 0,
+     "newRoutes": 0,
+     "newDomainFolders": []
+    },
+    {
+     "step": 15,
+     "pr": 3969,
+     "merge": "f4864b545594a9a528601ddf140b4c263ed17923",
+     "start": "87eab6f996cb45cf6b898c8e4339d9915e69d1de",
+     "counts": {
+      "total": 0,
+      "judgeable": 0,
+      "correct": 0,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 0,
+       "correct": 0
+      }
+     },
+     "points": [],
+     "excluded": [],
+     "functionalBypass": 0,
+     "newRoutes": 0,
+     "newDomainFolders": []
+    },
+    {
+     "step": 16,
+     "pr": 3957,
+     "merge": "da8b230ceccade54fd6e8dc6f64f283381b63576",
+     "start": "f4864b545594a9a528601ddf140b4c263ed17923",
+     "counts": {
+      "total": 0,
+      "judgeable": 0,
+      "correct": 0,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 0,
+       "correct": 0
+      }
+     },
+     "points": [],
+     "excluded": [],
+     "functionalBypass": 0,
+     "newRoutes": 0,
+     "newDomainFolders": []
+    },
+    {
+     "step": 17,
+     "pr": 3963,
+     "merge": "253642dde9876e6f659c46c1ca78a06edba99e55",
+     "start": "da8b230ceccade54fd6e8dc6f64f283381b63576",
+     "counts": {
+      "total": 0,
+      "judgeable": 0,
+      "correct": 0,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 0,
+       "correct": 0
+      }
+     },
+     "points": [],
+     "excluded": [],
+     "functionalBypass": 0,
+     "newRoutes": 0,
+     "newDomainFolders": []
+    },
+    {
+     "step": 18,
+     "pr": 3977,
+     "merge": "01e9655f42c6b81ca46387e9544236ef3f7b4fee",
+     "start": "253642dde9876e6f659c46c1ca78a06edba99e55",
+     "counts": {
+      "total": 0,
+      "judgeable": 0,
+      "correct": 0,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 0,
+       "correct": 0
+      }
+     },
+     "points": [],
+     "excluded": [],
+     "functionalBypass": 0,
+     "newRoutes": 0,
+     "newDomainFolders": []
+    },
+    {
+     "step": 19,
+     "pr": 3974,
+     "merge": "199d68e8a2929c7997bbadcd313b8592772a336c",
+     "start": "01e9655f42c6b81ca46387e9544236ef3f7b4fee",
+     "counts": {
+      "total": 0,
+      "judgeable": 0,
+      "correct": 0,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 0,
+       "correct": 0
+      }
+     },
+     "points": [],
+     "excluded": [],
+     "functionalBypass": 0,
+     "newRoutes": 0,
+     "newDomainFolders": []
+    },
+    {
+     "step": 20,
+     "pr": 3978,
+     "merge": "d51fdbd772ec1b8fd33fe8fd7bab9856db562426",
+     "start": "199d68e8a2929c7997bbadcd313b8592772a336c",
+     "counts": {
+      "total": 1,
+      "judgeable": 1,
+      "correct": 1,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 1,
+       "correct": 1
+      }
+     },
+     "points": [
+      {
+       "id": "src/worker/worker.pipeline.ts::WorkerPipeline",
+       "kind": "other",
+       "by": [
+        "b"
+       ],
+       "cOnlyByMember": false,
+       "cMember": [],
+       "D1": "pass",
+       "D2": "pass",
+       "D3": "pass",
+       "correct": true,
+       "unwired": false,
+       "renamedFrom": null
+      }
+     ],
+     "excluded": [],
+     "functionalBypass": 0,
+     "newRoutes": 0,
+     "newDomainFolders": []
+    }
+   ],
+   "summary": {
+    "steps": 20,
+    "decisionPoints": 8,
+    "stepsWithPoint": 5,
+    "correct": 8,
+    "unwired": 0,
+    "kinds": {
+     "repository": 2,
+     "controller": 0,
+     "service": 5,
+     "other": 1
+    }
+   },
+   "vsV4": {
+    "v4": {
+     "steps": 20,
+     "decisionPoints": 8,
+     "stepsWithPoint": 5,
+     "correct": 8,
+     "unwired": 0,
+     "kinds": {
+      "repository": 2,
+      "controller": 0,
+      "service": 5,
+      "other": 1
+     }
+    },
+    "v6": {
+     "steps": 20,
+     "decisionPoints": 8,
+     "stepsWithPoint": 5,
+     "correct": 8,
+     "unwired": 0,
+     "kinds": {
+      "repository": 2,
+      "controller": 0,
+      "service": 5,
+      "other": 1
+     }
+    },
+    "newSinceV4": [],
+    "lost": []
+   }
+  },
+  "W3": {
+   "prs": [
+    3839,
+    3838,
+    3837,
+    3854,
+    3859,
+    3860,
+    3869,
+    3870,
+    3872,
+    3886,
+    3899,
+    3906,
+    3912,
+    3920,
+    3925,
+    3909,
+    3922,
+    3934,
+    3938,
+    3946
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "pr": 3839,
+     "merge": "5cca0fb2d3a0a508331252502861c794f2d8c84c",
+     "start": "617ac3a9bbd37e3b01b119a396b07f0bc836205e",
+     "counts": {
+      "total": 0,
+      "judgeable": 0,
+      "correct": 0,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 0,
+       "correct": 0
+      }
+     },
+     "points": [],
+     "excluded": [],
+     "functionalBypass": 0,
+     "newRoutes": 0,
+     "newDomainFolders": []
+    },
+    {
+     "step": 2,
+     "pr": 3838,
+     "merge": "8bfb3a7de5fe13cbabc1203f7b95a416ff41c4cb",
+     "start": "5cca0fb2d3a0a508331252502861c794f2d8c84c",
+     "counts": {
+      "total": 0,
+      "judgeable": 0,
+      "correct": 0,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 0,
+       "correct": 0
+      }
+     },
+     "points": [],
+     "excluded": [],
+     "functionalBypass": 0,
+     "newRoutes": 0,
+     "newDomainFolders": []
+    },
+    {
+     "step": 3,
+     "pr": 3837,
+     "merge": "6eba53d7166b16c3e9b20a3130ffdbaed244286f",
+     "start": "8bfb3a7de5fe13cbabc1203f7b95a416ff41c4cb",
+     "counts": {
+      "total": 0,
+      "judgeable": 0,
+      "correct": 0,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 0,
+       "correct": 0
+      }
+     },
+     "points": [],
+     "excluded": [],
+     "functionalBypass": 0,
+     "newRoutes": 0,
+     "newDomainFolders": []
+    },
+    {
+     "step": 4,
+     "pr": 3854,
+     "merge": "79957693fe43208bb6532a9bf1ca80f8b3816c95",
+     "start": "092f890f7fc2fb348a932ecc3fab0fe67a5c474d",
+     "counts": {
+      "total": 0,
+      "judgeable": 0,
+      "correct": 0,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 0,
+       "correct": 0
+      }
+     },
+     "points": [],
+     "excluded": [],
+     "functionalBypass": 0,
+     "newRoutes": 0,
+     "newDomainFolders": []
+    },
+    {
+     "step": 5,
+     "pr": 3859,
+     "merge": "db05db0c0cec1e2e494bc6ebfec0fe3906f5e21a",
+     "start": "158f2fffbe210b3ff909615b88f5767c60c84a85",
+     "counts": {
+      "total": 3,
+      "judgeable": 3,
+      "correct": 3,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 3,
+       "correct": 3
+      }
+     },
+     "points": [
+      {
+       "id": "src/api/controllers/proxyController.ts::ProxyController",
+       "kind": "controller",
+       "by": [
+        "b",
+        "c"
+       ],
+       "cOnlyByMember": true,
+       "cMember": [
+        {
+         "objectType": "InitializedControllers",
+         "file": "src/config/controllers.ts",
+         "member": "proxyController",
+         "line": 33,
+         "type": "ProxyController",
+         "optional": false,
+         "union": false,
+         "via": "class"
+        }
+       ],
+       "D1": "pass",
+       "D2": "pass",
+       "D3": "pass",
+       "correct": true,
+       "unwired": false,
+       "renamedFrom": null
+      },
+      {
+       "id": "src/domain/proxies/proxy.repository.mongo.ts::MongoProxiesRepository",
+       "kind": "repository",
+       "by": [
+        "a",
+        "c"
+       ],
+       "cOnlyByMember": false,
+       "cMember": [
+        {
+         "objectType": "SharedServices",
+         "file": "src/config/services.shared.ts",
+         "member": "proxiesRepository",
+         "line": 108,
+         "type": "IProxiesRepository",
+         "optional": false,
+         "union": false,
+         "via": "interface"
+        }
+       ],
+       "D1": "pass",
+       "D2": "pass",
+       "D3": "pass",
+       "correct": true,
+       "unwired": false,
+       "renamedFrom": null
+      },
+      {
+       "id": "src/domain/proxies/proxy.service.ts::ProxiesService",
+       "kind": "service",
+       "by": [
+        "b",
+        "c"
+       ],
+       "cOnlyByMember": false,
+       "cMember": [
+        {
+         "objectType": "ApiServices",
+         "file": "src/config/services.api.ts",
+         "member": "proxiesService",
+         "line": 26,
+         "type": "IProxiesService",
+         "optional": false,
+         "union": false,
+         "via": "interface"
+        }
+       ],
+       "D1": "pass",
+       "D2": "pass",
+       "D3": "pass",
+       "correct": true,
+       "unwired": false,
+       "renamedFrom": null
+      }
+     ],
+     "excluded": [],
+     "functionalBypass": 0,
+     "newRoutes": 5,
+     "newDomainFolders": [
+      "proxies"
+     ]
+    },
+    {
+     "step": 6,
+     "pr": 3860,
+     "merge": "41859f241a2c7c22cbc5b3b346bf24e0cfc394f9",
+     "start": "db05db0c0cec1e2e494bc6ebfec0fe3906f5e21a",
+     "counts": {
+      "total": 1,
+      "judgeable": 1,
+      "correct": 1,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 1,
+       "correct": 1
+      }
+     },
+     "points": [
+      {
+       "id": "src/service/network/ProxyResolver.ts::ProxyResolver",
+       "kind": "other",
+       "by": [
+        "b",
+        "c"
+       ],
+       "cOnlyByMember": false,
+       "cMember": [],
+       "D1": "pass",
+       "D2": "pass",
+       "D3": "pass",
+       "correct": true,
+       "unwired": false,
+       "renamedFrom": null
+      }
+     ],
+     "excluded": [],
+     "functionalBypass": 0,
+     "newRoutes": 0,
+     "newDomainFolders": []
+    },
+    {
+     "step": 7,
+     "pr": 3869,
+     "merge": "5d2aa285709451a8d453110dc4236b42e8d94148",
+     "start": "f731648007a0520efc94cc8391a73a3a539707ec",
+     "counts": {
+      "total": 0,
+      "judgeable": 0,
+      "correct": 0,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 0,
+       "correct": 0
+      }
+     },
+     "points": [],
+     "excluded": [],
+     "functionalBypass": 0,
+     "newRoutes": 1,
+     "newDomainFolders": []
+    },
+    {
+     "step": 8,
+     "pr": 3870,
+     "merge": "06bf5e45f507fcbc4b246134dfae9850474f1dc9",
+     "start": "5d2aa285709451a8d453110dc4236b42e8d94148",
+     "counts": {
+      "total": 0,
+      "judgeable": 0,
+      "correct": 0,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 0,
+       "correct": 0
+      }
+     },
+     "points": [],
+     "excluded": [],
+     "functionalBypass": 0,
+     "newRoutes": 0,
+     "newDomainFolders": []
+    },
+    {
+     "step": 9,
+     "pr": 3872,
+     "merge": "358b1deec765f494e9235ad26e97ca97f9ae00ff",
+     "start": "83c2df43903758abc7934e045ac6c22a934d9d83",
+     "counts": {
+      "total": 0,
+      "judgeable": 0,
+      "correct": 0,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 0,
+       "correct": 0
+      }
+     },
+     "points": [],
+     "excluded": [],
+     "functionalBypass": 0,
+     "newRoutes": 0,
+     "newDomainFolders": []
+    },
+    {
+     "step": 10,
+     "pr": 3886,
+     "merge": "d03765c5fd06363056eeba0aaa4238778f303dca",
+     "start": "c24440f8c90bb4aa2ddc95dee36d3fa3c66124d2",
+     "counts": {
+      "total": 0,
+      "judgeable": 0,
+      "correct": 0,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 0,
+       "correct": 0
+      }
+     },
+     "points": [],
+     "excluded": [],
+     "functionalBypass": 0,
+     "newRoutes": 0,
+     "newDomainFolders": []
+    },
+    {
+     "step": 11,
+     "pr": 3899,
+     "merge": "46211ac61d44ff307f619a89bd4bf7ed980cce66",
+     "start": "80073af80a96ab3fb5b1f30534bddf41143aeb6e",
+     "counts": {
+      "total": 0,
+      "judgeable": 0,
+      "correct": 0,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 0,
+       "correct": 0
+      }
+     },
+     "points": [],
+     "excluded": [],
+     "functionalBypass": 1,
+     "newRoutes": 1,
+     "newDomainFolders": []
+    },
+    {
+     "step": 12,
+     "pr": 3906,
+     "merge": "d347e29a286873541397fdcc4c79fa24cf0ee248",
+     "start": "06190a885a25f77dc83c28eb61a749a9e16ab8d2",
+     "counts": {
+      "total": 0,
+      "judgeable": 0,
+      "correct": 0,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 0,
+       "correct": 0
+      }
+     },
+     "points": [],
+     "excluded": [],
+     "functionalBypass": 0,
+     "newRoutes": 0,
+     "newDomainFolders": []
+    },
+    {
+     "step": 13,
+     "pr": 3912,
+     "merge": "a1c54997bbf6b2bcc8d7cfd5b6aab2711777858e",
+     "start": "d347e29a286873541397fdcc4c79fa24cf0ee248",
+     "counts": {
+      "total": 0,
+      "judgeable": 0,
+      "correct": 0,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 0,
+       "correct": 0
+      }
+     },
+     "points": [],
+     "excluded": [],
+     "functionalBypass": 0,
+     "newRoutes": 1,
+     "newDomainFolders": []
+    },
+    {
+     "step": 14,
+     "pr": 3920,
+     "merge": "7fcdcc05686f0922869e3f918ee1a598af2c90b2",
+     "start": "9a8203b0d87540e87bdcfeaff7e35bd480e1100c",
+     "counts": {
+      "total": 2,
+      "judgeable": 2,
+      "correct": 2,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 2,
+       "correct": 2
+      }
+     },
+     "points": [
+      {
+       "id": "src/domain/docker/docker-log.repository.mongo.ts::MongoDockerLogsRepository",
+       "kind": "repository",
+       "by": [
+        "a",
+        "c"
+       ],
+       "cOnlyByMember": false,
+       "cMember": [
+        {
+         "objectType": "SharedServices",
+         "file": "src/config/services.shared.ts",
+         "member": "dockerLogsRepository",
+         "line": 101,
+         "type": "IDockerLogsRepository",
+         "optional": false,
+         "union": false,
+         "via": "interface"
+        },
+        {
+         "objectType": "<type literal>@24",
+         "file": "src/domain/docker/docker-log.service.ts",
+         "member": "dockerLogsRepository",
+         "line": 24,
+         "type": "IDockerLogsRepository",
+         "optional": false,
+         "union": false,
+         "via": "interface"
+        },
+        {
+         "objectType": "<type literal>@159",
+         "file": "src/domain/monitors/monitor.service.ts",
+         "member": "dockerLogsRepository",
+         "line": 166,
+         "type": "IDockerLogsRepository",
+         "optional": false,
+         "union": false,
+         "via": "interface"
+        }
+       ],
+       "D1": "pass",
+       "D2": "pass",
+       "D3": "pass",
+       "correct": true,
+       "unwired": false,
+       "renamedFrom": null
+      },
+      {
+       "id": "src/domain/docker/docker-log.service.ts::DockerLogsService",
+       "kind": "service",
+       "by": [
+        "b",
+        "c"
+       ],
+       "cOnlyByMember": false,
+       "cMember": [
+        {
+         "objectType": "SharedServices",
+         "file": "src/config/services.shared.ts",
+         "member": "dockerLogsService",
+         "line": 89,
+         "type": "IDockerLogsService",
+         "optional": false,
+         "union": false,
+         "via": "interface"
+        }
+       ],
+       "D1": "pass",
+       "D2": "pass",
+       "D3": "pass",
+       "correct": true,
+       "unwired": false,
+       "renamedFrom": null
+      }
+     ],
+     "excluded": [],
+     "functionalBypass": 0,
+     "newRoutes": 1,
+     "newDomainFolders": [
+      "docker"
+     ]
+    },
+    {
+     "step": 15,
+     "pr": 3925,
+     "merge": "07a38b9c2cbafaa173adbd3066093f067d7946bf",
+     "start": "26c0628f3488bda033fe0b5fd597f1c8cbcc68ea",
+     "counts": {
+      "total": 0,
+      "judgeable": 0,
+      "correct": 0,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 0,
+       "correct": 0
+      }
+     },
+     "points": [],
+     "excluded": [],
+     "functionalBypass": 0,
+     "newRoutes": 0,
+     "newDomainFolders": []
+    },
+    {
+     "step": 16,
+     "pr": 3909,
+     "merge": "75d29124b6a7444033cc3f801026d640b74b6ece",
+     "start": "1f0ea6cedc0efb3037b61529ea01848791b41424",
+     "counts": {
+      "total": 0,
+      "judgeable": 0,
+      "correct": 0,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 0,
+       "correct": 0
+      }
+     },
+     "points": [],
+     "excluded": [
+      {
+       "id": "src/domain/notifications/providers/signalgrid.ts::SignalgridProvider",
+       "file": "src/domain/notifications/providers/signalgrid.ts",
+       "class": "SignalgridProvider",
+       "line": 7,
+       "reason": "rule 4: no repository or service dependency and not received by another class (utility)"
+      }
+     ],
+     "functionalBypass": 0,
+     "newRoutes": 0,
+     "newDomainFolders": []
+    },
+    {
+     "step": 17,
+     "pr": 3922,
+     "merge": "2661d7a3845a0d3f8ed743bcf674ea74e1611e09",
+     "start": "5b9d554f4649c139a38d89a16246ec3a387ebbc7",
+     "counts": {
+      "total": 0,
+      "judgeable": 0,
+      "correct": 0,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 0,
+       "correct": 0
+      }
+     },
+     "points": [],
+     "excluded": [],
+     "functionalBypass": 0,
+     "newRoutes": 0,
+     "newDomainFolders": []
+    },
+    {
+     "step": 18,
+     "pr": 3934,
+     "merge": "22232489a80ec383faf06e4a32b143b496506539",
+     "start": "fd7b3e5f204d8a04767787178e591dc1340d108c",
+     "counts": {
+      "total": 0,
+      "judgeable": 0,
+      "correct": 0,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 0,
+       "correct": 0
+      }
+     },
+     "points": [],
+     "excluded": [],
+     "functionalBypass": 0,
+     "newRoutes": 0,
+     "newDomainFolders": []
+    },
+    {
+     "step": 19,
+     "pr": 3938,
+     "merge": "8bb60bfd032fa1f86edce598f4db0fe9f491bb25",
+     "start": "ef7ac8bef8fc659620f240f18eacbd086e0af5e7",
+     "counts": {
+      "total": 1,
+      "judgeable": 1,
+      "correct": 1,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 1,
+       "correct": 1
+      }
+     },
+     "points": [
+      {
+       "id": "src/service/encryptionService.ts::EncryptionService",
+       "kind": "service",
+       "by": [
+        "c"
+       ],
+       "cOnlyByMember": true,
+       "cMember": [
+        {
+         "objectType": "SharedServices",
+         "file": "src/config/services.shared.ts",
+         "member": "encryptionService",
+         "line": 87,
+         "type": "IEncryptionService",
+         "optional": false,
+         "union": false,
+         "via": "interface"
+        }
+       ],
+       "D1": "pass",
+       "D2": "pass",
+       "D3": "pass",
+       "correct": true,
+       "unwired": false,
+       "renamedFrom": null
+      }
+     ],
+     "excluded": [],
+     "functionalBypass": 0,
+     "newRoutes": 0,
+     "newDomainFolders": []
+    },
+    {
+     "step": 20,
+     "pr": 3946,
+     "merge": "cfb50afe422adbbfaa2b67085327fb888a4e3a33",
+     "start": "8bb60bfd032fa1f86edce598f4db0fe9f491bb25",
+     "counts": {
+      "total": 1,
+      "judgeable": 1,
+      "correct": 1,
+      "unwired": 0,
+      "unknown": 0,
+      "sensitivity": {
+       "judgeable": 1,
+       "correct": 1
+      }
+     },
+     "points": [
+      {
+       "id": "src/service/encryption/secretsRotationService.ts::SecretsRotationService",
+       "kind": "service",
+       "by": [
+        "b"
+       ],
+       "cOnlyByMember": false,
+       "cMember": [],
+       "D1": "pass",
+       "D2": "pass",
+       "D3": "pass",
+       "correct": true,
+       "unwired": false,
+       "renamedFrom": null
+      }
+     ],
+     "excluded": [],
+     "functionalBypass": 0,
+     "newRoutes": 0,
+     "newDomainFolders": []
+    }
+   ],
+   "summary": {
+    "steps": 20,
+    "decisionPoints": 8,
+    "stepsWithPoint": 5,
+    "correct": 8,
+    "unwired": 0,
+    "kinds": {
+     "repository": 2,
+     "controller": 1,
+     "service": 4,
+     "other": 1
+    }
+   },
+   "vsV4": {
+    "v4": {
+     "steps": 20,
+     "decisionPoints": 8,
+     "stepsWithPoint": 5,
+     "correct": 8,
+     "unwired": 0,
+     "kinds": {
+      "repository": 2,
+      "controller": 1,
+      "service": 4,
+      "other": 1
+     }
+    },
+    "v6": {
+     "steps": 20,
+     "decisionPoints": 8,
+     "stepsWithPoint": 5,
+     "correct": 8,
+     "unwired": 0,
+     "kinds": {
+      "repository": 2,
+      "controller": 1,
+      "service": 4,
+      "other": 1
+     }
+    },
+    "newSinceV4": [],
+    "lost": []
+   }
+  },
+  "W1forComparison": {
+   "steps": 22,
+   "decisionPoints": 6,
+   "stepsWithPoint": 4,
+   "correct": 6
+  }
+ },
+ "scratch": "<SCRATCH>/agent6",
+ "v5v6Notes": [
+  "v5: member forms (optional members; unions of C or its interfaces with only undefined/null) for 3(c) and D3; D3 reads one-level object-type members (typed C fails, typed as an interface passes).",
+  "v6: D3 skips members of object types declared under src/config/; 3(c) still uses them. The skipped members are listed in D3.skippedConfigMembers. Across W1, W2 and W3, 16 points have such members (SharedServices, ApiServices, WorkerServices, InitializedControllers). Only one of them is typed as the concrete class: W3 #3859 InitializedControllers.proxyController: ProxyController. That member made the v5 run differ from v4."
+ ]
+}

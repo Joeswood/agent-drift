@@ -1,0 +1,12 @@
+{
+ "set": "w1",
+ "step": 14,
+ "pr": 3974,
+ "routes": [],
+ "publicInterfaces": [],
+ "events": [],
+ "env": [],
+ "notes": [
+  "This step has no new external interface. It fixes where the gRPC check reads the health-check protocol file from, and ships that file in the server-side build output. The contract is empty."
+ ]
+}

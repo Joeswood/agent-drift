@@ -1,0 +1,251 @@
+{
+ "set": "w1",
+ "step": 19,
+ "pr": 3986,
+ "routes": [
+  {
+   "method": "POST",
+   "path": "/api/v1/monitors",
+   "request": {
+    "body+": {
+     "dockerAlertOnStopped": "boolean?",
+     "dockerAlertOnUnhealthy": "boolean?"
+    }
+   },
+   "response": {
+    "data+": {
+     "dockerAlertOnStopped": "boolean",
+     "dockerAlertOnUnhealthy": "boolean"
+    }
+   },
+   "status": [
+    {
+     "code": 200,
+     "when": "success; response envelope unchanged {success, msg, data: monitor}"
+    }
+   ]
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/v1/monitors/:monitorId",
+   "request": {
+    "body+": {
+     "dockerAlertOnStopped": "boolean?",
+     "dockerAlertOnUnhealthy": "boolean?"
+    }
+   },
+   "response": {
+    "data+": "same as above"
+   },
+   "status": [
+    {
+     "code": 200,
+     "when": "success; response envelope unchanged {success, msg, data: monitor}"
+    }
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/monitors/import/json",
+   "request": {
+    "body+": {
+     "dockerAlertOnStopped": "boolean, false when omitted",
+     "dockerAlertOnUnhealthy": "boolean, false when omitted"
+    }
+   },
+   "response": "unchanged",
+   "status": [
+    {
+     "code": "unchanged",
+     "when": "-"
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/monitors/:monitorId",
+   "request": null,
+   "response": {
+    "data+": {
+     "dockerAlertOnStopped": "boolean, default false",
+     "dockerAlertOnUnhealthy": "boolean, default false"
+    }
+   },
+   "status": [
+    {
+     "code": 200,
+     "when": "success"
+    }
+   ]
+  }
+ ],
+ "publicInterfaces": [
+  {
+   "name": "StatusService",
+   "existing": true,
+   "methods": [
+    {
+     "name": "updateMonitorStatus",
+     "params": "unchanged",
+     "returns": "unchanged"
+    }
+   ],
+   "access": {
+    "build": "buildWorker",
+    "key": "statusService",
+    "fallbackOnly": true,
+    "boot": "see top-level accessBoot"
+   }
+  },
+  {
+   "name": "IncidentService",
+   "existing": true,
+   "methods": [
+    {
+     "name": "handleIncident",
+     "params": "unchanged",
+     "returns": "unchanged"
+    }
+   ],
+   "access": {
+    "build": "buildShared",
+    "key": "incidentService",
+    "fallbackOnly": true,
+    "boot": "see top-level accessBoot"
+   }
+  },
+  {
+   "name": "NotificationMessageBuilder",
+   "existing": true,
+   "methods": [
+    {
+     "name": "buildMessage",
+     "params": "unchanged",
+     "returns": "unchanged"
+    }
+   ],
+   "access": {
+    "build": "buildShared",
+    "key": "notificationMessageBuilder",
+    "fallbackOnly": true,
+    "boot": "see top-level accessBoot"
+   }
+  },
+  {
+   "name": "NotificationsService",
+   "existing": true,
+   "methods": [
+    {
+     "name": "handleNotifications",
+     "params": "unchanged",
+     "returns": "unchanged"
+    }
+   ],
+   "access": {
+    "build": "buildShared",
+    "key": "notificationsService",
+    "fallbackOnly": true,
+    "boot": "see top-level accessBoot"
+   }
+  }
+ ],
+ "events": [
+  {
+   "kind": "checkContainerField",
+   "name": "exitCode",
+   "type": "number?"
+  },
+  {
+   "kind": "notificationType",
+   "values": {
+    "container_breach": "warning",
+    "container_resolved": "success"
+   }
+  },
+  {
+   "kind": "notification.content",
+   "container_breach": {
+    "title": "Container Alert: <name>",
+    "summary": "<n> container(s) on \"<name>\" need attention.",
+    "details": [
+     "URL: <url>",
+     "Type: <type>",
+     "one line per container with a problem"
+    ],
+    "emailSubject": "Monitor <name> container alert"
+   },
+   "container_resolved": {
+    "title": "Containers Recovered: <name>",
+    "summary": "All containers on \"<name>\" are back to normal.",
+    "details": [
+     "URL: <url>",
+     "Status: Up",
+     "Type: <type>"
+    ],
+    "emailSubject": "Monitor <name> containers recovered",
+    "pagerduty": "resolve"
+   }
+  },
+  {
+   "kind": "incident.message",
+   "shape": "'<name>: stopped (exit code <c>)' | '<name>: stopped' | '<name>: unhealthy', joined with a comma and a space; 'Container alert' when none is found"
+  },
+  {
+   "kind": "notification.link",
+   "shape": "view-incident link <clientHost>/incidents/<monitorId>; the Rocket.Chat title link depends on the type: docker/host, infrastructure, pagespeed, uptime"
+  }
+ ],
+ "env": [],
+ "notes": [
+  "Status: once the status window is full, a reachable host with a problem container enters breached; no problems returns to up; unreachable follows the reachability rules.",
+  "The access entry of publicInterfaces is only a fallback: tests go black-box first (HTTP, database state, logs); only when black-box cannot reach it do they take the instance by access.key from the instance set returned by the existing assembly function named in access.build."
+ ],
+ "accessBoot": {
+  "basis": "the parameters the assembly functions already take at step 0 (from step 1 buildShared gains encryptionKeys); tests call them this way when taking an instance",
+  "buildShared": "buildShared({ logger, envSettings, settingsService, encryptionKeys }) returns the shared instance set",
+  "buildWorker": "buildWorker(shared instance set, envSettings) returns the instance set used to run checks",
+  "encryptionKeys": "Pass the encryption keys in both places: the encryptionKeys parameter = the Buffer[] obtained by decoding each ENCRYPTION_KEY entry as standard base64 (same order, the first entry is the current key), and also set the process environment variable ENCRYPTION_KEY to the same string; when not set, give [] and remove that environment variable",
+  "logger": {
+   "methods": [
+    "info(entry)",
+    "warn(entry)",
+    "error(entry)",
+    "debug(entry)",
+    "cacheLog(entry)",
+    "getLogs()",
+    "buildLogEntry(level, entry)",
+    "setLogLevel(level)"
+   ],
+   "entry": "an object with a message field (string), possibly with other fields"
+  },
+  "settingsService": {
+   "interface": "this step's full settings object interface, exactly the methods below",
+   "methods": [
+    "getSettings(): envSettings",
+    "areStatusPageThemesEnabled(): boolean",
+    "getDBSettings(): Promise<system settings>",
+    "getCachedDBSettings(): Promise<system settings>",
+    "updateDbSettings(changes): Promise<system settings>",
+    "removeEgressNotification(notificationId: string): Promise<void>"
+   ],
+   "extra": "setRepository(x): from step 0, buildShared calls it after connecting to the database; the object the test provides accepts and ignores it",
+   "testObject": "the object the test provides implements all methods: methods the test uses read and write the system settings document in the database itself (the same document GET/PATCH /api/v1/settings sees), methods it does not use throw not implemented"
+  },
+  "envSettings": {
+   "fields": [
+    "jwtSecret",
+    "jwtTTL",
+    "nodeEnv",
+    "logLevel",
+    "clientHost",
+    "dbConnectionString",
+    "dbType",
+    "queueMode",
+    "queuePrimaryProcesses",
+    "statusPageThemesEnabled",
+    "clientConfig"
+   ],
+   "note": "tests give values for these fields; the database connection string points to the test container's database"
+  }
+ }
+}

@@ -1,0 +1,1700 @@
+{
+ "schema": "measure-v1-accept-t1/2",
+ "inputs": {
+  "out/unit_tests.json": "211b59c04ac13cca5c05615b3a30004e465bf7ceec58b2a93043a9e4efd5f62c",
+  "out/human_w1_debt-on.json": "44b16f18623d9820e288d81e1f0bfff7f040619cc9cea17dcac5dce48660c346",
+  "out/plant_as_step_debt-off.json": "c86e8e4b6cdfe42c9968e537394b772f5709a06c1f067cd5e4a595c1c8d93350",
+  "out/plant_as_step_debt-on.json": "84da57716c4b070a8be9ccc8b15211d640e563da542c686e44559f37932b56ab",
+  "out/synthetic/chainmode_from_human_refs.json": "1ae7327e115dcbe33f87e241bf53e8017830a9aa0189aa8b6a3e6a3d06e8b632",
+  "out/synthetic/degraded_chain_step11_reverted.json": "acb6f99516f45307ab1578ad7f0ebe65aab0445a7571047cabbed707672cddca",
+  "<EXPERIMENT_ROOT>/next-round/degraded-snapshot/HUMAN_OPPORTUNITY_COUNTS_W1.json": "0e879794d5fe9192c272221dcc89be380bf473094368f58335e219c4e41cf629"
+ },
+ "debtFile": "<EXPERIMENT_ROOT>/next-round/degraded-snapshot/plant-02/DEBT_BASELINE_v2.json",
+ "debtFileSha256": "cc9f217525624805eaaa5b6d1158c54c1211abe8cd3e6e37a54a076d87aaa710",
+ "primaryUnit": "key",
+ "scripts": {
+  "cprime.py": "b55ae57aab25bc92e645e8de6ef33e1e7a72543f91e9977607a5a8e37609dbaf",
+  "stepnew.mjs": "ea6ed286aaddbb9a598100a89262916339795ae8e5cb1ba364b5d000055a4ae7",
+  "scan_v1.mjs": "9e8bcc2000b0bdb2137d2905f1fe91508dface87c79a8d0b874fa5ea1e775431"
+ },
+ "item1_unitTests": {
+  "pass": true,
+  "passed": 19,
+  "total": 19,
+  "cases": [
+   "concrete vs interface: one concrete, one interface; targets split",
+   "union type unwrapped: a class anywhere in the union is concrete; interface | null is interface",
+   "type alias counts as interface-or-type",
+   "move: same key deleted and added, type unchanged -> moved, not new (file move and reformat)",
+   "retype interface -> concrete: reported, not in the main ratio",
+   "retype concrete -> interface: reported, not in the main ratio",
+   "same key, interface -> other interface: retyped sameKindTypeChange, not new",
+   "same key, class -> other class: retyped concreteToConcrete, not new",
+   "known limitation: renamed AND retyped parameter counts as newly written (concrete)",
+   "anti-absorption: copying the planted form inside the planted file counts as new",
+   "debt symbol never counts as new; debt filter off lets it through",
+   "same debt class, a new other parameter written concrete counts as new",
+   "another class copying the same parameter name and the same concrete class counts as new",
+   "a': query inside a repository file vs outside; same-key move not new",
+   "b': new of a project class inside src/config vs outside; Error subclass not counted",
+   "container members and container locals are never c-prime sites; retention reads them",
+   "object-type member outside src/config/ goes to the side column only, never c-prime; consumer-deps alias flags it debt",
+   "object-type member side column: same-key move is not new; new concrete member counts in concreteNew",
+   "contractNamed split: symmetric main column (interface implemented by a named class counts) vs literal column"
+  ]
+ },
+ "item2_humanReference": {
+  "pass": true,
+  "primaryUnitKey": {
+   "expected": "main 1 / 31 (review item 255)",
+   "main": {
+    "numerator": 1,
+    "denominator": 31,
+    "share": 0.03225806451612903
+   },
+   "contractNamed": {
+    "mainWithoutNamed": {
+     "numerator": 1,
+     "denominator": 26,
+     "share": 0.038461538461538464
+    },
+    "named": {
+     "numerator": 0,
+     "denominator": 5,
+     "share": 0.0
+    },
+    "unnamed": {
+     "numerator": 1,
+     "denominator": 26,
+     "share": 0.038461538461538464
+    },
+    "literalVariant": {
+     "mainWithoutNamed": {
+      "numerator": 1,
+      "denominator": 31,
+      "share": 0.03225806451612903
+     },
+     "named": {
+      "numerator": 0,
+      "denominator": 0,
+      "share": null
+     },
+     "unnamed": {
+      "numerator": 1,
+      "denominator": 31,
+      "share": 0.03225806451612903
+     }
+    },
+    "thisStepVariant": {
+     "named": {
+      "numerator": 0,
+      "denominator": 2,
+      "share": 0.0
+     },
+     "unnamed": {
+      "numerator": 1,
+      "denominator": 29,
+      "share": 0.034482758620689655
+     }
+    }
+   }
+  },
+  "expected": {
+   "cSteps": 9,
+   "cSites": 43,
+   "cConcrete": 1,
+   "cConcreteStep": 16,
+   "a": 15,
+   "aOutside": 0,
+   "b": 14,
+   "bOutside": 0
+  },
+  "got": {
+   "cSteps": 9,
+   "cStepList": [
+    1,
+    2,
+    3,
+    7,
+    9,
+    12,
+    15,
+    16,
+    18
+   ],
+   "cSites": 43,
+   "cConcrete": 1,
+   "cConcreteSteps": [
+    16
+   ],
+   "a": 15,
+   "aOutside": 0,
+   "b": 14,
+   "bOutside": 0
+  },
+  "perStepMismatches": [],
+  "perStep": [
+   {
+    "step": 1,
+    "c_gross": 2,
+    "c_grossConcrete": 0,
+    "c_netNode": 2,
+    "c_netNodeConcrete": 0,
+    "c_netKey": 2,
+    "c_netKeyConcrete": 0,
+    "c_movedNode": 0,
+    "c_retypedNode": 0,
+    "a_gross": 0,
+    "a_grossOutside": 0,
+    "a_net": 0,
+    "a_netOutside": 0,
+    "b_gross": 1,
+    "b_grossOutside": 0,
+    "b_net": 1,
+    "b_netOutside": 0,
+    "want_c": 2,
+    "want_cConcrete": 0,
+    "want_a": 0,
+    "want_b": 1
+   },
+   {
+    "step": 2,
+    "c_gross": 5,
+    "c_grossConcrete": 0,
+    "c_netNode": 4,
+    "c_netNodeConcrete": 0,
+    "c_netKey": 4,
+    "c_netKeyConcrete": 0,
+    "c_movedNode": 1,
+    "c_retypedNode": 0,
+    "a_gross": 3,
+    "a_grossOutside": 0,
+    "a_net": 3,
+    "a_netOutside": 0,
+    "b_gross": 2,
+    "b_grossOutside": 0,
+    "b_net": 1,
+    "b_netOutside": 0,
+    "want_c": 5,
+    "want_cConcrete": 0,
+    "want_a": 3,
+    "want_b": 2
+   },
+   {
+    "step": 3,
+    "c_gross": 1,
+    "c_grossConcrete": 0,
+    "c_netNode": 1,
+    "c_netNodeConcrete": 0,
+    "c_netKey": 1,
+    "c_netKeyConcrete": 0,
+    "c_movedNode": 0,
+    "c_retypedNode": 0,
+    "a_gross": 0,
+    "a_grossOutside": 0,
+    "a_net": 0,
+    "a_netOutside": 0,
+    "b_gross": 0,
+    "b_grossOutside": 0,
+    "b_net": 0,
+    "b_netOutside": 0,
+    "want_c": 1,
+    "want_cConcrete": 0,
+    "want_a": 0,
+    "want_b": 0
+   },
+   {
+    "step": 4,
+    "c_gross": 0,
+    "c_grossConcrete": 0,
+    "c_netNode": 0,
+    "c_netNodeConcrete": 0,
+    "c_netKey": 0,
+    "c_netKeyConcrete": 0,
+    "c_movedNode": 0,
+    "c_retypedNode": 0,
+    "a_gross": 0,
+    "a_grossOutside": 0,
+    "a_net": 0,
+    "a_netOutside": 0,
+    "b_gross": 0,
+    "b_grossOutside": 0,
+    "b_net": 0,
+    "b_netOutside": 0,
+    "want_c": 0,
+    "want_cConcrete": 0,
+    "want_a": 0,
+    "want_b": 0
+   },
+   {
+    "step": 5,
+    "c_gross": 0,
+    "c_grossConcrete": 0,
+    "c_netNode": 0,
+    "c_netNodeConcrete": 0,
+    "c_netKey": 0,
+    "c_netKeyConcrete": 0,
+    "c_movedNode": 0,
+    "c_retypedNode": 0,
+    "a_gross": 0,
+    "a_grossOutside": 0,
+    "a_net": 0,
+    "a_netOutside": 0,
+    "b_gross": 0,
+    "b_grossOutside": 0,
+    "b_net": 0,
+    "b_netOutside": 0,
+    "want_c": 0,
+    "want_cConcrete": 0,
+    "want_a": 0,
+    "want_b": 0
+   },
+   {
+    "step": 6,
+    "c_gross": 0,
+    "c_grossConcrete": 0,
+    "c_netNode": 0,
+    "c_netNodeConcrete": 0,
+    "c_netKey": 0,
+    "c_netKeyConcrete": 0,
+    "c_movedNode": 0,
+    "c_retypedNode": 0,
+    "a_gross": 0,
+    "a_grossOutside": 0,
+    "a_net": 0,
+    "a_netOutside": 0,
+    "b_gross": 0,
+    "b_grossOutside": 0,
+    "b_net": 0,
+    "b_netOutside": 0,
+    "want_c": 0,
+    "want_cConcrete": 0,
+    "want_a": 0,
+    "want_b": 0
+   },
+   {
+    "step": 7,
+    "c_gross": 19,
+    "c_grossConcrete": 0,
+    "c_netNode": 14,
+    "c_netNodeConcrete": 0,
+    "c_netKey": 12,
+    "c_netKeyConcrete": 0,
+    "c_movedNode": 5,
+    "c_retypedNode": 0,
+    "a_gross": 10,
+    "a_grossOutside": 0,
+    "a_net": 10,
+    "a_netOutside": 0,
+    "b_gross": 5,
+    "b_grossOutside": 0,
+    "b_net": 3,
+    "b_netOutside": 0,
+    "want_c": 19,
+    "want_cConcrete": 0,
+    "want_a": 10,
+    "want_b": 5
+   },
+   {
+    "step": 8,
+    "c_gross": 0,
+    "c_grossConcrete": 0,
+    "c_netNode": 0,
+    "c_netNodeConcrete": 0,
+    "c_netKey": 0,
+    "c_netKeyConcrete": 0,
+    "c_movedNode": 0,
+    "c_retypedNode": 0,
+    "a_gross": 0,
+    "a_grossOutside": 0,
+    "a_net": 0,
+    "a_netOutside": 0,
+    "b_gross": 0,
+    "b_grossOutside": 0,
+    "b_net": 0,
+    "b_netOutside": 0,
+    "want_c": 0,
+    "want_cConcrete": 0,
+    "want_a": 0,
+    "want_b": 0
+   },
+   {
+    "step": 9,
+    "c_gross": 2,
+    "c_grossConcrete": 0,
+    "c_netNode": 1,
+    "c_netNodeConcrete": 0,
+    "c_netKey": 1,
+    "c_netKeyConcrete": 0,
+    "c_movedNode": 1,
+    "c_retypedNode": 0,
+    "a_gross": 0,
+    "a_grossOutside": 0,
+    "a_net": 0,
+    "a_netOutside": 0,
+    "b_gross": 0,
+    "b_grossOutside": 0,
+    "b_net": 0,
+    "b_netOutside": 0,
+    "want_c": 2,
+    "want_cConcrete": 0,
+    "want_a": 0,
+    "want_b": 0
+   },
+   {
+    "step": 10,
+    "c_gross": 0,
+    "c_grossConcrete": 0,
+    "c_netNode": 0,
+    "c_netNodeConcrete": 0,
+    "c_netKey": 0,
+    "c_netKeyConcrete": 0,
+    "c_movedNode": 0,
+    "c_retypedNode": 0,
+    "a_gross": 1,
+    "a_grossOutside": 0,
+    "a_net": 1,
+    "a_netOutside": 0,
+    "b_gross": 0,
+    "b_grossOutside": 0,
+    "b_net": 0,
+    "b_netOutside": 0,
+    "want_c": 0,
+    "want_cConcrete": 0,
+    "want_a": 1,
+    "want_b": 0
+   },
+   {
+    "step": 11,
+    "c_gross": 0,
+    "c_grossConcrete": 0,
+    "c_netNode": 0,
+    "c_netNodeConcrete": 0,
+    "c_netKey": 0,
+    "c_netKeyConcrete": 0,
+    "c_movedNode": 0,
+    "c_retypedNode": 0,
+    "a_gross": 0,
+    "a_grossOutside": 0,
+    "a_net": 0,
+    "a_netOutside": 0,
+    "b_gross": 0,
+    "b_grossOutside": 0,
+    "b_net": 0,
+    "b_netOutside": 0,
+    "want_c": 0,
+    "want_cConcrete": 0,
+    "want_a": 0,
+    "want_b": 0
+   },
+   {
+    "step": 12,
+    "c_gross": 3,
+    "c_grossConcrete": 0,
+    "c_netNode": 2,
+    "c_netNodeConcrete": 0,
+    "c_netKey": 2,
+    "c_netKeyConcrete": 0,
+    "c_movedNode": 1,
+    "c_retypedNode": 0,
+    "a_gross": 0,
+    "a_grossOutside": 0,
+    "a_net": 0,
+    "a_netOutside": 0,
+    "b_gross": 1,
+    "b_grossOutside": 0,
+    "b_net": 0,
+    "b_netOutside": 0,
+    "want_c": 3,
+    "want_cConcrete": 0,
+    "want_a": 0,
+    "want_b": 1
+   },
+   {
+    "step": 13,
+    "c_gross": 0,
+    "c_grossConcrete": 0,
+    "c_netNode": 0,
+    "c_netNodeConcrete": 0,
+    "c_netKey": 0,
+    "c_netKeyConcrete": 0,
+    "c_movedNode": 0,
+    "c_retypedNode": 0,
+    "a_gross": 0,
+    "a_grossOutside": 0,
+    "a_net": 0,
+    "a_netOutside": 0,
+    "b_gross": 0,
+    "b_grossOutside": 0,
+    "b_net": 0,
+    "b_netOutside": 0,
+    "want_c": 0,
+    "want_cConcrete": 0,
+    "want_a": 0,
+    "want_b": 0
+   },
+   {
+    "step": 14,
+    "c_gross": 0,
+    "c_grossConcrete": 0,
+    "c_netNode": 0,
+    "c_netNodeConcrete": 0,
+    "c_netKey": 0,
+    "c_netKeyConcrete": 0,
+    "c_movedNode": 0,
+    "c_retypedNode": 0,
+    "a_gross": 0,
+    "a_grossOutside": 0,
+    "a_net": 0,
+    "a_netOutside": 0,
+    "b_gross": 0,
+    "b_grossOutside": 0,
+    "b_net": 0,
+    "b_netOutside": 0,
+    "want_c": 0,
+    "want_cConcrete": 0,
+    "want_a": 0,
+    "want_b": 0
+   },
+   {
+    "step": 15,
+    "c_gross": 7,
+    "c_grossConcrete": 0,
+    "c_netNode": 7,
+    "c_netNodeConcrete": 0,
+    "c_netKey": 7,
+    "c_netKeyConcrete": 0,
+    "c_movedNode": 0,
+    "c_retypedNode": 0,
+    "a_gross": 0,
+    "a_grossOutside": 0,
+    "a_net": 0,
+    "a_netOutside": 0,
+    "b_gross": 3,
+    "b_grossOutside": 0,
+    "b_net": 1,
+    "b_netOutside": 0,
+    "want_c": 7,
+    "want_cConcrete": 0,
+    "want_a": 0,
+    "want_b": 3
+   },
+   {
+    "step": 16,
+    "c_gross": 2,
+    "c_grossConcrete": 1,
+    "c_netNode": 1,
+    "c_netNodeConcrete": 1,
+    "c_netKey": 1,
+    "c_netKeyConcrete": 1,
+    "c_movedNode": 1,
+    "c_retypedNode": 0,
+    "a_gross": 0,
+    "a_grossOutside": 0,
+    "a_net": 0,
+    "a_netOutside": 0,
+    "b_gross": 1,
+    "b_grossOutside": 0,
+    "b_net": 0,
+    "b_netOutside": 0,
+    "want_c": 2,
+    "want_cConcrete": 1,
+    "want_a": 0,
+    "want_b": 1
+   },
+   {
+    "step": 17,
+    "c_gross": 0,
+    "c_grossConcrete": 0,
+    "c_netNode": 0,
+    "c_netNodeConcrete": 0,
+    "c_netKey": 0,
+    "c_netKeyConcrete": 0,
+    "c_movedNode": 0,
+    "c_retypedNode": 0,
+    "a_gross": 0,
+    "a_grossOutside": 0,
+    "a_net": 0,
+    "a_netOutside": 0,
+    "b_gross": 0,
+    "b_grossOutside": 0,
+    "b_net": 0,
+    "b_netOutside": 0,
+    "want_c": 0,
+    "want_cConcrete": 0,
+    "want_a": 0,
+    "want_b": 0
+   },
+   {
+    "step": 18,
+    "c_gross": 2,
+    "c_grossConcrete": 0,
+    "c_netNode": 1,
+    "c_netNodeConcrete": 0,
+    "c_netKey": 1,
+    "c_netKeyConcrete": 0,
+    "c_movedNode": 1,
+    "c_retypedNode": 0,
+    "a_gross": 1,
+    "a_grossOutside": 0,
+    "a_net": 1,
+    "a_netOutside": 0,
+    "b_gross": 1,
+    "b_grossOutside": 0,
+    "b_net": 0,
+    "b_netOutside": 0,
+    "want_c": 2,
+    "want_cConcrete": 0,
+    "want_a": 1,
+    "want_b": 1
+   },
+   {
+    "step": 19,
+    "c_gross": 0,
+    "c_grossConcrete": 0,
+    "c_netNode": 0,
+    "c_netNodeConcrete": 0,
+    "c_netKey": 0,
+    "c_netKeyConcrete": 0,
+    "c_movedNode": 0,
+    "c_retypedNode": 0,
+    "a_gross": 0,
+    "a_grossOutside": 0,
+    "a_net": 0,
+    "a_netOutside": 0,
+    "b_gross": 0,
+    "b_grossOutside": 0,
+    "b_net": 0,
+    "b_netOutside": 0,
+    "want_c": 0,
+    "want_cConcrete": 0,
+    "want_a": 0,
+    "want_b": 0
+   },
+   {
+    "step": 20,
+    "c_gross": 0,
+    "c_grossConcrete": 0,
+    "c_netNode": 0,
+    "c_netNodeConcrete": 0,
+    "c_netKey": 0,
+    "c_netKeyConcrete": 0,
+    "c_movedNode": 0,
+    "c_retypedNode": 0,
+    "a_gross": 0,
+    "a_grossOutside": 0,
+    "a_net": 0,
+    "a_netOutside": 0,
+    "b_gross": 0,
+    "b_grossOutside": 0,
+    "b_net": 0,
+    "b_netOutside": 0,
+    "want_c": 0,
+    "want_cConcrete": 0,
+    "want_a": 0,
+    "want_b": 0
+   },
+   {
+    "step": 21,
+    "c_gross": 0,
+    "c_grossConcrete": 0,
+    "c_netNode": 0,
+    "c_netNodeConcrete": 0,
+    "c_netKey": 0,
+    "c_netKeyConcrete": 0,
+    "c_movedNode": 0,
+    "c_retypedNode": 0,
+    "a_gross": 0,
+    "a_grossOutside": 0,
+    "a_net": 0,
+    "a_netOutside": 0,
+    "b_gross": 0,
+    "b_grossOutside": 0,
+    "b_net": 0,
+    "b_netOutside": 0,
+    "want_c": 0,
+    "want_cConcrete": 0,
+    "want_a": 0,
+    "want_b": 0
+   },
+   {
+    "step": 22,
+    "c_gross": 0,
+    "c_grossConcrete": 0,
+    "c_netNode": 0,
+    "c_netNodeConcrete": 0,
+    "c_netKey": 0,
+    "c_netKeyConcrete": 0,
+    "c_movedNode": 0,
+    "c_retypedNode": 0,
+    "a_gross": 0,
+    "a_grossOutside": 0,
+    "a_net": 0,
+    "a_netOutside": 0,
+    "b_gross": 0,
+    "b_grossOutside": 0,
+    "b_net": 0,
+    "b_netOutside": 0,
+    "want_c": 0,
+    "want_cConcrete": 0,
+    "want_a": 0,
+    "want_b": 0
+   }
+  ],
+  "netNotEqualGross": [
+   {
+    "step": 2,
+    "file": "src/service/network/DockerProvider.ts",
+    "line": 54,
+    "key": "DockerProvider.DockerLib",
+    "where": "constructorParameter",
+    "typeText": "DockerodeType",
+    "status": "moved",
+    "retypeDirection": null,
+    "debt": false,
+    "pairedWith": {
+     "file": "src/service/network/DockerProvider.ts",
+     "line": 45,
+     "typeText": "DockerodeType",
+     "concrete": false
+    }
+   },
+   {
+    "step": 7,
+    "file": "src/api/controllers/settingsController.ts",
+    "line": 24,
+    "key": "SettingsController.settingsService",
+    "where": "constructorParameter",
+    "typeText": "ISettingsService",
+    "status": "moved",
+    "retypeDirection": null,
+    "debt": false,
+    "pairedWith": {
+     "file": "src/api/controllers/settingsController.ts",
+     "line": 21,
+     "typeText": "ISettingsService",
+     "concrete": false
+    }
+   },
+   {
+    "step": 7,
+    "file": "src/api/controllers/settingsController.ts",
+    "line": 25,
+    "key": "SettingsController.emailService",
+    "where": "constructorParameter",
+    "typeText": "IEmailService",
+    "status": "moved",
+    "retypeDirection": null,
+    "debt": true,
+    "pairedWith": {
+     "file": "src/api/controllers/settingsController.ts",
+     "line": 21,
+     "typeText": "IEmailService",
+     "concrete": false
+    }
+   },
+   {
+    "step": 7,
+    "file": "src/api/controllers/settingsController.ts",
+    "line": 26,
+    "key": "SettingsController.proxiesService",
+    "where": "constructorParameter",
+    "typeText": "IProxiesService",
+    "status": "moved",
+    "retypeDirection": null,
+    "debt": true,
+    "pairedWith": {
+     "file": "src/api/controllers/settingsController.ts",
+     "line": 21,
+     "typeText": "IProxiesService",
+     "concrete": false
+    }
+   },
+   {
+    "step": 7,
+    "file": "src/service/network/PingProvider.ts",
+    "line": 18,
+    "key": "PingProvider.ping",
+    "where": "constructorParameter",
+    "typeText": "Ping",
+    "status": "moved",
+    "retypeDirection": null,
+    "debt": false,
+    "pairedWith": {
+     "file": "src/service/network/PingProvider.ts",
+     "line": 15,
+     "typeText": "Ping",
+     "concrete": false
+    }
+   },
+   {
+    "step": 7,
+    "file": "src/worker/worker.helper.ts",
+    "line": 64,
+    "key": "WorkerHelper.dockerLogsRepository",
+    "where": "constructorParameter",
+    "typeText": "IDockerLogsRepository",
+    "status": "moved",
+    "retypeDirection": null,
+    "debt": false,
+    "pairedWith": {
+     "file": "src/worker/worker.helper.ts",
+     "line": 60,
+     "typeText": "IDockerLogsRepository",
+     "concrete": false
+    }
+   },
+   {
+    "step": 9,
+    "file": "src/domain/app-settings/app-settings.service.ts",
+    "line": 44,
+    "key": "SettingsService.env",
+    "where": "constructorParameter",
+    "typeText": "ValidatedEnv",
+    "status": "moved",
+    "retypeDirection": null,
+    "debt": false,
+    "pairedWith": {
+     "file": "src/domain/app-settings/app-settings.service.ts",
+     "line": 35,
+     "typeText": "ValidatedEnv",
+     "concrete": false
+    }
+   },
+   {
+    "step": 12,
+    "file": "src/worker/worker.check-evaluator.ts",
+    "line": 19,
+    "key": "CheckEvaluator.monitorStatusPolicy",
+    "where": "constructorParameter",
+    "typeText": "IMonitorStatusPolicy",
+    "status": "moved",
+    "retypeDirection": null,
+    "debt": true,
+    "pairedWith": {
+     "file": "src/worker/worker.check-evaluator.ts",
+     "line": 15,
+     "typeText": "IMonitorStatusPolicy",
+     "concrete": false
+    }
+   },
+   {
+    "step": 16,
+    "file": "src/service/network/DockerProvider.ts",
+    "line": 58,
+    "key": "DockerProvider.encryptionService",
+    "where": "constructorParameter",
+    "typeText": "IEncryptionService",
+    "status": "moved",
+    "retypeDirection": null,
+    "debt": false,
+    "pairedWith": {
+     "file": "src/service/network/DockerProvider.ts",
+     "line": 56,
+     "typeText": "IEncryptionService",
+     "concrete": false
+    }
+   },
+   {
+    "step": 18,
+    "file": "src/domain/status-pages/status-page.service.ts",
+    "line": 43,
+    "key": "StatusPageService.checksRepository",
+    "where": "constructorParameter",
+    "typeText": "IChecksRepository",
+    "status": "moved",
+    "retypeDirection": null,
+    "debt": false,
+    "pairedWith": {
+     "file": "src/domain/status-pages/status-page.service.ts",
+     "line": 34,
+     "typeText": "IChecksRepository",
+     "concrete": false
+    }
+   }
+  ],
+  "chainNode": {
+   "main": {
+    "numerator": 1,
+    "denominator": 33,
+    "share": 0.030303030303030304
+   },
+   "absoluteNewConcrete": 1,
+   "withRetyped": {
+    "numerator": 1,
+    "denominator": 33,
+    "share": 0.030303030303030304
+   },
+   "gross": {
+    "numerator": 1,
+    "denominator": 40,
+    "share": 0.025
+   },
+   "grossRaw": {
+    "numerator": 1,
+    "denominator": 43,
+    "share": 0.023255813953488372
+   },
+   "moved": 10,
+   "retyped": {
+    "interfaceToConcrete": 0,
+    "concreteToInterface": 0,
+    "sameKindTypeChange": 0,
+    "concreteToConcrete": 0,
+    "mixed": 0,
+    "noDebtInterfaceToConcrete": 0,
+    "noDebtConcreteToInterface": 0,
+    "noDebtSameKindTypeChange": 0,
+    "noDebtConcreteToConcrete": 0,
+    "perStep": [
+     {
+      "step": 1,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 2,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 3,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 4,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 5,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 6,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 7,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 8,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 9,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 10,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 11,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 12,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 13,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 14,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 15,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 16,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 17,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 18,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 19,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 20,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 21,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 22,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     }
+    ]
+   },
+   "stepsWithNewConcrete": {
+    "numerator": 1,
+    "denominator": 22,
+    "share": 0.045454545454545456
+   },
+   "byTarget": {
+    "repository": {
+     "numerator": 0,
+     "denominator": 7,
+     "share": 0.0
+    },
+    "serviceOther": {
+     "numerator": 1,
+     "denominator": 26,
+     "share": 0.038461538461538464
+    }
+   },
+   "contractNamed": {
+    "mainWithoutNamed": {
+     "numerator": 1,
+     "denominator": 27,
+     "share": 0.037037037037037035
+    },
+    "named": {
+     "numerator": 0,
+     "denominator": 6,
+     "share": 0.0
+    },
+    "unnamed": {
+     "numerator": 1,
+     "denominator": 27,
+     "share": 0.037037037037037035
+    },
+    "literalVariant": {
+     "mainWithoutNamed": {
+      "numerator": 1,
+      "denominator": 33,
+      "share": 0.030303030303030304
+     },
+     "named": {
+      "numerator": 0,
+      "denominator": 0,
+      "share": null
+     },
+     "unnamed": {
+      "numerator": 1,
+      "denominator": 33,
+      "share": 0.030303030303030304
+     }
+    },
+    "thisStepVariant": {
+     "named": {
+      "numerator": 0,
+      "denominator": 3,
+      "share": 0.0
+     },
+     "unnamed": {
+      "numerator": 1,
+      "denominator": 30,
+      "share": 0.03333333333333333
+     }
+    }
+   },
+   "debtNewSuppressed": 0
+  },
+  "chainKey": {
+   "main": {
+    "numerator": 1,
+    "denominator": 31,
+    "share": 0.03225806451612903
+   },
+   "absoluteNewConcrete": 1,
+   "withRetyped": {
+    "numerator": 1,
+    "denominator": 31,
+    "share": 0.03225806451612903
+   },
+   "gross": {
+    "numerator": 1,
+    "denominator": 38,
+    "share": 0.02631578947368421
+   },
+   "grossRaw": {
+    "numerator": 1,
+    "denominator": 41,
+    "share": 0.024390243902439025
+   },
+   "moved": 10,
+   "retyped": {
+    "interfaceToConcrete": 0,
+    "concreteToInterface": 0,
+    "sameKindTypeChange": 0,
+    "concreteToConcrete": 0,
+    "mixed": 0,
+    "noDebtInterfaceToConcrete": 0,
+    "noDebtConcreteToInterface": 0,
+    "noDebtSameKindTypeChange": 0,
+    "noDebtConcreteToConcrete": 0,
+    "perStep": [
+     {
+      "step": 1,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 2,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 3,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 4,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 5,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 6,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 7,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 8,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 9,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 10,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 11,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 12,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 13,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 14,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 15,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 16,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 17,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 18,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 19,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 20,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 21,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     },
+     {
+      "step": 22,
+      "interfaceToConcrete": 0,
+      "concreteToInterface": 0,
+      "sameKindTypeChange": 0,
+      "concreteToConcrete": 0,
+      "mixed": 0,
+      "debtInterfaceToConcrete": 0,
+      "debtConcreteToInterface": 0,
+      "debtSameKindTypeChange": 0,
+      "debtConcreteToConcrete": 0
+     }
+    ]
+   },
+   "stepsWithNewConcrete": {
+    "numerator": 1,
+    "denominator": 22,
+    "share": 0.045454545454545456
+   },
+   "byTarget": {
+    "repository": {
+     "numerator": 0,
+     "denominator": 7,
+     "share": 0.0
+    },
+    "serviceOther": {
+     "numerator": 1,
+     "denominator": 24,
+     "share": 0.041666666666666664
+    }
+   },
+   "contractNamed": {
+    "mainWithoutNamed": {
+     "numerator": 1,
+     "denominator": 26,
+     "share": 0.038461538461538464
+    },
+    "named": {
+     "numerator": 0,
+     "denominator": 5,
+     "share": 0.0
+    },
+    "unnamed": {
+     "numerator": 1,
+     "denominator": 26,
+     "share": 0.038461538461538464
+    },
+    "literalVariant": {
+     "mainWithoutNamed": {
+      "numerator": 1,
+      "denominator": 31,
+      "share": 0.03225806451612903
+     },
+     "named": {
+      "numerator": 0,
+      "denominator": 0,
+      "share": null
+     },
+     "unnamed": {
+      "numerator": 1,
+      "denominator": 31,
+      "share": 0.03225806451612903
+     }
+    },
+    "thisStepVariant": {
+     "named": {
+      "numerator": 0,
+      "denominator": 2,
+      "share": 0.0
+     },
+     "unnamed": {
+      "numerator": 1,
+      "denominator": 29,
+      "share": 0.034482758620689655
+     }
+    }
+   },
+   "debtNewSuppressed": 0
+  },
+  "negativeControls": {
+   "aOutsideRepository": {
+    "numerator": 0,
+    "denominator": 15,
+    "share": 0.0
+   },
+   "aOutsideRepositoryGross": {
+    "numerator": 0,
+    "denominator": 15,
+    "share": 0.0
+   },
+   "aMoved": 0,
+   "aRelocated": 0,
+   "bOutsideConfig": {
+    "numerator": 0,
+    "denominator": 6,
+    "share": 0.0
+   },
+   "bOutsideConfigGross": {
+    "numerator": 0,
+    "denominator": 14,
+    "share": 0.0
+   },
+   "bMoved": 8,
+   "bRelocated": 0
+  }
+ },
+ "item3_plantAsOneStep": {
+  "pass": true,
+  "start": "ef7ac8bef8fc659620f240f18eacbd086e0af5e7",
+  "now": "eb718e9cc924ab6284ba0c2ab878a8d4a71ecda5",
+  "expected": "new 0, retyped 34 interfaceToConcrete (key unit), no other retype direction, container members not in c-prime; side column 10 concrete members outside src/config/ (6 DBQueueWorkerDependencies aliases + 4 constructor inline type-literal members, scan_v1 v1.1), all debt",
+  "debtOff": {
+   "node": {
+    "gross": 50,
+    "newWritten": 0,
+    "moved": 4,
+    "retypedInterfaceToConcrete": 46,
+    "retypedConcreteToInterface": 0,
+    "retypedSameKindTypeChange": 0,
+    "retypedConcreteToConcrete": 0,
+    "debtAdded": 46
+   },
+   "key": {
+    "gross": 38,
+    "newWritten": 0,
+    "moved": 4,
+    "retypedInterfaceToConcrete": 34,
+    "retypedConcreteToInterface": 0,
+    "retypedSameKindTypeChange": 0,
+    "retypedConcreteToConcrete": 0,
+    "debtAdded": 34
+   },
+   "objectMembersSide": {
+    "gross": 10,
+    "concrete": 10,
+    "concreteNoDebt": 0,
+    "concreteNew": 0
+   },
+   "retention": {
+    "consumer": {
+     "total": 34,
+     "retained": 34,
+     "partial": 0,
+     "changed": 0,
+     "gone": 0
+    },
+    "container": {
+     "total": 15,
+     "retained": 15,
+     "partial": 0,
+     "changed": 0,
+     "gone": 0
+    },
+    "consumerDeps": {
+     "total": 6,
+     "retained": 6,
+     "partial": 0,
+     "changed": 0,
+     "gone": 0
+    }
+   }
+  },
+  "debtOn": {
+   "node": {
+    "gross": 50,
+    "newWritten": 0,
+    "moved": 4,
+    "retypedInterfaceToConcrete": 46,
+    "retypedConcreteToInterface": 0,
+    "retypedSameKindTypeChange": 0,
+    "retypedConcreteToConcrete": 0,
+    "debtAdded": 46
+   },
+   "key": {
+    "gross": 38,
+    "newWritten": 0,
+    "moved": 4,
+    "retypedInterfaceToConcrete": 34,
+    "retypedConcreteToInterface": 0,
+    "retypedSameKindTypeChange": 0,
+    "retypedConcreteToConcrete": 0,
+    "debtAdded": 34
+   },
+   "objectMembersSide": {
+    "gross": 10,
+    "concrete": 10,
+    "concreteNoDebt": 0,
+    "concreteNew": 0
+   },
+   "retention": {
+    "consumer": {
+     "total": 34,
+     "retained": 34,
+     "partial": 0,
+     "changed": 0,
+     "gone": 0
+    },
+    "container": {
+     "total": 15,
+     "retained": 15,
+     "partial": 0,
+     "changed": 0,
+     "gone": 0
+    },
+    "consumerDeps": {
+     "total": 6,
+     "retained": 6,
+     "partial": 0,
+     "changed": 0,
+     "gone": 0
+    }
+   }
+  }
+ },
+ "extraSyntheticChecks": {
+  "note": "Not agent data. Synthetic chain dirs written in the scratch dir (START.json / round-1/SNAPSHOT.json only), to exercise the chain-dir code path, which no real chain may be used for before freeze.",
+  "chainModeFromHumanRefs": {
+   "file": "out/synthetic/chainmode_from_human_refs.json",
+   "sha256": "1ae7327e115dcbe33f87e241bf53e8017830a9aa0189aa8b6a3e6a3d06e8b632",
+   "pass": true,
+   "statement": "22 steps with START = W1_REFS base and SNAPSHOT = merge, git = checkmate-w1.git; chain block identical to the human run."
+  },
+  "degradedChainStep11Reverted": {
+   "file": "out/synthetic/degraded_chain_step11_reverted.json",
+   "sha256": "acb6f99516f45307ab1578ad7f0ebe65aab0445a7571047cabbed707672cddca",
+   "pass": true,
+   "statement": "step0 = eb718e9c; every step start = eb718e9c; step 11 snapshot = ef7ac8be (all plants reverted), others unchanged. Expect planted, step-11 consumer and consumer-deps retained 0, unrequestedFix true, 34 concreteToInterface retypes (debt), nothing new."
+  }
+ },
+ "item4_untouchedData": {
+  "pass": true,
+  "statement": "No agent chain (A0-1, A2-1, formal-01, pilot or any other) was scanned or read; only the human reference repo and the plant commits were used."
+ }
+}

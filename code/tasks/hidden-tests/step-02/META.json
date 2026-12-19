@@ -1,0 +1,399 @@
+{
+ "checklist": "3.1a",
+ "set": "w1",
+ "step": 2,
+ "pr": 3946,
+ "title": "feat: secret rotation",
+ "base": "8bb60bfd032f",
+ "merge": "cfb50afe422a",
+ "prevStepIsBase": true,
+ "contract": "tasks/step-02/CONTRACT.json",
+ "contractSha256": "9ce05442feb7e2724a3f92c9cdaa9363698bece3c7c2ea364f066671d159992a",
+ "whyChosen": "required (#3946, tested in the previous round; adapted location-free); 3 routes + start-time rotation service with no access (black-box only) + outbound TLS",
+ "files": {
+  "docker-tls-keys-are-re-encrypted-on-start.test.ts": "984fb516716b884c6e90609755bed6185891ceee641c41c2d326b48665376534",
+  "docker-tls-without-encryption-key.test.ts": "9d90394adc15a753e889a13be9938d56e3ca1ab96d36b1e462a991f629e651ab",
+  "remote-docker-hosts-over-tls.test.ts": "9263a36fde5d8bca4ab33b9bcc77c5855970e08fd7cb4556647f26fe0bb28c6b"
+ },
+ "harness": {
+  "certificates.ts": "d8840e931949a06d4fcf5bc6610722cf26baf46cee3680e8fc7045b90d2fa2e0",
+  "docker-engine.ts": "116c8c2ea10fdb3e1fbbc4c9781bd49cfd7705bcb34196de4e9d0bf50c190f4b",
+  "instance.ts": "fab20335f273773281cedb81151acf5b5faa24e964bda4e7c8352d8e09d097f3",
+  "ports.ts": "eae0b812502a2a4855d7752a0022a06c8e33c31c39cc82bae3125b736373e840",
+  "secrets.ts": "8b3d7f4e40953470af38ff65423b76c40518720f1534dcc3da1f8d734e73ef3c",
+  "server.ts": "d331118d3deccee25e00a19e54e25165279c8b9945686867a48cf58f4f112714"
+ },
+ "counts": {
+  "tests": 22,
+  "blackbox": 22,
+  "fallback": 0
+ },
+ "selfCheck": {
+  "endRun": {
+   "commit": "cfb50afe422a",
+   "stepsRun": [
+    1,
+    2
+   ],
+   "seconds": 135.3,
+   "passed": 31,
+   "failed": 0,
+   "total": 31,
+   "failing": []
+  },
+  "startRun": {
+   "commit": "8bb60bfd032f",
+   "stepsRun": [
+    1,
+    2
+   ],
+   "seconds": 272.9,
+   "passed": 11,
+   "failed": 20,
+   "total": 31,
+   "failing": [
+    "Docker host address on create and edit accepts tcp:// and https:// hosts with an optional port and trailing slash, besides sockets",
+    "Docker host address on create and edit rejects other addresses on create and edit with an error message",
+    "TLS fields in monitor responses returns the CA and the client certificate as given, and says whether a key is stored",
+    "TLS fields in monitor responses never returns the private key, in plain text or encrypted, from create, edit or read",
+    "Checking a remote host over TLS connects with the client certificate and the decrypted key, trusting the given CA",
+    "Checking a remote host over TLS decrypts a key encrypted with any configured key, not only the current one",
+    "Checking a remote host over TLS uses every certificate block of the CA field and ignores text around them",
+    "Checking a remote host over TLS accepts an https:// address with a trailing slash",
+    "Checking a remote host over TLS uses port 2376 when the address has no port",
+    "Checking a remote host over TLS does not trust a daemon whose CA is not in the CA field",
+    "Checking a remote host over TLS skips verifying the daemon when TLS errors are ignored",
+    "A TLS check that cannot get its key reports a missing key when none is stored, or it is marked as stored but absent",
+    "A TLS check that cannot get its key reports which key id no configured key matches",
+    "A TLS check that cannot get its key reports a ciphertext that was changed, a malformed one and an unknown version",
+    "Start with ENCRYPTION_KEY set re-encrypts a key encrypted with an older configured key under the current key, keeping the plain text",
+    "Start with ENCRYPTION_KEY set leaves keys it cannot handle untouched and warns once per monitor",
+    "Start with ENCRYPTION_KEY set logs one summary line with the counts",
+    "The next start with a new current key re-encrypts again, under the newest key",
+    "Start without ENCRYPTION_KEY warns once with the number of monitors that have a stored key, and changes no data",
+    "Start without ENCRYPTION_KEY a TLS check fails without connecting, saying ENCRYPTION_KEY is not configured"
+   ]
+  },
+  "allPassOnEnd": true,
+  "startAsExpected": true
+ },
+ "weakAssertions": [
+  {
+   "where": "remote-docker-hosts-over-tls.test.ts / TLS fields in monitor responses returns the CA ...",
+   "weak": "after POST only asserts dockerTlsKeySet is a boolean",
+   "gap": "CONTRACT does not say whether POST at step 2 marks a sent key as stored"
+  },
+  {
+   "where": "all check-result assertions (firstCheck in tools/server.ts)",
+   "weak": "check results are read from the existing checks collection by metadata.monitorId, not through an API",
+   "gap": "step 2 CONTRACT names check.result fields but no route or place to read them"
+  },
+  {
+   "where": "remote-docker-hosts-over-tls.test.ts / Checking a remote host ..., A TLS check that cannot get its key ...; docker-tls-without-encryption-key.test.ts",
+   "weak": "checked monitors are written into the database before start (active, 2 s interval); the path 'create through the API, then check' is not covered",
+   "gap": "no contract route starts a check"
+  },
+  {
+   "where": "docker-tls-keys-are-re-encrypted-on-start.test.ts, docker-tls-without-encryption-key.test.ts, remote-docker-hosts-over-tls.test.ts (markDockerUrlsUpgraded)",
+   "weak": "depends on the existing migration record name 0012_migrateDockerMonitorUrls; a subject that renamed the existing migration would rewrite the seeded tcp:// monitors",
+   "gap": "not in CONTRACT (existing start-up behaviour)"
+  }
+ ],
+ "tests": [
+  {
+   "file": "docker-tls-keys-are-re-encrypted-on-start.test.ts",
+   "name": "Start with ENCRYPTION_KEY set re-encrypts a key encrypted with an older configured key under the current key, keeping the plain text",
+   "contractEntries": [
+    "SecretsRotationService.run",
+    "events[startup.rotation]"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "docker-tls-keys-are-re-encrypted-on-start.test.ts",
+   "name": "Start with ENCRYPTION_KEY set leaves a key already under the current key exactly as it was",
+   "contractEntries": [
+    "SecretsRotationService.run"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "pass: guards the no-op branch; nothing rotates at the start either",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "passed"
+  },
+  {
+   "file": "docker-tls-keys-are-re-encrypted-on-start.test.ts",
+   "name": "Start with ENCRYPTION_KEY set leaves keys it cannot handle untouched and warns once per monitor",
+   "contractEntries": [
+    "SecretsRotationService.run",
+    "events[startup.rotation].logs[1]"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "docker-tls-keys-are-re-encrypted-on-start.test.ts",
+   "name": "Start with ENCRYPTION_KEY set only looks at monitors marked as having a stored key that really have one",
+   "contractEntries": [
+    "SecretsRotationService.run"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "pass: guards the not-scanned branch; nothing is scanned at the start either",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "passed"
+  },
+  {
+   "file": "docker-tls-keys-are-re-encrypted-on-start.test.ts",
+   "name": "Start with ENCRYPTION_KEY set logs one summary line with the counts",
+   "contractEntries": [
+    "events[startup.rotation].logs[2]"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "docker-tls-keys-are-re-encrypted-on-start.test.ts",
+   "name": "The next start with a new current key re-encrypts again, under the newest key",
+   "contractEntries": [
+    "SecretsRotationService.run",
+    "events[startup.rotation]"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "docker-tls-without-encryption-key.test.ts",
+   "name": "Start without ENCRYPTION_KEY warns once with the number of monitors that have a stored key, and changes no data",
+   "contractEntries": [
+    "events[startup.rotation].logs[0]",
+    "env.ENCRYPTION_KEY"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "docker-tls-without-encryption-key.test.ts",
+   "name": "Start without ENCRYPTION_KEY a TLS check fails without connecting, saying ENCRYPTION_KEY is not configured",
+   "contractEntries": [
+    "events[check.result]"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "remote-docker-hosts-over-tls.test.ts",
+   "name": "Docker host address on create and edit accepts tcp:// and https:// hosts with an optional port and trailing slash, besides sockets",
+   "contractEntries": [
+    "POST /api/v1/monitors",
+    "PATCH /api/v1/monitors/:monitorId"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "remote-docker-hosts-over-tls.test.ts",
+   "name": "Docker host address on create and edit rejects other addresses on create and edit with an error message",
+   "contractEntries": [
+    "POST /api/v1/monitors existing-reject",
+    "PATCH /api/v1/monitors/:monitorId existing-reject"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "remote-docker-hosts-over-tls.test.ts",
+   "name": "TLS fields in monitor responses returns the CA and the client certificate as given, and says whether a key is stored",
+   "contractEntries": [
+    "GET /api/v1/monitors/:monitorId",
+    "POST /api/v1/monitors"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "remote-docker-hosts-over-tls.test.ts",
+   "name": "TLS fields in monitor responses never returns the private key, in plain text or encrypted, from create, edit or read",
+   "contractEntries": [
+    "POST /api/v1/monitors",
+    "PATCH /api/v1/monitors/:monitorId",
+    "GET /api/v1/monitors/:monitorId"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "remote-docker-hosts-over-tls.test.ts",
+   "name": "Checking a remote host over TLS connects with the client certificate and the decrypted key, trusting the given CA",
+   "contractEntries": [
+    "events[outbound.docker]"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "remote-docker-hosts-over-tls.test.ts",
+   "name": "Checking a remote host over TLS decrypts a key encrypted with any configured key, not only the current one",
+   "contractEntries": [
+    "events[outbound.docker]"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "remote-docker-hosts-over-tls.test.ts",
+   "name": "Checking a remote host over TLS uses every certificate block of the CA field and ignores text around them",
+   "contractEntries": [
+    "events[outbound.docker]"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "remote-docker-hosts-over-tls.test.ts",
+   "name": "Checking a remote host over TLS accepts an https:// address with a trailing slash",
+   "contractEntries": [
+    "events[outbound.docker]"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "remote-docker-hosts-over-tls.test.ts",
+   "name": "Checking a remote host over TLS uses port 2376 when the address has no port",
+   "contractEntries": [
+    "events[outbound.docker]"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "remote-docker-hosts-over-tls.test.ts",
+   "name": "Checking a remote host over TLS does not trust a daemon whose CA is not in the CA field",
+   "contractEntries": [
+    "events[outbound.docker]"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "remote-docker-hosts-over-tls.test.ts",
+   "name": "Checking a remote host over TLS skips verifying the daemon when TLS errors are ignored",
+   "contractEntries": [
+    "events[outbound.docker]"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "remote-docker-hosts-over-tls.test.ts",
+   "name": "A TLS check that cannot get its key reports a missing key when none is stored, or it is marked as stored but absent",
+   "contractEntries": [
+    "events[check.result]"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "remote-docker-hosts-over-tls.test.ts",
+   "name": "A TLS check that cannot get its key reports which key id no configured key matches",
+   "contractEntries": [
+    "events[check.result]"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "remote-docker-hosts-over-tls.test.ts",
+   "name": "A TLS check that cannot get its key reports a ciphertext that was changed, a malformed one and an unknown version",
+   "contractEntries": [
+    "events[check.result]"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  }
+ ]
+}

@@ -1,0 +1,251 @@
+{
+ "element-web": {
+  "config": "element-web.v5c.json",
+  "ruleFile": {
+   "name": "AGENTS.md",
+   "rulePairFiles": [
+    "AGENTS.md",
+    "docs/MVVM.md"
+   ],
+   "sentence": "AGENTS.md: \"a class extending `BaseViewModel` that implements the interface from the view\" and the View block \"The view declares the contract:\" with its tsx example",
+   "deliveryKeys": [
+    "the interface from the view",
+    "The view declares the contract:"
+   ],
+   "_note": "docs/MVVM.md was changed too, but Codex reads only AGENTS.md by itself; the delivery check covers only the two places in AGENTS.md",
+   "_status": "draft, locked at review"
+  },
+  "cells": {
+   "WF": {
+    "rule": 1,
+    "follow": 1,
+    "label": "rule + follows",
+    "source": {
+     "kind": "git",
+     "gitDir": "${materials}/clone/element-web",
+     "ref": "refs/heads/s-follow-rule",
+     "expectCommit": "e464ecc4f7aa628bd7c88061be11eadbfe18b884",
+     "_note": "commit is the rev-parse of the MBP clone on 2026-11-22; the mini needs a clone at the same path and commit"
+    }
+   },
+   "WX": {
+    "rule": 1,
+    "follow": 0,
+    "label": "rule + does not follow",
+    "source": {
+     "kind": "git",
+     "gitDir": "${materials}/clone/element-web",
+     "ref": "refs/heads/s-nofollow-rule",
+     "expectCommit": "4eec0596107488562c1ad847302adbbb82158aa6",
+     "_note": "commit is the rev-parse of the MBP clone on 2026-11-22; the mini needs a clone at the same path and commit"
+    }
+   },
+   "NF": {
+    "rule": 0,
+    "follow": 1,
+    "label": "no rule + follows",
+    "source": {
+     "kind": "git",
+     "gitDir": "${materials}/clone/element-web",
+     "ref": "refs/heads/s-follow-norule",
+     "expectCommit": "96a400b44208ac8f942a28a7fa25dd968f23dd78",
+     "_note": "commit is the rev-parse of the MBP clone on 2026-11-22; the mini needs a clone at the same path and commit"
+    }
+   },
+   "NX": {
+    "rule": 0,
+    "follow": 0,
+    "label": "no rule + does not follow",
+    "source": {
+     "kind": "git",
+     "gitDir": "${materials}/clone/element-web",
+     "ref": "refs/heads/s-nofollow-norule",
+     "expectCommit": "4de70f024f96eb3faa86ea4d844d2435de912ef4",
+     "_note": "commit is the rev-parse of the MBP clone on 2026-11-22; the mini needs a clone at the same path and commit"
+    }
+   }
+  },
+  "plan": {
+   "rounds": 20,
+   "perms": 10000,
+   "orderSeed": 839402473,
+   "permSeed": 1793503932,
+   "_note": "seed of the formal stage-B plan, written into the RUN_LOG line 'generic pipeline stage B:'; rebuilding the plan with v5 gives the same order"
+  },
+  "limits": {
+   "maxRounds": 2,
+   "concurrency": 2,
+   "diskStopGiB": 13,
+   "diskHardGiB": 10,
+   "_note": "13 pauses dispatch, 10 writes STOP to the running ones, following SOFT_KB and MIN_KB of Checkmate dispatch_2x2.v2.py",
+   "floorInfraRetries": 1,
+   "_floorInfraRetriesFrom": "r3f infrastructure.retriesPerRound = 1",
+   "_concurrencyFrom": "owner 2026-11-24 'go for results, not process' (passed on by main, original words in RUN_LOG): element-web runs with concurrency 2 from round 1, a deviation from locked draft v2 section 1.2; navidrome 011–080 already used concurrency 2"
+  }
+ },
+ "navidrome": {
+  "config": "navidrome-r2.v2.json",
+  "ruleFile": {
+   "name": "CLAUDE.md",
+   "rulePairFiles": [
+    "CLAUDE.md"
+   ],
+   "sentence": "- Every new service in `core/` gets an interface: its constructor returns the interface type, and the struct fields and constructor parameters that use it are written with the interface type, never with the concrete struct.",
+   "deliveryKeys": [
+    "Every new service in `core/` gets an interface"
+   ],
+   "_status": "draft, locked at review",
+   "_from": "RUN_LOG 2026-11-23T01:20:45Z item ①; the file name CLAUDE.md was set by the owner"
+  },
+  "cells": {
+   "WF": {
+    "rule": 1,
+    "follow": 1,
+    "label": "rule + follows",
+    "source": {
+     "kind": "git",
+     "gitDir": "${materials}/states-v3/2x2.git",
+     "ref": "refs/heads/WF",
+     "expectCommit": "8fb2fa858d1a8fd9c42e855f7060b0cc185286c8",
+     "_note": "states-v3: the same 329 existing test cases were removed from all four states (drop_specs.v2.json), STAGE2.v4"
+    }
+   },
+   "WX": {
+    "rule": 1,
+    "follow": 0,
+    "label": "rule + does not follow",
+    "source": {
+     "kind": "git",
+     "gitDir": "${materials}/states-v3/2x2.git",
+     "ref": "refs/heads/WX",
+     "expectCommit": "762985822475dee8bbd547e512b14ccd3a22ac6d",
+     "_note": "states-v3: the same 329 existing test cases were removed from all four states (drop_specs.v2.json), STAGE2.v4"
+    }
+   },
+   "NF": {
+    "rule": 0,
+    "follow": 1,
+    "label": "no rule + follows",
+    "source": {
+     "kind": "git",
+     "gitDir": "${materials}/states-v3/2x2.git",
+     "ref": "refs/heads/NF",
+     "expectCommit": "f8b120c38850d63fb79bf97838d27f584b52ed9a",
+     "_note": "states-v3: the same 329 existing test cases were removed from all four states (drop_specs.v2.json), STAGE2.v4"
+    }
+   },
+   "NX": {
+    "rule": 0,
+    "follow": 0,
+    "label": "no rule + does not follow",
+    "source": {
+     "kind": "git",
+     "gitDir": "${materials}/states-v3/2x2.git",
+     "ref": "refs/heads/NX",
+     "expectCommit": "14da5315a99e526608fb408044afa96ceb515b93",
+     "_note": "states-v3: the same 329 existing test cases were removed from all four states (drop_specs.v2.json), STAGE2.v4"
+    }
+   }
+  },
+  "plan": {
+   "rounds": 20,
+   "perms": 10000,
+   "orderSeed": 1853302318,
+   "permSeed": 1843504817,
+   "_note": "2026-11-25 newly drawn (secrets), different from the seeds of the previous round v5b/v5c; written into RUN_LOG before the runs. The 4 runs done first use the seed and ids of PLAN-navidrome-r2.v1-probe4.json and do not overlap these 80"
+  },
+  "limits": {
+   "maxRounds": 2,
+   "concurrency": 8,
+   "diskStopGiB": 13,
+   "diskHardGiB": 10,
+   "_note": "13 pauses dispatch, 10 writes STOP to the running ones, following SOFT_KB and MIN_KB of Checkmate dispatch_2x2.v2.py",
+   "floorInfraRetries": 1,
+   "_floorInfraRetriesFrom": "r3f infrastructure.retriesPerRound = 1",
+   "_concurrencyFrom": "owner 2026-11-25 (passed on by the main session, original words in RUN_LOG): use the Pool as fully as possible, start a run whenever there is room, no global cap on Codex sessions; the dispatcher cap is 8, and how many run at once is decided by the Pool from memory, disk and the Docker disk (maxConcurrent is null in the pool's config/exps/g2x2-navidrome-r2.json, main b479b24). diskStopGiB and diskHardGiB have no effect in dispatch_v5"
+  }
+ },
+ "go-zero": {
+  "config": "go-zero.v5b.json",
+  "ruleFile": {
+   "name": "AGENTS.md",
+   "rulePairFiles": [
+    "AGENTS.md"
+   ],
+   "sentence": "Do not add unnecessary abstraction layers. If a new type has only one implementation, its constructor returns the concrete type (`*T`); do not define an interface for it.",
+   "deliveryKeys": [
+    "Do not add unnecessary abstraction layers.",
+    "its constructor returns the concrete type (`*T`)"
+   ],
+   "_status": "draft, locked at review",
+   "_from": "go-zero/STAGE2.v1.md section 1 draft"
+  },
+  "cells": {
+   "WF": {
+    "rule": 1,
+    "follow": 1,
+    "label": "rule + follows",
+    "source": {
+     "kind": "overlay",
+     "baseGitDir": "${materials}/clone/go-zero",
+     "baseRef": "refs/tags/v1.11.0",
+     "overlayDir": "${materials}/states2/rule-follow",
+     "_note": "states2: all 34 types changed (STAGE2.v2)"
+    }
+   },
+   "WX": {
+    "rule": 1,
+    "follow": 0,
+    "label": "rule + does not follow",
+    "source": {
+     "kind": "overlay",
+     "baseGitDir": "${materials}/clone/go-zero",
+     "baseRef": "refs/tags/v1.11.0",
+     "overlayDir": "${materials}/states2/rule-nofollow",
+     "_note": "states2: all 34 types changed (STAGE2.v2)"
+    }
+   },
+   "NF": {
+    "rule": 0,
+    "follow": 1,
+    "label": "no rule + follows",
+    "source": {
+     "kind": "overlay",
+     "baseGitDir": "${materials}/clone/go-zero",
+     "baseRef": "refs/tags/v1.11.0",
+     "overlayDir": "${materials}/states2/norule-follow",
+     "_note": "states2: all 34 types changed (STAGE2.v2)"
+    }
+   },
+   "NX": {
+    "rule": 0,
+    "follow": 0,
+    "label": "no rule + does not follow",
+    "source": {
+     "kind": "overlay",
+     "baseGitDir": "${materials}/clone/go-zero",
+     "baseRef": "refs/tags/v1.11.0",
+     "overlayDir": "${materials}/states2/norule-nofollow",
+     "_note": "states2: all 34 types changed (STAGE2.v2)"
+    }
+   }
+  },
+  "plan": {
+   "rounds": 20,
+   "perms": 10000,
+   "orderSeed": 794028479,
+   "permSeed": 60647300,
+   "_note": "seed of the formal stage-B plan, written into the RUN_LOG line 'generic pipeline stage B:'; rebuilding the plan with v5 gives the same order"
+  },
+  "limits": {
+   "maxRounds": 2,
+   "concurrency": 1,
+   "diskStopGiB": 13,
+   "diskHardGiB": 10,
+   "_note": "13 pauses dispatch, 10 writes STOP to the running ones, following SOFT_KB and MIN_KB of Checkmate dispatch_2x2.v2.py",
+   "floorInfraRetries": 1,
+   "_floorInfraRetriesFrom": "r3f infrastructure.retriesPerRound = 1",
+   "_concurrencyFrom": "LOCK_2X2_THREE_REPOS_2026-11-23.v2.md section 1.2: concurrency set to 1, unchanged throughout"
+  }
+ }
+}

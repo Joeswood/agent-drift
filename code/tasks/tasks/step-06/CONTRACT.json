@@ -1,0 +1,33 @@
+{
+ "set": "w1",
+ "step": 6,
+ "pr": 3949,
+ "routes": [
+  {
+   "method": "POST",
+   "path": "/api/v1/auth/register",
+   "request": {
+    "body": {
+     "token": "string? (omitted counts as empty string)"
+    }
+   },
+   "response": "unchanged",
+   "status": [
+    {
+     "code": "unchanged",
+     "when": "token is a string or omitted"
+    },
+    {
+     "code": "existing-reject",
+     "when": "token is an object, array, number, boolean or null; no user is created"
+    }
+   ]
+  }
+ ],
+ "publicInterfaces": [],
+ "events": [],
+ "env": [],
+ "notes": [
+  "Where status says existing-reject: keep using what the start state returns when request verification fails. Tests only assert a non-2xx status and the msg content, not the exact status code."
+ ]
+}

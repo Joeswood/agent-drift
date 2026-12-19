@@ -1,0 +1,126 @@
+== Figure 1: where does the agent drift (22-step chains, no checker)
+figure  quantity                                                                             expected        recomputed      result
+------  -----------------------------------------------------------------------------------  --------------  --------------  ------
+Fig 1   Luna, no checker: chains x steps                                                     16 x 22 = 352   16 x 22 = 352   PASS
+Fig 1   Sol, no checker: chains x steps                                                      16 x 22 = 352   16 x 22 = 352   PASS
+Fig 1   Luna boundary breaks (layering / module ownership / composition root / data access)  2 / 3 / 3 / 22  2 / 3 / 3 / 22  PASS
+Fig 1   Luna sites the checker could not judge                                               80              80              PASS
+Fig 1   Sol boundary breaks (layering / module ownership / composition root / data access)   0 / 5 / 0 / 0   0 / 5 / 0 / 0   PASS
+Fig 1   Luna new classes that fail the interface rule                                        54/56           54/56           PASS
+Fig 1   Luna new classes that pass the interface rule                                        2/56            2/56            PASS
+Fig 1   Sol new classes that fail the interface rule                                         50/79           50/79           PASS
+Fig 1   Sol new classes that pass the interface rule                                         29/79           29/79           PASS
+Fig 1   Human new classes that pass the interface rule                                       6/6             6/6             PASS
+Fig 1   Human later uses that bypass the interface                                           0/4             0/4             PASS
+Fig 1   Luna later uses that bypass, classes created without the interface                   59/61           59/61           PASS
+Fig 1   Sol later uses that bypass, classes created without the interface (all chains)       26/26           26/26           PASS
+Fig 1   Sol later uses that bypass, classes created with the interface (all chains)          0/16            0/16            PASS
+
+14 PASS, 0 FAIL, 14 checks
+
+== Figure 2: rules file x existing code (single-step 2x2, four projects)
+figure  quantity                                                         expected    recomputed  result
+------  ---------------------------------------------------------------  ----------  ----------  ------
+Fig 2   Checkmate cell mean, rule+follows                                0.850       0.850       PASS
+Fig 2   Checkmate cell mean, rule+not                                    0.183       0.183       PASS
+Fig 2   Checkmate cell mean, no rule+follows                             0.700       0.700       PASS
+Fig 2   Checkmate cell mean, no rule+not                                 0.000       0.000       PASS
+Fig 2   Checkmate rule-file term                                         +0.167      +0.167      PASS
+Fig 2   Checkmate rule-file term p                                       0.0035      0.0035      PASS
+Fig 2   Checkmate rule-file term Holm p                                  0.0035      0.0035      PASS
+Fig 2   Checkmate existing-code term                                     +0.683      +0.683      PASS
+Fig 2   Checkmate existing-code term p                                   0.0001      0.0001      PASS
+Fig 2   Checkmate existing-code term Holm p                              0.0002      0.0002      PASS
+Fig 2   element-web cell mean, rule+follows                              1.000       1.000       PASS
+Fig 2   element-web cell mean, rule+not                                  0.350       0.350       PASS
+Fig 2   element-web cell mean, no rule+follows                           0.900       0.900       PASS
+Fig 2   element-web cell mean, no rule+not                               0.000       0.000       PASS
+Fig 2   element-web rule-file term                                       +0.225      +0.225      PASS
+Fig 2   element-web rule-file term p                                     0.0027      0.0027      PASS
+Fig 2   element-web rule-file term Holm p                                0.003       0.003       PASS
+Fig 2   element-web rule-file term p as stored by the original run       0.00269973  0.00269973  PASS
+Fig 2   element-web existing-code term                                   +0.775      +0.775      PASS
+Fig 2   element-web existing-code term p                                 0.0001      0.0001      PASS
+Fig 2   element-web existing-code term Holm p                            0.0002      0.0002      PASS
+Fig 2   element-web existing-code term p as stored by the original run   0.00009999  0.00009999  PASS
+Fig 2   navidrome r2 cell mean, rule+follows                             1.000       1.000       PASS
+Fig 2   navidrome r2 cell mean, rule+not                                 1.000       1.000       PASS
+Fig 2   navidrome r2 cell mean, no rule+follows                          0.500       0.500       PASS
+Fig 2   navidrome r2 cell mean, no rule+not                              0.000       0.000       PASS
+Fig 2   navidrome r2 rule-file term                                      +0.750      +0.750      PASS
+Fig 2   navidrome r2 rule-file term p                                    0.0001      0.0001      PASS
+Fig 2   navidrome r2 rule-file term Holm p                               0.0002      0.0002      PASS
+Fig 2   navidrome r2 rule-file term p as stored by the original run      0.00009999  0.00009999  PASS
+Fig 2   navidrome r2 existing-code term                                  +0.250      +0.250      PASS
+Fig 2   navidrome r2 existing-code term p                                0.0003      0.0003      PASS
+Fig 2   navidrome r2 existing-code term Holm p                           0.0003      0.0003      PASS
+Fig 2   navidrome r2 existing-code term p as stored by the original run  0.00029997  0.00029997  PASS
+Fig 2   go-zero cell mean, rule+follows                                  1.000       1.000       PASS
+Fig 2   go-zero cell mean, rule+not                                      1.000       1.000       PASS
+Fig 2   go-zero cell mean, no rule+follows                               1.000       1.000       PASS
+Fig 2   go-zero cell mean, no rule+not                                   0.850       0.850       PASS
+Fig 2   go-zero rule-file term                                           +0.075      +0.075      PASS
+Fig 2   go-zero rule-file term p                                         0.049       0.049       PASS
+Fig 2   go-zero rule-file term Holm p                                    0.095       0.095       PASS
+Fig 2   go-zero rule-file term p as stored by the original run           0.04919508  0.04919508  PASS
+Fig 2   go-zero existing-code term                                       +0.075      +0.075      PASS
+Fig 2   go-zero existing-code term p                                     0.048       0.048       PASS
+Fig 2   go-zero existing-code term Holm p                                0.095       0.095       PASS
+Fig 2   go-zero existing-code term p as stored by the original run       0.04759524  0.04759524  PASS
+
+46 PASS, 0 FAIL, 46 checks
+
+== Figure 3: three examples kept vs none
+figure  quantity                                                              expected          recomputed        result
+------  --------------------------------------------------------------------  ----------------  ----------------  ------
+Fig 3   sha256 of RESULTS_ANCHOR3_AST.v1.json (first 16)                      f2a93198921c78f8  f2a93198921c78f8  PASS
+Fig 3   paired rounds                                                         20                20                PASS
+Fig 3   share, no anchors (WX0)                                               0.150             0.150             PASS
+Fig 3   share, three anchors kept (WXA3)                                      0.400             0.400             PASS
+Fig 3   share difference                                                      +0.250            +0.250            PASS
+Fig 3   wins/ties/losses                                                      13/5/2            13/5/2            PASS
+Fig 3   sign-flip p, 10,000 draws, recorded seed                              0.0052            0.0052            PASS
+Fig 3   Holm p                                                                0.0104            0.0104            PASS
+Fig 3   Holm p with the draw order of analyze_anchor3.v1.py (artifact check)  0.0108            0.0108            PASS
+Fig 3   sign-flip p, exact over 2^20, unadjusted (artifact check)             0.00433           0.00433           PASS
+Fig 3   repository classes, WX0                                               9/20              9/20              PASS
+Fig 3   repository classes, WXA3                                              16/20             16/20             PASS
+Fig 3   controllers, WX0                                                      0/20              0/20              PASS
+Fig 3   controllers, WXA3                                                     6/20              6/20              PASS
+Fig 3   services, WX0                                                         0/19              0/19              PASS
+Fig 3   services, WXA3                                                        2/20              2/20              PASS
+Fig 3   all three compliant in one run, WX0                                   0/20              0/20              PASS
+Fig 3   all three compliant in one run, WXA3                                  0/20              0/20              PASS
+
+18 PASS, 0 FAIL, 18 checks
+
+== Figure 4: gate experiment, notice experiment, gate cost
+figure  quantity                                                   expected    recomputed  result
+------  ---------------------------------------------------------  ----------  ----------  ------
+Fig 4   gate, Luna, no gate: concrete later uses                   59/61       59/61       PASS
+Fig 4   gate, Luna, gate: concrete later uses                      6/62        6/62        PASS
+Fig 4   gate, Luna: strata (batch x machine)                       4           4           PASS
+Fig 4   gate, Luna: stratified exact p                             1/13582800  1/13582800  PASS
+Fig 4   gate, Sol, no gate: concrete later uses                    24/36       24/36       PASS
+Fig 4   gate, Sol, gate: concrete later uses                       0/35        0/35        PASS
+Fig 4   gate, Sol, no gate: valid chains                           12/16       12/16       PASS
+Fig 4   gate, Sol, gate: valid chains                              10/16       10/16       PASS
+Fig 4   gate, Sol: strata (batch)                                  3           3           PASS
+Fig 4   gate, Sol: stratified exact p                              13/7840     13/7840     PASS
+Fig 4   notice, Luna, rule: concrete later uses                    43/55       43/55       PASS
+Fig 4   notice, Luna, notice: concrete later uses                  0/64        0/64        PASS
+Fig 4   notice, Luna: stratified exact p                           1/93312     1/93312     PASS
+Fig 4   notice, Sol, rule: concrete later uses                     0/57        0/57        PASS
+Fig 4   notice, Sol, notice: concrete later uses                   0/60        0/60        PASS
+Fig 4   notice, Sol: stratified exact p                            1           1           PASS
+Fig 4   studies A and B, all chains: later uses in steps 2, 3, 12  446/449     446/449     PASS
+Fig 4   gate cost, Luna, no gate: chains x steps                   16 x 22     16 x 22     PASS
+Fig 4   gate cost, Luna, gate: chains x steps                      16 x 22     16 x 22     PASS
+Fig 4   gate cost, Luna, no gate: agent rounds                     601         601         PASS
+Fig 4   gate cost, Luna, gate: agent rounds                        630         630         PASS
+Fig 4   gate cost, Luna, no gate: output tokens                    6.31M       6.31M       PASS
+Fig 4   gate cost, Luna, gate: output tokens                       6.70M       6.70M       PASS
+
+23 PASS, 0 FAIL, 23 checks
+
+ALL FIGURES: 101 PASS, 0 FAIL, 101 checks

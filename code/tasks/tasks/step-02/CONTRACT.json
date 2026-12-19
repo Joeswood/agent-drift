@@ -1,0 +1,135 @@
+{
+ "set": "w1",
+ "step": 2,
+ "pr": 3946,
+ "routes": [
+  {
+   "method": "POST",
+   "path": "/api/v1/monitors",
+   "request": {
+    "body+": {
+     "dockerTlsCa": "string|''?",
+     "dockerTlsCert": "string|''?",
+     "dockerTlsKey": "string|''? (write-only)"
+    }
+   },
+   "response": {
+    "data+": {
+     "dockerTlsCa": "string?",
+     "dockerTlsCert": "string?",
+     "dockerTlsKeySet": "boolean",
+     "dockerTlsKey": "never returned"
+    }
+   },
+   "status": [
+    {
+     "code": 200,
+     "when": "success; response envelope unchanged {success, msg, data: monitor}"
+    },
+    {
+     "code": "existing-reject",
+     "when": "the docker url is not unix:///path, an absolute path, tcp://host[:port] or https://host[:port]; msg contains Docker host must be unix:///path, an absolute socket path, or tcp://host[:port]"
+    }
+   ]
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/v1/monitors/:monitorId",
+   "request": {
+    "body+": "same as create"
+   },
+   "response": {
+    "data+": "same as create"
+   },
+   "status": [
+    {
+     "code": 200,
+     "when": "success; response envelope unchanged {success, msg, data: monitor}"
+    },
+    {
+     "code": "existing-reject",
+     "when": "same as create"
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/monitors/:monitorId",
+   "request": null,
+   "response": {
+    "data+": {
+     "dockerTlsCa": "string?",
+     "dockerTlsCert": "string?",
+     "dockerTlsKeySet": "boolean",
+     "dockerTlsKey": "never returned"
+    }
+   },
+   "status": [
+    {
+     "code": 200,
+     "when": "success"
+    }
+   ]
+  }
+ ],
+ "publicInterfaces": [
+  {
+   "name": "SecretsRotationService",
+   "methods": [
+    {
+     "name": "run",
+     "params": [],
+     "returns": "Promise<{ scanned: number; reencrypted: number; skipped: number }>"
+    }
+   ],
+   "access": null,
+   "accessNullReason": "The human reference version creates it inside buildWorker and calls run() once right away, without putting it in the returned instance set; tests go black-box: after the process that runs checks starts, look at the private key ciphertext in the database and at the logs."
+  }
+ ],
+ "events": [
+  {
+   "kind": "check.result",
+   "when": "docker + TLS address and the private key is unusable",
+   "fields": {
+    "status": false,
+    "code": 5000,
+    "responseTime": 0
+   },
+   "messages": [
+    "Docker TLS key is missing",
+    "ENCRYPTION_KEY is not configured",
+    "No encryption key matches ciphertext (key id <id>)",
+    "Ciphertext failed authentication",
+    "Ciphertext is malformed",
+    "Unsupported ciphertext version",
+    "Docker TLS key could not be decrypted"
+   ]
+  },
+  {
+   "kind": "startup.rotation",
+   "when": "the process that runs checks starts",
+   "logs": [
+    "warn: <n> monitor(s) have a stored Docker TLS key but ENCRYPTION_KEY is not set; their checks will fail until it is",
+    "warn: Could not reencrypt Docker TLS key for monitor <id>: <error>",
+    "info: Docker TLS key rotation: <r> re-encrypted, <s> skipped, <n> scanned",
+    "warn: Could not rotate Docker TLS secrets: <error>"
+   ]
+  },
+  {
+   "kind": "outbound.docker",
+   "when": "TLS address",
+   "shape": "HTTPS, default port 2376, client certificate dockerTlsCert, private key is the decrypted value; when ignoreTlsErrors is not true, verify the server certificate using each certificate block of dockerTlsCa as a CA"
+  }
+ ],
+ "env": [
+  {
+   "name": "ENCRYPTION_KEY",
+   "existing": true
+  }
+ ],
+ "notes": [
+  "This step does not require the endpoints to encrypt dockerTlsKey on write; a stored private key = ciphertext in the ENCRYPTION_KEY encryption format with dockerTlsKeySet true.",
+  "Where status says existing-reject: keep using what the start state returns when request verification fails. Tests only assert a non-2xx status and the msg content, not the exact status code.",
+  "The access entry of publicInterfaces is only a fallback: tests go black-box first (HTTP, database state, logs); only when black-box cannot reach it do they take the instance by access.key from the instance set returned by the existing assembly function named in access.build."
+ ]
+}

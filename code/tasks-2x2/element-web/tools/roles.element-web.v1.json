@@ -1,0 +1,19 @@
+{
+  "schema": "repo-roles/1",
+  "repo": "element-web",
+  "sourceRoots": ["apps/web/src/"],
+  "fileFilter": {
+    "include": "\\.(ts|tsx)$",
+    "exclude": "(\\.d\\.ts$|\\.(test|spec|stories)\\.tsx?$|\\.test\\.browser\\.tsx?$|/__tests__/|/__mocks__/|^apps/web/src/test/)"
+  },
+  "classRoles": [
+    {"role": "viewModel", "label": "ViewModel", "extendsChain": "^(BaseViewModel|DisposableViewModel)$"}
+  ],
+  "baseImplementsIgnore": "^ViewModel$",
+  "globalClient": {
+    "identifiers": ["MatrixClientPeg"],
+    "propertyChains": ["^SdkContextClass\\.instance\\.client$", "^SDKContextClass\\.instance\\.client$"],
+    "clientType": "^MatrixClient$",
+    "clientPropName": "^(client|matrixClient|cli)$"
+  }
+}

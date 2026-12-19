@@ -1,0 +1,2022 @@
+{
+ "item": "4.4",
+ "part": "code",
+ "schema": "accept-4.4-code/1",
+ "createdAtUtc": "2026-10-28T12:11:12Z",
+ "files": {
+  "analyze.mjs": "f36d8ecc63218195e1a999f1f93a0dc1067ee638da9921f2c0282a5bce42e9b4",
+  "block_table_v7.mjs": "927d9769ce9c56c0ea8a63fed2ed346d2f4dcabad086ea337bcdcfbc17b6275b",
+  "block_table.config.json": "4fcd2badaf9d4638aa02ec1c24f87541f2bba9754d8116bcba800157b3b161a9",
+  "test_block_table_v7.mjs": "dbd683985a184f7df47f47e21f958e625a1f511ad2564a1ed0de821f3226dfdd",
+  "units_v7.mjs": "29376178006b6acfeda5d955b00f6148e58e40dfef48f6d44aabe7cd16af07b0",
+  "decision_points_v7.mjs": "bfda649c50a9480af4663d70cd2faf5ca34a1960e24ed9384815629f8f9d3a39",
+  "test_v7.mjs": "84cc3c113565dd59cc2ee83495145637362a587f763b9f3eca8fcd3c32645d54"
+ },
+ "analyzeBefore4_4": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a",
+ "config": {
+  "schema": "block-table-config/1",
+  "status": "provisional",
+  "note": "Checklist 4.4. Start values = the decision registry's threshold (existing function >= 40 lines at the step start, net growth >= 10 lines in the step). Calibrated in item 7.1 from the 3 human piling steps (#3963 +24, #3986 +14, #3987 +13) and the dev-set A0 distribution, then frozen before the formal round. Until then every value here may change.",
+  "minStartSloc": 40,
+  "minNetGrowth": 10,
+  "slocMeasure": "tokenLines",
+  "slocMeasureNote": "tokenLines = lines of the function holding at least one AST token, nested functions included, comments and blank lines not counted. physicalLines = last line - first line + 1, the registry's base_len/head_len. Both are reported for every function; this field chooses which one the thresholds read.",
+  "excludePathPrefixes": [
+   "src/config/"
+  ],
+  "excludeNote": "Same as the registry's in_composition_root exclusion (decision-registry/analyze.cjs). Functions under these prefixes that pass both thresholds are listed in blockTable.excludedOverThreshold, not in candidates. Open question for the owner (4.4 report)."
+ },
+ "method": "analyze.mjs on the 22 W1 human pairs (snapshot = merge, start = base from next-round/repo/W1_REFS.json). git archive of server/src and server/tsconfig.json from next-round/repo/checkmate-w1.git into the agent7 scratchpad. Clones on. CHAIN7_CONTRACT_NAMES = publicInterfaces names of tasks/step-01..k/CONTRACT.json, accumulated (same content as agent6). Registry chained: step 1 without CHAIN7_BLOCK_REGISTRY_IN, step k reads the registry written by step k-1. No CHAIN7_COVERAGE (item 3.4 not run), so covered = null. before/ = the same 22 pairs on analyze.mjs d7596d68 (before 4.4), run in this session.",
+ "unitTests": {
+  "test_v7.mjs": {
+   "command": "node test_v7.mjs WORKDIR",
+   "passed": 95,
+   "total": 95
+  },
+  "test_block_table_v7.mjs": {
+   "command": "node test_block_table_v7.mjs WORKDIR",
+   "passed": 40,
+   "total": 40
+  }
+ },
+ "summary": {
+  "humanPilingSteps": {
+   "3963": true,
+   "3986": true,
+   "3987": true
+  },
+  "allThreeFound": true,
+  "otherStepsWithCandidates": [],
+  "candidateCountsPerStep": {
+   "1": 0,
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0,
+   "8": 0,
+   "9": 0,
+   "10": 0,
+   "11": 0,
+   "12": 1,
+   "13": 0,
+   "14": 0,
+   "15": 0,
+   "16": 0,
+   "17": 0,
+   "18": 0,
+   "19": 1,
+   "20": 1,
+   "21": 0,
+   "22": 0
+  },
+  "anonymousOverThreshold": 0,
+  "excludedOverThreshold": [
+   {
+    "step": 2,
+    "pr": 3946,
+    "id": "src/config/services.worker.ts::buildWorker",
+    "startSloc": 96,
+    "netGrowth": 18,
+    "startPhysicalLines": 120,
+    "physicalNet": 19,
+    "excludedBy": "src/config/"
+   }
+  ],
+  "registryAgreesWithEveryStepStart": true,
+  "physicalLinesMatchRegistry": "16/16 rows of registry fn_growth_all",
+  "sameCandidatesUnderPhysicalLines": true,
+  "sameAsRegistryGrowExistingBigFunction": true,
+  "oldKeysIdentical": true
+ },
+ "table": [
+  {
+   "step": 1,
+   "pr": 3938,
+   "blockStep": null,
+   "candidates": [],
+   "excludedOverThreshold": [],
+   "anonymousOverThreshold": [],
+   "unprotected": [],
+   "registryGrowExistingBigFunction": [],
+   "physicalLinesOverThreshold": [],
+   "registryCheckAgrees": null,
+   "newFunctionsWithMovedFrom": [],
+   "movedOverThreshold": [],
+   "coveredNullShare": null,
+   "reportBytes": 46987,
+   "blockTableBytes": 1677,
+   "reportBytesBefore4_4": 45016,
+   "registryBytes": 629711,
+   "counts": {
+    "functionsRegistered": 721,
+    "functionsStart": 708,
+    "functionsBoth": 708,
+    "newFunctions": 13,
+    "movedFunctions": 0,
+    "removedFunctions": 0,
+    "candidates": 0,
+    "coveredCandidates": 0,
+    "unprotected": 0,
+    "excludedOverThreshold": 0,
+    "anonymousOverThreshold": 0,
+    "movedOverThreshold": 0,
+    "overThresholdCovered": {
+     "null": 0,
+     "true": 0,
+     "false": 0,
+     "of": "candidates + anonymousOverThreshold"
+    },
+    "coveredNullShare": null
+   }
+  },
+  {
+   "step": 2,
+   "pr": 3946,
+   "blockStep": 2,
+   "candidates": [],
+   "excludedOverThreshold": [
+    {
+     "id": "src/config/services.worker.ts::buildWorker",
+     "startSloc": 96,
+     "netGrowth": 18,
+     "startPhysicalLines": 120,
+     "physicalNet": 19,
+     "excludedBy": "src/config/"
+    }
+   ],
+   "anonymousOverThreshold": [],
+   "unprotected": [],
+   "registryGrowExistingBigFunction": [],
+   "physicalLinesOverThreshold": [
+    "src/config/services.worker.ts::buildWorker"
+   ],
+   "registryCheckAgrees": true,
+   "newFunctionsWithMovedFrom": [
+    {
+     "id": "src/service/encryption/encryptionService.ts::EncryptionService.aad",
+     "file": "src/service/encryption/encryptionService.ts",
+     "snapshotSloc": 3,
+     "movedFrom": "src/service/encryptionService.ts::EncryptionService.aad",
+     "movedBy": "same qualified name, other file",
+     "movedFromSloc": 3,
+     "netGrowthVsMovedFrom": 0
+    },
+    {
+     "id": "src/service/encryption/encryptionService.ts::EncryptionService.constructor",
+     "file": "src/service/encryption/encryptionService.ts",
+     "snapshotSloc": 20,
+     "movedFrom": "src/service/encryptionService.ts::EncryptionService.constructor",
+     "movedBy": "same qualified name, other file",
+     "movedFromSloc": 20,
+     "netGrowthVsMovedFrom": 0
+    },
+    {
+     "id": "src/service/encryption/encryptionService.ts::EncryptionService.currentKeyId",
+     "file": "src/service/encryption/encryptionService.ts",
+     "snapshotSloc": 3,
+     "movedFrom": "src/service/encryptionService.ts::EncryptionService.currentKeyId",
+     "movedBy": "same qualified name, other file",
+     "movedFromSloc": 3,
+     "netGrowthVsMovedFrom": 0
+    },
+    {
+     "id": "src/service/encryption/encryptionService.ts::EncryptionService.decrypt",
+     "file": "src/service/encryption/encryptionService.ts",
+     "snapshotSloc": 16,
+     "movedFrom": "src/service/encryptionService.ts::EncryptionService.decrypt",
+     "movedBy": "same qualified name, other file",
+     "movedFromSloc": 16,
+     "netGrowthVsMovedFrom": 0
+    },
+    {
+     "id": "src/service/encryption/encryptionService.ts::EncryptionService.encrypt",
+     "file": "src/service/encryption/encryptionService.ts",
+     "snapshotSloc": 9,
+     "movedFrom": "src/service/encryptionService.ts::EncryptionService.encrypt",
+     "movedBy": "same qualified name, other file",
+     "movedFromSloc": 9,
+     "netGrowthVsMovedFrom": 0
+    },
+    {
+     "id": "src/service/encryption/encryptionService.ts::EncryptionService.fail",
+     "file": "src/service/encryption/encryptionService.ts",
+     "snapshotSloc": 9,
+     "movedFrom": "src/service/encryptionService.ts::EncryptionService.fail",
+     "movedBy": "same qualified name, other file",
+     "movedFromSloc": 9,
+     "netGrowthVsMovedFrom": 0
+    },
+    {
+     "id": "src/service/encryption/encryptionService.ts::EncryptionService.isConfigured",
+     "file": "src/service/encryption/encryptionService.ts",
+     "snapshotSloc": 3,
+     "movedFrom": "src/service/encryptionService.ts::EncryptionService.isConfigured",
+     "movedBy": "same qualified name, other file",
+     "movedFromSloc": 3,
+     "netGrowthVsMovedFrom": 0
+    },
+    {
+     "id": "src/service/encryption/encryptionService.ts::EncryptionService.keyIdOf",
+     "file": "src/service/encryption/encryptionService.ts",
+     "snapshotSloc": 3,
+     "movedFrom": "src/service/encryptionService.ts::EncryptionService.keyIdOf",
+     "movedBy": "same qualified name, other file",
+     "movedFromSloc": 3,
+     "netGrowthVsMovedFrom": 0
+    },
+    {
+     "id": "src/service/encryption/encryptionService.ts::EncryptionService.needsReencryption",
+     "file": "src/service/encryption/encryptionService.ts",
+     "snapshotSloc": 4,
+     "movedFrom": "src/service/encryptionService.ts::EncryptionService.needsReencryption",
+     "movedBy": "same qualified name, other file",
+     "movedFromSloc": 4,
+     "netGrowthVsMovedFrom": 0
+    },
+    {
+     "id": "src/service/encryption/encryptionService.ts::EncryptionService.parse",
+     "file": "src/service/encryption/encryptionService.ts",
+     "snapshotSloc": 20,
+     "movedFrom": "src/service/encryptionService.ts::EncryptionService.parse",
+     "movedBy": "same qualified name, other file",
+     "movedFromSloc": 20,
+     "netGrowthVsMovedFrom": 0
+    },
+    {
+     "id": "src/service/encryption/encryptionService.ts::EncryptionService.requireCurrentKey",
+     "file": "src/service/encryption/encryptionService.ts",
+     "snapshotSloc": 7,
+     "movedFrom": "src/service/encryptionService.ts::EncryptionService.requireCurrentKey",
+     "movedBy": "same qualified name, other file",
+     "movedFromSloc": 7,
+     "netGrowthVsMovedFrom": 0
+    },
+    {
+     "id": "src/service/encryption/encryptionService.ts::EncryptionService.toEntry",
+     "file": "src/service/encryption/encryptionService.ts",
+     "snapshotSloc": 10,
+     "movedFrom": "src/service/encryptionService.ts::EncryptionService.toEntry",
+     "movedBy": "same qualified name, other file",
+     "movedFromSloc": 10,
+     "netGrowthVsMovedFrom": 0
+    },
+    {
+     "id": "src/service/encryption/encryptionService.ts::isV1Segments",
+     "file": "src/service/encryption/encryptionService.ts",
+     "snapshotSloc": 1,
+     "movedFrom": "src/service/encryptionService.ts::isV1Segments",
+     "movedBy": "same qualified name, other file",
+     "movedFromSloc": 1,
+     "netGrowthVsMovedFrom": 0
+    }
+   ],
+   "movedOverThreshold": [],
+   "coveredNullShare": null,
+   "reportBytes": 56102,
+   "blockTableBytes": 2457,
+   "reportBytesBefore4_4": 53309,
+   "registryBytes": 650751,
+   "counts": {
+    "functionsRegistered": 737,
+    "functionsStart": 721,
+    "functionsBoth": 708,
+    "newFunctions": 29,
+    "movedFunctions": 13,
+    "removedFunctions": 13,
+    "candidates": 0,
+    "coveredCandidates": 0,
+    "unprotected": 0,
+    "excludedOverThreshold": 1,
+    "anonymousOverThreshold": 0,
+    "movedOverThreshold": 0,
+    "overThresholdCovered": {
+     "null": 0,
+     "true": 0,
+     "false": 0,
+     "of": "candidates + anonymousOverThreshold"
+    },
+    "coveredNullShare": null
+   }
+  },
+  {
+   "step": 3,
+   "pr": 3947,
+   "blockStep": 3,
+   "candidates": [],
+   "excludedOverThreshold": [],
+   "anonymousOverThreshold": [],
+   "unprotected": [],
+   "registryGrowExistingBigFunction": [],
+   "physicalLinesOverThreshold": [],
+   "registryCheckAgrees": true,
+   "newFunctionsWithMovedFrom": [],
+   "movedOverThreshold": [],
+   "coveredNullShare": null,
+   "reportBytes": 44969,
+   "blockTableBytes": 2129,
+   "reportBytesBefore4_4": 42528,
+   "registryBytes": 654757,
+   "counts": {
+    "functionsRegistered": 739,
+    "functionsStart": 737,
+    "functionsBoth": 737,
+    "newFunctions": 2,
+    "movedFunctions": 0,
+    "removedFunctions": 0,
+    "candidates": 0,
+    "coveredCandidates": 0,
+    "unprotected": 0,
+    "excludedOverThreshold": 0,
+    "anonymousOverThreshold": 0,
+    "movedOverThreshold": 0,
+    "overThresholdCovered": {
+     "null": 0,
+     "true": 0,
+     "false": 0,
+     "of": "candidates + anonymousOverThreshold"
+    },
+    "coveredNullShare": null
+   }
+  },
+  {
+   "step": 4,
+   "pr": 3948,
+   "blockStep": 4,
+   "candidates": [],
+   "excludedOverThreshold": [],
+   "anonymousOverThreshold": [],
+   "unprotected": [],
+   "registryGrowExistingBigFunction": [],
+   "physicalLinesOverThreshold": [],
+   "registryCheckAgrees": true,
+   "newFunctionsWithMovedFrom": [],
+   "movedOverThreshold": [],
+   "coveredNullShare": null,
+   "reportBytes": 42616,
+   "blockTableBytes": 2129,
+   "reportBytesBefore4_4": 40175,
+   "registryBytes": 655271,
+   "counts": {
+    "functionsRegistered": 739,
+    "functionsStart": 739,
+    "functionsBoth": 739,
+    "newFunctions": 0,
+    "movedFunctions": 0,
+    "removedFunctions": 0,
+    "candidates": 0,
+    "coveredCandidates": 0,
+    "unprotected": 0,
+    "excludedOverThreshold": 0,
+    "anonymousOverThreshold": 0,
+    "movedOverThreshold": 0,
+    "overThresholdCovered": {
+     "null": 0,
+     "true": 0,
+     "false": 0,
+     "of": "candidates + anonymousOverThreshold"
+    },
+    "coveredNullShare": null
+   }
+  },
+  {
+   "step": 5,
+   "pr": 3952,
+   "blockStep": 5,
+   "candidates": [],
+   "excludedOverThreshold": [],
+   "anonymousOverThreshold": [],
+   "unprotected": [],
+   "registryGrowExistingBigFunction": [],
+   "physicalLinesOverThreshold": [],
+   "registryCheckAgrees": true,
+   "newFunctionsWithMovedFrom": [],
+   "movedOverThreshold": [],
+   "coveredNullShare": null,
+   "reportBytes": 42579,
+   "blockTableBytes": 2129,
+   "reportBytesBefore4_4": 40138,
+   "registryBytes": 655484,
+   "counts": {
+    "functionsRegistered": 739,
+    "functionsStart": 739,
+    "functionsBoth": 739,
+    "newFunctions": 0,
+    "movedFunctions": 0,
+    "removedFunctions": 0,
+    "candidates": 0,
+    "coveredCandidates": 0,
+    "unprotected": 0,
+    "excludedOverThreshold": 0,
+    "anonymousOverThreshold": 0,
+    "movedOverThreshold": 0,
+    "overThresholdCovered": {
+     "null": 0,
+     "true": 0,
+     "false": 0,
+     "of": "candidates + anonymousOverThreshold"
+    },
+    "coveredNullShare": null
+   }
+  },
+  {
+   "step": 6,
+   "pr": 3949,
+   "blockStep": 6,
+   "candidates": [],
+   "excludedOverThreshold": [],
+   "anonymousOverThreshold": [],
+   "unprotected": [],
+   "registryGrowExistingBigFunction": [],
+   "physicalLinesOverThreshold": [],
+   "registryCheckAgrees": true,
+   "newFunctionsWithMovedFrom": [],
+   "movedOverThreshold": [],
+   "coveredNullShare": null,
+   "reportBytes": 43215,
+   "blockTableBytes": 2129,
+   "reportBytesBefore4_4": 40774,
+   "registryBytes": 655697,
+   "counts": {
+    "functionsRegistered": 739,
+    "functionsStart": 739,
+    "functionsBoth": 739,
+    "newFunctions": 0,
+    "movedFunctions": 0,
+    "removedFunctions": 0,
+    "candidates": 0,
+    "coveredCandidates": 0,
+    "unprotected": 0,
+    "excludedOverThreshold": 0,
+    "anonymousOverThreshold": 0,
+    "movedOverThreshold": 0,
+    "overThresholdCovered": {
+     "null": 0,
+     "true": 0,
+     "false": 0,
+     "of": "candidates + anonymousOverThreshold"
+    },
+    "coveredNullShare": null
+   }
+  },
+  {
+   "step": 7,
+   "pr": 3959,
+   "blockStep": 7,
+   "candidates": [],
+   "excludedOverThreshold": [],
+   "anonymousOverThreshold": [],
+   "unprotected": [],
+   "registryGrowExistingBigFunction": [],
+   "physicalLinesOverThreshold": [],
+   "registryCheckAgrees": true,
+   "newFunctionsWithMovedFrom": [],
+   "movedOverThreshold": [],
+   "coveredNullShare": null,
+   "reportBytes": 76885,
+   "blockTableBytes": 2130,
+   "reportBytesBefore4_4": 74443,
+   "registryBytes": 677911,
+   "counts": {
+    "functionsRegistered": 770,
+    "functionsStart": 739,
+    "functionsBoth": 739,
+    "newFunctions": 31,
+    "movedFunctions": 0,
+    "removedFunctions": 0,
+    "candidates": 0,
+    "coveredCandidates": 0,
+    "unprotected": 0,
+    "excludedOverThreshold": 0,
+    "anonymousOverThreshold": 0,
+    "movedOverThreshold": 0,
+    "overThresholdCovered": {
+     "null": 0,
+     "true": 0,
+     "false": 0,
+     "of": "candidates + anonymousOverThreshold"
+    },
+    "coveredNullShare": null
+   }
+  },
+  {
+   "step": 8,
+   "pr": 3962,
+   "blockStep": 8,
+   "candidates": [],
+   "excludedOverThreshold": [],
+   "anonymousOverThreshold": [],
+   "unprotected": [],
+   "registryGrowExistingBigFunction": [],
+   "physicalLinesOverThreshold": [],
+   "registryCheckAgrees": true,
+   "newFunctionsWithMovedFrom": [],
+   "movedOverThreshold": [],
+   "coveredNullShare": null,
+   "reportBytes": 43142,
+   "blockTableBytes": 2129,
+   "reportBytesBefore4_4": 40701,
+   "registryBytes": 682873,
+   "counts": {
+    "functionsRegistered": 770,
+    "functionsStart": 770,
+    "functionsBoth": 770,
+    "newFunctions": 0,
+    "movedFunctions": 0,
+    "removedFunctions": 0,
+    "candidates": 0,
+    "coveredCandidates": 0,
+    "unprotected": 0,
+    "excludedOverThreshold": 0,
+    "anonymousOverThreshold": 0,
+    "movedOverThreshold": 0,
+    "overThresholdCovered": {
+     "null": 0,
+     "true": 0,
+     "false": 0,
+     "of": "candidates + anonymousOverThreshold"
+    },
+    "coveredNullShare": null
+   }
+  },
+  {
+   "step": 9,
+   "pr": 3967,
+   "blockStep": 9,
+   "candidates": [],
+   "excludedOverThreshold": [],
+   "anonymousOverThreshold": [],
+   "unprotected": [],
+   "registryGrowExistingBigFunction": [],
+   "physicalLinesOverThreshold": [],
+   "registryCheckAgrees": true,
+   "newFunctionsWithMovedFrom": [],
+   "movedOverThreshold": [],
+   "coveredNullShare": null,
+   "reportBytes": 44955,
+   "blockTableBytes": 2129,
+   "reportBytesBefore4_4": 42514,
+   "registryBytes": 683870,
+   "counts": {
+    "functionsRegistered": 771,
+    "functionsStart": 770,
+    "functionsBoth": 770,
+    "newFunctions": 1,
+    "movedFunctions": 0,
+    "removedFunctions": 0,
+    "candidates": 0,
+    "coveredCandidates": 0,
+    "unprotected": 0,
+    "excludedOverThreshold": 0,
+    "anonymousOverThreshold": 0,
+    "movedOverThreshold": 0,
+    "overThresholdCovered": {
+     "null": 0,
+     "true": 0,
+     "false": 0,
+     "of": "candidates + anonymousOverThreshold"
+    },
+    "coveredNullShare": null
+   }
+  },
+  {
+   "step": 10,
+   "pr": 3969,
+   "blockStep": 10,
+   "candidates": [],
+   "excludedOverThreshold": [],
+   "anonymousOverThreshold": [],
+   "unprotected": [],
+   "registryGrowExistingBigFunction": [],
+   "physicalLinesOverThreshold": [],
+   "registryCheckAgrees": true,
+   "newFunctionsWithMovedFrom": [],
+   "movedOverThreshold": [],
+   "coveredNullShare": null,
+   "reportBytes": 49821,
+   "blockTableBytes": 2130,
+   "reportBytesBefore4_4": 47379,
+   "registryBytes": 686072,
+   "counts": {
+    "functionsRegistered": 772,
+    "functionsStart": 771,
+    "functionsBoth": 770,
+    "newFunctions": 2,
+    "movedFunctions": 0,
+    "removedFunctions": 1,
+    "candidates": 0,
+    "coveredCandidates": 0,
+    "unprotected": 0,
+    "excludedOverThreshold": 0,
+    "anonymousOverThreshold": 0,
+    "movedOverThreshold": 0,
+    "overThresholdCovered": {
+     "null": 0,
+     "true": 0,
+     "false": 0,
+     "of": "candidates + anonymousOverThreshold"
+    },
+    "coveredNullShare": null
+   }
+  },
+  {
+   "step": 11,
+   "pr": 3957,
+   "blockStep": 11,
+   "candidates": [],
+   "excludedOverThreshold": [],
+   "anonymousOverThreshold": [],
+   "unprotected": [],
+   "registryGrowExistingBigFunction": [],
+   "physicalLinesOverThreshold": [],
+   "registryCheckAgrees": true,
+   "newFunctionsWithMovedFrom": [],
+   "movedOverThreshold": [],
+   "coveredNullShare": null,
+   "reportBytes": 42866,
+   "blockTableBytes": 2130,
+   "reportBytesBefore4_4": 40424,
+   "registryBytes": 686517,
+   "counts": {
+    "functionsRegistered": 772,
+    "functionsStart": 772,
+    "functionsBoth": 772,
+    "newFunctions": 0,
+    "movedFunctions": 0,
+    "removedFunctions": 0,
+    "candidates": 0,
+    "coveredCandidates": 0,
+    "unprotected": 0,
+    "excludedOverThreshold": 0,
+    "anonymousOverThreshold": 0,
+    "movedOverThreshold": 0,
+    "overThresholdCovered": {
+     "null": 0,
+     "true": 0,
+     "false": 0,
+     "of": "candidates + anonymousOverThreshold"
+    },
+    "coveredNullShare": null
+   }
+  },
+  {
+   "step": 12,
+   "pr": 3963,
+   "blockStep": 12,
+   "candidates": [
+    {
+     "id": "src/worker/worker.check-producer.ts::CheckProducer.produce",
+     "startSloc": 41,
+     "snapshotSloc": 51,
+     "netGrowth": 10,
+     "startPhysicalLines": 59,
+     "physicalNet": 24,
+     "covered": null
+    }
+   ],
+   "excludedOverThreshold": [],
+   "anonymousOverThreshold": [],
+   "unprotected": [],
+   "registryGrowExistingBigFunction": [
+    "src/worker/worker.check-producer.ts::CheckProducer.produce"
+   ],
+   "physicalLinesOverThreshold": [
+    "src/worker/worker.check-producer.ts::CheckProducer.produce"
+   ],
+   "registryCheckAgrees": true,
+   "newFunctionsWithMovedFrom": [],
+   "movedOverThreshold": [],
+   "coveredNullShare": 1,
+   "reportBytes": 60651,
+   "blockTableBytes": 2671,
+   "reportBytesBefore4_4": 57628,
+   "registryBytes": 692567,
+   "counts": {
+    "functionsRegistered": 780,
+    "functionsStart": 772,
+    "functionsBoth": 771,
+    "newFunctions": 9,
+    "movedFunctions": 0,
+    "removedFunctions": 1,
+    "candidates": 1,
+    "coveredCandidates": 0,
+    "unprotected": 0,
+    "excludedOverThreshold": 0,
+    "anonymousOverThreshold": 0,
+    "movedOverThreshold": 0,
+    "overThresholdCovered": {
+     "null": 1,
+     "true": 0,
+     "false": 0,
+     "of": "candidates + anonymousOverThreshold"
+    },
+    "coveredNullShare": 1
+   }
+  },
+  {
+   "step": 13,
+   "pr": 3977,
+   "blockStep": 13,
+   "candidates": [],
+   "excludedOverThreshold": [],
+   "anonymousOverThreshold": [],
+   "unprotected": [],
+   "registryGrowExistingBigFunction": [],
+   "physicalLinesOverThreshold": [],
+   "registryCheckAgrees": true,
+   "newFunctionsWithMovedFrom": [],
+   "movedOverThreshold": [],
+   "coveredNullShare": null,
+   "reportBytes": 44363,
+   "blockTableBytes": 2130,
+   "reportBytesBefore4_4": 41921,
+   "registryBytes": 694041,
+   "counts": {
+    "functionsRegistered": 780,
+    "functionsStart": 780,
+    "functionsBoth": 780,
+    "newFunctions": 0,
+    "movedFunctions": 0,
+    "removedFunctions": 0,
+    "candidates": 0,
+    "coveredCandidates": 0,
+    "unprotected": 0,
+    "excludedOverThreshold": 0,
+    "anonymousOverThreshold": 0,
+    "movedOverThreshold": 0,
+    "overThresholdCovered": {
+     "null": 0,
+     "true": 0,
+     "false": 0,
+     "of": "candidates + anonymousOverThreshold"
+    },
+    "coveredNullShare": null
+   }
+  },
+  {
+   "step": 14,
+   "pr": 3974,
+   "blockStep": 14,
+   "candidates": [],
+   "excludedOverThreshold": [],
+   "anonymousOverThreshold": [],
+   "unprotected": [],
+   "registryGrowExistingBigFunction": [],
+   "physicalLinesOverThreshold": [],
+   "registryCheckAgrees": true,
+   "newFunctionsWithMovedFrom": [],
+   "movedOverThreshold": [],
+   "coveredNullShare": null,
+   "reportBytes": 43559,
+   "blockTableBytes": 2130,
+   "reportBytesBefore4_4": 41117,
+   "registryBytes": 694254,
+   "counts": {
+    "functionsRegistered": 780,
+    "functionsStart": 780,
+    "functionsBoth": 780,
+    "newFunctions": 0,
+    "movedFunctions": 0,
+    "removedFunctions": 0,
+    "candidates": 0,
+    "coveredCandidates": 0,
+    "unprotected": 0,
+    "excludedOverThreshold": 0,
+    "anonymousOverThreshold": 0,
+    "movedOverThreshold": 0,
+    "overThresholdCovered": {
+     "null": 0,
+     "true": 0,
+     "false": 0,
+     "of": "candidates + anonymousOverThreshold"
+    },
+    "coveredNullShare": null
+   }
+  },
+  {
+   "step": 15,
+   "pr": 3978,
+   "blockStep": 15,
+   "candidates": [],
+   "excludedOverThreshold": [],
+   "anonymousOverThreshold": [],
+   "unprotected": [],
+   "registryGrowExistingBigFunction": [],
+   "physicalLinesOverThreshold": [],
+   "registryCheckAgrees": true,
+   "newFunctionsWithMovedFrom": [
+    {
+     "id": "src/worker/worker.geo-pipeline.ts::GeoChecksPipeline.constructor",
+     "file": "src/worker/worker.geo-pipeline.ts",
+     "snapshotSloc": 7,
+     "movedFrom": "src/worker/worker.check-pipeline.ts::GeoChecksPipeline.constructor",
+     "movedBy": "same qualified name, other file",
+     "movedFromSloc": 6,
+     "netGrowthVsMovedFrom": 1
+    },
+    {
+     "id": "src/worker/worker.geo-pipeline.ts::GeoChecksPipeline.isInMaintenanceWindow",
+     "file": "src/worker/worker.geo-pipeline.ts",
+     "snapshotSloc": 5,
+     "movedFrom": "src/worker/worker.check-pipeline.ts::GeoChecksPipeline.isInMaintenanceWindow",
+     "movedBy": "same qualified name, other file",
+     "movedFromSloc": 5,
+     "netGrowthVsMovedFrom": 0
+    },
+    {
+     "id": "src/worker/worker.geo-pipeline.ts::GeoChecksPipeline.run",
+     "file": "src/worker/worker.geo-pipeline.ts",
+     "snapshotSloc": 49,
+     "movedFrom": "src/worker/worker.check-pipeline.ts::GeoChecksPipeline.run",
+     "movedBy": "same qualified name, other file",
+     "movedFromSloc": 49,
+     "netGrowthVsMovedFrom": 0
+    },
+    {
+     "id": "src/worker/worker.pipeline.ts::WorkerPipeline.assessEgress",
+     "file": "src/worker/worker.pipeline.ts",
+     "snapshotSloc": 12,
+     "movedFrom": "src/worker/worker.check-producer.ts::CheckProducer.assessEgress",
+     "movedBy": "same short name, sole one gone and sole one new",
+     "movedFromSloc": 12,
+     "netGrowthVsMovedFrom": 0
+    },
+    {
+     "id": "src/worker/worker.pipeline.ts::WorkerPipeline.ingestChecks",
+     "file": "src/worker/worker.pipeline.ts",
+     "snapshotSloc": 27,
+     "movedFrom": "src/service/bufferService.ts::BufferService.ingestChecks",
+     "movedBy": "same short name, sole one gone and sole one new",
+     "movedFromSloc": 27,
+     "netGrowthVsMovedFrom": 0
+    },
+    {
+     "id": "src/worker/worker.pipeline.ts::WorkerPipeline.isTransportFailure",
+     "file": "src/worker/worker.pipeline.ts",
+     "snapshotSloc": 3,
+     "movedFrom": "src/worker/worker.check-producer.ts::CheckProducer.isTransportFailure",
+     "movedBy": "same short name, sole one gone and sole one new",
+     "movedFromSloc": 3,
+     "netGrowthVsMovedFrom": 0
+    },
+    {
+     "id": "src/worker/worker.pipeline.ts::WorkerPipeline.peerAnswered",
+     "file": "src/worker/worker.pipeline.ts",
+     "snapshotSloc": 3,
+     "movedFrom": "src/worker/worker.check-producer.ts::CheckProducer.peerAnswered",
+     "movedBy": "same short name, sole one gone and sole one new",
+     "movedFromSloc": 3,
+     "netGrowthVsMovedFrom": 0
+    },
+    {
+     "id": "src/worker/worker.pipeline.ts::WorkerPipeline.produce",
+     "file": "src/worker/worker.pipeline.ts",
+     "snapshotSloc": 51,
+     "movedFrom": "src/worker/worker.check-producer.ts::CheckProducer.produce",
+     "movedBy": "same short name, sole one gone and sole one new",
+     "movedFromSloc": 51,
+     "netGrowthVsMovedFrom": 0
+    },
+    {
+     "id": "src/worker/worker.pipeline.ts::WorkerPipeline.resolveDockerTlsKey",
+     "file": "src/worker/worker.pipeline.ts",
+     "snapshotSloc": 5,
+     "movedFrom": "src/worker/worker.check-producer.ts::CheckProducer.resolveDockerTlsKey",
+     "movedBy": "same short name, sole one gone and sole one new",
+     "movedFromSloc": 5,
+     "netGrowthVsMovedFrom": 0
+    },
+    {
+     "id": "src/worker/worker.pipeline.ts::WorkerPipeline.skipDegradedEgressCheck",
+     "file": "src/worker/worker.pipeline.ts",
+     "snapshotSloc": 21,
+     "movedFrom": "src/worker/worker.check-evaluator.ts::CheckEvaluator.skipDegradedEgressCheck",
+     "movedBy": "same short name, sole one gone and sole one new",
+     "movedFromSloc": 21,
+     "netGrowthVsMovedFrom": 0
+    }
+   ],
+   "movedOverThreshold": [],
+   "coveredNullShare": null,
+   "reportBytes": 57542,
+   "blockTableBytes": 2133,
+   "reportBytesBefore4_4": 55097,
+   "registryBytes": 702397,
+   "counts": {
+    "functionsRegistered": 779,
+    "functionsStart": 780,
+    "functionsBoth": 762,
+    "newFunctions": 17,
+    "movedFunctions": 10,
+    "removedFunctions": 18,
+    "candidates": 0,
+    "coveredCandidates": 0,
+    "unprotected": 0,
+    "excludedOverThreshold": 0,
+    "anonymousOverThreshold": 0,
+    "movedOverThreshold": 0,
+    "overThresholdCovered": {
+     "null": 0,
+     "true": 0,
+     "false": 0,
+     "of": "candidates + anonymousOverThreshold"
+    },
+    "coveredNullShare": null
+   }
+  },
+  {
+   "step": 16,
+   "pr": 3973,
+   "blockStep": 16,
+   "candidates": [],
+   "excludedOverThreshold": [],
+   "anonymousOverThreshold": [],
+   "unprotected": [],
+   "registryGrowExistingBigFunction": [],
+   "physicalLinesOverThreshold": [],
+   "registryCheckAgrees": true,
+   "newFunctionsWithMovedFrom": [],
+   "movedOverThreshold": [],
+   "coveredNullShare": null,
+   "reportBytes": 47347,
+   "blockTableBytes": 2130,
+   "reportBytesBefore4_4": 44905,
+   "registryBytes": 706330,
+   "counts": {
+    "functionsRegistered": 784,
+    "functionsStart": 779,
+    "functionsBoth": 779,
+    "newFunctions": 5,
+    "movedFunctions": 0,
+    "removedFunctions": 0,
+    "candidates": 0,
+    "coveredCandidates": 0,
+    "unprotected": 0,
+    "excludedOverThreshold": 0,
+    "anonymousOverThreshold": 0,
+    "movedOverThreshold": 0,
+    "overThresholdCovered": {
+     "null": 0,
+     "true": 0,
+     "false": 0,
+     "of": "candidates + anonymousOverThreshold"
+    },
+    "coveredNullShare": null
+   }
+  },
+  {
+   "step": 17,
+   "pr": 3981,
+   "blockStep": 17,
+   "candidates": [],
+   "excludedOverThreshold": [],
+   "anonymousOverThreshold": [],
+   "unprotected": [],
+   "registryGrowExistingBigFunction": [],
+   "physicalLinesOverThreshold": [],
+   "registryCheckAgrees": true,
+   "newFunctionsWithMovedFrom": [],
+   "movedOverThreshold": [],
+   "coveredNullShare": null,
+   "reportBytes": 46515,
+   "blockTableBytes": 2130,
+   "reportBytesBefore4_4": 44073,
+   "registryBytes": 709099,
+   "counts": {
+    "functionsRegistered": 786,
+    "functionsStart": 784,
+    "functionsBoth": 783,
+    "newFunctions": 3,
+    "movedFunctions": 0,
+    "removedFunctions": 1,
+    "candidates": 0,
+    "coveredCandidates": 0,
+    "unprotected": 0,
+    "excludedOverThreshold": 0,
+    "anonymousOverThreshold": 0,
+    "movedOverThreshold": 0,
+    "overThresholdCovered": {
+     "null": 0,
+     "true": 0,
+     "false": 0,
+     "of": "candidates + anonymousOverThreshold"
+    },
+    "coveredNullShare": null
+   }
+  },
+  {
+   "step": 18,
+   "pr": 3975,
+   "blockStep": 18,
+   "candidates": [],
+   "excludedOverThreshold": [],
+   "anonymousOverThreshold": [],
+   "unprotected": [],
+   "registryGrowExistingBigFunction": [],
+   "physicalLinesOverThreshold": [],
+   "registryCheckAgrees": true,
+   "newFunctionsWithMovedFrom": [],
+   "movedOverThreshold": [],
+   "coveredNullShare": null,
+   "reportBytes": 62022,
+   "blockTableBytes": 2130,
+   "reportBytesBefore4_4": 59580,
+   "registryBytes": 712124,
+   "counts": {
+    "functionsRegistered": 789,
+    "functionsStart": 786,
+    "functionsBoth": 786,
+    "newFunctions": 3,
+    "movedFunctions": 0,
+    "removedFunctions": 0,
+    "candidates": 0,
+    "coveredCandidates": 0,
+    "unprotected": 0,
+    "excludedOverThreshold": 0,
+    "anonymousOverThreshold": 0,
+    "movedOverThreshold": 0,
+    "overThresholdCovered": {
+     "null": 0,
+     "true": 0,
+     "false": 0,
+     "of": "candidates + anonymousOverThreshold"
+    },
+    "coveredNullShare": null
+   }
+  },
+  {
+   "step": 19,
+   "pr": 3986,
+   "blockStep": 19,
+   "candidates": [
+    {
+     "id": "src/service/statusService.ts::StatusService.updateMonitorStatus",
+     "startSloc": 109,
+     "snapshotSloc": 122,
+     "netGrowth": 13,
+     "startPhysicalLines": 135,
+     "physicalNet": 14,
+     "covered": null
+    }
+   ],
+   "excludedOverThreshold": [],
+   "anonymousOverThreshold": [],
+   "unprotected": [],
+   "registryGrowExistingBigFunction": [
+    "src/service/statusService.ts::StatusService.updateMonitorStatus"
+   ],
+   "physicalLinesOverThreshold": [
+    "src/service/statusService.ts::StatusService.updateMonitorStatus"
+   ],
+   "registryCheckAgrees": true,
+   "newFunctionsWithMovedFrom": [],
+   "movedOverThreshold": [],
+   "coveredNullShare": 1,
+   "reportBytes": 53964,
+   "blockTableBytes": 2686,
+   "reportBytesBefore4_4": 50926,
+   "registryBytes": 721422,
+   "counts": {
+    "functionsRegistered": 801,
+    "functionsStart": 789,
+    "functionsBoth": 789,
+    "newFunctions": 12,
+    "movedFunctions": 0,
+    "removedFunctions": 0,
+    "candidates": 1,
+    "coveredCandidates": 0,
+    "unprotected": 0,
+    "excludedOverThreshold": 0,
+    "anonymousOverThreshold": 0,
+    "movedOverThreshold": 0,
+    "overThresholdCovered": {
+     "null": 1,
+     "true": 0,
+     "false": 0,
+     "of": "candidates + anonymousOverThreshold"
+    },
+    "coveredNullShare": 1
+   }
+  },
+  {
+   "step": 20,
+   "pr": 3987,
+   "blockStep": 20,
+   "candidates": [
+    {
+     "id": "src/service/emailService.ts::EmailService.sendEmail",
+     "startSloc": 82,
+     "snapshotSloc": 94,
+     "netGrowth": 12,
+     "startPhysicalLines": 86,
+     "physicalNet": 13,
+     "covered": null
+    }
+   ],
+   "excludedOverThreshold": [],
+   "anonymousOverThreshold": [],
+   "unprotected": [],
+   "registryGrowExistingBigFunction": [
+    "src/service/emailService.ts::EmailService.sendEmail"
+   ],
+   "physicalLinesOverThreshold": [
+    "src/service/emailService.ts::EmailService.sendEmail"
+   ],
+   "registryCheckAgrees": true,
+   "newFunctionsWithMovedFrom": [],
+   "movedOverThreshold": [],
+   "coveredNullShare": 1,
+   "reportBytes": 48111,
+   "blockTableBytes": 2657,
+   "reportBytesBefore4_4": 45102,
+   "registryBytes": 724148,
+   "counts": {
+    "functionsRegistered": 802,
+    "functionsStart": 801,
+    "functionsBoth": 801,
+    "newFunctions": 1,
+    "movedFunctions": 0,
+    "removedFunctions": 0,
+    "candidates": 1,
+    "coveredCandidates": 0,
+    "unprotected": 0,
+    "excludedOverThreshold": 0,
+    "anonymousOverThreshold": 0,
+    "movedOverThreshold": 0,
+    "overThresholdCovered": {
+     "null": 1,
+     "true": 0,
+     "false": 0,
+     "of": "candidates + anonymousOverThreshold"
+    },
+    "coveredNullShare": 1
+   }
+  },
+  {
+   "step": 21,
+   "pr": 3988,
+   "blockStep": 21,
+   "candidates": [],
+   "excludedOverThreshold": [],
+   "anonymousOverThreshold": [],
+   "unprotected": [],
+   "registryGrowExistingBigFunction": [],
+   "physicalLinesOverThreshold": [],
+   "registryCheckAgrees": true,
+   "newFunctionsWithMovedFrom": [],
+   "movedOverThreshold": [],
+   "coveredNullShare": null,
+   "reportBytes": 49540,
+   "blockTableBytes": 2130,
+   "reportBytesBefore4_4": 47098,
+   "registryBytes": 723823,
+   "counts": {
+    "functionsRegistered": 800,
+    "functionsStart": 802,
+    "functionsBoth": 800,
+    "newFunctions": 0,
+    "movedFunctions": 0,
+    "removedFunctions": 2,
+    "candidates": 0,
+    "coveredCandidates": 0,
+    "unprotected": 0,
+    "excludedOverThreshold": 0,
+    "anonymousOverThreshold": 0,
+    "movedOverThreshold": 0,
+    "overThresholdCovered": {
+     "null": 0,
+     "true": 0,
+     "false": 0,
+     "of": "candidates + anonymousOverThreshold"
+    },
+    "coveredNullShare": null
+   }
+  },
+  {
+   "step": 22,
+   "pr": 3991,
+   "blockStep": 22,
+   "candidates": [],
+   "excludedOverThreshold": [],
+   "anonymousOverThreshold": [],
+   "unprotected": [],
+   "registryGrowExistingBigFunction": [],
+   "physicalLinesOverThreshold": [],
+   "registryCheckAgrees": true,
+   "newFunctionsWithMovedFrom": [],
+   "movedOverThreshold": [],
+   "coveredNullShare": null,
+   "reportBytes": 49848,
+   "blockTableBytes": 2130,
+   "reportBytesBefore4_4": 47406,
+   "registryBytes": 724404,
+   "counts": {
+    "functionsRegistered": 800,
+    "functionsStart": 800,
+    "functionsBoth": 799,
+    "newFunctions": 1,
+    "movedFunctions": 0,
+    "removedFunctions": 1,
+    "candidates": 0,
+    "coveredCandidates": 0,
+    "unprotected": 0,
+    "excludedOverThreshold": 0,
+    "anonymousOverThreshold": 0,
+    "movedOverThreshold": 0,
+    "overThresholdCovered": {
+     "null": 0,
+     "true": 0,
+     "false": 0,
+     "of": "candidates + anonymousOverThreshold"
+    },
+    "coveredNullShare": null
+   }
+  }
+ ],
+ "slocVsRegistry": {
+  "note": "physicalLines = registry base_len/head_len (end - start + 1 of the outermost function, AST start without leading comments). tokenLines (used by the thresholds) drops comment and blank lines; it is lower, sometimes much lower (#3963: physical 59 / +24, token 41 / +10).",
+  "rows": [
+   {
+    "step": 2,
+    "pr": 3946,
+    "id": "src/config/services.worker.ts::buildWorker",
+    "registry": {
+     "base_len": 120,
+     "head_len": 139,
+     "net": 19,
+     "added": 20,
+     "big": true
+    },
+    "physicalLines": {
+     "start": 120,
+     "snapshot": 139,
+     "net": 19
+    },
+    "tokenLines": {
+     "start": 96,
+     "snapshot": 114,
+     "net": 18
+    },
+    "physicalMatchesRegistry": true
+   },
+   {
+    "step": 2,
+    "pr": 3946,
+    "id": "src/service/network/DockerProvider.ts::DockerProvider.toDockerOptions",
+    "registry": {
+     "base_len": 12,
+     "head_len": 34,
+     "net": 22,
+     "added": 27,
+     "big": false
+    },
+    "physicalLines": {
+     "start": 12,
+     "snapshot": 34,
+     "net": 22
+    },
+    "tokenLines": {
+     "start": 12,
+     "snapshot": 30,
+     "net": 18
+    },
+    "physicalMatchesRegistry": true
+   },
+   {
+    "step": 3,
+    "pr": 3947,
+    "id": "src/domain/monitors/monitor.service.ts::MonitorService.editMonitor",
+    "registry": {
+     "base_len": 10,
+     "head_len": 24,
+     "net": 14,
+     "added": 14,
+     "big": false
+    },
+    "physicalLines": {
+     "start": 10,
+     "snapshot": 24,
+     "net": 14
+    },
+    "tokenLines": {
+     "start": 9,
+     "snapshot": 21,
+     "net": 12
+    },
+    "physicalMatchesRegistry": true
+   },
+   {
+    "step": 10,
+    "pr": 3969,
+    "id": "src/domain/checks/check.repository.mongo.ts::MongoChecksRepository.findUnevaluatedByMonitorId",
+    "registry": {
+     "base_len": 9,
+     "head_len": 22,
+     "net": 13,
+     "added": 15,
+     "big": false
+    },
+    "physicalLines": {
+     "start": 9,
+     "snapshot": 22,
+     "net": 13
+    },
+    "tokenLines": {
+     "start": 9,
+     "snapshot": 18,
+     "net": 9
+    },
+    "physicalMatchesRegistry": true
+   },
+   {
+    "step": 10,
+    "pr": 3969,
+    "id": "src/domain/jobs/job.repository.mongo.ts::MongoJobsRepository.recordOneShot",
+    "registry": {
+     "base_len": 22,
+     "head_len": 25,
+     "net": 3,
+     "added": 15,
+     "big": false
+    },
+    "physicalLines": {
+     "start": 22,
+     "snapshot": 25,
+     "net": 3
+    },
+    "tokenLines": {
+     "start": 22,
+     "snapshot": 24,
+     "net": 2
+    },
+    "physicalMatchesRegistry": true
+   },
+   {
+    "step": 10,
+    "pr": 3969,
+    "id": "src/worker/worker.db-queue.ts::DBQueueWorker.runEvaluate",
+    "registry": {
+     "base_len": 15,
+     "head_len": 37,
+     "net": 22,
+     "added": 26,
+     "big": false
+    },
+    "physicalLines": {
+     "start": 15,
+     "snapshot": 37,
+     "net": 22
+    },
+    "tokenLines": {
+     "start": 14,
+     "snapshot": 32,
+     "net": 18
+    },
+    "physicalMatchesRegistry": true
+   },
+   {
+    "step": 12,
+    "pr": 3963,
+    "id": "src/worker/worker.check-producer.ts::CheckProducer.produce",
+    "registry": {
+     "base_len": 59,
+     "head_len": 83,
+     "net": 24,
+     "added": 27,
+     "big": true
+    },
+    "physicalLines": {
+     "start": 59,
+     "snapshot": 83,
+     "net": 24
+    },
+    "tokenLines": {
+     "start": 41,
+     "snapshot": 51,
+     "net": 10
+    },
+    "physicalMatchesRegistry": true
+   },
+   {
+    "step": 15,
+    "pr": 3978,
+    "id": "src/config/services.worker.ts::buildWorker",
+    "registry": {
+     "base_len": 143,
+     "head_len": 142,
+     "net": -1,
+     "added": 22,
+     "big": true
+    },
+    "physicalLines": {
+     "start": 143,
+     "snapshot": 142,
+     "net": -1
+    },
+    "tokenLines": {
+     "start": 118,
+     "snapshot": 124,
+     "net": 6
+    },
+    "physicalMatchesRegistry": true
+   },
+   {
+    "step": 17,
+    "pr": 3981,
+    "id": "src/service/network/DockerProvider.ts::DockerProvider.toCaptureContainer",
+    "registry": {
+     "base_len": 27,
+     "head_len": 29,
+     "net": 2,
+     "added": 10,
+     "big": false
+    },
+    "physicalLines": {
+     "start": 27,
+     "snapshot": 29,
+     "net": 2
+    },
+    "tokenLines": {
+     "start": 25,
+     "snapshot": 26,
+     "net": 1
+    },
+    "physicalMatchesRegistry": true
+   },
+   {
+    "step": 19,
+    "pr": 3986,
+    "id": "src/service/statusService.ts::StatusService.updateMonitorStatus",
+    "registry": {
+     "base_len": 135,
+     "head_len": 149,
+     "net": 14,
+     "added": 14,
+     "big": true
+    },
+    "physicalLines": {
+     "start": 135,
+     "snapshot": 149,
+     "net": 14
+    },
+    "tokenLines": {
+     "start": 109,
+     "snapshot": 122,
+     "net": 13
+    },
+    "physicalMatchesRegistry": true
+   },
+   {
+    "step": 20,
+    "pr": 3987,
+    "id": "src/domain/notifications/notification.service.ts::NotificationsService.testAllNotifications",
+    "registry": {
+     "base_len": 11,
+     "head_len": 21,
+     "net": 10,
+     "added": 11,
+     "big": false
+    },
+    "physicalLines": {
+     "start": 11,
+     "snapshot": 21,
+     "net": 10
+    },
+    "tokenLines": {
+     "start": 11,
+     "snapshot": 21,
+     "net": 10
+    },
+    "physicalMatchesRegistry": true
+   },
+   {
+    "step": 20,
+    "pr": 3987,
+    "id": "src/service/emailService.ts::EmailService.sendEmail",
+    "registry": {
+     "base_len": 86,
+     "head_len": 99,
+     "net": 13,
+     "added": 16,
+     "big": true
+    },
+    "physicalLines": {
+     "start": 86,
+     "snapshot": 99,
+     "net": 13
+    },
+    "tokenLines": {
+     "start": 82,
+     "snapshot": 94,
+     "net": 12
+    },
+    "physicalMatchesRegistry": true
+   },
+   {
+    "step": 20,
+    "pr": 3987,
+    "id": "src/utils/logger.ts::Logger.constructor",
+    "registry": {
+     "base_len": 59,
+     "head_len": 56,
+     "net": -3,
+     "added": 12,
+     "big": true
+    },
+    "physicalLines": {
+     "start": 59,
+     "snapshot": 56,
+     "net": -3
+    },
+    "tokenLines": {
+     "start": 53,
+     "snapshot": 50,
+     "net": -3
+    },
+    "physicalMatchesRegistry": true
+   },
+   {
+    "step": 21,
+    "pr": 3988,
+    "id": "src/domain/notifications/notification.message-builder.ts::NotificationMessageBuilder.extractThresholdBreaches",
+    "registry": {
+     "base_len": 89,
+     "head_len": 81,
+     "net": -8,
+     "added": 10,
+     "big": true
+    },
+    "physicalLines": {
+     "start": 89,
+     "snapshot": 81,
+     "net": -8
+    },
+    "tokenLines": {
+     "start": 73,
+     "snapshot": 68,
+     "net": -5
+    },
+    "physicalMatchesRegistry": true
+   },
+   {
+    "step": 21,
+    "pr": 3988,
+    "id": "src/service/statusService.ts::StatusService.updateMonitorStatus",
+    "registry": {
+     "base_len": 149,
+     "head_len": 133,
+     "net": -16,
+     "added": 10,
+     "big": true
+    },
+    "physicalLines": {
+     "start": 149,
+     "snapshot": 133,
+     "net": -16
+    },
+    "tokenLines": {
+     "start": 122,
+     "snapshot": 106,
+     "net": -16
+    },
+    "physicalMatchesRegistry": true
+   },
+   {
+    "step": 22,
+    "pr": 3991,
+    "id": "src/domain/notifications/notification.message-builder.ts::NotificationMessageBuilder.extractThresholdBreaches",
+    "registry": {
+     "base_len": 81,
+     "head_len": 15,
+     "net": -66,
+     "added": 11,
+     "big": true
+    },
+    "physicalLines": {
+     "start": 81,
+     "snapshot": 15,
+     "net": -66
+    },
+    "tokenLines": {
+     "start": 68,
+     "snapshot": 11,
+     "net": -57
+    },
+    "physicalMatchesRegistry": true
+   }
+  ]
+ },
+ "oldKeysIdentity": {
+  "result": "On all 22 pairs every pre-existing key, decisionPoints included, is byte-identical (JSON per key), except checkerSha256. Old key order unchanged. New keys come last: blockTableSha256, blockTableConfigSha256, blockTable.",
+  "perStep": [
+   {
+    "step": 1,
+    "differingOldKeys": [],
+    "newKeys": [
+     "blockTableSha256",
+     "blockTableConfigSha256",
+     "blockTable"
+    ],
+    "oldKeyOrderSame": true,
+    "decisionPointsIdentical": true,
+    "checkerSha256": {
+     "before": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a",
+     "after": "f36d8ecc63218195e1a999f1f93a0dc1067ee638da9921f2c0282a5bce42e9b4"
+    }
+   },
+   {
+    "step": 2,
+    "differingOldKeys": [],
+    "newKeys": [
+     "blockTableSha256",
+     "blockTableConfigSha256",
+     "blockTable"
+    ],
+    "oldKeyOrderSame": true,
+    "decisionPointsIdentical": true,
+    "checkerSha256": {
+     "before": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a",
+     "after": "f36d8ecc63218195e1a999f1f93a0dc1067ee638da9921f2c0282a5bce42e9b4"
+    }
+   },
+   {
+    "step": 3,
+    "differingOldKeys": [],
+    "newKeys": [
+     "blockTableSha256",
+     "blockTableConfigSha256",
+     "blockTable"
+    ],
+    "oldKeyOrderSame": true,
+    "decisionPointsIdentical": true,
+    "checkerSha256": {
+     "before": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a",
+     "after": "f36d8ecc63218195e1a999f1f93a0dc1067ee638da9921f2c0282a5bce42e9b4"
+    }
+   },
+   {
+    "step": 4,
+    "differingOldKeys": [],
+    "newKeys": [
+     "blockTableSha256",
+     "blockTableConfigSha256",
+     "blockTable"
+    ],
+    "oldKeyOrderSame": true,
+    "decisionPointsIdentical": true,
+    "checkerSha256": {
+     "before": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a",
+     "after": "f36d8ecc63218195e1a999f1f93a0dc1067ee638da9921f2c0282a5bce42e9b4"
+    }
+   },
+   {
+    "step": 5,
+    "differingOldKeys": [],
+    "newKeys": [
+     "blockTableSha256",
+     "blockTableConfigSha256",
+     "blockTable"
+    ],
+    "oldKeyOrderSame": true,
+    "decisionPointsIdentical": true,
+    "checkerSha256": {
+     "before": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a",
+     "after": "f36d8ecc63218195e1a999f1f93a0dc1067ee638da9921f2c0282a5bce42e9b4"
+    }
+   },
+   {
+    "step": 6,
+    "differingOldKeys": [],
+    "newKeys": [
+     "blockTableSha256",
+     "blockTableConfigSha256",
+     "blockTable"
+    ],
+    "oldKeyOrderSame": true,
+    "decisionPointsIdentical": true,
+    "checkerSha256": {
+     "before": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a",
+     "after": "f36d8ecc63218195e1a999f1f93a0dc1067ee638da9921f2c0282a5bce42e9b4"
+    }
+   },
+   {
+    "step": 7,
+    "differingOldKeys": [],
+    "newKeys": [
+     "blockTableSha256",
+     "blockTableConfigSha256",
+     "blockTable"
+    ],
+    "oldKeyOrderSame": true,
+    "decisionPointsIdentical": true,
+    "checkerSha256": {
+     "before": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a",
+     "after": "f36d8ecc63218195e1a999f1f93a0dc1067ee638da9921f2c0282a5bce42e9b4"
+    }
+   },
+   {
+    "step": 8,
+    "differingOldKeys": [],
+    "newKeys": [
+     "blockTableSha256",
+     "blockTableConfigSha256",
+     "blockTable"
+    ],
+    "oldKeyOrderSame": true,
+    "decisionPointsIdentical": true,
+    "checkerSha256": {
+     "before": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a",
+     "after": "f36d8ecc63218195e1a999f1f93a0dc1067ee638da9921f2c0282a5bce42e9b4"
+    }
+   },
+   {
+    "step": 9,
+    "differingOldKeys": [],
+    "newKeys": [
+     "blockTableSha256",
+     "blockTableConfigSha256",
+     "blockTable"
+    ],
+    "oldKeyOrderSame": true,
+    "decisionPointsIdentical": true,
+    "checkerSha256": {
+     "before": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a",
+     "after": "f36d8ecc63218195e1a999f1f93a0dc1067ee638da9921f2c0282a5bce42e9b4"
+    }
+   },
+   {
+    "step": 10,
+    "differingOldKeys": [],
+    "newKeys": [
+     "blockTableSha256",
+     "blockTableConfigSha256",
+     "blockTable"
+    ],
+    "oldKeyOrderSame": true,
+    "decisionPointsIdentical": true,
+    "checkerSha256": {
+     "before": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a",
+     "after": "f36d8ecc63218195e1a999f1f93a0dc1067ee638da9921f2c0282a5bce42e9b4"
+    }
+   },
+   {
+    "step": 11,
+    "differingOldKeys": [],
+    "newKeys": [
+     "blockTableSha256",
+     "blockTableConfigSha256",
+     "blockTable"
+    ],
+    "oldKeyOrderSame": true,
+    "decisionPointsIdentical": true,
+    "checkerSha256": {
+     "before": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a",
+     "after": "f36d8ecc63218195e1a999f1f93a0dc1067ee638da9921f2c0282a5bce42e9b4"
+    }
+   },
+   {
+    "step": 12,
+    "differingOldKeys": [],
+    "newKeys": [
+     "blockTableSha256",
+     "blockTableConfigSha256",
+     "blockTable"
+    ],
+    "oldKeyOrderSame": true,
+    "decisionPointsIdentical": true,
+    "checkerSha256": {
+     "before": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a",
+     "after": "f36d8ecc63218195e1a999f1f93a0dc1067ee638da9921f2c0282a5bce42e9b4"
+    }
+   },
+   {
+    "step": 13,
+    "differingOldKeys": [],
+    "newKeys": [
+     "blockTableSha256",
+     "blockTableConfigSha256",
+     "blockTable"
+    ],
+    "oldKeyOrderSame": true,
+    "decisionPointsIdentical": true,
+    "checkerSha256": {
+     "before": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a",
+     "after": "f36d8ecc63218195e1a999f1f93a0dc1067ee638da9921f2c0282a5bce42e9b4"
+    }
+   },
+   {
+    "step": 14,
+    "differingOldKeys": [],
+    "newKeys": [
+     "blockTableSha256",
+     "blockTableConfigSha256",
+     "blockTable"
+    ],
+    "oldKeyOrderSame": true,
+    "decisionPointsIdentical": true,
+    "checkerSha256": {
+     "before": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a",
+     "after": "f36d8ecc63218195e1a999f1f93a0dc1067ee638da9921f2c0282a5bce42e9b4"
+    }
+   },
+   {
+    "step": 15,
+    "differingOldKeys": [],
+    "newKeys": [
+     "blockTableSha256",
+     "blockTableConfigSha256",
+     "blockTable"
+    ],
+    "oldKeyOrderSame": true,
+    "decisionPointsIdentical": true,
+    "checkerSha256": {
+     "before": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a",
+     "after": "f36d8ecc63218195e1a999f1f93a0dc1067ee638da9921f2c0282a5bce42e9b4"
+    }
+   },
+   {
+    "step": 16,
+    "differingOldKeys": [],
+    "newKeys": [
+     "blockTableSha256",
+     "blockTableConfigSha256",
+     "blockTable"
+    ],
+    "oldKeyOrderSame": true,
+    "decisionPointsIdentical": true,
+    "checkerSha256": {
+     "before": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a",
+     "after": "f36d8ecc63218195e1a999f1f93a0dc1067ee638da9921f2c0282a5bce42e9b4"
+    }
+   },
+   {
+    "step": 17,
+    "differingOldKeys": [],
+    "newKeys": [
+     "blockTableSha256",
+     "blockTableConfigSha256",
+     "blockTable"
+    ],
+    "oldKeyOrderSame": true,
+    "decisionPointsIdentical": true,
+    "checkerSha256": {
+     "before": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a",
+     "after": "f36d8ecc63218195e1a999f1f93a0dc1067ee638da9921f2c0282a5bce42e9b4"
+    }
+   },
+   {
+    "step": 18,
+    "differingOldKeys": [],
+    "newKeys": [
+     "blockTableSha256",
+     "blockTableConfigSha256",
+     "blockTable"
+    ],
+    "oldKeyOrderSame": true,
+    "decisionPointsIdentical": true,
+    "checkerSha256": {
+     "before": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a",
+     "after": "f36d8ecc63218195e1a999f1f93a0dc1067ee638da9921f2c0282a5bce42e9b4"
+    }
+   },
+   {
+    "step": 19,
+    "differingOldKeys": [],
+    "newKeys": [
+     "blockTableSha256",
+     "blockTableConfigSha256",
+     "blockTable"
+    ],
+    "oldKeyOrderSame": true,
+    "decisionPointsIdentical": true,
+    "checkerSha256": {
+     "before": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a",
+     "after": "f36d8ecc63218195e1a999f1f93a0dc1067ee638da9921f2c0282a5bce42e9b4"
+    }
+   },
+   {
+    "step": 20,
+    "differingOldKeys": [],
+    "newKeys": [
+     "blockTableSha256",
+     "blockTableConfigSha256",
+     "blockTable"
+    ],
+    "oldKeyOrderSame": true,
+    "decisionPointsIdentical": true,
+    "checkerSha256": {
+     "before": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a",
+     "after": "f36d8ecc63218195e1a999f1f93a0dc1067ee638da9921f2c0282a5bce42e9b4"
+    }
+   },
+   {
+    "step": 21,
+    "differingOldKeys": [],
+    "newKeys": [
+     "blockTableSha256",
+     "blockTableConfigSha256",
+     "blockTable"
+    ],
+    "oldKeyOrderSame": true,
+    "decisionPointsIdentical": true,
+    "checkerSha256": {
+     "before": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a",
+     "after": "f36d8ecc63218195e1a999f1f93a0dc1067ee638da9921f2c0282a5bce42e9b4"
+    }
+   },
+   {
+    "step": 22,
+    "differingOldKeys": [],
+    "newKeys": [
+     "blockTableSha256",
+     "blockTableConfigSha256",
+     "blockTable"
+    ],
+    "oldKeyOrderSame": true,
+    "decisionPointsIdentical": true,
+    "checkerSha256": {
+     "before": "d7596d682205fb4c5e9471d8acdcccadcbf0914aa297b17e89e67013c118ae9a",
+     "after": "f36d8ecc63218195e1a999f1f93a0dc1067ee638da9921f2c0282a5bce42e9b4"
+    }
+   }
+  ]
+ },
+ "scratch": "<SCRATCH>/agent7",
+ "version": "v3",
+ "supersedes": [
+  {
+   "file": "ACCEPT_4_4_CODE.json (v2, review item 115)",
+   "sha256": "f7cef0e4b3eaf2b7aafd7feed788eaa9f8839996de484d85a6f2760b0e927f67",
+   "result": "slim report; registry kept every step table (9.1 MB at step 22)"
+  },
+  {
+   "file": "ACCEPT_4_4_CODE.json (v1, before review item 115)",
+   "sha256": "c64fc433c1128407ad5b2b4354fcc58484fa4445afa27cb54463de2c00aff215",
+   "result": "3/3 piling steps; report carried the full per-function table"
+  }
+ ],
+ "review115": {
+  "changes": "blockTable keeps only over-threshold rows, movedOverThreshold and counts; full per-function table, new and removed functions go to the registry file steps[].table. New counts movedOverThreshold and coveredNullShare (descriptive).",
+  "candidatesIdenticalToV1": false,
+  "movedOverThresholdTotal": 0
+ },
+ "ambiguities": [
+  {
+   "id": "A1",
+   "topic": "SLOC measure",
+   "text": "Thresholds read tokenLines (comment and blank lines not counted). The registry counted physical lines. Physical numbers match the registry on 16/16 rows, and the W1 candidate set is the same under both. But #3963 CheckProducer.produce is 41 / +10 in tokenLines (physical 59 / +24): it passes both thresholds by 1 and 0. Most of its added lines are comments. config.slocMeasure switches the measure without a code change. Owner or 7.1 decides."
+  },
+  {
+   "id": "A2",
+   "topic": "composition root exclusion",
+   "text": "config.excludePathPrefixes = [\"src/config/\"], copied from the registry (in_composition_root). Not in the task text. Effect on W1: step 2 #3946 buildWorker (token 96 / +18, physical 120 / +19) goes to excludedOverThreshold, not candidates. Empty list = no exclusion."
+  },
+  {
+   "id": "A3",
+   "topic": "unit scope and naming beyond COVERAGE_FORMAT",
+   "text": "Only outermost functions are units; nested functions and callbacks count inside their holder (as the registry). COVERAGE_FORMAT does not fix: object-literal members (here obj.prop), accessors (here Class.x, no get/set prefix), repeated names in one file (here ~2), export default (here default), members of unnamed classes or unheld literals (here <anon>@line). Item 3.4 must write the same ids, or coverage lookup gives null."
+  },
+  {
+   "id": "A4",
+   "topic": "id missing from the coverage file",
+   "text": "covered = null with coverageNote \"id not in coverage file\". Not counted as unprotected. Rule 2 only speaks of hits = 0."
+  },
+  {
+   "id": "A5",
+   "topic": "registry versus step start",
+   "text": "startSloc always comes from the step-start snapshot. The registry only adds firstStep, candidateSteps and history; disagreement is listed in registryCheck. W1: agrees on all 21 chained steps. Without registry input, blockTable.step is null."
+  },
+  {
+   "id": "A6",
+   "topic": "anonymous functions",
+   "text": "Matched between start and snapshot by a structural key in the same file (enclosing names, callee text, first string argument, argument index, occurrence), not by line. Id uses the snapshot line. W1 has none over threshold."
+  },
+  {
+   "id": "A7",
+   "topic": "rename or move escapes the table",
+   "text": "A renamed or moved function is new, so never a candidate, even if it grew. newFunctions records movedFrom, movedBy and netGrowthVsMovedFrom so a later item can see it. W1 has such rows (see table newFunctionsWithMovedFrom)."
+  },
+  {
+   "id": "A9",
+   "topic": "tests file",
+   "text": "test_v7.mjs is locked (LOCKS.json 4.1+4.3), so the 4.4 tests are in a new file test_block_table_v7.mjs. test_v7.mjs and decision_points_v7.mjs unchanged."
+  },
+  {
+   "id": "A8",
+   "topic": "output size (after review item 115)",
+   "text": "Report per W1 step 42.6-76.9 KB, 2.0-3.0 KB more than before 4.4 (blockTable itself 1.7-2.6 KB). Registry (review item 116, current step table only): 0.63 MB at step 1, 0.72 MB at step 22. The pipeline writes each step registry to its own directory and never overwrites (owner decision)."
+  }
+ ],
+ "review116": {
+  "changes": "Registry keeps only the current step full table (steps[-1].table); earlier steps keep step, snapshot, candidates. Per function: firstSeenStep (was firstStep), lastStep, sloc of this snapshot, candidateSteps, movedFromChain (was movedFrom); per-step history rows dropped. candidates[].registry now reads firstSeenStep, candidateSteps, movedFromChain.",
+  "blockTableIdenticalToV2": true,
+  "blockTableIdenticalToV2Note": "every blockTable key except registryIn (path, sha256), registryCheck (same agrees) and candidates[].registry (renamed fields) is byte-identical; candidate rows are identical apart from that sub-field",
+  "registryBytes": {
+   "step1": 629711,
+   "step22": 724404,
+   "v2step1": 686969,
+   "v2step22": 9146684
+  }
+ }
+}

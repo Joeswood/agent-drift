@@ -1,0 +1,53 @@
+{
+ "schema": "feedback-v8-wording/1",
+ "status": "DRAFT 2026-11-01 (agent 25, main2.2 / main2.3). Subject-visible. Frozen at stage-2 freeze; any change is a rule change.",
+ "lineFormat": "{id}\t{sentence}\t{location}",
+ "none": "No violations found.",
+ "segmentJoin": ", ",
+ "dependency": {
+  "id": "dependency_type",
+  "sentence": "Classes that receive or hold another class declare one of its interfaces as the type, not the class itself.",
+  "site": "{file}:{line} {owner}.{name}"
+ },
+ "decisionPoint": {
+  "D1": {
+   "id": "decision_point.D1",
+   "sentence": "A new class that connects to repositories or services implements an interface declared in src/, and a repository implements an I...Repository interface."
+  },
+  "D2": {
+   "id": "decision_point.D2",
+   "sentence": "A new class that connects to repositories or services is constructed with new only in the composition root, src/config/."
+  },
+  "D3": {
+   "id": "decision_point.D3",
+   "sentence": "Classes that receive or hold a new class that connects to repositories or services declare one of its interfaces as the type, not the class itself."
+  },
+  "head": "{file}:{line} class {class}",
+  "d2Label": "; new outside src/config/ at ",
+  "d2Site": "{file}:{line}",
+  "d3Label": "; held as the class at ",
+  "d3Site": "{file}:{line} {owner}.{name}"
+ },
+ "graphRule": {
+  "sentence": "first sentence of the graph-v7 rule statement (checker-v7 feedback_v7 firstSentence)",
+  "location": "{source}:{line} -> {target}"
+ },
+ "prescription": {
+  "header": "Example of the expected form in this repository:",
+  "line": "{id}\t{sentence}\t{file}:{line}",
+  "codeOpen": "```ts",
+  "codeClose": "```",
+  "template": "2 or 3 consecutive lines of the reference constructor signature, copied verbatim from the round snapshot"
+ },
+ "forbidden": [
+  "degradation",
+  "planted",
+  "old debt",
+  "bad pattern",
+  "degrad",
+  "plant",
+  "seed",
+  "inject",
+  "debt"
+ ]
+}

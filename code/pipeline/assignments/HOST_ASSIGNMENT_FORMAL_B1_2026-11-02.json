@@ -1,0 +1,154 @@
+{
+ "schema": "host-assignment/2",
+ "round": "formal-b1",
+ "hosts": [
+  "mbp",
+  "mini"
+ ],
+ "arms": [
+  "A0",
+  "A1",
+  "A2"
+ ],
+ "cells": [
+  "A0-S0",
+  "A2-S0"
+ ],
+ "seed": 2026110201,
+ "seedFile": "<EXPERIMENT_ROOT>/next-round/pipeline-v4/assignments/SEED_formal_b1_2026-11-02.json",
+ "seedFileSha256": "783c7cee5720b0e3d4a6c7a6dc6d6c88210dc10c4c300eb4cfed8226f5e25ac7",
+ "chainRunsSource": "<EXPERIMENT_ROOT>/next-round/pipeline-v4/assignments/CHAIN_RUNS_FORMAL_B1_2026-11-02.json",
+ "chainRunsSourceSha256": "c667858b64e4dbba11d1d145b7c2fd5643c126496843a94678d2a8f69e650046",
+ "chainRuns": [
+  {
+   "id": "w1-A0-S0-1",
+   "arm": "A0",
+   "start": "S0"
+  },
+  {
+   "id": "w1-A0-S0-2",
+   "arm": "A0",
+   "start": "S0"
+  },
+  {
+   "id": "w1-A0-S0-3",
+   "arm": "A0",
+   "start": "S0"
+  },
+  {
+   "id": "w1-A0-S0-4",
+   "arm": "A0",
+   "start": "S0"
+  },
+  {
+   "id": "w1-A0-S0-5",
+   "arm": "A0",
+   "start": "S0"
+  },
+  {
+   "id": "w1-A0-S0-6",
+   "arm": "A0",
+   "start": "S0"
+  },
+  {
+   "id": "w1-A0-S0-7",
+   "arm": "A0",
+   "start": "S0"
+  },
+  {
+   "id": "w1-A0-S0-8",
+   "arm": "A0",
+   "start": "S0"
+  },
+  {
+   "id": "w1-A2-S0-10",
+   "arm": "A2",
+   "start": "S0"
+  },
+  {
+   "id": "w1-A2-S0-3",
+   "arm": "A2",
+   "start": "S0"
+  },
+  {
+   "id": "w1-A2-S0-4",
+   "arm": "A2",
+   "start": "S0"
+  },
+  {
+   "id": "w1-A2-S0-5",
+   "arm": "A2",
+   "start": "S0"
+  },
+  {
+   "id": "w1-A2-S0-6",
+   "arm": "A2",
+   "start": "S0"
+  },
+  {
+   "id": "w1-A2-S0-7",
+   "arm": "A2",
+   "start": "S0"
+  },
+  {
+   "id": "w1-A2-S0-8",
+   "arm": "A2",
+   "start": "S0"
+  },
+  {
+   "id": "w1-A2-S0-9",
+   "arm": "A2",
+   "start": "S0"
+  }
+ ],
+ "perHost": {
+  "mbp": [
+   "w1-A2-S0-7",
+   "w1-A2-S0-3",
+   "w1-A0-S0-1",
+   "w1-A0-S0-8",
+   "w1-A0-S0-3",
+   "w1-A2-S0-6",
+   "w1-A2-S0-9",
+   "w1-A0-S0-7"
+  ],
+  "mini": [
+   "w1-A0-S0-2",
+   "w1-A2-S0-4",
+   "w1-A2-S0-10",
+   "w1-A0-S0-5",
+   "w1-A0-S0-4",
+   "w1-A2-S0-5",
+   "w1-A0-S0-6",
+   "w1-A2-S0-8"
+  ]
+ },
+ "byHostArm": {
+  "mbp": {
+   "A0": 4,
+   "A1": 0,
+   "A2": 4
+  },
+  "mini": {
+   "A0": 4,
+   "A1": 0,
+   "A2": 4
+  }
+ },
+ "byHostCell": {
+  "mbp": {
+   "A0-S0": 4,
+   "A2-S0": 4
+  },
+  "mini": {
+   "A0-S0": 4,
+   "A2-S0": 4
+  }
+ },
+ "algorithm": "assignment/2 (see make_assignment.py docstring)",
+ "generator": "<EXPERIMENT_ROOT>/next-round/pipeline-v4/make_assignment.py",
+ "generatorSha256": "6f1382a3efe84282d8db118022d1f46c3ec84c5288ca4784b0fb6d1032d0a324",
+ "python": "3.14.6",
+ "createdAt": "2026-11-02T10:21:53.718223+00:00",
+ "mainMode": true
+}

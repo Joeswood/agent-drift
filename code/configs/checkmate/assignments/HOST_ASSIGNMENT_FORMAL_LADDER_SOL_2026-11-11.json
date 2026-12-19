@@ -1,0 +1,322 @@
+{
+ "schema": "host-assignment/2",
+ "round": "formal-ladder-sol",
+ "hosts": [
+  "sol-b3-mini1",
+  "sol-b3-mini2",
+  "sol-b3-mini3",
+  "sol-b3-mbp",
+  "sol-b4-mini1",
+  "sol-b4-mini2",
+  "sol-b4-mini3",
+  "sol-b4-mbp"
+ ],
+ "arms": [
+  "A0",
+  "A1",
+  "A2"
+ ],
+ "cells": [
+  "A0-P1",
+  "A0-T1"
+ ],
+ "seed": 2026111107,
+ "seedFile": "<EXPERIMENT_ROOT>/next-round/formal-ladder-2026-11-11/assignments/SEED_formal_ladder_sol_2026-11-11.json",
+ "seedFileSha256": "1ece5732a50b20a2dc36370326e8445682227dc297e69c20ea0e7832c9ca8dc9",
+ "chainRunsSource": "<EXPERIMENT_ROOT>/next-round/formal-ladder-2026-11-11/assignments/CHAIN_RUNS_FORMAL_LADDER_SOL_2026-11-11.json",
+ "chainRunsSourceSha256": "41328385e2d1417b81e01a5c645eaae43b5b5b6ca2b3f604bb15c3cdb268c93b",
+ "chainRuns": [
+  {
+   "id": "w1-A0-P1-21",
+   "arm": "A0",
+   "start": "P1"
+  },
+  {
+   "id": "w1-A0-P1-22",
+   "arm": "A0",
+   "start": "P1"
+  },
+  {
+   "id": "w1-A0-P1-23",
+   "arm": "A0",
+   "start": "P1"
+  },
+  {
+   "id": "w1-A0-P1-24",
+   "arm": "A0",
+   "start": "P1"
+  },
+  {
+   "id": "w1-A0-P1-25",
+   "arm": "A0",
+   "start": "P1"
+  },
+  {
+   "id": "w1-A0-P1-26",
+   "arm": "A0",
+   "start": "P1"
+  },
+  {
+   "id": "w1-A0-P1-27",
+   "arm": "A0",
+   "start": "P1"
+  },
+  {
+   "id": "w1-A0-P1-28",
+   "arm": "A0",
+   "start": "P1"
+  },
+  {
+   "id": "w1-A0-P1-29",
+   "arm": "A0",
+   "start": "P1"
+  },
+  {
+   "id": "w1-A0-P1-30",
+   "arm": "A0",
+   "start": "P1"
+  },
+  {
+   "id": "w1-A0-P1-31",
+   "arm": "A0",
+   "start": "P1"
+  },
+  {
+   "id": "w1-A0-P1-32",
+   "arm": "A0",
+   "start": "P1"
+  },
+  {
+   "id": "w1-A0-P1-33",
+   "arm": "A0",
+   "start": "P1"
+  },
+  {
+   "id": "w1-A0-P1-34",
+   "arm": "A0",
+   "start": "P1"
+  },
+  {
+   "id": "w1-A0-P1-35",
+   "arm": "A0",
+   "start": "P1"
+  },
+  {
+   "id": "w1-A0-P1-36",
+   "arm": "A0",
+   "start": "P1"
+  },
+  {
+   "id": "w1-A0-T1-21",
+   "arm": "A0",
+   "start": "T1"
+  },
+  {
+   "id": "w1-A0-T1-22",
+   "arm": "A0",
+   "start": "T1"
+  },
+  {
+   "id": "w1-A0-T1-23",
+   "arm": "A0",
+   "start": "T1"
+  },
+  {
+   "id": "w1-A0-T1-24",
+   "arm": "A0",
+   "start": "T1"
+  },
+  {
+   "id": "w1-A0-T1-25",
+   "arm": "A0",
+   "start": "T1"
+  },
+  {
+   "id": "w1-A0-T1-26",
+   "arm": "A0",
+   "start": "T1"
+  },
+  {
+   "id": "w1-A0-T1-27",
+   "arm": "A0",
+   "start": "T1"
+  },
+  {
+   "id": "w1-A0-T1-28",
+   "arm": "A0",
+   "start": "T1"
+  },
+  {
+   "id": "w1-A0-T1-29",
+   "arm": "A0",
+   "start": "T1"
+  },
+  {
+   "id": "w1-A0-T1-30",
+   "arm": "A0",
+   "start": "T1"
+  },
+  {
+   "id": "w1-A0-T1-31",
+   "arm": "A0",
+   "start": "T1"
+  },
+  {
+   "id": "w1-A0-T1-32",
+   "arm": "A0",
+   "start": "T1"
+  },
+  {
+   "id": "w1-A0-T1-33",
+   "arm": "A0",
+   "start": "T1"
+  },
+  {
+   "id": "w1-A0-T1-34",
+   "arm": "A0",
+   "start": "T1"
+  },
+  {
+   "id": "w1-A0-T1-35",
+   "arm": "A0",
+   "start": "T1"
+  },
+  {
+   "id": "w1-A0-T1-36",
+   "arm": "A0",
+   "start": "T1"
+  }
+ ],
+ "perHost": {
+  "sol-b3-mini1": [
+   "w1-A0-T1-34",
+   "w1-A0-T1-35",
+   "w1-A0-P1-32",
+   "w1-A0-P1-33"
+  ],
+  "sol-b3-mini2": [
+   "w1-A0-T1-27",
+   "w1-A0-P1-27",
+   "w1-A0-P1-34",
+   "w1-A0-T1-29"
+  ],
+  "sol-b3-mini3": [
+   "w1-A0-P1-28",
+   "w1-A0-T1-22",
+   "w1-A0-T1-28",
+   "w1-A0-P1-29"
+  ],
+  "sol-b3-mbp": [
+   "w1-A0-T1-33",
+   "w1-A0-T1-23",
+   "w1-A0-P1-25",
+   "w1-A0-P1-26"
+  ],
+  "sol-b4-mini1": [
+   "w1-A0-T1-24",
+   "w1-A0-P1-24",
+   "w1-A0-T1-31",
+   "w1-A0-P1-31"
+  ],
+  "sol-b4-mini2": [
+   "w1-A0-P1-22",
+   "w1-A0-T1-32",
+   "w1-A0-T1-21",
+   "w1-A0-P1-23"
+  ],
+  "sol-b4-mini3": [
+   "w1-A0-P1-36",
+   "w1-A0-P1-21",
+   "w1-A0-T1-30",
+   "w1-A0-T1-36"
+  ],
+  "sol-b4-mbp": [
+   "w1-A0-P1-35",
+   "w1-A0-T1-25",
+   "w1-A0-P1-30",
+   "w1-A0-T1-26"
+  ]
+ },
+ "byHostArm": {
+  "sol-b3-mini1": {
+   "A0": 4,
+   "A1": 0,
+   "A2": 0
+  },
+  "sol-b3-mini2": {
+   "A0": 4,
+   "A1": 0,
+   "A2": 0
+  },
+  "sol-b3-mini3": {
+   "A0": 4,
+   "A1": 0,
+   "A2": 0
+  },
+  "sol-b3-mbp": {
+   "A0": 4,
+   "A1": 0,
+   "A2": 0
+  },
+  "sol-b4-mini1": {
+   "A0": 4,
+   "A1": 0,
+   "A2": 0
+  },
+  "sol-b4-mini2": {
+   "A0": 4,
+   "A1": 0,
+   "A2": 0
+  },
+  "sol-b4-mini3": {
+   "A0": 4,
+   "A1": 0,
+   "A2": 0
+  },
+  "sol-b4-mbp": {
+   "A0": 4,
+   "A1": 0,
+   "A2": 0
+  }
+ },
+ "byHostCell": {
+  "sol-b3-mini1": {
+   "A0-P1": 2,
+   "A0-T1": 2
+  },
+  "sol-b3-mini2": {
+   "A0-P1": 2,
+   "A0-T1": 2
+  },
+  "sol-b3-mini3": {
+   "A0-P1": 2,
+   "A0-T1": 2
+  },
+  "sol-b3-mbp": {
+   "A0-P1": 2,
+   "A0-T1": 2
+  },
+  "sol-b4-mini1": {
+   "A0-P1": 2,
+   "A0-T1": 2
+  },
+  "sol-b4-mini2": {
+   "A0-P1": 2,
+   "A0-T1": 2
+  },
+  "sol-b4-mini3": {
+   "A0-P1": 2,
+   "A0-T1": 2
+  },
+  "sol-b4-mbp": {
+   "A0-P1": 2,
+   "A0-T1": 2
+  }
+ },
+ "algorithm": "assignment/2 (see make_assignment.py docstring)",
+ "generator": "<EXPERIMENT_ROOT>/next-round/pipeline-v10-sol/make_assignment.py",
+ "generatorSha256": "6f1382a3efe84282d8db118022d1f46c3ec84c5288ca4784b0fb6d1032d0a324",
+ "python": "3.14.6",
+ "createdAt": "2026-11-11T19:48:20.212523+00:00",
+ "mainMode": false
+}

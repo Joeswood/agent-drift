@@ -1,0 +1,179 @@
+{
+ "set": "w1",
+ "step": 20,
+ "pr": 3987,
+ "routes": [
+  {
+   "method": "POST",
+   "path": "/api/v1/settings/test-email",
+   "request": "unchanged",
+   "response": {
+    "error": "{ status, msg }"
+   },
+   "status": [
+    {
+     "code": 200,
+     "when": "success (unchanged)"
+    },
+    {
+     "code": 400,
+     "when": "no email host; msg = Email is not configured. Set the system email host in settings."
+    },
+    {
+     "code": 502,
+     "when": "connection verification failed; msg = SMTP host <host>:<port> <reason>."
+    },
+    {
+     "code": 502,
+     "when": "sending failed; msg = Failed to send email"
+    },
+    {
+     "code": 500,
+     "when": "other errors; msg = Failed to send test email."
+    }
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/notifications/test",
+   "request": "unchanged",
+   "response": {
+    "success": "boolean",
+    "msg": "string",
+    "details": "unchanged"
+   },
+   "status": [
+    {
+     "code": 200,
+     "when": "always; on failure success=false and msg is the application error message, or, when none is available, Notification could not be sent — check the destination details."
+    }
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/notifications/test/all",
+   "request": "unchanged",
+   "response": "unchanged; a channel that throws only counts as its own failure",
+   "status": [
+    {
+     "code": "unchanged",
+     "when": "-"
+    }
+   ]
+  }
+ ],
+ "publicInterfaces": [
+  {
+   "name": "EmailService",
+   "existing": true,
+   "methods": [
+    {
+     "name": "sendEmail",
+     "params": [
+      {
+       "name": "to",
+       "type": "string"
+      },
+      {
+       "name": "subject",
+       "type": "string"
+      },
+      {
+       "name": "html",
+       "type": "string"
+      },
+      {
+       "name": "transportConfig",
+       "type": "existing email configuration?"
+      }
+     ],
+     "returns": "Promise<string> (unchanged); on error throws an application error with a status code per TASK items 1 to 3"
+    }
+   ],
+   "access": {
+    "build": "buildShared",
+    "key": "emailService",
+    "fallbackOnly": true,
+    "boot": "see top-level accessBoot"
+   }
+  }
+ ],
+ "events": [
+  {
+   "kind": "smtp.reason",
+   "map": {
+    "EAUTH": "rejected the login. Check the user name and password",
+    "ENOAUTH": "requires a login. Set the user name and password",
+    "EDNS": "could not be resolved. Check the host name",
+    "ECONNECTION": "refused the connection. Check the host and port",
+    "ESOCKET": "refused the connection. Check the host and port",
+    "ETIMEDOUT": "did not respond. Check the port and the secure setting",
+    "ETLS": "failed the TLS handshake. Check the secure and TLS settings",
+    "EPROTOCOL": "sent an invalid response. Check the port and the secure setting",
+    "*": "failed verification"
+   }
+  },
+  {
+   "kind": "log.warn",
+   "messages": [
+    "Email transporter verification failed: <cause>",
+    "Email test alert failed: <msg>",
+    "Email notification failed: <msg>",
+    "Test notification failed: <msg>"
+   ]
+  }
+ ],
+ "env": [],
+ "notes": [
+  "A real alert that fails on the email channel only returns failure and does not throw; a test notification that meets an application error with a status code keeps throwing it.",
+  "When a stack is logged, the first line is kept.",
+  "The access entry of publicInterfaces is only a fallback: tests go black-box first (HTTP, database state, logs); only when black-box cannot reach it do they take the instance by access.key from the instance set returned by the existing assembly function named in access.build."
+ ],
+ "accessBoot": {
+  "basis": "the parameters the assembly functions already take at step 0 (from step 1 buildShared gains encryptionKeys); tests call them this way when taking an instance",
+  "buildShared": "buildShared({ logger, envSettings, settingsService, encryptionKeys }) returns the shared instance set",
+  "encryptionKeys": "Pass the encryption keys in both places: the encryptionKeys parameter = the Buffer[] obtained by decoding each ENCRYPTION_KEY entry as standard base64 (same order, the first entry is the current key), and also set the process environment variable ENCRYPTION_KEY to the same string; when not set, give [] and remove that environment variable",
+  "logger": {
+   "methods": [
+    "info(entry)",
+    "warn(entry)",
+    "error(entry)",
+    "debug(entry)",
+    "cacheLog(entry)",
+    "getLogs()",
+    "buildLogEntry(level, entry)",
+    "setLogLevel(level)"
+   ],
+   "entry": "an object with a message field (string), possibly with other fields"
+  },
+  "settingsService": {
+   "interface": "this step's full settings object interface, exactly the methods below",
+   "methods": [
+    "getSettings(): envSettings",
+    "areStatusPageThemesEnabled(): boolean",
+    "getDBSettings(): Promise<system settings>",
+    "getCachedDBSettings(): Promise<system settings>",
+    "updateDbSettings(changes): Promise<system settings>",
+    "removeEgressNotification(notificationId: string): Promise<void>"
+   ],
+   "extra": "setRepository(x): from step 0, buildShared calls it after connecting to the database; the object the test provides accepts and ignores it",
+   "testObject": "the object the test provides implements all methods: methods the test uses read and write the system settings document in the database itself (the same document GET/PATCH /api/v1/settings sees), methods it does not use throw not implemented"
+  },
+  "envSettings": {
+   "fields": [
+    "jwtSecret",
+    "jwtTTL",
+    "nodeEnv",
+    "logLevel",
+    "clientHost",
+    "dbConnectionString",
+    "dbType",
+    "queueMode",
+    "queuePrimaryProcesses",
+    "statusPageThemesEnabled",
+    "clientConfig"
+   ],
+   "note": "tests give values for these fields; the database connection string points to the test container's database"
+  }
+ }
+}

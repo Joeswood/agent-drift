@@ -1,0 +1,1 @@
+expect: tracker paired; Calendar unpaired (concrete ctor, uses); LeakyImpl behind iface but unpaired (1 cross-package concrete field); helper not counted; Bundle no methods -> ignored. pairedFraction 1/3

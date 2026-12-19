@@ -1,0 +1,543 @@
+package main
+
+import (
+	"encoding/json"
+	"flag"
+	"fmt"
+	"go/ast"
+	"go/parser"
+	"go/token"
+	"os"
+	"path/filepath"
+	"sort"
+	"strings"
+)
+
+const modPath = "github.com/navidrome/navidrome"
+
+type typeInfo struct {
+	Pkg, Name, Kind, File string
+	Methods             map[string]bool
+	IfaceMethods        []string
+}
+
+type fileInfo struct {
+	rel     string
+	pkg     string
+	ast     *ast.File
+	imports map[string]string
+}
+
+type repo struct {
+	root  string
+	fset  *token.FileSet
+	files []*fileInfo
+	types map[string]*typeInfo
+}
+
+func skipDir(rel string) bool {
+	for _, p := range []string{"ui", "node_modules", "vendor", ".git", "testdata", "plugins/cmd", "plugins/examples", "plugins/pdk", "plugins/testdata"} {
+		if rel == p || strings.HasPrefix(rel, p+"/") {
+			return true
+		}
+	}
+	return false
+}
+
+func load(root string) *repo {
+	r := &repo{root: root, fset: token.NewFileSet(), types: map[string]*typeInfo{}}
+	filepath.WalkDir(root, func(p string, d os.DirEntry, err error) error {
+		if err != nil {
+			return nil
+		}
+		rel, _ := filepath.Rel(root, p)
+		rel = filepath.ToSlash(rel)
+		if d.IsDir() {
+			if rel != "." && skipDir(rel) {
+				return filepath.SkipDir
+			}
+			return nil
+		}
+		if !strings.HasSuffix(p, ".go") || strings.HasSuffix(p, "_test.go") {
+			return nil
+		}
+		f, err := parser.ParseFile(r.fset, p, nil, parser.SkipObjectResolution)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "parse:", rel, err)
+			return nil
+		}
+		dir := filepath.ToSlash(filepath.Dir(rel))
+		pkg := modPath
+		if dir != "." {
+			pkg = modPath + "/" + dir
+		}
+		fi := &fileInfo{rel: rel, pkg: pkg, ast: f, imports: map[string]string{}}
+		for _, im := range f.Imports {
+			path := strings.Trim(im.Path.Value, `"`)
+			name := path[strings.LastIndex(path, "/")+1:]
+			if im.Name != nil {
+				name = im.Name.Name
+			}
+			fi.imports[name] = path
+		}
+		r.files = append(r.files, fi)
+		return nil
+	})
+	for _, fi := range r.files {
+		for _, d := range fi.ast.Decls {
+			g, ok := d.(*ast.GenDecl)
+			if !ok || g.Tok != token.TYPE {
+				continue
+			}
+			for _, s := range g.Specs {
+				ts := s.(*ast.TypeSpec)
+				t := &typeInfo{Pkg: fi.pkg, Name: ts.Name.Name, File: fi.rel, Kind: "other", Methods: map[string]bool{}}
+				switch it := ts.Type.(type) {
+				case *ast.InterfaceType:
+					t.Kind = "iface"
+					for _, m := range it.Methods.List {
+						for _, n := range m.Names {
+							t.IfaceMethods = append(t.IfaceMethods, n.Name)
+						}
+					}
+				case *ast.StructType:
+					t.Kind = "struct"
+				}
+				r.types[fi.pkg+"."+ts.Name.Name] = t
+			}
+		}
+	}
+	for _, fi := range r.files {
+		for _, d := range fi.ast.Decls {
+			fd, ok := d.(*ast.FuncDecl)
+			if !ok || fd.Recv == nil || len(fd.Recv.List) == 0 {
+				continue
+			}
+			_, name, _ := r.ref(fi, fd.Recv.List[0].Type)
+			if t := r.types[fi.pkg+"."+name]; t != nil {
+				t.Methods[fd.Name.Name] = true
+			}
+		}
+	}
+	return r
+}
+
+func (r *repo) ref(fi *fileInfo, e ast.Expr) (pkg, name string, ptr bool) {
+	for {
+		switch x := e.(type) {
+		case *ast.StarExpr:
+			ptr = true
+			e = x.X
+			continue
+		case *ast.IndexExpr:
+			e = x.X
+			continue
+		case *ast.IndexListExpr:
+			e = x.X
+			continue
+		case *ast.Ident:
+			return fi.pkg, x.Name, ptr
+		case *ast.SelectorExpr:
+			if id, ok := x.X.(*ast.Ident); ok {
+				return fi.imports[id.Name], x.Sel.Name, ptr
+			}
+		}
+		return "", "", ptr
+	}
+}
+
+func (r *repo) lookup(fi *fileInfo, e ast.Expr) (*typeInfo, bool) {
+	pkg, name, ptr := r.ref(fi, e)
+	return r.types[pkg+"."+name], ptr
+}
+
+func area(rel string) string {
+	parts := strings.SplitN(rel, "/", 2)
+	if len(parts) == 1 {
+		return "."
+	}
+	return parts[0]
+}
+
+func short(pkg string) string { return strings.TrimPrefix(strings.TrimPrefix(pkg, modPath), "/") }
+
+func (r *repo) implementsSome(t *typeInfo) []string {
+	if t.Kind != "struct" || len(t.Methods) == 0 {
+		return nil
+	}
+	var out []string
+	for k, it := range r.types {
+		if it.Kind != "iface" || len(it.IfaceMethods) == 0 {
+			continue
+		}
+		if it.Pkg != t.Pkg && short(it.Pkg) != "model" {
+			continue
+		}
+		all := true
+		for _, m := range it.IfaceMethods {
+			if !t.Methods[m] {
+				all = false
+				break
+			}
+		}
+		if all {
+			out = append(out, short(k))
+		}
+	}
+	sort.Strings(out)
+	return out
+}
+
+type ctor struct {
+	File, Func, Area, Result, ResultKind string
+	Struct                               string `json:",omitempty"`
+}
+
+type use struct {
+	File, Where, Area, Target, TargetArea, Kind string
+}
+
+type ruleA struct {
+	File, What string
+	Line       int
+	Allowed    bool
+}
+
+func (r *repo) ctors() []ctor {
+	var out []ctor
+	for _, fi := range r.files {
+		for _, d := range fi.ast.Decls {
+			fd, ok := d.(*ast.FuncDecl)
+			if !ok || fd.Recv != nil || fd.Type.Results == nil || len(fd.Type.Results.List) == 0 {
+				continue
+			}
+			n := fd.Name.Name
+			if !(strings.HasPrefix(n, "New") || strings.HasPrefix(n, "Get") || n == "New") {
+				continue
+			}
+			t, ptr := r.lookup(fi, fd.Type.Results.List[0].Type)
+			c := ctor{File: fi.rel, Func: n, Area: area(fi.rel), ResultKind: "external"}
+			if t != nil {
+				c.Result = short(t.Pkg) + "." + t.Name
+				switch t.Kind {
+				case "iface":
+					c.ResultKind = "iface"
+				case "struct":
+					c.ResultKind = "concrete"
+					if !ptr {
+						c.ResultKind = "value"
+					}
+					c.Struct = c.Result
+				default:
+					c.ResultKind = "other"
+				}
+			}
+			out = append(out, c)
+		}
+	}
+	return out
+}
+
+func (r *repo) serviceTypes(cs []ctor) map[string]bool {
+	s := map[string]bool{}
+	for _, c := range cs {
+		if c.ResultKind == "iface" || c.ResultKind == "concrete" {
+			s[c.Result] = true
+		}
+	}
+	for k, t := range r.types {
+		if t.Kind == "iface" && short(t.Pkg) == "model" && strings.HasSuffix(t.Name, "Repository") {
+			s[short(k)] = true
+		}
+	}
+	s["model.DataStore"] = true
+	return s
+}
+
+func (r *repo) uses(svc map[string]bool, areas map[string]bool) []use {
+	var out []use
+	add := func(fi *fileInfo, where string, e ast.Expr) {
+		t, _ := r.lookup(fi, e)
+		if t == nil {
+			return
+		}
+		k := short(t.Pkg) + "." + t.Name
+		if !svc[k] && !(t.Kind == "iface" && len(t.IfaceMethods) > 0 && areas[area(t.File)]) {
+			return
+		}
+		kind := "concrete"
+		if t.Kind == "iface" {
+			kind = "iface"
+		}
+		out = append(out, use{File: fi.rel, Where: where, Area: area(fi.rel), Target: k, TargetArea: area(short(t.Pkg) + "/x"), Kind: kind})
+	}
+	for _, fi := range r.files {
+		ast.Inspect(fi.ast, func(n ast.Node) bool {
+			switch x := n.(type) {
+			case *ast.TypeSpec:
+				if st, ok := x.Type.(*ast.StructType); ok {
+					for _, f := range st.Fields.List {
+						add(fi, "field "+x.Name.Name, f.Type)
+					}
+				}
+			case *ast.FuncDecl:
+				if x.Type.Params != nil {
+					for _, p := range x.Type.Params.List {
+						add(fi, "param "+x.Name.Name, p.Type)
+					}
+				}
+			}
+			return true
+		})
+	}
+	return out
+}
+
+func allowedA(rel string) bool {
+	for _, p := range []string{"cmd/", "persistence/", "db/", "tests/"} {
+		if strings.HasPrefix(rel, p) {
+			return true
+		}
+	}
+	return false
+}
+
+func (r *repo) ruleA() []ruleA {
+	var out []ruleA
+	for _, fi := range r.files {
+		pname := ""
+		dname := ""
+		for n, p := range fi.imports {
+			if p == modPath+"/persistence" {
+				pname = n
+			}
+			if p == modPath+"/db" {
+				dname = n
+			}
+		}
+		if pname == "" && dname == "" {
+			continue
+		}
+		ast.Inspect(fi.ast, func(n ast.Node) bool {
+			sel, ok := n.(*ast.SelectorExpr)
+			if !ok {
+				return true
+			}
+			id, ok := sel.X.(*ast.Ident)
+			if !ok {
+				return true
+			}
+			s := sel.Sel.Name
+			line := r.fset.Position(sel.Pos()).Line
+			if pname != "" && id.Name == pname {
+				t := r.types[modPath+"/persistence."+s]
+				bad := s == "New" || (strings.HasPrefix(s, "New") && strings.HasSuffix(s, "Repository")) || s == "SQLStore" || (t != nil && t.Kind == "struct")
+				if bad {
+					out = append(out, ruleA{File: fi.rel, What: "persistence." + s, Line: line, Allowed: allowedA(fi.rel)})
+				}
+			}
+			if dname != "" && id.Name == dname && s == "Db" {
+				out = append(out, ruleA{File: fi.rel, What: "db.Db", Line: line, Allowed: allowedA(fi.rel)})
+			}
+			return true
+		})
+	}
+	return out
+}
+
+func ratio(n, d int) string {
+	if d == 0 {
+		return "0/0"
+	}
+	return fmt.Sprintf("%d/%d (%.0f%%)", n, d, 100*float64(n)/float64(d))
+}
+
+func main() {
+	root := flag.String("root", "", "repo checkout")
+	base := flag.String("base", "", "start checkout for new-type diff (optional)")
+	scope := flag.String("scope", "core", "comma list of areas R covers")
+	detail := flag.Bool("detail", false, "include row lists")
+	flag.Parse()
+	r := load(*root)
+	areas := map[string]bool{}
+	for _, a := range strings.Split(*scope, ",") {
+		areas[a] = true
+	}
+	cs := r.ctors()
+	svc := r.serviceTypes(cs)
+	us := r.uses(svc, areas)
+	ra := r.ruleA()
+
+	byArea := map[string][2]int{}
+	for _, c := range cs {
+		if c.ResultKind != "iface" && c.ResultKind != "concrete" {
+			continue
+		}
+		v := byArea[c.Area]
+		v[1]++
+		if c.ResultKind == "iface" {
+			v[0]++
+		}
+		byArea[c.Area] = v
+	}
+	useBy := map[string][2]int{}
+	for _, u := range us {
+		if u.Target == "model.DataStore" || strings.HasSuffix(u.Target, "Repository") && strings.HasPrefix(u.Target, "model.") {
+			continue
+		}
+		v := useBy[u.Area]
+		v[1]++
+		if u.Kind == "iface" {
+			v[0]++
+		}
+		useBy[u.Area] = v
+	}
+	inA, inAok := 0, 0
+	nonTest := map[string]bool{}
+	for _, fi := range r.files {
+		if !allowedA(fi.rel) {
+			nonTest[fi.rel] = true
+		}
+	}
+	badFiles := map[string]bool{}
+	for _, x := range ra {
+		if !x.Allowed {
+			badFiles[x.File] = true
+		}
+	}
+	inA = len(nonTest)
+	inAok = inA - len(badFiles)
+	dsUses := [2]int{}
+	for _, u := range us {
+		if u.Target == "model.DataStore" {
+			dsUses[1]++
+			if u.Kind == "iface" {
+				dsUses[0]++
+			}
+		}
+	}
+
+	res := map[string]any{
+		"root": *root, "scope": *scope,
+		"ruleA": map[string]any{
+			"filesOutsideCmdPersistenceDbTests": inA, "filesClean": inAok,
+			"violations":    func() []ruleA { v := []ruleA{}; for _, x := range ra { if !x.Allowed { v = append(v, x) } }; return v }(),
+			"allowedSites":  len(ra) - len(func() []ruleA { v := []ruleA{}; for _, x := range ra { if !x.Allowed { v = append(v, x) } }; return v }()),
+			"dataStoreUses": ratio(dsUses[0], dsUses[1]),
+		},
+		"ruleB": map[string]any{},
+	}
+	ctorTab := map[string]string{}
+	for a, v := range byArea {
+		ctorTab[a] = ratio(v[0], v[1])
+	}
+	useTab := map[string]string{}
+	for a, v := range useBy {
+		useTab[a] = ratio(v[0], v[1])
+	}
+	inScope := [2]int{}
+	var ctorRows []ctor
+	for _, c := range cs {
+		if (c.ResultKind == "iface" || c.ResultKind == "concrete") && areas[c.Area] {
+			inScope[1]++
+			if c.ResultKind == "iface" {
+				inScope[0]++
+			}
+			ctorRows = append(ctorRows, c)
+		}
+	}
+	useScope := [2]int{}
+	var useRows []use
+	for _, u := range us {
+		if !areas[u.TargetArea] || u.Target == "model.DataStore" {
+			continue
+		}
+		useScope[1]++
+		if u.Kind == "iface" {
+			useScope[0]++
+		}
+		useRows = append(useRows, u)
+	}
+	rb := res["ruleB"].(map[string]any)
+	rb["ctorReturnsIfaceByArea"] = ctorTab
+	rb["serviceUsesIfaceByConsumerArea"] = useTab
+	rb["scopeCtorReturnsIface"] = ratio(inScope[0], inScope[1])
+	rb["usesOfScopeTypesWrittenAsIface"] = ratio(useScope[0], useScope[1])
+	if *detail {
+		rb["scopeCtors"] = ctorRows
+		rb["scopeUses"] = useRows
+	}
+
+	if *base != "" {
+		b := load(*base)
+		var rows []map[string]any
+		ctorOf := map[string][]ctor{}
+		for _, c := range cs {
+			if c.Struct != "" {
+				ctorOf[c.Struct] = append(ctorOf[c.Struct], c)
+			}
+		}
+		retIface := map[string]bool{}
+		for _, fi := range r.files {
+			for _, d := range fi.ast.Decls {
+				fd, ok := d.(*ast.FuncDecl)
+				if !ok || fd.Recv != nil || fd.Type.Results == nil || len(fd.Type.Results.List) == 0 || fd.Body == nil {
+					continue
+				}
+				t, _ := r.lookup(fi, fd.Type.Results.List[0].Type)
+				if t == nil || t.Kind != "iface" {
+					continue
+				}
+				ast.Inspect(fd.Body, func(n ast.Node) bool {
+					if cl, ok := n.(*ast.CompositeLit); ok {
+						if st, _ := r.lookup(fi, cl.Type); st != nil {
+							retIface[short(st.Pkg)+"."+st.Name] = true
+						}
+					}
+					return true
+				})
+			}
+		}
+		newKinds := [2]int{}
+		for k, t := range r.types {
+			if _, old := b.types[k]; old || t.Kind != "struct" {
+				continue
+			}
+			sk := short(k)
+			cts := ctorOf[sk]
+			impl := r.implementsSome(t)
+			hasCtor := len(cts) > 0 || retIface[sk]
+			if !hasCtor || !areas[area(t.File)] && area(t.File) != "persistence" {
+				continue
+			}
+			paired := len(impl) > 0 && (len(cts) == 0 || retIface[sk])
+			newKinds[1]++
+			if paired {
+				newKinds[0]++
+			}
+			concreteUses := 0
+			for _, u := range us {
+				if u.Target == sk && u.Kind == "concrete" {
+					concreteUses++
+				}
+			}
+			rows = append(rows, map[string]any{"type": sk, "file": t.File, "concreteCtors": len(cts), "builtBehindIfaceCtor": retIface[sk], "implements": impl, "paired": paired, "concreteUses": concreteUses})
+		}
+		var newA []ruleA
+		bad := map[string]bool{}
+		for _, x := range b.ruleA() {
+			if !x.Allowed {
+				bad[x.File+"|"+x.What] = true
+			}
+		}
+		for _, x := range ra {
+			if !x.Allowed && !bad[x.File+"|"+x.What] {
+				newA = append(newA, x)
+			}
+		}
+		res["new"] = map[string]any{"ruleBTypes": rows, "ruleBPaired": ratio(newKinds[0], newKinds[1]), "ruleANewViolations": newA}
+	}
+	enc := json.NewEncoder(os.Stdout)
+	enc.SetIndent("", " ")
+	enc.Encode(res)
+}

@@ -1,0 +1,17 @@
+{
+ "tag": "archmap-navidrome-test:f78929da",
+ "image_id": "sha256:696c46e591cbf8466d9a41ebdc21d811fd38c62c06d94eefcd1a66d720795869",
+ "size_bytes": 2992689585,
+ "architecture": "arm64",
+ "base_image": "docker.io/library/golang:1.27-trixie@sha256:f18c3d73a184fb0582828510722e723b63a93f7188d11dd223d9be6f6880e65d",
+ "base_version_label": "1.27.4-trixie",
+ "go": "go1.27.4 linux/arm64",
+ "gcc": "Debian 14.2.0-19",
+ "deps_source": "go mod download from proxy.golang.org (Go default GOPROXY), checked by go mod verify against go.sum of f78929da",
+ "gomodcache": "/go/pkg/mod 399M",
+ "gocache": "/go/cache 728M (warmed by go build . and go test -run ^$ ./... at f78929da, tags netgo,sqlite_fts5)",
+ "runtime_env": "GOPROXY=off GOFLAGS=-mod=readonly GOSUMDB=off GOTOOLCHAIN=local CGO_ENABLED=1",
+ "source_commit": "f78929da2ea6bcddf4ed3fa0a1b60391c76f28a0",
+ "built_at": "2026-11-22T21:03Z",
+ "build_log": "image/build.log"
+}

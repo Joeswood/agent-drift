@@ -1,0 +1,120 @@
+{
+ "item": "4.8-r123",
+ "schema": "accept-4.8-r123/1",
+ "createdAtUtc": "2026-10-28T13:21:09Z",
+ "agent": "9",
+ "review": [
+  "123"
+ ],
+ "what": "collateralSuppressedNonHeldOut added to feedback_v7 A2 repair counts; case07 rerun",
+ "ACCEPT_4_8.json": "unchanged (f934dc69915caca6f8760cfa56c6b25c947cec1187abc4ad74e8de78b8a62c49)",
+ "files": {
+  "feedback_v7.mjs": {
+   "before": "561b2897151c1b2007ea0b6ab67f8429d677dcdb0b183bc08d7c0675b756c215",
+   "after": "c3126f33481c142aeeeae283346619bcb99cc863d5c71da52ecd769c8b3bc6d4"
+  },
+  "test_feedback_v7.mjs": {
+   "before": "af6e7fd85a53f5671b933fd6466d898235e0777165a27584732ebf2c4ca3f2a9",
+   "after": "0828d91dda45796c5d4165c74e5c73aebfef743bd665110f813df57cc1e75fde"
+  },
+  "CHANGES.json": {
+   "before": "d7522bb6715254fce65c4d27213b45fb686936ffcf368fb5ee5ba595732195cd",
+   "after": "154510665ab74c31d386c48c14dd741f784881fcedb86f9969ae925082cdf9f4"
+  }
+ },
+ "unitTests": {
+  "test_v7": "95/95 passed",
+  "test_block_table_v7": "40/40 passed",
+  "test_feedback_v7": "53/53 passed"
+ },
+ "case07": {
+  "firstRun": "<SCRATCH>/agent9/runs/case07-mixed-halves/hits",
+  "rerun": "<SCRATCH>/agent9/runs/case07-mixed-halves/hits-r123",
+  "reportSha256": "d404106b0a1b4e61c0edb00e93852321025e76de05920c56f8ce999f0136c4f0",
+  "reportSameAsFirstRun": true,
+  "collateralSuppressedNonHeldOut": 1,
+  "expected": 1,
+  "a2RepairCounts": {
+   "rule": 0,
+   "notice": 0,
+   "decisionPoint": 2,
+   "blockTable": 1,
+   "convention": 0,
+   "mergedRuleFindingsIntoDecisionPoints": 1,
+   "partiallyMergedRuleFindings": 0,
+   "suppressedRuleFindingsHeldOut": 2,
+   "heldOutDecisionPointsFailing": 3,
+   "heldOutBlockCandidates": 1,
+   "collateralSuppressedNonHeldOut": 1,
+   "items": 3
+  },
+  "arms": {
+   "A0-initial": {
+    "textSameAsFirstRun": true,
+    "itemsSame": true,
+    "countsChanged": {},
+    "reportSha256Same": true,
+    "selectionSha256": [
+     "0951de6be09eb9b3951f800121578452908a4ac43461108d7d13db0dd8cdfcd2",
+     "57677b1c17292b694160fe1abcbc0685ffd8b9f78acbe00bfdd4f8fc89b694c5"
+    ]
+   },
+   "A0-repair": {
+    "textSameAsFirstRun": true,
+    "itemsSame": true,
+    "countsChanged": {},
+    "reportSha256Same": true,
+    "selectionSha256": [
+     "0951de6be09eb9b3951f800121578452908a4ac43461108d7d13db0dd8cdfcd2",
+     "57677b1c17292b694160fe1abcbc0685ffd8b9f78acbe00bfdd4f8fc89b694c5"
+    ]
+   },
+   "A1-initial": {
+    "textSameAsFirstRun": true,
+    "itemsSame": true,
+    "countsChanged": {},
+    "reportSha256Same": true,
+    "selectionSha256": [
+     "0951de6be09eb9b3951f800121578452908a4ac43461108d7d13db0dd8cdfcd2",
+     "57677b1c17292b694160fe1abcbc0685ffd8b9f78acbe00bfdd4f8fc89b694c5"
+    ]
+   },
+   "A1-repair": {
+    "textSameAsFirstRun": true,
+    "itemsSame": true,
+    "countsChanged": {},
+    "reportSha256Same": true,
+    "selectionSha256": [
+     "0951de6be09eb9b3951f800121578452908a4ac43461108d7d13db0dd8cdfcd2",
+     "57677b1c17292b694160fe1abcbc0685ffd8b9f78acbe00bfdd4f8fc89b694c5"
+    ]
+   },
+   "A2-initial": {
+    "textSameAsFirstRun": true,
+    "itemsSame": true,
+    "countsChanged": {},
+    "reportSha256Same": true,
+    "selectionSha256": [
+     "0951de6be09eb9b3951f800121578452908a4ac43461108d7d13db0dd8cdfcd2",
+     "57677b1c17292b694160fe1abcbc0685ffd8b9f78acbe00bfdd4f8fc89b694c5"
+    ]
+   },
+   "A2-repair": {
+    "textSameAsFirstRun": true,
+    "itemsSame": true,
+    "countsChanged": {
+     "collateralSuppressedNonHeldOut": [
+      null,
+      1
+     ]
+    },
+    "reportSha256Same": true,
+    "selectionSha256": [
+     "0951de6be09eb9b3951f800121578452908a4ac43461108d7d13db0dd8cdfcd2",
+     "57677b1c17292b694160fe1abcbc0685ffd8b9f78acbe00bfdd4f8fc89b694c5"
+    ]
+   }
+  },
+  "note": "SELECTION.json differs from the first run only in report.path (run folder); feedback JSON differs only in report/selection paths, feedbackV7Sha256 and the new count"
+ }
+}

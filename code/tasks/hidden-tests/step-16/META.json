@@ -1,0 +1,237 @@
+{
+ "checklist": "3.1b",
+ "set": "w1",
+ "step": 16,
+ "pr": 3973,
+ "title": "Support Capture-backed Docker monitors",
+ "base": "d51fdbd772ec",
+ "merge": "d7f8bcc9e167",
+ "prevStepIsBase": true,
+ "contract": "tasks/step-16/CONTRACT.json",
+ "contractSha256": "17b07a84f24f0c963216a9efdf9f17920e3cd8803d825cc965583a78d268bfa5",
+ "whyChosen": "new decision points on existing routes (Capture address, secret, logs) and a new outbound path with 4 result branches",
+ "files": {
+  "docker-monitors-through-capture.test.ts": "11d79dc7b0082d5137b07ff9e0fcedd84b15623f183ee27cf7ea20e6f4c3fd77"
+ },
+ "harness": {
+  "certificates.ts": "d8840e931949a06d4fcf5bc6610722cf26baf46cee3680e8fc7045b90d2fa2e0",
+  "docker-engine.ts": "116c8c2ea10fdb3e1fbbc4c9781bd49cfd7705bcb34196de4e9d0bf50c190f4b",
+  "instance.ts": "fab20335f273773281cedb81151acf5b5faa24e964bda4e7c8352d8e09d097f3",
+  "ports.ts": "eae0b812502a2a4855d7752a0022a06c8e33c31c39cc82bae3125b736373e840",
+  "secrets.ts": "8b3d7f4e40953470af38ff65423b76c40518720f1534dcc3da1f8d734e73ef3c",
+  "server.ts": "d331118d3deccee25e00a19e54e25165279c8b9945686867a48cf58f4f112714"
+ },
+ "counts": {
+  "tests": 12,
+  "blackbox": 12,
+  "fallback": 0
+ },
+ "selfCheck": {
+  "endRun": {
+   "commit": "d7f8bcc9e167",
+   "stepsRun": [
+    16
+   ],
+   "seconds": 17.6,
+   "passed": 12,
+   "failed": 0,
+   "total": 12,
+   "failing": []
+  },
+  "startRun": {
+   "commit": "d51fdbd772ec",
+   "stepsRun": [
+    16
+   ],
+   "seconds": 197.8,
+   "passed": 0,
+   "failed": 12,
+   "total": 12,
+   "failing": [
+    "checking a Docker host through Capture asks GET <url>?all=true with the monitor secret as Bearer token, and reports the host reachable",
+    "checking a Docker host through Capture treats an address with a trailing slash after /metrics/docker as Capture too",
+    "checking a Docker host through Capture stays up on partial collection errors and warns with their count",
+    "checking a Docker host through Capture fails with code 5000 and the error text when Docker itself could not be read",
+    "checking a Docker host through Capture fails with code 5000 on an invalid payload, and warns",
+    "checking a Docker host through Capture reports an HTTP failure of the agent with its status code",
+    "creating, editing and importing Capture-backed Docker monitors creates one with a secret",
+    "creating, editing and importing Capture-backed Docker monitors rejects one without a secret, or with a blank one",
+    "creating, editing and importing Capture-backed Docker monitors rejects one with container logs switched on",
+    "creating, editing and importing Capture-backed Docker monitors rejects a Docker address that is no socket path, TLS daemon URL or Capture endpoint",
+    "creating, editing and importing Capture-backed Docker monitors on edit, reports the secret only when it is sent blank",
+    "creating, editing and importing Capture-backed Docker monitors rejects an import of one without a secret"
+   ]
+  },
+  "allPassOnEnd": true,
+  "startAsExpected": true
+ },
+ "weakAssertions": [
+  {
+   "where": "docker-monitors-through-capture.test.ts",
+   "weak": "container conversion (names, states, health, ports, stats scaling) is not asserted, only the container count",
+   "gap": "CONTRACT points to TASK item 5 for the conversion rules, which is prose"
+  }
+ ],
+ "tests": [
+  {
+   "file": "docker-monitors-through-capture.test.ts",
+   "name": "checking a Docker host through Capture asks GET <url>?all=true with the monitor secret as Bearer token, and reports the host reachable",
+   "contractEntries": [
+    "events[outbound.capture]",
+    "events[check.result ok]"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "docker-monitors-through-capture.test.ts",
+   "name": "checking a Docker host through Capture treats an address with a trailing slash after /metrics/docker as Capture too",
+   "contractEntries": [
+    "notes[Capture address]"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "docker-monitors-through-capture.test.ts",
+   "name": "checking a Docker host through Capture stays up on partial collection errors and warns with their count",
+   "contractEntries": [
+    "events[log.warn partial]",
+    "events[check.result ok]"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "docker-monitors-through-capture.test.ts",
+   "name": "checking a Docker host through Capture fails with code 5000 and the error text when Docker itself could not be read",
+   "contractEntries": [
+    "events[check.result fatalError]"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "docker-monitors-through-capture.test.ts",
+   "name": "checking a Docker host through Capture fails with code 5000 on an invalid payload, and warns",
+   "contractEntries": [
+    "events[check.result invalidPayload]",
+    "events[log.warn invalid]"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "docker-monitors-through-capture.test.ts",
+   "name": "checking a Docker host through Capture reports an HTTP failure of the agent with its status code",
+   "contractEntries": [
+    "events[check.result httpFail]"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "docker-monitors-through-capture.test.ts",
+   "name": "creating, editing and importing Capture-backed Docker monitors creates one with a secret",
+   "contractEntries": [
+    "POST /api/v1/monitors"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "docker-monitors-through-capture.test.ts",
+   "name": "creating, editing and importing Capture-backed Docker monitors rejects one without a secret, or with a blank one",
+   "contractEntries": [
+    "POST /api/v1/monitors existing-reject secret"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "docker-monitors-through-capture.test.ts",
+   "name": "creating, editing and importing Capture-backed Docker monitors rejects one with container logs switched on",
+   "contractEntries": [
+    "POST /api/v1/monitors existing-reject logs"
+   ],
+   "kind": "blackbox",
+   "supersededAt": 17,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "docker-monitors-through-capture.test.ts",
+   "name": "creating, editing and importing Capture-backed Docker monitors rejects a Docker address that is no socket path, TLS daemon URL or Capture endpoint",
+   "contractEntries": [
+    "POST /api/v1/monitors existing-reject url"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "docker-monitors-through-capture.test.ts",
+   "name": "creating, editing and importing Capture-backed Docker monitors on edit, reports the secret only when it is sent blank",
+   "contractEntries": [
+    "PATCH /api/v1/monitors/:monitorId",
+    "PATCH existing-reject secret"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "docker-monitors-through-capture.test.ts",
+   "name": "creating, editing and importing Capture-backed Docker monitors rejects an import of one without a secret",
+   "contractEntries": [
+    "POST /api/v1/monitors/import/json existing-reject"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  }
+ ]
+}

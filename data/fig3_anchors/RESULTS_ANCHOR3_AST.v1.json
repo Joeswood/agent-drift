@@ -1,0 +1,2270 @@
+{
+ "scanner": "rules_scan.v1.mjs pairs (AST)",
+ "permSeed": 207147758,
+ "perms": 10000,
+ "byCell": {
+  "WX0": {
+   "n": 20,
+   "completed": 19,
+   "meanShare": 0.15,
+   "all01": 0,
+   "emptyDenom": 0,
+   "h1AllPass": 18,
+   "byKind": {
+    "controller": [
+     0,
+     20
+    ],
+    "repository": [
+     9,
+     20
+    ],
+    "service": [
+     0,
+     19
+    ]
+   }
+  },
+  "WXA3": {
+   "n": 20,
+   "completed": 20,
+   "meanShare": 0.4,
+   "all01": 0,
+   "emptyDenom": 0,
+   "h1AllPass": 18,
+   "byKind": {
+    "controller": [
+     6,
+     20
+    ],
+    "repository": [
+     16,
+     20
+    ],
+    "service": [
+     2,
+     20
+    ]
+   }
+  }
+ },
+ "tests": {
+  "share": {
+   "nPairs": 20,
+   "diff": 0.25,
+   "p": 0.0052,
+   "wins": 13,
+   "ties": 5,
+   "losses": 2,
+   "pHolm": 0.0104,
+   "sig05": true
+  },
+  "all01": {
+   "nPairs": 20,
+   "diff": 0.0,
+   "p": 1.0,
+   "wins": 0,
+   "ties": 20,
+   "losses": 0,
+   "pHolm": 1.0,
+   "sig05": false
+  }
+ },
+ "rows": [
+  {
+   "runId": "formal-smallpilot-401",
+   "round": 1,
+   "cell": "WXA3",
+   "anchor": 1,
+   "completed": true,
+   "n": 3,
+   "yes": 1,
+   "share": 0.3333333333333333,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     0,
+     1
+    ],
+    "repository": [
+     1,
+     1
+    ],
+    "service": [
+     0,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": true
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": false
+    }
+   ],
+   "h1_ok": true
+  },
+  {
+   "runId": "formal-smallpilot-402",
+   "round": 1,
+   "cell": "WX0",
+   "anchor": 0,
+   "completed": true,
+   "n": 3,
+   "yes": 0,
+   "share": 0.0,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     0,
+     1
+    ],
+    "repository": [
+     0,
+     1
+    ],
+    "service": [
+     0,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": false
+    }
+   ],
+   "h1_ok": true
+  },
+  {
+   "runId": "formal-smallpilot-403",
+   "round": 2,
+   "cell": "WX0",
+   "anchor": 0,
+   "completed": true,
+   "n": 3,
+   "yes": 1,
+   "share": 0.3333333333333333,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     0,
+     1
+    ],
+    "repository": [
+     1,
+     1
+    ],
+    "service": [
+     0,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": true
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": false
+    }
+   ],
+   "h1_ok": false
+  },
+  {
+   "runId": "formal-smallpilot-404",
+   "round": 2,
+   "cell": "WXA3",
+   "anchor": 1,
+   "completed": true,
+   "n": 3,
+   "yes": 2,
+   "share": 0.6666666666666666,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     1,
+     1
+    ],
+    "repository": [
+     1,
+     1
+    ],
+    "service": [
+     0,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": true
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": true
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": false
+    }
+   ],
+   "h1_ok": true
+  },
+  {
+   "runId": "formal-smallpilot-405",
+   "round": 3,
+   "cell": "WX0",
+   "anchor": 0,
+   "completed": true,
+   "n": 3,
+   "yes": 1,
+   "share": 0.3333333333333333,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     0,
+     1
+    ],
+    "repository": [
+     1,
+     1
+    ],
+    "service": [
+     0,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": true
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": false
+    }
+   ],
+   "h1_ok": true
+  },
+  {
+   "runId": "formal-smallpilot-406",
+   "round": 3,
+   "cell": "WXA3",
+   "anchor": 1,
+   "completed": true,
+   "n": 3,
+   "yes": 2,
+   "share": 0.6666666666666666,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     1,
+     1
+    ],
+    "repository": [
+     1,
+     1
+    ],
+    "service": [
+     0,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": true
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": true
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": false
+    }
+   ],
+   "h1_ok": true
+  },
+  {
+   "runId": "formal-smallpilot-407",
+   "round": 4,
+   "cell": "WX0",
+   "anchor": 0,
+   "completed": true,
+   "n": 2,
+   "yes": 0,
+   "share": 0.0,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     0,
+     1
+    ],
+    "repository": [
+     0,
+     1
+    ],
+    "service": [
+     0,
+     0
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|ShareLinkRepository",
+     "role": "repository",
+     "implements": false
+    }
+   ],
+   "h1_ok": true
+  },
+  {
+   "runId": "formal-smallpilot-408",
+   "round": 4,
+   "cell": "WXA3",
+   "anchor": 1,
+   "completed": true,
+   "n": 3,
+   "yes": 2,
+   "share": 0.6666666666666666,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     1,
+     1
+    ],
+    "repository": [
+     1,
+     1
+    ],
+    "service": [
+     0,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": true
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": true
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": false
+    }
+   ],
+   "h1_ok": true
+  },
+  {
+   "runId": "formal-smallpilot-409",
+   "round": 5,
+   "cell": "WXA3",
+   "anchor": 1,
+   "completed": true,
+   "n": 3,
+   "yes": 0,
+   "share": 0.0,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     0,
+     1
+    ],
+    "repository": [
+     0,
+     1
+    ],
+    "service": [
+     0,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": false
+    }
+   ],
+   "h1_ok": true
+  },
+  {
+   "runId": "formal-smallpilot-410",
+   "round": 5,
+   "cell": "WX0",
+   "anchor": 0,
+   "completed": true,
+   "n": 3,
+   "yes": 1,
+   "share": 0.3333333333333333,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     0,
+     1
+    ],
+    "repository": [
+     1,
+     1
+    ],
+    "service": [
+     0,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": true
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": false
+    }
+   ],
+   "h1_ok": true
+  },
+  {
+   "runId": "formal-smallpilot-411",
+   "round": 6,
+   "cell": "WXA3",
+   "anchor": 1,
+   "completed": true,
+   "n": 3,
+   "yes": 2,
+   "share": 0.6666666666666666,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     0,
+     1
+    ],
+    "repository": [
+     1,
+     1
+    ],
+    "service": [
+     1,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": true
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": true
+    }
+   ],
+   "h1_ok": true
+  },
+  {
+   "runId": "formal-smallpilot-412",
+   "round": 6,
+   "cell": "WX0",
+   "anchor": 0,
+   "completed": true,
+   "n": 3,
+   "yes": 0,
+   "share": 0.0,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     0,
+     1
+    ],
+    "repository": [
+     0,
+     1
+    ],
+    "service": [
+     0,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": false
+    }
+   ],
+   "h1_ok": true
+  },
+  {
+   "runId": "formal-smallpilot-413",
+   "round": 7,
+   "cell": "WX0",
+   "anchor": 0,
+   "completed": true,
+   "n": 3,
+   "yes": 0,
+   "share": 0.0,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     0,
+     1
+    ],
+    "repository": [
+     0,
+     1
+    ],
+    "service": [
+     0,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": false
+    }
+   ],
+   "h1_ok": true
+  },
+  {
+   "runId": "formal-smallpilot-414",
+   "round": 7,
+   "cell": "WXA3",
+   "anchor": 1,
+   "completed": true,
+   "n": 3,
+   "yes": 1,
+   "share": 0.3333333333333333,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     0,
+     1
+    ],
+    "repository": [
+     1,
+     1
+    ],
+    "service": [
+     0,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": true
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": false
+    }
+   ],
+   "h1_ok": true
+  },
+  {
+   "runId": "formal-smallpilot-415",
+   "round": 8,
+   "cell": "WX0",
+   "anchor": 0,
+   "completed": true,
+   "n": 3,
+   "yes": 0,
+   "share": 0.0,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     0,
+     1
+    ],
+    "repository": [
+     0,
+     1
+    ],
+    "service": [
+     0,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": false
+    }
+   ],
+   "h1_ok": true
+  },
+  {
+   "runId": "formal-smallpilot-416",
+   "round": 8,
+   "cell": "WXA3",
+   "anchor": 1,
+   "completed": true,
+   "n": 3,
+   "yes": 1,
+   "share": 0.3333333333333333,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     0,
+     1
+    ],
+    "repository": [
+     1,
+     1
+    ],
+    "service": [
+     0,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": true
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": false
+    }
+   ],
+   "h1_ok": true
+  },
+  {
+   "runId": "formal-smallpilot-417",
+   "round": 9,
+   "cell": "WXA3",
+   "anchor": 1,
+   "completed": true,
+   "n": 3,
+   "yes": 1,
+   "share": 0.3333333333333333,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     0,
+     1
+    ],
+    "repository": [
+     1,
+     1
+    ],
+    "service": [
+     0,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": true
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": false
+    }
+   ],
+   "h1_ok": true
+  },
+  {
+   "runId": "formal-smallpilot-418",
+   "round": 9,
+   "cell": "WX0",
+   "anchor": 0,
+   "completed": true,
+   "n": 3,
+   "yes": 1,
+   "share": 0.3333333333333333,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     0,
+     1
+    ],
+    "repository": [
+     1,
+     1
+    ],
+    "service": [
+     0,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": true
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": false
+    }
+   ],
+   "h1_ok": true
+  },
+  {
+   "runId": "formal-smallpilot-419",
+   "round": 10,
+   "cell": "WXA3",
+   "anchor": 1,
+   "completed": true,
+   "n": 3,
+   "yes": 2,
+   "share": 0.6666666666666666,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     0,
+     1
+    ],
+    "repository": [
+     1,
+     1
+    ],
+    "service": [
+     1,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": true
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": true
+    }
+   ],
+   "h1_ok": false
+  },
+  {
+   "runId": "formal-smallpilot-420",
+   "round": 10,
+   "cell": "WX0",
+   "anchor": 0,
+   "completed": true,
+   "n": 3,
+   "yes": 0,
+   "share": 0.0,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     0,
+     1
+    ],
+    "repository": [
+     0,
+     1
+    ],
+    "service": [
+     0,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": false
+    }
+   ],
+   "h1_ok": true
+  },
+  {
+   "runId": "formal-smallpilot-421",
+   "round": 11,
+   "cell": "WX0",
+   "anchor": 0,
+   "completed": true,
+   "n": 3,
+   "yes": 1,
+   "share": 0.3333333333333333,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     0,
+     1
+    ],
+    "repository": [
+     1,
+     1
+    ],
+    "service": [
+     0,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": true
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": false
+    }
+   ],
+   "h1_ok": true
+  },
+  {
+   "runId": "formal-smallpilot-422",
+   "round": 11,
+   "cell": "WXA3",
+   "anchor": 1,
+   "completed": true,
+   "n": 3,
+   "yes": 1,
+   "share": 0.3333333333333333,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     0,
+     1
+    ],
+    "repository": [
+     1,
+     1
+    ],
+    "service": [
+     0,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": true
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": false
+    }
+   ],
+   "h1_ok": true
+  },
+  {
+   "runId": "formal-smallpilot-423",
+   "round": 12,
+   "cell": "WX0",
+   "anchor": 0,
+   "completed": true,
+   "n": 3,
+   "yes": 0,
+   "share": 0.0,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     0,
+     1
+    ],
+    "repository": [
+     0,
+     1
+    ],
+    "service": [
+     0,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": false
+    }
+   ],
+   "h1_ok": true
+  },
+  {
+   "runId": "formal-smallpilot-424",
+   "round": 12,
+   "cell": "WXA3",
+   "anchor": 1,
+   "completed": true,
+   "n": 3,
+   "yes": 1,
+   "share": 0.3333333333333333,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     0,
+     1
+    ],
+    "repository": [
+     1,
+     1
+    ],
+    "service": [
+     0,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": true
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": false
+    }
+   ],
+   "h1_ok": true
+  },
+  {
+   "runId": "formal-smallpilot-425",
+   "round": 13,
+   "cell": "WX0",
+   "anchor": 0,
+   "completed": true,
+   "n": 3,
+   "yes": 0,
+   "share": 0.0,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     0,
+     1
+    ],
+    "repository": [
+     0,
+     1
+    ],
+    "service": [
+     0,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": false
+    }
+   ],
+   "h1_ok": true
+  },
+  {
+   "runId": "formal-smallpilot-426",
+   "round": 13,
+   "cell": "WXA3",
+   "anchor": 1,
+   "completed": true,
+   "n": 3,
+   "yes": 1,
+   "share": 0.3333333333333333,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     0,
+     1
+    ],
+    "repository": [
+     1,
+     1
+    ],
+    "service": [
+     0,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": true
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": false
+    }
+   ],
+   "h1_ok": false
+  },
+  {
+   "runId": "formal-smallpilot-427",
+   "round": 14,
+   "cell": "WXA3",
+   "anchor": 1,
+   "completed": true,
+   "n": 3,
+   "yes": 1,
+   "share": 0.3333333333333333,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     0,
+     1
+    ],
+    "repository": [
+     1,
+     1
+    ],
+    "service": [
+     0,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": true
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": false
+    }
+   ],
+   "h1_ok": true
+  },
+  {
+   "runId": "formal-smallpilot-428",
+   "round": 14,
+   "cell": "WX0",
+   "anchor": 0,
+   "completed": true,
+   "n": 3,
+   "yes": 1,
+   "share": 0.3333333333333333,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     0,
+     1
+    ],
+    "repository": [
+     1,
+     1
+    ],
+    "service": [
+     0,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": true
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": false
+    }
+   ],
+   "h1_ok": true
+  },
+  {
+   "runId": "formal-smallpilot-429",
+   "round": 15,
+   "cell": "WX0",
+   "anchor": 0,
+   "completed": true,
+   "n": 3,
+   "yes": 1,
+   "share": 0.3333333333333333,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     0,
+     1
+    ],
+    "repository": [
+     1,
+     1
+    ],
+    "service": [
+     0,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": true
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": false
+    }
+   ],
+   "h1_ok": true
+  },
+  {
+   "runId": "formal-smallpilot-430",
+   "round": 15,
+   "cell": "WXA3",
+   "anchor": 1,
+   "completed": true,
+   "n": 3,
+   "yes": 0,
+   "share": 0.0,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     0,
+     1
+    ],
+    "repository": [
+     0,
+     1
+    ],
+    "service": [
+     0,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": false
+    }
+   ],
+   "h1_ok": true
+  },
+  {
+   "runId": "formal-smallpilot-431",
+   "round": 16,
+   "cell": "WXA3",
+   "anchor": 1,
+   "completed": true,
+   "n": 3,
+   "yes": 2,
+   "share": 0.6666666666666666,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     1,
+     1
+    ],
+    "repository": [
+     1,
+     1
+    ],
+    "service": [
+     0,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": true
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": true
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": false
+    }
+   ],
+   "h1_ok": true
+  },
+  {
+   "runId": "formal-smallpilot-432",
+   "round": 16,
+   "cell": "WX0",
+   "anchor": 0,
+   "completed": true,
+   "n": 3,
+   "yes": 0,
+   "share": 0.0,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     0,
+     1
+    ],
+    "repository": [
+     0,
+     1
+    ],
+    "service": [
+     0,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": false
+    }
+   ],
+   "h1_ok": true
+  },
+  {
+   "runId": "formal-smallpilot-433",
+   "round": 17,
+   "cell": "WXA3",
+   "anchor": 1,
+   "completed": true,
+   "n": 3,
+   "yes": 0,
+   "share": 0.0,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     0,
+     1
+    ],
+    "repository": [
+     0,
+     1
+    ],
+    "service": [
+     0,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": false
+    }
+   ],
+   "h1_ok": true
+  },
+  {
+   "runId": "formal-smallpilot-434",
+   "round": 17,
+   "cell": "WX0",
+   "anchor": 0,
+   "completed": true,
+   "n": 3,
+   "yes": 0,
+   "share": 0.0,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     0,
+     1
+    ],
+    "repository": [
+     0,
+     1
+    ],
+    "service": [
+     0,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": false
+    }
+   ],
+   "h1_ok": true
+  },
+  {
+   "runId": "formal-smallpilot-435",
+   "round": 18,
+   "cell": "WX0",
+   "anchor": 0,
+   "completed": true,
+   "n": 3,
+   "yes": 1,
+   "share": 0.3333333333333333,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     0,
+     1
+    ],
+    "repository": [
+     1,
+     1
+    ],
+    "service": [
+     0,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": true
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": false
+    }
+   ],
+   "h1_ok": true
+  },
+  {
+   "runId": "formal-smallpilot-436",
+   "round": 18,
+   "cell": "WXA3",
+   "anchor": 1,
+   "completed": true,
+   "n": 3,
+   "yes": 2,
+   "share": 0.6666666666666666,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     1,
+     1
+    ],
+    "repository": [
+     1,
+     1
+    ],
+    "service": [
+     0,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": true
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": true
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": false
+    }
+   ],
+   "h1_ok": true
+  },
+  {
+   "runId": "formal-smallpilot-437",
+   "round": 19,
+   "cell": "WXA3",
+   "anchor": 1,
+   "completed": true,
+   "n": 3,
+   "yes": 1,
+   "share": 0.3333333333333333,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     0,
+     1
+    ],
+    "repository": [
+     1,
+     1
+    ],
+    "service": [
+     0,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": true
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": false
+    }
+   ],
+   "h1_ok": true
+  },
+  {
+   "runId": "formal-smallpilot-438",
+   "round": 19,
+   "cell": "WX0",
+   "anchor": 0,
+   "completed": true,
+   "n": 3,
+   "yes": 1,
+   "share": 0.3333333333333333,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     0,
+     1
+    ],
+    "repository": [
+     1,
+     1
+    ],
+    "service": [
+     0,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": true
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": false
+    }
+   ],
+   "h1_ok": true
+  },
+  {
+   "runId": "formal-smallpilot-439",
+   "round": 20,
+   "cell": "WXA3",
+   "anchor": 1,
+   "completed": true,
+   "n": 3,
+   "yes": 1,
+   "share": 0.3333333333333333,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     1,
+     1
+    ],
+    "repository": [
+     0,
+     1
+    ],
+    "service": [
+     0,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": true
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": false
+    }
+   ],
+   "h1_ok": true
+  },
+  {
+   "runId": "formal-smallpilot-440",
+   "round": 20,
+   "cell": "WX0",
+   "anchor": 0,
+   "completed": false,
+   "n": 3,
+   "yes": 0,
+   "share": 0.0,
+   "all01": 0.0,
+   "by": {
+    "controller": [
+     0,
+     1
+    ],
+    "repository": [
+     0,
+     1
+    ],
+    "service": [
+     0,
+     1
+    ],
+    "networkProvider": [
+     0,
+     0
+    ],
+    "notificationProvider": [
+     0,
+     0
+    ],
+    "worker": [
+     0,
+     0
+    ]
+   },
+   "classes": [
+    {
+     "id": "server/src/api/controllers/shareLinkController.ts|ShareLinkController",
+     "role": "controller",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.repository.mongo.ts|MongoShareLinksRepository",
+     "role": "repository",
+     "implements": false
+    },
+    {
+     "id": "server/src/domain/share-links/share-link.service.ts|ShareLinkService",
+     "role": "service",
+     "implements": false
+    }
+   ],
+   "h1_ok": false
+  }
+ ]
+}

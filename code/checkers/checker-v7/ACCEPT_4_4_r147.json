@@ -1,0 +1,153 @@
+{
+ "item": "4.4-r147",
+ "schema": "accept-4.4-r147/1",
+ "createdAtUtc": "2026-10-29T04:29:33Z",
+ "agent": "9",
+ "review": [
+  "147"
+ ],
+ "rule": "COVERAGE_FORMAT_2026-10-28.md v3 section 2 line 29, sha256 e42398297017f58136f9ac5fd461ada99eac70ec57ec05a7257927cef16dab00",
+ "change": "Method chains (x = z.string().transform(f).refine(g)) are one call chain for the first-anonymous-argument rule; source order puts earlier calls of the chain before later ones, so f is named x and g stays <anon>@line. Before: only argument-of-call nesting was climbed, so the outermost call (refine) named g.",
+ "files": {
+  "block_table_v7.mjs": {
+   "before": "0758ca5693e331e071c37f4606f2e34acd162a463de03644ac8641e12633ab94",
+   "after": "bff902a70e7d55023e0857cb092f27bc204047ad796d57276e4eb7d9ca94d452"
+  },
+  "naming_cases_v3.json": {
+   "before": "8b67f0a5f6cc558519e78e030a7fd35a8bd272e6f5c3aebe9bd04bb02fdc29e9",
+   "after": "d56bc39c2c6ff76bc762c7b0e906f26c7a076a747552dc365a9c3645c2f09a19"
+  },
+  "ANON_UNITS_W1_STEP22_r147.json": {
+   "before": null,
+   "after": "38becdcf0475c5c8a0f38887586bb6b5c6c5a6e9379418595541c7cee020739c"
+  }
+ },
+ "unchanged": {
+  "test_block_table_v7.mjs": "b265cc3c8d0f567a920b0deb18d5ea3e4970079ee3ff1898305b52fe3e27bf96",
+  "decision_points_v7.mjs": "bfda649c50a9480af4663d70cd2faf5ca34a1960e24ed9384815629f8f9d3a39",
+  "test_v7.mjs": "84cc3c113565dd59cc2ee83495145637362a587f763b9f3eca8fcd3c32645d54",
+  "analyze.mjs": "934e01309b65217c18e5f42847e0e11d1b366882aa663c1aa637c12d19a0f119",
+  "units_v7.mjs": "7da9be0f8cdb8d42680daded348fbc5f2522f8dca88c5f7ee62b74836fb83422",
+  "block_table.config.json": "4fcd2badaf9d4638aa02ec1c24f87541f2bba9754d8116bcba800157b3b161a9",
+  "ACCEPT_4_4_r144.json": "17c697f51d969a7e2027c192d3189047dc40f762766b1df6189a2b9ff3664601",
+  "ANON_UNITS_W1_STEP22_r144.json": "dfd7426c66b0596fab592ab8badf20e90cb7a62eb164d7acba5900caa45fff36"
+ },
+ "unitTests": {
+  "test_v7": "95/95 passed",
+  "test_block_table_v7": "72/72 passed",
+  "test_feedback_v7": "53/53 passed"
+ },
+ "namingCases": {
+  "total": 32,
+  "first27Unchanged": true,
+  "added": [
+   "v3-chain-first-anonymous-named",
+   "v3-chain-multiline",
+   "v3-chain-first-call-without-anonymous",
+   "v3-chain-export-const",
+   "v3-chain-with-wrapper-argument"
+  ],
+  "blockTablePrevCode": "27/32 (fails the 5 new cases)",
+  "blockTableNow": "32/32"
+ },
+ "covNamingCrossCheck": {
+  "tool": "hidden-tests/tools/test_cov_naming.mjs (read-only run)",
+  "covNamingSha256": "1d243f9d557dcb979bd744eb73a8c99d24223332f35c9d2dc7278f15a50ae428",
+  "testSha256": "64757f23c6701716b61d42bc0614ff476f8951b6f764f294c3e059c3c97af94b",
+  "nodeModules": "<EXPERIMENT_ROOT>/c1-preparation-2026-10-01/baseline/server/node_modules",
+  "typescript": "5.9.2",
+  "passed": 32,
+  "total": 32,
+  "failed": [],
+  "output": "<SCRATCH>/agent9/r147/cov_naming_result.json"
+ },
+ "method": "Same command as ACCEPT_4_4_r144 (agent7 snapshots and contract lists, registry chained, clones on, no coverage); before = agent8 run-a7/reg-a7. Scratch agent9/r147/after, reg-after. One chunk hit the 105 s wrapper during step 14; step 14 was rerun whole (outputs are written via .tmp then moved; the registry file is rewritten by the rerun).",
+ "summary": {
+  "originalCandidatesUnchanged": true,
+  "originalCandidates": {
+   "12": {
+    "src/worker/worker.check-producer.ts::CheckProducer.produce": [
+     41,
+     10
+    ]
+   },
+   "19": {
+    "src/service/statusService.ts::StatusService.updateMonitorStatus": [
+     109,
+     13
+    ]
+   },
+   "20": {
+    "src/service/emailService.ts::EmailService.sendEmail": [
+     82,
+     12
+    ]
+   }
+  },
+  "newCandidates": [],
+  "droppedCandidates": [],
+  "otherReportKeysIdentical": true,
+  "namedIdsLost": 0,
+  "anonToNamedPerStep": {
+   "1": 105,
+   "2": 105,
+   "3": 105,
+   "4": 105,
+   "5": 105,
+   "6": 105,
+   "7": 106,
+   "8": 106,
+   "9": 106,
+   "10": 106,
+   "11": 106,
+   "12": 106,
+   "13": 106,
+   "14": 106,
+   "15": 106,
+   "16": 106,
+   "17": 106,
+   "18": 107,
+   "19": 107,
+   "20": 107,
+   "21": 107,
+   "22": 107
+  },
+  "vsR144": "same named ids at every step; at step 22 two functions swap name and <anon> (changedVsR144 in the ANON_UNITS file); candidates identical",
+  "step22": {
+   "units": 929,
+   "anonymousBefore": 129,
+   "anonymousAfter": 22,
+   "namedByV3": 107,
+   "catchAsyncBefore": 90,
+   "catchAsyncAfter": 0
+  },
+  "changedVsR144": [
+   {
+    "file": "src/api/validation/monitorValidation.ts",
+    "line": 28,
+    "r144": "<anon>@28",
+    "r147": "proxyIdValidation"
+   },
+   {
+    "file": "src/api/validation/monitorValidation.ts",
+    "line": 29,
+    "r144": "proxyIdValidation",
+    "r147": "<anon>@29"
+   },
+   {
+    "file": "src/api/validation/shared.ts",
+    "line": 40,
+    "r144": "<anon>@40",
+    "r147": "timezoneValidation"
+   },
+   {
+    "file": "src/api/validation/shared.ts",
+    "line": 41,
+    "r144": "timezoneValidation",
+    "r147": "<anon>@41"
+   }
+  ],
+  "anonList": "ANON_UNITS_W1_STEP22_r147.json"
+ },
+ "scratch": "<SCRATCH>/agent9/r147"
+}

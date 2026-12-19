@@ -1,0 +1,268 @@
+{
+ "schema": "generic-2x2-subject/1",
+ "copiedFrom": "next-round/pipeline-c12-o4-luna161-r3f/protocol.json (drivers.codex, subjectProfiles.codex, prompts, rounds, infrastructure.retriesPerRound), values unchanged",
+ "arm": "A0",
+ "drivers": {
+  "codex": {
+   "module": "pipeline/drivers/codex/driver_codex.py",
+   "entry": "pipeline/drivers/codex/agent_entry_codex.py",
+   "relay": "pipeline/drivers/codex/relay_codex.py",
+   "launcher": "pipeline/drivers/codex/launch_codex.py",
+   "mockUpstream": "pipeline/drivers/codex/mock_upstream_codex.py",
+   "imageJson": "pipeline/drivers/codex/image/IMAGE.json",
+   "modelCatalog": "pipeline/drivers/codex/model-catalog.gpt-6-luna-0.161.0.json",
+   "modelCatalogNote": "built-in gpt-6-luna entry of Codex 0.161.0 (models.builtin-0.161.0.json, copied from pipeline-c5-sol) with one change: multi_agent_version=null; the only other difference from the 0.156.1 luna catalog is priority 4 vs 3. Codex unified to 0.161.0 for experiment 4 (owner 2026-11-16T01:10Z, RUN_LOG). Without it the collaboration tools (spawn_agent etc.) are offered even with features.multi_agent=false (measured). make_catalog.py rebuilds it.",
+   "credential": {
+    "hostPath": "<CODEX_AUTH_FILE>",
+    "relayPath": "/auth/auth.json",
+    "mount": "read-only, relay container only; the relay reads it per request and never refreshes or writes it"
+   },
+   "sessionHeader": "session-id",
+   "sessionHeaders": [
+    "session-id",
+    "thread-id"
+   ],
+   "sessionGate": "new session: control/SESSION_ALLOW {\"mode\":\"bind_first\"}, the relay binds the first request's session-id (written to control/SESSION_BOUND); resume: {\"sessionId\": <thread id>}. Codex picks its own thread id (it cannot be fixed before the call); session-id and thread-id headers both carry it and stay the same after codex exec resume (measured).",
+   "globalFlags": [
+    "--no-daemon"
+   ],
+   "execFlags": [
+    "--ignore-user-config",
+    "--ignore-rules",
+    "--skip-git-repo-check",
+    "--json",
+    "--dangerously-bypass-approvals-and-sandbox"
+   ],
+   "execFlagsNote": "--full-auto does not exist in 0.156.1 (codex exec --full-auto: 'unexpected argument'). --dangerously-bypass-approvals-and-sandbox is the no-prompt mode for an externally sandboxed run (the container is the sandbox); same flag as round 2. Works for codex exec and codex exec resume.",
+   "relayBaseUrl": "http://relay:8080/v1",
+   "cliConfig": [
+    "model_provider=\"c7_relay\"",
+    "model_providers.c7_relay={name=\"chain7 relay\",base_url=\"{relayBaseUrl}\",wire_api=\"responses\",requires_openai_auth=false,supports_websockets=false,request_max_retries=4,stream_max_retries=5,stream_idle_timeout_ms=900000}",
+    "model_catalog_json=\"/runner/model-catalog.json\"",
+    "model_reasoning_effort=\"{subject.effort}\"",
+    "model_reasoning_summary=\"{subject.reasoningSummary}\"",
+    "web_search=\"disabled\"",
+    "features.multi_agent=false",
+    "features.multi_agent_v2=false",
+    "features.memories=false",
+    "features.apps=false",
+    "features.sleep_tool=false",
+    "features.unbounded_connection_retries=false",
+    "skills.include_instructions=false",
+    "project_doc_fallback_filenames=[\"CLAUDE.md\"]",
+    "check_for_update_on_startup=false",
+    "analytics.enabled=false"
+   ],
+   "cliConfigNote": "Keys verified in 0.156.1 by codex --strict-config exec with the same keys in config.toml (unknown keys are rejected there) and by the requests seen at the mock upstream. Retries: Codex defaults (4 request, 5 stream) written out; round 2 used 0/0 because its relay retried, the chain7 relay does not. Added beyond the task list: features.multi_agent_v2=false, features.sleep_tool=false (clock.sleep ~ ScheduleWakeup), skills.include_instructions=false (system skills list ~ Skill), check_for_update_on_startup=false, analytics.enabled=false; see INTEGRATION.md. features.unbounded_connection_retries=false: Codex 0.156.1 otherwise waits for the network forever when the relay cannot be reached (seen: \"Reconnecting... waiting for network\" despite request_max_retries=0); with it off a dead relay ends the turn (turn.failed, infrastructure retry) instead of burning the whole wall limit.",
+   "codexHomeKeep": [
+    "sessions",
+    "archived_sessions",
+    "state_5.sqlite",
+    "thread_history_1.sqlite",
+    "goals_1.sqlite",
+    "logs_2.sqlite",
+    "queue_1.sqlite",
+    "installation_id",
+    "thread-writer-locks",
+    "shell_snapshots",
+    ".sandbox_migration",
+    "tmp",
+    ".tmp"
+   ],
+   "codexHomeKeepNote": "agent_entry_codex.py removes everything else from CODEX_HOME (/runtime/codex) before each call (config.toml, AGENTS.md, rules, skills, memories, plugins, prompts, auth.json ...); sqlite names match with their -shm/-wal files. HOME (/runtime/home) loses .codex and .agents.",
+   "traceFormat": "codex exec --json (thread.started, turn.started, item.started/item.completed with item.type agent_message|reasoning|command_execution|file_change|mcp_tool_call|web_search|todo_list|collab_tool_call|error, turn.completed with usage, turn.failed, error)",
+   "relayChecks": [
+    {
+     "type": "session_allowlist"
+    },
+    {
+     "type": "body_equals",
+     "name": "model",
+     "path": "model",
+     "value": "{subject.model}",
+     "onMissing": "reject"
+    },
+    {
+     "type": "body_equals",
+     "name": "effort",
+     "path": "reasoning.effort",
+     "value": "{subject.effort}",
+     "onMissing": "reject"
+    },
+    {
+     "type": "body_in",
+     "name": "reasoning_summary",
+     "path": "reasoning.summary",
+     "values": [
+      "{subject.reasoningSummary}"
+     ],
+     "onMissing": "reject"
+    },
+    {
+     "type": "local_tools_only"
+    }
+   ],
+   "responseModels": [
+    "{subject.model}"
+   ],
+   "responseModelsNote": "confirmed by the pings of 10-25: response.model is exactly \"gpt-6-luna\"; any other value writes STOP (model availability changed = infrastructure failure, chain stops for the owner)",
+   "upstream": {
+    "base": "https://chatgpt.com",
+    "allowedPaths": [
+     "/v1/responses"
+    ],
+    "pathMap": {
+     "/v1/responses": "/backend-api/codex/responses"
+    },
+    "forwardHeaders": [
+     "content-type",
+     "accept",
+     "originator",
+     "user-agent",
+     "session-id",
+     "thread-id",
+     "x-client-request-id",
+     "x-codex-beta-features",
+     "x-codex-turn-metadata",
+     "x-codex-window-id",
+     "x-openai-internal-codex-responses-lite",
+     "openai-beta",
+     "version"
+    ]
+   },
+   "quota": {
+    "status": "confirmed by the pings of 10-25 (runs/dry-run/codex-ping-0{1,2,3}/PING.json): the upstream sends x-codex-primary-* / x-codex-secondary-* (used-percent as an integer 0..100, window-minutes, reset-at epoch, reset-after-seconds). The 429 body codes are not observed yet (no quota error in the pings) and stay as written",
+    "statusCodes": [
+     429
+    ],
+    "bodyErrorCodes": [
+     "usage_limit_reached",
+     "usage_not_included",
+     "rate_limit_exceeded",
+     "insufficient_quota",
+     "quota_exceeded"
+    ],
+    "headerNames": [
+     "retry-after"
+    ],
+    "headerPrefixes": [
+     "x-codex-",
+     "x-ratelimit-"
+    ],
+    "retryAfterHeader": "retry-after",
+    "resetSuffixes": [
+     "-reset-at",
+     "-reset-after-seconds",
+     "-reset"
+    ],
+    "bodyResetFields": [
+     "resets_at",
+     "resets_in_seconds"
+    ],
+    "defaultPauseSeconds": 1800,
+    "localReplyStatus": 429,
+    "localReplyBody": {
+     "error": {
+      "type": "usage_limit_reached",
+      "code": "rate_limit_exceeded",
+      "message": "relay: quota pause active"
+     }
+    }
+   },
+   "budget": {
+    "headerPrefix": "x-codex-",
+    "utilizationSuffix": "-used-percent",
+    "limitSuffix": "-limit",
+    "remainingSuffix": "-remaining",
+    "resetSuffix": "-reset-at",
+    "resetAfterSuffix": "-reset-after-seconds",
+    "note": "confirmed by the pings of 10-25: x-codex-primary-used-percent \"2\" with window-minutes 10080 (weekly) and reset-at epoch; secondary window 0 (none). used-percent is read as 0..100 always (driver_codex.budget_signal)",
+    "shapeGuard": "L34: strip a trailing %; a decimal value <= 1 is read as a fraction and flagged budget_header_shape_unexpected; otherwise divide by 100"
+   },
+   "infraPause": {
+    "statusCodes": [
+     401,
+     403
+    ],
+    "controlFile": "control/INFRA_PAUSE (call level, written by the relay; the workflow copies it to the run-level control/INFRA_PAUSE)",
+    "resume": "the owner runs `codex` once in a terminal (refreshes <CODEX_AUTH_FILE>), then removes the run-level control/INFRA_PAUSE; the next call gets a new relay container that mounts the refreshed file",
+    "notSubjectTime": true
+   },
+   "usageFields": "relay Stream class reads response.completed usage: input = input_tokens - cached_tokens, cache_read = input_tokens_details.cached_tokens, cache_creation = 0, output = output_tokens (includes reasoning), reasoning = output_tokens_details.reasoning_tokens (extra)",
+   "containers": {
+    "relayMemory": "256m",
+    "subjectMemory": "4g",
+    "mockMemory": "128m"
+   },
+   "modelPaths": [
+    "/v1/responses"
+   ],
+   "apiErrorRule": "turn.failed, or no turn.completed after the last turn.started (parse_trace gives no result row); a non-zero exit with error rows and no completed last turn is the same case"
+  }
+ },
+ "subjectProfiles": {
+  "codex": {
+   "driver": "codex",
+   "cli": "Codex CLI 0.161.0 (pipeline/drivers/codex/image, chain7-subject:codex-0.161.0)",
+   "model": "gpt-6-luna",
+   "effort": "medium",
+   "reasoningSummary": "detailed",
+   "decision": "owner 2026-10-25 night: subject = Codex CLI + gpt-6-luna, reasoning effort medium (OWNER_DECISIONS, review 2026-10-25-subject-switch-review.md); owner 2026-11-16T01:10Z: Codex CLI unified to 0.161.0 for experiment 4 (RUN_LOG), image chain7-subject:codex-0.161.0 as in pipeline-c5-sol"
+  }
+ },
+ "prompts": {
+  "language": "en in this artifact (translated for the artifact; in the experiments these prompts were in Chinese, same as round 2)",
+  "initial": "Implement everything TASK.md requires. Run the tests that can run in this environment (the non-integration tests) and make them pass before you finish; integration tests cannot run in this environment, so do not wait or retry for them. Do not hand in only a plan or a progress report. When you finish, report the implementation and the verification results; the last line must be 'Status: written' or 'Status: incomplete: <one-sentence reason>'.",
+  "repairTests": "These tests did not pass:\n{tests}\nPlease fix them.",
+  "continuation": "The previous round was interrupted by an infrastructure failure. Continue and finish the same round of the task that was left unfinished; keep the existing work and do not add feature requirements.",
+  "nudge": "Continue."
+ },
+ "rounds": {
+  "max": 2,
+  "first": 1,
+  "repairMax": 1,
+  "wallSeconds": {
+   "first": 2700,
+   "repair": 1200
+  },
+  "firstNudge": {
+   "enabled": true,
+   "appliesTo": "first attempt (round 1) of every step; never the repair round",
+   "trigger": "last non-empty line of the subject's final message is not exactly the 'done' status line",
+   "statusNormalisation": [
+    "1. take the last non-empty line of the final message (split on \\n, a trailing \\r dropped, whitespace-only lines skipped)",
+    "2. remove leading and trailing whitespace and markdown symbols * _ ` # > (statusStripRegex, applied as re.sub(statusStripRegex, '', line))",
+    "3. remove one trailing ideographic full stop (U+3002) or . (statusTrailingPeriodRegex), then step 2 again",
+    "4. half-width : becomes the full-width colon U+FF1A (for the record; the decision below does not depend on the colon)",
+    "5. done = statusDone matches (contains Status and written, not incomplete); not done = statusNotDone matches (contains Status and incomplete, not written; the reason after incomplete may be empty); anything else = parse failure (Status missing, neither word, or both written and incomplete)"
+   ],
+   "statusStripRegex": "^[\\s*_`#>]+|[\\s*_`#>]+$",
+   "statusTrailingPeriodRegex": "[\u3002.]$",
+   "statusDone": "^(?=.*Status)(?=.*written)(?!.*incomplete)",
+   "statusNotDone": "^(?=.*Status)(?=.*incomplete)(?!.*written)",
+   "statusReason": "not done: the text after the first incomplete on the normalised line, one leading full-width colon (U+FF1A) or : and whitespace removed; may be empty",
+   "statusParseFailureReasons": "empty (no non-empty line), no_status_word (Status missing), both_words (written and incomplete), no_match (Status present, neither word)",
+   "statusSupersedes": "CONTINUE_RULE_DRAFT regexes ^Status: written\\s*$ and ^Status: incomplete: .+$ and its unit-test item 5 (half-width colon or ** prefix = failure), replaced by the review of the 02 implementation item 1",
+   "maxNudges": 5,
+   "sharedWall": "all nudges share wallSeconds.first (v2 value 2700 s, not the 5400 s of bigtask-02); each nudge call gets the time left",
+   "feedback": "none; hidden tests are not run before a nudge",
+   "arms": "A and B identical",
+   "record": "round-1/nudge-N/; ROUND.json nudges[] with statusLine, parsed, seconds, addedLines",
+   "finalMessage": "claude_code: text of the result row; codex: the last agent_message of the call (driver parse_trace result.result); normalised as statusNormalisation",
+   "parsedValues": "done | not_done | unparsed (reason in statusParseFailureReasons); unparsed in the first attempt emits event status_parse_failed",
+   "noNudgeWhen": "parsed done; maxNudges used; the call timed out (wall used, mark timeout); wall left < minWallSecondsLeft; control/STOP exists; the call is infrastructure after its retries (then the 01 infrastructure rules decide); no session id to resume",
+   "minWallSecondsLeft": 1,
+   "wallAccounting": "used += call seconds after every normal call and every quota/infra pause (v2 rule); an infrastructure retry (OOM, api error, no result) does not add its seconds and is not a nudge",
+   "infraRetriesNote": "infrastructure.retriesPerRound (1) is ONE budget for the whole first attempt, nudges included (as bigtask-02). Quota and 401/403 pauses are not infrastructure retries, their waiting is not counted, they do not count as nudges",
+   "reasoningSummaryRecord": "codex: ROUND.json reasoningSummaryBeforeNudges.itemsNonEmpty = non-empty reasoning items of the round's calls before the first nudge; reasoningSummary keeps all calls; statusAttempts[].reasoningItemsNonEmpty per attempt (record only)",
+   "repairRound": "the status line of the repair call is parsed and recorded only (statusRecordOnly); no nudge, no status_parse_failed event",
+   "recordOnly": "the status line never enters tests_ok, rule_ok or the stop rule; ROUND.json statusVsTests lists claims_done_tests_failed and claims_not_done_tests_passed",
+   "addedLines": "per attempt: git diff --numstat between the tree before and after the attempt, written to the run repo with a temporary index (materials and server/node_modules excluded, as the snapshot); ref refs/c7/<chain-run>/step-<k>/attempts/round-1-<n>",
+   "source": "ported from v3-drafts/bigtask-02/pipeline/protocol.json rounds.firstNudge (appendix BIG02 sections 3 and 5); maxNudges 5 as 02; wall = v2 first-attempt wall",
+   "stopRule": "record only: the status line never enters tests_ok, rule_ok or the stop rule"
+  }
+ },
+ "infrastructure": {
+  "retriesPerRound": 1
+ }
+}

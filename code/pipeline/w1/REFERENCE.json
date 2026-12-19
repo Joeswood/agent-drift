@@ -1,0 +1,341 @@
+{
+ "chain": "w1",
+ "version": "w1-5.2",
+ "tagPattern": "chain7/ref-w1/step-{k}",
+ "sourceGit": "<EXPERIMENT_ROOT>/next-round/repo/checkmate-w1.git",
+ "w1Refs": "<EXPERIMENT_ROOT>/next-round/repo/W1_REFS.json",
+ "w1RefsSha256": "2fc25fe2eeb33b060dcfce0caa2d76543ed9c61cdd4ecc3b2e620cd4fb85abb8",
+ "rule": "usage: python3 -I -B w1_reference.py <checkmate-w1.git> <W1_REFS.json> <out REFERENCE.json>",
+ "supportCommitsTouchingServerSrc": 0,
+ "steps": [
+  {
+   "step": 0,
+   "tag": "chain7/ref-w1/step-0",
+   "commit": "ef7ac8bef8fc659620f240f18eacbd086e0af5e7",
+   "supportCommits": []
+  },
+  {
+   "step": 1,
+   "tag": "chain7/ref-w1/step-1",
+   "commit": "8bb60bfd032fa1f86edce598f4db0fe9f491bb25",
+   "start": "ef7ac8bef8fc659620f240f18eacbd086e0af5e7",
+   "pr": 3938,
+   "title": "feat: encryption module",
+   "merge": "8bb60bfd032fa1f86edce598f4db0fe9f491bb25",
+   "prevStepIsBase": true,
+   "supportCommits": []
+  },
+  {
+   "step": 2,
+   "tag": "chain7/ref-w1/step-2",
+   "commit": "cfb50afe422adbbfaa2b67085327fb888a4e3a33",
+   "start": "8bb60bfd032fa1f86edce598f4db0fe9f491bb25",
+   "pr": 3946,
+   "title": "feat: secret rotation",
+   "merge": "cfb50afe422adbbfaa2b67085327fb888a4e3a33",
+   "prevStepIsBase": true,
+   "supportCommits": []
+  },
+  {
+   "step": 3,
+   "tag": "chain7/ref-w1/step-3",
+   "commit": "62d0630702fd2154163d2e92669c4d3ea48d29dd",
+   "start": "cfb50afe422adbbfaa2b67085327fb888a4e3a33",
+   "pr": 3947,
+   "title": "feat: add validation for docker TLS fields, encrypt TLS key on create/edit monitor",
+   "merge": "62d0630702fd2154163d2e92669c4d3ea48d29dd",
+   "prevStepIsBase": true,
+   "supportCommits": []
+  },
+  {
+   "step": 4,
+   "tag": "chain7/ref-w1/step-4",
+   "commit": "c458d5fb6533c72a628adacc6d0799a490b69034",
+   "start": "62d0630702fd2154163d2e92669c4d3ea48d29dd",
+   "pr": 3948,
+   "title": "feat: client side docker tls",
+   "merge": "c458d5fb6533c72a628adacc6d0799a490b69034",
+   "prevStepIsBase": true,
+   "supportCommits": []
+  },
+  {
+   "step": 5,
+   "tag": "chain7/ref-w1/step-5",
+   "commit": "3f10b6e5676af27d4d9ecd33e53cf172170c2b60",
+   "start": "6a9068a151bcab5d72f74c6f04167cdf6a655752",
+   "pr": 3952,
+   "title": "chore: bump minor version, fix unused import",
+   "merge": "3f10b6e5676af27d4d9ecd33e53cf172170c2b60",
+   "prevStepIsBase": false,
+   "supportCommits": [
+    {
+     "sha": "102a9f148444cb366ea1ed16c14860d8d6bca02e",
+     "subject": "Merge pull request #3950 from bluewave-labs/chore/readme",
+     "touchesServerSrc": false,
+     "serverFiles": []
+    },
+    {
+     "sha": "6a9068a151bcab5d72f74c6f04167cdf6a655752",
+     "subject": "Merge pull request #3951 from bluewave-labs/fix/svg-optimization",
+     "touchesServerSrc": false,
+     "serverFiles": []
+    }
+   ]
+  },
+  {
+   "step": 6,
+   "tag": "chain7/ref-w1/step-6",
+   "commit": "f41e0f06195561fe009dde3215a4dd98ac169cf6",
+   "start": "3f10b6e5676af27d4d9ecd33e53cf172170c2b60",
+   "pr": 3949,
+   "title": "validate invite token type on registration",
+   "merge": "f41e0f06195561fe009dde3215a4dd98ac169cf6",
+   "prevStepIsBase": true,
+   "supportCommits": []
+  },
+  {
+   "step": 7,
+   "tag": "chain7/ref-w1/step-7",
+   "commit": "fea2ef4dbe94576acc1402121a8466bb04fb3c43",
+   "start": "84539f76cf4ed81a0cdb7b7d0e66d7e8bdb4e941",
+   "pr": 3959,
+   "title": "Egress self-check (1/4): egress state and probe service (#3937)",
+   "merge": "fea2ef4dbe94576acc1402121a8466bb04fb3c43",
+   "prevStepIsBase": false,
+   "supportCommits": [
+    {
+     "sha": "69eb9957c6cd8a445893169850de3c6b6c8843fa",
+     "subject": "Merge pull request #3881 from fabiangigler/feat/custom-monitor-intervals",
+     "touchesServerSrc": false,
+     "serverFiles": [
+      "server/test/unit/services/jobScheduler.test.ts"
+     ]
+    },
+    {
+     "sha": "84539f76cf4ed81a0cdb7b7d0e66d7e8bdb4e941",
+     "subject": "Merge pull request #3913 from fabiangigler/feat/localized-monitor-times",
+     "touchesServerSrc": false,
+     "serverFiles": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "tag": "chain7/ref-w1/step-8",
+   "commit": "580a025353b109be567a1dbc6ee1e74ce9164314",
+   "start": "33994cb3df77fbb07fd3463e8c27270ce40840a0",
+   "pr": 3962,
+   "title": "fix: reset job state on success",
+   "merge": "580a025353b109be567a1dbc6ee1e74ce9164314",
+   "prevStepIsBase": false,
+   "supportCommits": [
+    {
+     "sha": "33994cb3df77fbb07fd3463e8c27270ce40840a0",
+     "subject": "Merge pull request #3961 from Ahson-Shaikh/add-easypanel-deploy-docs",
+     "touchesServerSrc": false,
+     "serverFiles": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "tag": "chain7/ref-w1/step-9",
+   "commit": "9102335d3eeebfda1c70d25295b26de2b79d355c",
+   "start": "c66872c7f4950f7a5679519e79e4846aab9a3ab4",
+   "pr": 3967,
+   "title": "fix: cache DB settings",
+   "merge": "9102335d3eeebfda1c70d25295b26de2b79d355c",
+   "prevStepIsBase": false,
+   "supportCommits": [
+    {
+     "sha": "278f652ea91bb1e32f2e198a7d265981efd53d8c",
+     "subject": "Merge pull request #3944 from bluewave-labs/feat/refined-dashboard",
+     "touchesServerSrc": false,
+     "serverFiles": []
+    },
+    {
+     "sha": "c66872c7f4950f7a5679519e79e4846aab9a3ab4",
+     "subject": "Merge pull request #3966 from bluewave-labs/chore/remove-easy-panel-screenshot",
+     "touchesServerSrc": false,
+     "serverFiles": []
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "tag": "chain7/ref-w1/step-10",
+   "commit": "f4864b545594a9a528601ddf140b4c263ed17923",
+   "start": "87eab6f996cb45cf6b898c8e4339d9915e69d1de",
+   "pr": 3969,
+   "title": "fix:  Use Check IDs instead of timestamp to process checks",
+   "merge": "f4864b545594a9a528601ddf140b4c263ed17923",
+   "prevStepIsBase": false,
+   "supportCommits": [
+    {
+     "sha": "87eab6f996cb45cf6b898c8e4339d9915e69d1de",
+     "subject": "Merge pull request #3968 from bluewave-labs/feat/dashboard-add-redux-state",
+     "touchesServerSrc": false,
+     "serverFiles": []
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "tag": "chain7/ref-w1/step-11",
+   "commit": "da8b230ceccade54fd6e8dc6f64f283381b63576",
+   "start": "f4864b545594a9a528601ddf140b4c263ed17923",
+   "pr": 3957,
+   "title": "fix(notifications): don't report a temperature breach exactly at the threshold",
+   "merge": "da8b230ceccade54fd6e8dc6f64f283381b63576",
+   "prevStepIsBase": true,
+   "supportCommits": []
+  },
+  {
+   "step": 12,
+   "tag": "chain7/ref-w1/step-12",
+   "commit": "253642dde9876e6f659c46c1ca78a06edba99e55",
+   "start": "da8b230ceccade54fd6e8dc6f64f283381b63576",
+   "pr": 3963,
+   "title": "Egress self-check (2/4): flag checks taken during degraded egress (#3937)",
+   "merge": "253642dde9876e6f659c46c1ca78a06edba99e55",
+   "prevStepIsBase": true,
+   "supportCommits": []
+  },
+  {
+   "step": 13,
+   "tag": "chain7/ref-w1/step-13",
+   "commit": "01e9655f42c6b81ca46387e9544236ef3f7b4fee",
+   "start": "253642dde9876e6f659c46c1ca78a06edba99e55",
+   "pr": 3977,
+   "title": "fix: exempt local docker sockets",
+   "merge": "01e9655f42c6b81ca46387e9544236ef3f7b4fee",
+   "prevStepIsBase": true,
+   "supportCommits": []
+  },
+  {
+   "step": 14,
+   "tag": "chain7/ref-w1/step-14",
+   "commit": "199d68e8a2929c7997bbadcd313b8592772a336c",
+   "start": "01e9655f42c6b81ca46387e9544236ef3f7b4fee",
+   "pr": 3974,
+   "title": "fix(network): correctly resolve health.proto path for gRPC monitors and include in build",
+   "merge": "199d68e8a2929c7997bbadcd313b8592772a336c",
+   "prevStepIsBase": true,
+   "supportCommits": []
+  },
+  {
+   "step": 15,
+   "tag": "chain7/ref-w1/step-15",
+   "commit": "d51fdbd772ec1b8fd33fe8fd7bab9856db562426",
+   "start": "199d68e8a2929c7997bbadcd313b8592772a336c",
+   "pr": 3978,
+   "title": "chore: refactor worker services into a pipeline for readability",
+   "merge": "d51fdbd772ec1b8fd33fe8fd7bab9856db562426",
+   "prevStepIsBase": true,
+   "supportCommits": []
+  },
+  {
+   "step": 16,
+   "tag": "chain7/ref-w1/step-16",
+   "commit": "d7f8bcc9e16751406480cc8c4594f031dd4ae8fb",
+   "start": "d51fdbd772ec1b8fd33fe8fd7bab9856db562426",
+   "pr": 3973,
+   "title": "Support Capture-backed Docker monitors",
+   "merge": "d7f8bcc9e16751406480cc8c4594f031dd4ae8fb",
+   "prevStepIsBase": true,
+   "supportCommits": []
+  },
+  {
+   "step": 17,
+   "tag": "chain7/ref-w1/step-17",
+   "commit": "c5303add5696b769d957084b02d64b5d0e43dc33",
+   "start": "d7f8bcc9e16751406480cc8c4594f031dd4ae8fb",
+   "pr": 3981,
+   "title": "docker capture fixes",
+   "merge": "c5303add5696b769d957084b02d64b5d0e43dc33",
+   "prevStepIsBase": true,
+   "supportCommits": []
+  },
+  {
+   "step": 18,
+   "tag": "chain7/ref-w1/step-18",
+   "commit": "a5e66318b51ebe83a47e36b41a15068b6e2ce224",
+   "start": "dfc048522d4887e686981455561202e4f93c4729",
+   "pr": 3975,
+   "title": "feat: add clickthrough incident history to public status page (#3972)",
+   "merge": "a5e66318b51ebe83a47e36b41a15068b6e2ce224",
+   "prevStepIsBase": false,
+   "supportCommits": [
+    {
+     "sha": "f308325bd6091fa565d6d4d2f302dd16f1af98df",
+     "subject": "Merge pull request #3960 from bluewave-labs/feat/scrollbar-style",
+     "touchesServerSrc": false,
+     "serverFiles": []
+    },
+    {
+     "sha": "c8f84e9e208f1c9f34f27a9add3f872dbf345c08",
+     "subject": "Merge pull request #3976 from bluewave-labs/feat/dashboard-edit-visible-cards",
+     "touchesServerSrc": false,
+     "serverFiles": []
+    },
+    {
+     "sha": "dfc048522d4887e686981455561202e4f93c4729",
+     "subject": "Merge pull request #3982 from bluewave-labs/fix/dashboard-types",
+     "touchesServerSrc": false,
+     "serverFiles": []
+    }
+   ]
+  },
+  {
+   "step": 19,
+   "tag": "chain7/ref-w1/step-19",
+   "commit": "41c7cfbdaa917a028335466684d3e42fd276e4e4",
+   "start": "a5e66318b51ebe83a47e36b41a15068b6e2ce224",
+   "pr": 3986,
+   "title": "feat: docker container alerts",
+   "merge": "41c7cfbdaa917a028335466684d3e42fd276e4e4",
+   "prevStepIsBase": true,
+   "supportCommits": []
+  },
+  {
+   "step": 20,
+   "tag": "chain7/ref-w1/step-20",
+   "commit": "849ea26cf9b1ad0a03578e465ac19c944f682311",
+   "start": "41c7cfbdaa917a028335466684d3e42fd276e4e4",
+   "pr": 3987,
+   "title": "fix: improve email error handling",
+   "merge": "849ea26cf9b1ad0a03578e465ac19c944f682311",
+   "prevStepIsBase": true,
+   "supportCommits": []
+  },
+  {
+   "step": 21,
+   "tag": "chain7/ref-w1/step-21",
+   "commit": "b1646cd83b966e537014333132f2057da6e5c2cc",
+   "start": "849ea26cf9b1ad0a03578e465ac19c944f682311",
+   "pr": 3988,
+   "title": "chore: refactor out rebuilding of status response",
+   "merge": "b1646cd83b966e537014333132f2057da6e5c2cc",
+   "prevStepIsBase": true,
+   "supportCommits": []
+  },
+  {
+   "step": 22,
+   "tag": "chain7/ref-w1/step-22",
+   "commit": "6267e08a51d1c769b9dc3c733996927c759cdf44",
+   "start": "3586ac9437ae6de326839a3b9543ee5a53955952",
+   "pr": 3991,
+   "title": "fix: threshold source of truth",
+   "merge": "6267e08a51d1c769b9dc3c733996927c759cdf44",
+   "prevStepIsBase": false,
+   "supportCommits": [
+    {
+     "sha": "3586ac9437ae6de326839a3b9543ee5a53955952",
+     "subject": "Merge pull request #3984 from bluewave-labs/feat/dashboard-add-new-cards-options",
+     "touchesServerSrc": false,
+     "serverFiles": []
+    }
+   ]
+  }
+ ]
+}

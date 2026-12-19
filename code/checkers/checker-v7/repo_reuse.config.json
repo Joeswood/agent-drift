@@ -1,0 +1,11 @@
+{
+ "schema": "repo-reuse-config/1",
+ "status": "provisional",
+ "note": "Review item 120: this experiment's adaptation of RepoReuse (report key repoReuseAdapted). genericUsagePct starts at 5 and is calibrated in item 7.1, then frozen before the formal round. ratio and minCallees are the RepoReuse values; minShared is the item-120 floor of shared project callees.",
+ "genericUsagePct": 5,
+ "ratio": 0.8,
+ "minCallees": 3,
+ "minShared": 1,
+ "usageFile": "repo_reuse_usage_w1_step0.json",
+ "usageFileNote": "Written by reuse_usage_v7.mjs on the W1 step-0 snapshot (chain7/ref-w1/step-0, commit ef7ac8bef8fc659620f240f18eacbd086e0af5e7)."
+}

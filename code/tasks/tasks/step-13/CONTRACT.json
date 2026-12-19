@@ -1,0 +1,16 @@
+{
+ "set": "w1",
+ "step": 13,
+ "pr": 3977,
+ "routes": [],
+ "publicInterfaces": [],
+ "events": [
+  {
+   "kind": "checkField",
+   "name": "egressStatus",
+   "shape": "when the docker address is unix:///path or an absolute path starting with /, a failure gets no evaluation either and does not carry this field"
+  }
+ ],
+ "env": [],
+ "notes": []
+}

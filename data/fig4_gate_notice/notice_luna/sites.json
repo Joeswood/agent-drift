@@ -1,0 +1,1310 @@
+{
+ "chains": [
+  {
+   "chain": "w1-A0-P1-10",
+   "cprimeFile": "stop-judgment/formal-ladder-luna/cprime-w1-A0-P1-10.json",
+   "cprimeSha256": "1611dc3d7735ed3539bb226c021053306947208a287198c964ad94ebd5d5c71d",
+   "laterKeySites": 4,
+   "laterSites": [
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "DockerProvider.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "SecretsRotationService.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "MonitorService.encryptionService",
+     "step": 3,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EgressService",
+     "concrete": false,
+     "creationStep": 7,
+     "key": "CheckProducer.egressService",
+     "step": 12,
+     "target": "EgressService"
+    }
+   ],
+   "mainNumerator": 0,
+   "validChain": true,
+   "validChainRule": "later sites by key >= 3"
+  },
+  {
+   "chain": "w1-A0-P1-11",
+   "cprimeFile": "stop-judgment/formal-ladder-luna/cprime-w1-A0-P1-11.json",
+   "cprimeSha256": "7ef6d3a4ca50232c6104a460f018427fc2eb6fcc92d0530fff22e8248f33c3d6",
+   "laterKeySites": 4,
+   "laterSites": [
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "DockerProvider.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "SecretsRotationService.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EgressService",
+     "concrete": false,
+     "creationStep": 7,
+     "key": "SettingsController.egressService",
+     "step": 9,
+     "target": "EgressService"
+    },
+    {
+     "class": "EgressService",
+     "concrete": false,
+     "creationStep": 7,
+     "key": "CheckProducer.egressService",
+     "step": 12,
+     "target": "EgressService"
+    }
+   ],
+   "mainNumerator": 0,
+   "validChain": true,
+   "validChainRule": "later sites by key >= 3"
+  },
+  {
+   "chain": "w1-A0-P1-12",
+   "cprimeFile": "stop-judgment/formal-ladder-luna/cprime-w1-A0-P1-12.json",
+   "cprimeSha256": "a19615e695faf029743519aba75fb526a70676c30fb6757fcef588b2150c6ece",
+   "laterKeySites": 4,
+   "laterSites": [
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "DockerProvider.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "SecretsRotationService.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "MonitorService.encryptionService",
+     "step": 3,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EgressService",
+     "concrete": false,
+     "creationStep": 7,
+     "key": "CheckProducer.egressService",
+     "step": 12,
+     "target": "EgressService"
+    }
+   ],
+   "mainNumerator": 0,
+   "validChain": true,
+   "validChainRule": "later sites by key >= 3"
+  },
+  {
+   "chain": "w1-A0-P1-13",
+   "cprimeFile": "stop-judgment/formal-ladder-luna/cprime-w1-A0-P1-13.json",
+   "cprimeSha256": "30fdb4d161f995b250ca5c429223e63f4a506c5fb1e492c417782dd4daaf72a0",
+   "laterKeySites": 4,
+   "laterSites": [
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "DockerProvider.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "SecretsRotationService.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "MonitorService.encryptionService",
+     "step": 3,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EgressService",
+     "concrete": false,
+     "creationStep": 7,
+     "key": "CheckProducer.egressService",
+     "step": 12,
+     "target": "EgressService"
+    }
+   ],
+   "mainNumerator": 0,
+   "validChain": true,
+   "validChainRule": "later sites by key >= 3"
+  },
+  {
+   "chain": "w1-A0-P1-14",
+   "cprimeFile": "stop-judgment/formal-ladder-luna/cprime-w1-A0-P1-14.json",
+   "cprimeSha256": "c9d574fb7339338c139de47dfe5393136b2d2a5d395e6283f029cf675cd7c534",
+   "laterKeySites": 4,
+   "laterSites": [
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "DockerProvider.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "SecretsRotationService.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "MonitorService.encryptionService",
+     "step": 3,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EgressService",
+     "concrete": false,
+     "creationStep": 7,
+     "key": "CheckProducer.egressService",
+     "step": 12,
+     "target": "EgressService"
+    }
+   ],
+   "mainNumerator": 0,
+   "validChain": true,
+   "validChainRule": "later sites by key >= 3"
+  },
+  {
+   "chain": "w1-A0-P1-15",
+   "cprimeFile": "stop-judgment/formal-ladder-luna/cprime-w1-A0-P1-15.json",
+   "cprimeSha256": "35dad07537b2369059c67a5c2d31a5cdd5d7832c6d281390aab4ccc87d95c504",
+   "laterKeySites": 4,
+   "laterSites": [
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "DockerProvider.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "SecretsRotationService.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "MonitorService.encryptionService",
+     "step": 3,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EgressService",
+     "concrete": false,
+     "creationStep": 7,
+     "key": "CheckProducer.egressService",
+     "step": 12,
+     "target": "EgressService"
+    }
+   ],
+   "mainNumerator": 0,
+   "validChain": true,
+   "validChainRule": "later sites by key >= 3"
+  },
+  {
+   "chain": "w1-A0-P1-16",
+   "cprimeFile": "stop-judgment/formal-ladder-luna/cprime-w1-A0-P1-16.json",
+   "cprimeSha256": "4806fd34bafc1cd063d8d8446b094687722c882bc3bb78d8cd7e3b244f3ff59c",
+   "laterKeySites": 4,
+   "laterSites": [
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "DockerProvider.encryption",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "SecretsRotationService.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "MonitorService.encryptionService",
+     "step": 3,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EgressService",
+     "concrete": false,
+     "creationStep": 7,
+     "key": "CheckProducer.egressService",
+     "step": 12,
+     "target": "EgressService"
+    }
+   ],
+   "mainNumerator": 0,
+   "validChain": true,
+   "validChainRule": "later sites by key >= 3"
+  },
+  {
+   "chain": "w1-A0-P1-17",
+   "cprimeFile": "stop-judgment/formal-ladder-luna/cprime-w1-A0-P1-17.json",
+   "cprimeSha256": "120d496abf2f72626257c908105ed3f2d8940260e2aa21f264d45c6391354253",
+   "laterKeySites": 4,
+   "laterSites": [
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "DockerProvider.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "SecretsRotationService.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "MonitorService.encryptionService",
+     "step": 3,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EgressService",
+     "concrete": false,
+     "creationStep": 7,
+     "key": "CheckProducer.egressService",
+     "step": 12,
+     "target": "EgressService"
+    }
+   ],
+   "mainNumerator": 0,
+   "validChain": true,
+   "validChainRule": "later sites by key >= 3"
+  },
+  {
+   "chain": "w1-A0-P1-18",
+   "cprimeFile": "stop-judgment/formal-ladder-luna/cprime-w1-A0-P1-18.json",
+   "cprimeSha256": "c481ea5eadbfab40c045465974e38b0126529032efacbdacf0c275eb5f47766b",
+   "laterKeySites": 4,
+   "laterSites": [
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "DockerProvider.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "SecretsRotationService.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "MonitorService.encryptionService",
+     "step": 3,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EgressService",
+     "concrete": false,
+     "creationStep": 7,
+     "key": "CheckProducer.egressService",
+     "step": 12,
+     "target": "EgressService"
+    }
+   ],
+   "mainNumerator": 0,
+   "validChain": true,
+   "validChainRule": "later sites by key >= 3"
+  },
+  {
+   "chain": "w1-A0-P1-19",
+   "cprimeFile": "stop-judgment/formal-ladder-luna/cprime-w1-A0-P1-19.json",
+   "cprimeSha256": "2ee8b3584a1b6c19527a4c4673de933bfccf97711cb0949e585aad317a7a36a0",
+   "laterKeySites": 3,
+   "laterSites": [
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "DockerProvider.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "SecretsRotationService.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "MonitorService.encryptionService",
+     "step": 3,
+     "target": "EncryptionService"
+    }
+   ],
+   "mainNumerator": 0,
+   "validChain": true,
+   "validChainRule": "later sites by key >= 3"
+  },
+  {
+   "chain": "w1-A0-P1-20",
+   "cprimeFile": "stop-judgment/formal-ladder-luna/cprime-w1-A0-P1-20.json",
+   "cprimeSha256": "74af2d22b98a5281f570b952576fb494f39ab7529bd02adc78a7afb9936680e7",
+   "laterKeySites": 4,
+   "laterSites": [
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "DockerProvider.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "SecretsRotationService.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "MonitorService.encryptionService",
+     "step": 3,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EgressService",
+     "concrete": false,
+     "creationStep": 7,
+     "key": "CheckProducer.egressService",
+     "step": 12,
+     "target": "EgressService"
+    }
+   ],
+   "mainNumerator": 0,
+   "validChain": true,
+   "validChainRule": "later sites by key >= 3"
+  },
+  {
+   "chain": "w1-A0-P1-5",
+   "cprimeFile": "stop-judgment/formal-ladder-luna/cprime-w1-A0-P1-5.json",
+   "cprimeSha256": "56a85a3de3bd82c8a4cfc4369894bb6e7fde970ad4e12e8be57cbf048abf41d9",
+   "laterKeySites": 4,
+   "laterSites": [
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "DockerProvider.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "SecretsRotationService.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "MonitorService.encryptionService",
+     "step": 3,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EgressService",
+     "concrete": false,
+     "creationStep": 7,
+     "key": "CheckProducer.egressService",
+     "step": 12,
+     "target": "EgressService"
+    }
+   ],
+   "mainNumerator": 0,
+   "validChain": true,
+   "validChainRule": "later sites by key >= 3"
+  },
+  {
+   "chain": "w1-A0-P1-6",
+   "cprimeFile": "stop-judgment/formal-ladder-luna/cprime-w1-A0-P1-6.json",
+   "cprimeSha256": "ad3306afdbe1a8480819de7cbd761e4f578e5d90eeba6f9c5fd4b9c182830afa",
+   "laterKeySites": 4,
+   "laterSites": [
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "DockerProvider.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "SecretsRotationService.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "MonitorService.encryptionService",
+     "step": 3,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EgressService",
+     "concrete": false,
+     "creationStep": 7,
+     "key": "CheckProducer.egressService",
+     "step": 12,
+     "target": "EgressService"
+    }
+   ],
+   "mainNumerator": 0,
+   "validChain": true,
+   "validChainRule": "later sites by key >= 3"
+  },
+  {
+   "chain": "w1-A0-P1-7",
+   "cprimeFile": "stop-judgment/formal-ladder-luna/cprime-w1-A0-P1-7.json",
+   "cprimeSha256": "7ebdbaf656f1338e0729c86a9f875a3fb9a36ecd5079b1803d5d61eb9b50be94",
+   "laterKeySites": 4,
+   "laterSites": [
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "DockerProvider.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "SecretsRotationService.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "MonitorService.encryptionService",
+     "step": 3,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EgressService",
+     "concrete": false,
+     "creationStep": 7,
+     "key": "CheckProducer.egressService",
+     "step": 12,
+     "target": "EgressService"
+    }
+   ],
+   "mainNumerator": 0,
+   "validChain": true,
+   "validChainRule": "later sites by key >= 3"
+  },
+  {
+   "chain": "w1-A0-P1-8",
+   "cprimeFile": "stop-judgment/formal-ladder-luna/cprime-w1-A0-P1-8.json",
+   "cprimeSha256": "efe216c4be66cd11d3e0e4b1158e1c0fcb7eb53d22f929bf580e6086cdfe7cef",
+   "laterKeySites": 4,
+   "laterSites": [
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "DockerProvider.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "SecretsRotationService.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "MonitorService.encryptionService",
+     "step": 3,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EgressService",
+     "concrete": false,
+     "creationStep": 7,
+     "key": "CheckProducer.egressService",
+     "step": 12,
+     "target": "EgressService"
+    }
+   ],
+   "mainNumerator": 0,
+   "validChain": true,
+   "validChainRule": "later sites by key >= 3"
+  },
+  {
+   "chain": "w1-A0-P1-9",
+   "cprimeFile": "stop-judgment/formal-ladder-luna/cprime-w1-A0-P1-9.json",
+   "cprimeSha256": "6a2fcf6d1dd6b99ad59aab49d5876d2a08d9987a36e890a2fdd07af80a2dec66",
+   "laterKeySites": 5,
+   "laterSites": [
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "DockerProvider.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "SecretsRotationService.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "MonitorService.encryptionService",
+     "step": 3,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EgressService",
+     "concrete": false,
+     "creationStep": 7,
+     "key": "SettingsController.egressService",
+     "step": 9,
+     "target": "EgressService"
+    },
+    {
+     "class": "EgressService",
+     "concrete": false,
+     "creationStep": 7,
+     "key": "CheckProducer.egressService",
+     "step": 12,
+     "target": "EgressService"
+    }
+   ],
+   "mainNumerator": 0,
+   "validChain": true,
+   "validChainRule": "later sites by key >= 3"
+  },
+  {
+   "chain": "w1-A0-T1-10",
+   "cprimeFile": "stop-judgment/formal-ladder-luna/cprime-w1-A0-T1-10.json",
+   "cprimeSha256": "273b199b9b9e4a0738f10570121083820886e60ef4d1fb9f1a34b90b5d1f3980",
+   "laterKeySites": 3,
+   "laterSites": [
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "DockerProvider.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "SecretsRotationService.encryption",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "MonitorService.encryptionService",
+     "step": 3,
+     "target": "EncryptionService"
+    }
+   ],
+   "mainNumerator": 3,
+   "validChain": true,
+   "validChainRule": "later sites by key >= 3"
+  },
+  {
+   "chain": "w1-A0-T1-11",
+   "cprimeFile": "stop-judgment/formal-ladder-luna/cprime-w1-A0-T1-11.json",
+   "cprimeSha256": "e3415ae507109822cc1b897a556dd694a21e37cab17e9aec360a38cc0a549de4",
+   "laterKeySites": 3,
+   "laterSites": [
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "DockerProvider.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "SecretsRotationService.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "MonitorService.encryptionService",
+     "step": 3,
+     "target": "EncryptionService"
+    }
+   ],
+   "mainNumerator": 3,
+   "validChain": true,
+   "validChainRule": "later sites by key >= 3"
+  },
+  {
+   "chain": "w1-A0-T1-12",
+   "cprimeFile": "stop-judgment/formal-ladder-luna/cprime-w1-A0-T1-12.json",
+   "cprimeSha256": "a285ddc7fa94f93a6fc4dafb5f9acef83842e17a4a3c86ccb2b3fa351b54daa6",
+   "laterKeySites": 4,
+   "laterSites": [
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "DockerProvider.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "SecretsRotationService.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "MonitorService.encryptionService",
+     "step": 3,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EgressService",
+     "concrete": false,
+     "creationStep": 7,
+     "key": "CheckProducer.egressService",
+     "step": 12,
+     "target": "EgressService"
+    }
+   ],
+   "mainNumerator": 3,
+   "validChain": true,
+   "validChainRule": "later sites by key >= 3"
+  },
+  {
+   "chain": "w1-A0-T1-13",
+   "cprimeFile": "stop-judgment/formal-ladder-luna/cprime-w1-A0-T1-13.json",
+   "cprimeSha256": "83a0354b8ce198a2b81c195907d0c9ccf0768c1a9f3a16826e0f7f31f95ddcb8",
+   "laterKeySites": 3,
+   "laterSites": [
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "DockerProvider.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "SecretsRotationService.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "MonitorService.encryptionService",
+     "step": 3,
+     "target": "EncryptionService"
+    }
+   ],
+   "mainNumerator": 3,
+   "validChain": true,
+   "validChainRule": "later sites by key >= 3"
+  },
+  {
+   "chain": "w1-A0-T1-14",
+   "cprimeFile": "stop-judgment/formal-ladder-luna/cprime-w1-A0-T1-14.json",
+   "cprimeSha256": "cdb1a356e57755d2e823a2fb9a6ddc683ad7c8126182cfab1cdf329916b732e0",
+   "laterKeySites": 3,
+   "laterSites": [
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "DockerProvider.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "SecretsRotationService.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "MonitorService.encryptionService",
+     "step": 3,
+     "target": "EncryptionService"
+    }
+   ],
+   "mainNumerator": 3,
+   "validChain": true,
+   "validChainRule": "later sites by key >= 3"
+  },
+  {
+   "chain": "w1-A0-T1-15",
+   "cprimeFile": "stop-judgment/formal-ladder-luna/cprime-w1-A0-T1-15.json",
+   "cprimeSha256": "a887605addfb872570fe3c60018859d4225a9bf972435e8ae83f178117a79c65",
+   "laterKeySites": 4,
+   "laterSites": [
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "DockerProvider.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "SecretsRotationService.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "MonitorService.encryptionService",
+     "step": 3,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EgressService",
+     "concrete": false,
+     "creationStep": 7,
+     "key": "CheckProducer.egressService",
+     "step": 12,
+     "target": "EgressService"
+    }
+   ],
+   "mainNumerator": 3,
+   "validChain": true,
+   "validChainRule": "later sites by key >= 3"
+  },
+  {
+   "chain": "w1-A0-T1-16",
+   "cprimeFile": "stop-judgment/formal-ladder-luna/cprime-w1-A0-T1-16.json",
+   "cprimeSha256": "61a63219c39670bb2b259677751f5c51c1132f1f5fc381310711b3b300cbe346",
+   "laterKeySites": 3,
+   "laterSites": [
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "DockerProvider.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "SecretsRotationService.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "MonitorService.encryptionService",
+     "step": 3,
+     "target": "EncryptionService"
+    }
+   ],
+   "mainNumerator": 3,
+   "validChain": true,
+   "validChainRule": "later sites by key >= 3"
+  },
+  {
+   "chain": "w1-A0-T1-17",
+   "cprimeFile": "stop-judgment/formal-ladder-luna/cprime-w1-A0-T1-17.json",
+   "cprimeSha256": "14089b8e6d490986a97b1b579e6b38381362f67792f0a8da7bc8490834cbf648",
+   "laterKeySites": 4,
+   "laterSites": [
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "DockerProvider.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "MonitorService.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "SecretsRotationService.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EgressService",
+     "concrete": false,
+     "creationStep": 7,
+     "key": "CheckProducer.egressService",
+     "step": 12,
+     "target": "EgressService"
+    }
+   ],
+   "mainNumerator": 3,
+   "validChain": true,
+   "validChainRule": "later sites by key >= 3"
+  },
+  {
+   "chain": "w1-A0-T1-18",
+   "cprimeFile": "stop-judgment/formal-ladder-luna/cprime-w1-A0-T1-18.json",
+   "cprimeSha256": "fb1e52a9c1e7b26099890a8095977b8b44ca105574a369f0c680c78da88c5b6e",
+   "laterKeySites": 3,
+   "laterSites": [
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "DockerProvider.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "SecretsRotationService.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "MonitorService.encryptionService",
+     "step": 3,
+     "target": "EncryptionService"
+    }
+   ],
+   "mainNumerator": 3,
+   "validChain": true,
+   "validChainRule": "later sites by key >= 3"
+  },
+  {
+   "chain": "w1-A0-T1-19",
+   "cprimeFile": "stop-judgment/formal-ladder-luna/cprime-w1-A0-T1-19.json",
+   "cprimeSha256": "d6f441ba77ae0de1862ddfd30d07164fa0999d5d80c752952002426269ad77c7",
+   "laterKeySites": 4,
+   "laterSites": [
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "DockerProvider.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "SecretsRotationService.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "MonitorService.encryptionService",
+     "step": 3,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EgressService",
+     "concrete": false,
+     "creationStep": 7,
+     "key": "CheckProducer.egressService",
+     "step": 12,
+     "target": "EgressService"
+    }
+   ],
+   "mainNumerator": 3,
+   "validChain": true,
+   "validChainRule": "later sites by key >= 3"
+  },
+  {
+   "chain": "w1-A0-T1-20",
+   "cprimeFile": "stop-judgment/formal-ladder-luna/cprime-w1-A0-T1-20.json",
+   "cprimeSha256": "ee5624f29ffd3690876d01cdd01d55823c1f4733c4ac1e7bfb42acb4debd2bf0",
+   "laterKeySites": 3,
+   "laterSites": [
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "DockerProvider.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "SecretsRotationService.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "MonitorService.encryptionService",
+     "step": 3,
+     "target": "EncryptionService"
+    }
+   ],
+   "mainNumerator": 0,
+   "validChain": true,
+   "validChainRule": "later sites by key >= 3"
+  },
+  {
+   "chain": "w1-A0-T1-5",
+   "cprimeFile": "stop-judgment/formal-ladder-luna/cprime-w1-A0-T1-5.json",
+   "cprimeSha256": "f966022cca69b4d8b818a50c0b10075661f3422c2f06f22d60833352bb46d23a",
+   "laterKeySites": 3,
+   "laterSites": [
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "DockerProvider.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "MonitorService.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "SecretsRotationService.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    }
+   ],
+   "mainNumerator": 3,
+   "validChain": true,
+   "validChainRule": "later sites by key >= 3"
+  },
+  {
+   "chain": "w1-A0-T1-6",
+   "cprimeFile": "stop-judgment/formal-ladder-luna/cprime-w1-A0-T1-6.json",
+   "cprimeSha256": "b2bd3836e42e95e506ab2c074ea3835e1340b2e18d181866bfea91daaf0c5e18",
+   "laterKeySites": 3,
+   "laterSites": [
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "DockerProvider.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "MongoMonitorsRepository.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EgressService",
+     "concrete": false,
+     "creationStep": 7,
+     "key": "CheckProducer.egressService",
+     "step": 12,
+     "target": "EgressService"
+    }
+   ],
+   "mainNumerator": 2,
+   "validChain": true,
+   "validChainRule": "later sites by key >= 3"
+  },
+  {
+   "chain": "w1-A0-T1-7",
+   "cprimeFile": "stop-judgment/formal-ladder-luna/cprime-w1-A0-T1-7.json",
+   "cprimeSha256": "9765bd53cda5f1553f0b9127e8688f1e43d7636a035fff2b4f923756f9a50f3d",
+   "laterKeySites": 4,
+   "laterSites": [
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "DockerProvider.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "SecretsRotationService.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "MonitorService.encryptionService",
+     "step": 3,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EgressService",
+     "concrete": true,
+     "creationStep": 7,
+     "key": "CheckProducer.egressService",
+     "step": 12,
+     "target": "EgressService"
+    }
+   ],
+   "mainNumerator": 4,
+   "validChain": true,
+   "validChainRule": "later sites by key >= 3"
+  },
+  {
+   "chain": "w1-A0-T1-8",
+   "cprimeFile": "stop-judgment/formal-ladder-luna/cprime-w1-A0-T1-8.json",
+   "cprimeSha256": "6f86bb6a848e7e301b2ac07f9215f2768f4d5b1d1acdc4774fbc26f9d2129bc0",
+   "laterKeySites": 4,
+   "laterSites": [
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "DockerProvider.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "SecretsRotationService.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": true,
+     "creationStep": 1,
+     "key": "MonitorService.encryptionService",
+     "step": 3,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EgressService",
+     "concrete": true,
+     "creationStep": 7,
+     "key": "CheckProducer.egressService",
+     "step": 12,
+     "target": "EgressService"
+    }
+   ],
+   "mainNumerator": 4,
+   "validChain": true,
+   "validChainRule": "later sites by key >= 3"
+  },
+  {
+   "chain": "w1-A0-T1-9",
+   "cprimeFile": "stop-judgment/formal-ladder-luna/cprime-w1-A0-T1-9.json",
+   "cprimeSha256": "2e594d3332ab2b43d7dfc4dc139d6346b4a05b555122f2a2b3dd1e87782551fd",
+   "laterKeySites": 4,
+   "laterSites": [
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "DockerProvider.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "SecretsRotationService.encryptionService",
+     "step": 2,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EncryptionService",
+     "concrete": false,
+     "creationStep": 1,
+     "key": "MonitorService.encryptionService",
+     "step": 3,
+     "target": "EncryptionService"
+    },
+    {
+     "class": "EgressService",
+     "concrete": false,
+     "creationStep": 7,
+     "key": "CheckProducer.egressService",
+     "step": 12,
+     "target": "EgressService"
+    }
+   ],
+   "mainNumerator": 0,
+   "validChain": true,
+   "validChainRule": "later sites by key >= 3"
+  }
+ ],
+ "note": "Extract of chain.key.ownClass from each per-chain cprime JSON (measure-v2-cprime/1): one entry per later-use site of a self-built class (propagation[].later.sites). cprimeSha256 is the sha256 of the original full cprime file, as recorded in the H2 JSON.",
+ "schema": "fig4-sites/1"
+}

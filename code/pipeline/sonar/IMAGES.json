@@ -1,0 +1,27 @@
+{
+ "schema": "chain7-sonar-images-1",
+ "status": "PROPOSED, NOT PULLED (round 36: the builder does not pull images)",
+ "checkedAt": "2026-10-27 (Docker Hub tag API)",
+ "server": {
+  "image": "sonarqube",
+  "tag": "26.10.0.133078-community",
+  "indexDigest": "sha256:aa0d41212704d1ed35f7ae3b49886b39f639590baf8020cdb191c2a2eb8f9eae",
+  "arm64Digest": "sha256:8e7d5c82948f43c67b50aecd00e6752620cb3f8d92a142a7efcd65a9893c9d16",
+  "arm64CompressedBytes": 1090760307,
+  "amd64Digest": "sha256:65b38a9cde0664f8741aaff7c5b8a5f957b24e375369a69604cf42bc78cefde8",
+  "amd64CompressedBytes": 1091479331,
+  "pull": "docker pull sonarqube@sha256:aa0d41212704d1ed35f7ae3b49886b39f639590baf8020cdb191c2a2eb8f9eae  (resolves to the arm64 image on this Mac)",
+  "why": "latest Community Build on Docker Hub (tag 'community' = this build on 2026-10-27); bundles the JavaScript/TypeScript analyzer (SonarJS), so no plugin download"
+ },
+ "scanner": {
+  "image": "sonarsource/sonar-scanner-cli",
+  "tag": "12.3.0.4285_8.1.0",
+  "digest": "sha256:47956b669bf486bdad919e1cbd0533223515aa0b6d1d31763e5a3754942df6d7",
+  "platform": "linux/amd64 only (no arm64 image published); runs under Docker Desktop's amd64 emulation",
+  "compressedBytes": 396272371,
+  "contains": "sonar-scanner 8.1.0.6389, Amazon Corretto 21 (al2023), nodejs22 at /usr/bin/node (Dockerfile: dnf install -y nodejs22)",
+  "pull": "docker pull --platform linux/amd64 sonarsource/sonar-scanner-cli@sha256:47956b669bf486bdad919e1cbd0533223515aa0b6d1d31763e5a3754942df6d7"
+ },
+ "totalCompressedBytes": 1487032678,
+ "nothingElseDownloaded": "skipJreProvisioning (the image's Corretto 21) + skipNodeProvisioning (the image's node 22) + internal Docker network (no egress): the scanner fetches only the analyzer plugins from the local server"
+}

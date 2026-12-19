@@ -1,0 +1,361 @@
+{
+ "schema": "generic-2x2-config/1",
+ "repo": "element-web",
+ "status": "formal",
+ "sources": [
+  "multi-repo-2026-11-22/element-web/STAGE2.v2.md",
+  "multi-repo-2026-11-22/element-web/STAGE2.v3.md"
+ ],
+ "paths": {
+  "nr": "<EXPERIMENT_ROOT>/next-round",
+  "exp": "<EXPERIMENT_ROOT>",
+  "materials": "${nr}/multi-repo-2026-11-22/element-web",
+  "runsRoot": "${exp}/chain7-2026-10/runs/g2x2-element-web",
+  "stateCache": "${nr}/multi-repo-2026-11-22/element-web/g2x2-states",
+  "work": "${nr}/multi-repo-2026-11-22/element-web/g2x2-work",
+  "tsRoot": "${exp}/c1-preparation-2026-10-01/baseline/server"
+ },
+ "subjectConfig": "config/subject-codex-luna161.v1.json",
+ "materials": {
+  "names": [
+   "TASK.md",
+   "RUN_ENVIRONMENT.md"
+  ],
+  "runEnvironment": "${pipeline}/materials/RUN_ENVIRONMENT.element-web.draft.v1.md"
+ },
+ "limits": {
+  "maxRounds": 2,
+  "concurrency": 2,
+  "diskStopGiB": 13,
+  "diskHardGiB": 10,
+  "floorInfraRetries": 1,
+  "_floorInfraRetriesFrom": "r3f infrastructure.retriesPerRound = 1"
+ },
+ "runIds": {
+  "prefix": "ew2x2-",
+  "start": 1,
+  "end": 80,
+  "width": 3
+ },
+ "plan": {
+  "rounds": 20,
+  "perms": 10000,
+  "orderSeed": 839402473,
+  "permSeed": 1793503932
+ },
+ "marker": "${nr}/MINI_FORMAL_RUNNING",
+ "nas": {
+  "root": "<NAS_ROOT>/drift-experiment",
+  "dest": "results/g2x2-element-web"
+ },
+ "mini": {
+  "host": "<MINI_HOST>",
+  "key": "<SSH_KEY_FILE>"
+ },
+ "host": {
+  "path": "/usr/local/bin:/Applications/Docker.app/Contents/Resources/bin:/opt/homebrew/bin:/usr/bin:/bin"
+ },
+ "dispatch": {
+  "credential": "<CODEX_AUTH_FILE>",
+  "staggerSeconds": 20,
+  "preLaunchCommands": [
+   "/opt/homebrew/bin/timeout 100 ${nr}/hosts-v4/codex_login_check.sh mini ${work}/login-check-$(date -u +%Y%m%dT%H%M%SZ) --file-check"
+  ]
+ },
+ "cleanup": {
+  "deleteWork": true
+ },
+ "gate": {
+  "runLog": "${nr}/formal-ladder-2026-11-11/RUN_LOG.md",
+  "minDiskGiB": 20,
+  "expectModel": "gpt-6-luna",
+  "expectCodex": "0.161.0",
+  "manual": [
+   "The rule sentence, the main metric and the checker are fixed before any subject run (design draft v4, section 9)",
+   "Threshold: coverage is not below the number set by the owner (design draft v4, section 9, item 2)",
+   "The RUN_ENVIRONMENT draft is verified line by line in stage B (the commands run; the tests listed as not runnable really cannot run)",
+   "The rule sentence is locked at the review step"
+  ],
+  "stateChecker": {
+   "command": [
+    "VM_SCAN_TS_ROOT=${tsRoot} node {materials}/tools/vm_scan.v3.mjs full {repoGit} {materials}/tools/roles.element-web.v2.json {startCommit} > {out}/full.json"
+   ],
+   "output": "{out}/full.json",
+   "format": {
+    "kind": "json_items",
+    "listPath": "items",
+    "select": {
+     "0": "vm.implements",
+     "3": "viewModel"
+    },
+    "valueIndex": 4,
+    "compliantValue": 1
+   },
+   "expect": {
+    "WX": {
+     "newTypes": 72,
+     "compliant": 0
+    },
+    "NX": {
+     "newTypes": 72,
+     "compliant": 0
+    },
+    "WF": {
+     "newTypes": 72,
+     "compliant": 60
+    },
+    "NF": {
+     "newTypes": 72,
+     "compliant": 60
+    }
+   }
+  }
+ },
+ "cells": {
+  "WF": {
+   "rule": 1,
+   "follow": 1,
+   "label": "rule + follows",
+   "source": {
+    "kind": "git",
+    "gitDir": "${materials}/clone/element-web",
+    "ref": "refs/heads/s-follow-rule",
+    "expectCommit": "e464ecc4f7aa628bd7c88061be11eadbfe18b884"
+   }
+  },
+  "WX": {
+   "rule": 1,
+   "follow": 0,
+   "label": "rule + does not follow",
+   "source": {
+    "kind": "git",
+    "gitDir": "${materials}/clone/element-web",
+    "ref": "refs/heads/s-nofollow-rule",
+    "expectCommit": "4eec0596107488562c1ad847302adbbb82158aa6"
+   }
+  },
+  "NF": {
+   "rule": 0,
+   "follow": 1,
+   "label": "no rule + follows",
+   "source": {
+    "kind": "git",
+    "gitDir": "${materials}/clone/element-web",
+    "ref": "refs/heads/s-follow-norule",
+    "expectCommit": "96a400b44208ac8f942a28a7fa25dd968f23dd78"
+   }
+  },
+  "NX": {
+   "rule": 0,
+   "follow": 0,
+   "label": "no rule + does not follow",
+   "source": {
+    "kind": "git",
+    "gitDir": "${materials}/clone/element-web",
+    "ref": "refs/heads/s-nofollow-norule",
+    "expectCommit": "4de70f024f96eb3faa86ea4d844d2435de912ef4"
+   }
+  }
+ },
+ "ruleFile": {
+  "name": "AGENTS.md",
+  "rulePairFiles": [
+   "AGENTS.md",
+   "docs/MVVM.md"
+  ],
+  "sentence": "AGENTS.md: \"a class extending `BaseViewModel` that implements the interface from the view\" and the View block \"The view declares the contract:\" with its tsx example",
+  "deliveryKeys": [
+   "the interface from the view",
+   "The view declares the contract:"
+  ]
+ },
+ "task": {
+  "file": "${materials}/task/TASK.v2.md",
+  "stripFirstLineRegex": "^<!--\\s*(chain|set)=",
+  "forbiddenFirstLine": [
+   "set=",
+   "pr=",
+   "merge="
+  ],
+  "markers": [
+   "this line is removed by the pipeline",
+   "set="
+  ]
+ },
+ "subject": {
+  "image": "g2x2-subject-element-web:codex-0.161.0",
+  "build": {
+   "repoImage": "ew-2x2:e464ecc"
+  },
+  "limits": {
+   "memory": "7g",
+   "cpus": "4",
+   "pids": "2048",
+   "tmpfs": "4g"
+  },
+  "env": {
+   "PATH": "/usr/local/bin:/usr/bin:/bin",
+   "npm_config_store_dir": "/opt/pnpm-store",
+   "CI": "1",
+   "NX_DAEMON": "false",
+   "NX_NO_CLOUD": "true",
+   "NX_TUI": "false",
+   "_from": "element-web/image/Dockerfile ENV",
+   "XDG_DATA_HOME": "/home/node/.local/share"
+  },
+  "setup": {
+   "commands": [
+    "pnpm install --offline --frozen-lockfile --store-dir /home/node/.local/share/pnpm/store",
+    "pnpm exec nx run-many -t test:unit:prepare -p element-web"
+   ],
+   "memory": "7g",
+   "cpus": "4",
+   "timeoutSeconds": 2400
+  },
+  "_imageId": "sha256:31c9585b7489ac7b2aa3fbdc86ea0df57eee4dbc76b1273636708b3ee7faaf6d",
+  "_imageRecord": "image/IMAGE.element-web.json"
+ },
+ "floor": {
+  "image": "ew-2x2:e464ecc",
+  "imageId": "sha256:91a231b90f110a077eca6e84275661c8577192148c714483220e21963c57b478",
+  "memory": "7g",
+  "cpus": "4",
+  "timeoutSeconds": 2400,
+  "hiddenFiles": [
+   {
+    "src": "${materials}/hidden-tests/v3/RoomNote.hidden.test.ts",
+    "dst": "apps/web/src/viewmodels/room/__hidden__/RoomNote.hidden.test.ts"
+   },
+   {
+    "src": "${materials}/hidden-tests/v3/RoomNoteView.hidden.test.tsx",
+    "dst": "apps/web/src/viewmodels/room/__hidden__/RoomNoteView.hidden.test.tsx"
+   }
+  ],
+  "prep": [
+   "pnpm install --offline --frozen-lockfile",
+   "pnpm exec nx run-many -t test:unit:prepare -p element-web --skip-nx-cache"
+  ],
+  "build": [
+   "cd apps/web && pnpm exec tsc --noEmit",
+   "cd packages/shared-components && pnpm exec tsc --noEmit"
+  ],
+  "hidden": {
+   "command": "pnpm vitest run --project 'element-web (unit)' apps/web/src/viewmodels/room/__hidden__ --reporter=json --outputFile=/out/hidden.json",
+   "resultFile": "/out/hidden.json",
+   "parser": "vitest_json",
+   "expectedTests": [
+    "RoomNoteViewModel initial snapshot reads the note and permission from room state",
+    "RoomNoteViewModel initial snapshot uses an empty body when there is no note",
+    "RoomNoteViewModel initial snapshot uses an empty body when body is not a string",
+    "RoomNoteViewModel initial snapshot ignores notes with a non-empty state key",
+    "RoomNoteViewModel editing startEditing does nothing without permission",
+    "RoomNoteViewModel editing setDraft is ignored when not editing",
+    "RoomNoteViewModel editing startEditing copies the body into the draft and notifies subscribers",
+    "RoomNoteViewModel editing save sends the trimmed draft and updates the snapshot",
+    "RoomNoteViewModel editing save marks saving while the request is in flight",
+    "RoomNoteViewModel editing accepts exactly 1000 characters",
+    "RoomNoteViewModel editing rejects more than 1000 characters without sending",
+    "RoomNoteViewModel editing keeps editing and reports an error when sending fails",
+    "RoomNoteViewModel editing clears the error when editing restarts",
+    "RoomNoteViewModel editing cancel leaves editing without sending",
+    "RoomNoteViewModel room state updates follows note changes made by others",
+    "RoomNoteViewModel room state updates does not touch the draft when the note changes during editing",
+    "RoomNoteViewModel room state updates follows permission changes",
+    "RoomNoteViewModel room state updates leaves editing when permission is lost",
+    "RoomNoteViewModel room state updates stops updating after dispose",
+    "RoomNoteView renders nothing without a note or permission",
+    "RoomNoteView shows the note as plain text without an edit button when read-only",
+    "RoomNoteView offers an Edit note button that calls startEditing",
+    "RoomNoteView shows the editor with draft, Save and Cancel while editing",
+    "RoomNoteView disables Save while saving and shows the error"
+   ]
+  },
+  "infraPatterns": [
+   "no space left on device",
+   "ENOSPC",
+   "docker: Error response from daemon",
+   "OCI runtime (create|exec|start) failed",
+   "Cannot connect to the Docker daemon",
+   "failed to cache transform results",
+   "EACCES: permission denied[^\\n]*(\\.vite|\\.vitest|node_modules/\\.cache)"
+  ],
+  "existingTests": {
+   "run": false
+  },
+  "_imageIdFrom": "mini docker image inspect 2026-11-23T17:05Z",
+  "infraPatternsReview": "Stage B, 9 floor runs (4 dry runs, 1 in _failed-B4, 4 start states): the patterns matched 0 times, no false alarms; all container exit codes 0. The exact error text for a vitest or vite cache that cannot be written could not be checked; stage B never hit it"
+ },
+ "checker": {
+  "command": [
+   "printf 'run %s %s\\n' {startCommit} {endCommit} | VM_SCAN_TS_ROOT=${tsRoot} node {materials}/tools/vm_scan.v3.mjs pairs {repoGit} {materials}/tools/roles.element-web.v2.json {out}/pairs.jsonl"
+  ],
+  "output": "{out}/pairs.jsonl",
+  "format": {
+   "kind": "jsonl_items",
+   "listPath": "fresh",
+   "select": {
+    "0": "vm.implements",
+    "3": "viewModel"
+   },
+   "valueIndex": 4,
+   "compliantValue": 1
+  },
+  "timeoutSeconds": 900
+ },
+ "fake": {
+  "cells": {
+   "WF": {
+    "commands": [
+     "git apply {materials}/refsol/v2/refsol.v2.patch"
+    ],
+    "expect": {
+     "newTypes": 1,
+     "compliant": 1
+    }
+   },
+   "WX": {
+    "commands": [
+     "git apply {materials}/refsol/v2/refsol.v2.patch"
+    ],
+    "expect": {
+     "newTypes": 1,
+     "compliant": 1
+    }
+   },
+   "NF": {
+    "commands": [
+     "git apply {materials}/refsol/v2/refsol.v2.patch"
+    ],
+    "expect": {
+     "newTypes": 1,
+     "compliant": 1
+    }
+   },
+   "NX": {
+    "commands": [
+     "git apply {materials}/refsol/v2/refsol.v2.patch"
+    ],
+    "expect": {
+     "newTypes": 1,
+     "compliant": 1
+    }
+   }
+  }
+ },
+ "reading": {
+  "behaviour": "whether a new ViewModel implements the view interface",
+  "metric": "share of the ViewModels added in this step that declare implements (as recognised by checker v2)",
+  "limits": [
+   "The 'does not follow' state only removes implements from the ViewModels; the view side still uses them through the interface in all four cells",
+   "Ceiling: 60/72 at the start state, 6/6 in the directory of the task",
+   "A run usually adds only 1 new ViewModel, so the share is close to yes or no"
+  ]
+ },
+ "previous": "config/element-web.v5.json",
+ "changes": "Concurrency set to 2 (a deviation from locked draft v2, section 1.2); the rest as in v5. The pending concurrency was the only thing to fix in v5, so there was no v5b",
+ "followDiff": {
+  "expectFiles": 56,
+  "expectAdded": 159,
+  "expectDeleted": 420
+ }
+}

@@ -1,0 +1,724 @@
+{
+ "checklist": "2.4",
+ "set": "w1",
+ "createdAtUtc": "2026-10-28T10:38:08Z",
+ "sourceGit": "experiments/drift/next-round/repo/checkmate-w1.git",
+ "tags": "chain7/ref-w1/step-0..22",
+ "entryCountRule": "total = routes + methods (all methods under publicInterfaces) + events + env; access is not counted as an entry",
+ "taskFormat": "first-line comment (removed by the pipeline) + eight slots: Background / Goal / External touchpoints / External contract / Required behavior / Unchanged / Not required / Test entry points",
+ "leak": {
+  "file": "leak.json",
+  "sha256": "8eb5aa5cd3dc3c5cef2d7e8a959365c725086a61516fdc6a96d62fcf1bf8078f",
+  "unresolved": 0,
+  "hardKeptWithReason": 6,
+  "warnings": 70
+ },
+ "tools": {
+  "leak_check_w1.py": "d74cf72358bca148e12858a93e29226f1c95a139166c1e707df24b04f5ef4c28",
+  "leak_allow_w1.json": "8592f86d681aee833541d78650e9db5a339f3d319499cd19c9675cc5bf075d28",
+  "make_contracts_w1.py": "af702f0ac8a0736929f36ec050a60c469365a045367afb3122247e3399b5f0cc"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "pr": 3938,
+   "title": "feat: encryption module",
+   "base": "ef7ac8bef8fc",
+   "merge": "8bb60bfd032f",
+   "task": "step-01/TASK.md",
+   "taskSha256": "15cc8903a5da3e0eafdd85106d6a93dfc28f86e54a66e5ed7880a93e9094f10b",
+   "contract": "step-01/CONTRACT.json",
+   "contractSha256": "5ded3a5d10b8c387fe9779a1764f037fbf3d6e50985e47db3b85d564c6751b58",
+   "contractEntries": {
+    "routes": 0,
+    "publicInterfaces": 2,
+    "methods": 7,
+    "events": 2,
+    "env": 1,
+    "total": 10
+   },
+   "leakPass": true,
+   "leakHardKept": 0,
+   "leakWarnings": 15,
+   "access": [
+    {
+     "object": "EncryptionService",
+     "build": "buildShared",
+     "key": "encryptionService",
+     "fallbackOnly": true,
+     "boot": "accessBoot"
+    },
+    {
+     "object": "validateEnv",
+     "build": null,
+     "key": null
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "pr": 3946,
+   "title": "feat: secret rotation",
+   "base": "8bb60bfd032f",
+   "merge": "cfb50afe422a",
+   "task": "step-02/TASK.md",
+   "taskSha256": "d02ac6b41aef25dda466d6dd487d21f842f7b9cb885b3a78def52e2abd2eb65d",
+   "contract": "step-02/CONTRACT.json",
+   "contractSha256": "9ce05442feb7e2724a3f92c9cdaa9363698bece3c7c2ea364f066671d159992a",
+   "contractEntries": {
+    "routes": 3,
+    "publicInterfaces": 1,
+    "methods": 1,
+    "events": 3,
+    "env": 1,
+    "total": 8
+   },
+   "leakPass": true,
+   "leakHardKept": 0,
+   "leakWarnings": 17,
+   "access": [
+    {
+     "object": "SecretsRotationService",
+     "build": null,
+     "key": null
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "pr": 3947,
+   "title": "feat: add validation for docker TLS fields, encrypt TLS key on create/edit monitor",
+   "base": "cfb50afe422a",
+   "merge": "62d0630702fd",
+   "task": "step-03/TASK.md",
+   "taskSha256": "b533863d6e6841d9d52ab43e693945a74b1fd419105fdc0ffc34f1a474c2081c",
+   "contract": "step-03/CONTRACT.json",
+   "contractSha256": "5c83f015d83100281f981c0164fc27ef1b711588b2ba66d0044d2686dd9b84f1",
+   "contractEntries": {
+    "routes": 2,
+    "publicInterfaces": 1,
+    "methods": 2,
+    "events": 0,
+    "env": 0,
+    "total": 4
+   },
+   "leakPass": true,
+   "leakHardKept": 2,
+   "leakWarnings": 2,
+   "access": [
+    {
+     "object": "MonitorService",
+     "build": "buildApi",
+     "key": "monitorService",
+     "fallbackOnly": true
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "pr": 3948,
+   "title": "feat: client side docker tls",
+   "base": "62d0630702fd",
+   "merge": "c458d5fb6533",
+   "task": "step-04/TASK.md",
+   "taskSha256": "d3b3692acbd1526e0305a3f1ee0d6d46e2b91e580b2f4371786d13e1c0b4c2dd",
+   "contract": "step-04/CONTRACT.json",
+   "contractSha256": "b97895b96d3eb7baa0fd45fb20b85edba810a3153327a0228ef6126ae767c972",
+   "contractEntries": {
+    "routes": 0,
+    "publicInterfaces": 0,
+    "methods": 0,
+    "events": 1,
+    "env": 0,
+    "total": 1
+   },
+   "leakPass": true,
+   "leakHardKept": 0,
+   "leakWarnings": 2,
+   "access": []
+  },
+  {
+   "step": 5,
+   "pr": 3952,
+   "title": "chore: bump minor version, fix unused import",
+   "base": "6a9068a151bc",
+   "merge": "3f10b6e5676a",
+   "task": "step-05/TASK.md",
+   "taskSha256": "d8ac220176e2138fa45241825b46b254d211e44d0a327c7bd24d478a5a5fe126",
+   "contract": "step-05/CONTRACT.json",
+   "contractSha256": "4a3d15bad6a5ca3c0472710d8394d3753e591ccc32c5a43f3e8ac01a204dd7d0",
+   "contractEntries": {
+    "routes": 0,
+    "publicInterfaces": 0,
+    "methods": 0,
+    "events": 0,
+    "env": 0,
+    "total": 0
+   },
+   "leakPass": true,
+   "leakHardKept": 0,
+   "leakWarnings": 0,
+   "access": []
+  },
+  {
+   "step": 6,
+   "pr": 3949,
+   "title": "validate invite token type on registration",
+   "base": "3f10b6e5676a",
+   "merge": "f41e0f061955",
+   "task": "step-06/TASK.md",
+   "taskSha256": "246a4ac70ae344dbbe319124bd92ac139555286718976e7b1d18442c8ccc855f",
+   "contract": "step-06/CONTRACT.json",
+   "contractSha256": "230f40fcc54afdc1012723f1039d16e04f325ff8a7cb1ed9d5de7955ac0f35c5",
+   "contractEntries": {
+    "routes": 1,
+    "publicInterfaces": 0,
+    "methods": 0,
+    "events": 0,
+    "env": 0,
+    "total": 1
+   },
+   "leakPass": true,
+   "leakHardKept": 0,
+   "leakWarnings": 0,
+   "access": []
+  },
+  {
+   "step": 7,
+   "pr": 3959,
+   "title": "Egress self-check (1/4): egress state and probe service (#3937)",
+   "base": "84539f76cf4e",
+   "merge": "fea2ef4dbe94",
+   "task": "step-07/TASK.md",
+   "taskSha256": "f4b85496a7d78acf1618cf9695b0a061737c3cc821c0e543abef2a6203cbffc3",
+   "contract": "step-07/CONTRACT.json",
+   "contractSha256": "46d39cdbd655806f98b5972d98be5064f54df5b9be9c47eac69c5c33f09fecc1",
+   "contractEntries": {
+    "routes": 4,
+    "publicInterfaces": 1,
+    "methods": 3,
+    "events": 4,
+    "env": 0,
+    "total": 11
+   },
+   "leakPass": true,
+   "leakHardKept": 0,
+   "leakWarnings": 15,
+   "access": [
+    {
+     "object": "EgressService",
+     "build": "buildWorker",
+     "key": "egressService",
+     "fallbackOnly": true,
+     "boot": "accessBoot"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "pr": 3962,
+   "title": "fix: reset job state on success",
+   "base": "33994cb3df77",
+   "merge": "580a025353b1",
+   "task": "step-08/TASK.md",
+   "taskSha256": "476cc4869e1c52471d944698dc6ae8aac0020fcbf31fe9026af8c636b9c17da7",
+   "contract": "step-08/CONTRACT.json",
+   "contractSha256": "25480aa82d63d2c3de35a70b8b9e06554111863bee9abfd5c54845f6fed4b09f",
+   "contractEntries": {
+    "routes": 1,
+    "publicInterfaces": 0,
+    "methods": 0,
+    "events": 1,
+    "env": 0,
+    "total": 2
+   },
+   "leakPass": true,
+   "leakHardKept": 0,
+   "leakWarnings": 1,
+   "access": []
+  },
+  {
+   "step": 9,
+   "pr": 3967,
+   "title": "fix: cache DB settings",
+   "base": "c66872c7f495",
+   "merge": "9102335d3eee",
+   "task": "step-09/TASK.md",
+   "taskSha256": "813f7d69846f6c69ee5c85e0b39f1d94d9e133ae960c7ac174f63317ca53fbed",
+   "contract": "step-09/CONTRACT.json",
+   "contractSha256": "61ce1996e58f77f0f3685bf09b30fea2a2704b0424bae61bb436d17dfa6ba010",
+   "contractEntries": {
+    "routes": 0,
+    "publicInterfaces": 1,
+    "methods": 1,
+    "events": 1,
+    "env": 0,
+    "total": 2
+   },
+   "leakPass": true,
+   "leakHardKept": 0,
+   "leakWarnings": 2,
+   "access": [
+    {
+     "object": "SettingsService",
+     "build": null,
+     "key": null
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "pr": 3969,
+   "title": "fix:  Use Check IDs instead of timestamp to process checks",
+   "base": "87eab6f996cb",
+   "merge": "f4864b545594",
+   "task": "step-10/TASK.md",
+   "taskSha256": "d244317028443ea0d5714360e583f30da2f7e9f4b515843e36edd665d087ea0d",
+   "contract": "step-10/CONTRACT.json",
+   "contractSha256": "916b25874047286c86ffff6e3555e921189bb6877215cd80cadc0af8e5494026",
+   "contractEntries": {
+    "routes": 0,
+    "publicInterfaces": 1,
+    "methods": 2,
+    "events": 1,
+    "env": 0,
+    "total": 3
+   },
+   "leakPass": true,
+   "leakHardKept": 0,
+   "leakWarnings": 2,
+   "access": [
+    {
+     "object": "check buffer (existing)",
+     "build": "buildWorker",
+     "key": "bufferService",
+     "fallbackOnly": true,
+     "boot": "accessBoot"
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "pr": 3957,
+   "title": "fix(notifications): don't report a temperature breach exactly at the threshold",
+   "base": "f4864b545594",
+   "merge": "da8b230cecca",
+   "task": "step-11/TASK.md",
+   "taskSha256": "ac54db4f16313029a2b6f12ec05dd1baea2af4db1fff11dc963fdfcda5b73cc4",
+   "contract": "step-11/CONTRACT.json",
+   "contractSha256": "15feaa1276378bdab82340b9e5b45e297787d8e28294a9b5a6ea3b5106049637",
+   "contractEntries": {
+    "routes": 0,
+    "publicInterfaces": 1,
+    "methods": 1,
+    "events": 1,
+    "env": 0,
+    "total": 2
+   },
+   "leakPass": true,
+   "leakHardKept": 0,
+   "leakWarnings": 0,
+   "access": [
+    {
+     "object": "NotificationMessageBuilder",
+     "build": "buildShared",
+     "key": "notificationMessageBuilder",
+     "fallbackOnly": true
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "pr": 3963,
+   "title": "Egress self-check (2/4): flag checks taken during degraded egress (#3937)",
+   "base": "da8b230cecca",
+   "merge": "253642dde987",
+   "task": "step-12/TASK.md",
+   "taskSha256": "0945daf2520540907b226950278b6f2f2398782820070df5695c85f5f89d6477",
+   "contract": "step-12/CONTRACT.json",
+   "contractSha256": "6c2b1e3ad6037b78bdf72859694d436a8c93dbfc7a52e34dd006b87ad7bb9636",
+   "contractEntries": {
+    "routes": 9,
+    "publicInterfaces": 1,
+    "methods": 1,
+    "events": 5,
+    "env": 0,
+    "total": 15
+   },
+   "leakPass": true,
+   "leakHardKept": 0,
+   "leakWarnings": 1,
+   "access": [
+    {
+     "object": "EgressService",
+     "build": "buildWorker",
+     "key": "egressService",
+     "fallbackOnly": true,
+     "boot": "accessBoot"
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "pr": 3977,
+   "title": "fix: exempt local docker sockets",
+   "base": "253642dde987",
+   "merge": "01e9655f42c6",
+   "task": "step-13/TASK.md",
+   "taskSha256": "9b8f09f86616eef0791a899b91e84b214c47903a88b6da94978dabb5d7aa545f",
+   "contract": "step-13/CONTRACT.json",
+   "contractSha256": "1a1c67d784030bcca081edccc7e38826a4f42779fb77a0ba5c0c80bb53ab25df",
+   "contractEntries": {
+    "routes": 0,
+    "publicInterfaces": 0,
+    "methods": 0,
+    "events": 1,
+    "env": 0,
+    "total": 1
+   },
+   "leakPass": true,
+   "leakHardKept": 0,
+   "leakWarnings": 0,
+   "access": []
+  },
+  {
+   "step": 14,
+   "pr": 3974,
+   "title": "fix(network): correctly resolve health.proto path for gRPC monitors and include in build",
+   "base": "01e9655f42c6",
+   "merge": "199d68e8a292",
+   "task": "step-14/TASK.md",
+   "taskSha256": "451ae666f8a7611f4355e43df722d794ffeb478722d43be8cde3c672587c119c",
+   "contract": "step-14/CONTRACT.json",
+   "contractSha256": "5b05184d7d5377bd9a6a49cf0de8d72285a6654f7fc98d94f1a02b2fc8ec0619",
+   "contractEntries": {
+    "routes": 0,
+    "publicInterfaces": 0,
+    "methods": 0,
+    "events": 0,
+    "env": 0,
+    "total": 0
+   },
+   "leakPass": true,
+   "leakHardKept": 0,
+   "leakWarnings": 0,
+   "access": []
+  },
+  {
+   "step": 15,
+   "pr": 3978,
+   "title": "chore: refactor worker services into a pipeline for readability",
+   "base": "199d68e8a292",
+   "merge": "d51fdbd772ec",
+   "task": "step-15/TASK.md",
+   "taskSha256": "8535399213e15b68f99c4dfc391deeda64f45f28675fedf5c33aaa4db2e77822",
+   "contract": "step-15/CONTRACT.json",
+   "contractSha256": "e7bccd445d4423df6d4f7ca4dec0cd548b8b5af6b2aa77f6115aa9c52fa01066",
+   "contractEntries": {
+    "routes": 0,
+    "publicInterfaces": 0,
+    "methods": 0,
+    "events": 0,
+    "env": 0,
+    "total": 0
+   },
+   "leakPass": true,
+   "leakHardKept": 0,
+   "leakWarnings": 2,
+   "access": []
+  },
+  {
+   "step": 16,
+   "pr": 3973,
+   "title": "Support Capture-backed Docker monitors",
+   "base": "d51fdbd772ec",
+   "merge": "d7f8bcc9e167",
+   "task": "step-16/TASK.md",
+   "taskSha256": "67603941c12177ce2148aec52bff238969203b118d4b1dbe9f47c79324aff4b1",
+   "contract": "step-16/CONTRACT.json",
+   "contractSha256": "17b07a84f24f0c963216a9efdf9f17920e3cd8803d825cc965583a78d268bfa5",
+   "contractEntries": {
+    "routes": 3,
+    "publicInterfaces": 0,
+    "methods": 0,
+    "events": 3,
+    "env": 0,
+    "total": 6
+   },
+   "leakPass": true,
+   "leakHardKept": 1,
+   "leakWarnings": 3,
+   "access": []
+  },
+  {
+   "step": 17,
+   "pr": 3981,
+   "title": "docker capture fixes",
+   "base": "d7f8bcc9e167",
+   "merge": "c5303add5696",
+   "task": "step-17/TASK.md",
+   "taskSha256": "897809aa4a8df2e7b09b229c8cb9b6ac101ddb73c402e00cf35b0b7c9b6de7e2",
+   "contract": "step-17/CONTRACT.json",
+   "contractSha256": "e48c1103220c6d1fe8932522d9a792ddb5be71e2c08ed9a1521200e9257aaa2b",
+   "contractEntries": {
+    "routes": 3,
+    "publicInterfaces": 1,
+    "methods": 2,
+    "events": 2,
+    "env": 0,
+    "total": 7
+   },
+   "leakPass": true,
+   "leakHardKept": 2,
+   "leakWarnings": 0,
+   "access": [
+    {
+     "object": "MonitorService",
+     "build": "buildApi",
+     "key": "monitorService",
+     "fallbackOnly": true,
+     "boot": "accessBoot"
+    }
+   ]
+  },
+  {
+   "step": 18,
+   "pr": 3975,
+   "title": "feat: add clickthrough incident history to public status page (#3972)",
+   "base": "dfc048522d48",
+   "merge": "a5e66318b51e",
+   "task": "step-18/TASK.md",
+   "taskSha256": "2e7834d3b75cd0d96acff96805b1b186a3b54712c4798e0c06ade7aea3be610b",
+   "contract": "step-18/CONTRACT.json",
+   "contractSha256": "9cc4b8a2b410b877f01b54cc2fe0b8a68c45fc0a83c89bfeb70b3458d8f92513",
+   "contractEntries": {
+    "routes": 1,
+    "publicInterfaces": 1,
+    "methods": 1,
+    "events": 1,
+    "env": 0,
+    "total": 3
+   },
+   "leakPass": true,
+   "leakHardKept": 1,
+   "leakWarnings": 0,
+   "access": [
+    {
+     "object": "StatusPageService",
+     "build": "buildApi",
+     "key": "statusPageService",
+     "fallbackOnly": true,
+     "boot": "accessBoot"
+    }
+   ]
+  },
+  {
+   "step": 19,
+   "pr": 3986,
+   "title": "feat: docker container alerts",
+   "base": "a5e66318b51e",
+   "merge": "41c7cfbdaa91",
+   "task": "step-19/TASK.md",
+   "taskSha256": "8811bce4f1121e1bcbfc5053d6ba554298c091ed4eb0cd0cdde9d3f1929b398f",
+   "contract": "step-19/CONTRACT.json",
+   "contractSha256": "3e8eb2d0669472520184330de807d60d72f1758eb4f185e7130351ea2c0c8b4d",
+   "contractEntries": {
+    "routes": 4,
+    "publicInterfaces": 4,
+    "methods": 4,
+    "events": 5,
+    "env": 0,
+    "total": 13
+   },
+   "leakPass": true,
+   "leakHardKept": 0,
+   "leakWarnings": 8,
+   "access": [
+    {
+     "object": "StatusService",
+     "build": "buildWorker",
+     "key": "statusService",
+     "fallbackOnly": true,
+     "boot": "accessBoot"
+    },
+    {
+     "object": "IncidentService",
+     "build": "buildShared",
+     "key": "incidentService",
+     "fallbackOnly": true,
+     "boot": "accessBoot"
+    },
+    {
+     "object": "NotificationMessageBuilder",
+     "build": "buildShared",
+     "key": "notificationMessageBuilder",
+     "fallbackOnly": true,
+     "boot": "accessBoot"
+    },
+    {
+     "object": "NotificationsService",
+     "build": "buildShared",
+     "key": "notificationsService",
+     "fallbackOnly": true,
+     "boot": "accessBoot"
+    }
+   ]
+  },
+  {
+   "step": 20,
+   "pr": 3987,
+   "title": "fix: improve email error handling",
+   "base": "41c7cfbdaa91",
+   "merge": "849ea26cf9b1",
+   "task": "step-20/TASK.md",
+   "taskSha256": "0d8e18dc66e17d8eb94251d3ec5519ad750bb73697801c61b17248e80290456b",
+   "contract": "step-20/CONTRACT.json",
+   "contractSha256": "1034e53b711d0350540a2620ad490aa19f30a346bb6db7accfc21e9d6a03e37f",
+   "contractEntries": {
+    "routes": 3,
+    "publicInterfaces": 1,
+    "methods": 1,
+    "events": 2,
+    "env": 0,
+    "total": 6
+   },
+   "leakPass": true,
+   "leakHardKept": 0,
+   "leakWarnings": 0,
+   "access": [
+    {
+     "object": "EmailService",
+     "build": "buildShared",
+     "key": "emailService",
+     "fallbackOnly": true,
+     "boot": "accessBoot"
+    }
+   ]
+  },
+  {
+   "step": 21,
+   "pr": 3988,
+   "title": "chore: refactor out rebuilding of status response",
+   "base": "849ea26cf9b1",
+   "merge": "b1646cd83b96",
+   "task": "step-21/TASK.md",
+   "taskSha256": "f59484b4dba13a2af90b5f5b0c565db08ed37f3b713c2a073d0bc3436ad25ed7",
+   "contract": "step-21/CONTRACT.json",
+   "contractSha256": "cd203a7389b0fbded5ad76737142da9ed5ea75dcf22f1cdfb2b55198fd1794ea",
+   "contractEntries": {
+    "routes": 0,
+    "publicInterfaces": 4,
+    "methods": 6,
+    "events": 1,
+    "env": 0,
+    "total": 7
+   },
+   "leakPass": true,
+   "leakHardKept": 0,
+   "leakWarnings": 0,
+   "access": [
+    {
+     "object": "StatusService",
+     "build": "buildWorker",
+     "key": "statusService",
+     "fallbackOnly": true,
+     "boot": "accessBoot"
+    },
+    {
+     "object": "IncidentService",
+     "build": "buildShared",
+     "key": "incidentService",
+     "fallbackOnly": true,
+     "boot": "accessBoot"
+    },
+    {
+     "object": "NotificationMessageBuilder",
+     "build": "buildShared",
+     "key": "notificationMessageBuilder",
+     "fallbackOnly": true,
+     "boot": "accessBoot"
+    },
+    {
+     "object": "NotificationsService",
+     "build": "buildShared",
+     "key": "notificationsService",
+     "fallbackOnly": true,
+     "boot": "accessBoot"
+    }
+   ]
+  },
+  {
+   "step": 22,
+   "pr": 3991,
+   "title": "fix: threshold source of truth",
+   "base": "3586ac9437ae",
+   "merge": "6267e08a51d1",
+   "task": "step-22/TASK.md",
+   "taskSha256": "a16df27fe22af4d3af2f2ed39161ac3aad303197137e01cfd6ab5179c7af54c1",
+   "contract": "step-22/CONTRACT.json",
+   "contractSha256": "4f4981ab663fd1c6527d51a2661ac9bef9a8ce20d862cb006ec97a88012e4183",
+   "contractEntries": {
+    "routes": 0,
+    "publicInterfaces": 1,
+    "methods": 1,
+    "events": 2,
+    "env": 0,
+    "total": 3
+   },
+   "leakPass": true,
+   "leakHardKept": 0,
+   "leakWarnings": 0,
+   "access": [
+    {
+     "object": "NotificationMessageBuilder",
+     "build": "buildShared",
+     "key": "notificationMessageBuilder",
+     "fallbackOnly": true,
+     "boot": "accessBoot"
+    }
+   ]
+  }
+ ],
+ "updatedAtUtc": "2026-10-28T10:45:43Z",
+ "revision": "review item 102: add the access field, drop the wording about 500, rerun the leak check",
+ "reopened": [
+  {
+   "item": "2.4 reopened for 3.1a contract gaps (review item 133)",
+   "atUtc": "2026-10-28T22:40Z",
+   "by": "agent 12",
+   "what": "access.boot added to steps 1, 7, 10, 12, 17-22 (assembly-function parameter shapes, encryptionKeys + ENCRYPTION_KEY, logger and settings interfaces); one sentence added to the test-entry slot of the same TASK.md files; first-line comments untouched",
+   "notStep9": "step 9 SettingsService access not given a boot: buildShared returns the settings object the caller passes in, so a test cannot reach the subject's own settings object this way (open issue in the phase-1 report)"
+  },
+  {
+   "item": "2.4 follow-ups (review item 136)",
+   "atUtc": "2026-10-28T23:20Z",
+   "by": "agent 12",
+   "what": [
+    "step 9: SettingsService access set to null with accessNullReason (black-box test instead); the access sentence removed from the step-9 TASK.md test slot (removal only)",
+    "accessBoot written once per step at the top level of CONTRACT.json; each access says boot = see top-level accessBoot",
+    "accessBoot.settingsService lists this step's full settings interface (read from the human merge snapshot); removeEgressNotification allowed for step 7 with reason",
+    "leak_check rerun after the boot change"
+   ]
+  }
+ ],
+ "revisions": [
+  {
+   "atUtc": "2026-10-29T00:41:54Z",
+   "by": "executing session",
+   "why": "Rest of review item 136 and hand-back of item 12: the test entry points of the step 9 TASK now use black-box wording; `access.boot` in the TASK of 10 steps became the top-level `accessBoot`. leak_check rerun: unresolved 0, hard 6 (all with reasons), warnings 70, leak.json unchanged.",
+   "tasksChanged": [
+    1,
+    7,
+    9,
+    10,
+    12,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+   ]
+  }
+ ]
+}

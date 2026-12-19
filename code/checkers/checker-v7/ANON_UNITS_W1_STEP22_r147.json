@@ -1,0 +1,1501 @@
+{
+ "schema": "anon-units/1",
+ "what": "Outermost block-table units that are <anon>@line at W1 step 22 (#3991 merge), before (COVERAGE_FORMAT v2, block_table_v7 927d9769) and after (v3 + review items 144 and 147, block_table_v7 current). Replaces nothing; ANON_UNITS_W1_STEP22_r144.json stays.",
+ "snapshot": {
+  "ref": "chain7/ref-w1/step-22",
+  "merge": "6267e08a51d1c769b9dc3c733996927c759cdf44"
+ },
+ "scope": "server/src, non-test, .ts/.js/.mjs/.cjs/.tsx/.jsx, not .d.ts; outermost functions only",
+ "blockTableSha256": {
+  "before": "927d9769ce9c56c0ea8a63fed2ed346d2f4dcabad086ea337bcdcfbc17b6275b",
+  "after": "bff902a70e7d55023e0857cb092f27bc204047ad796d57276e4eb7d9ca94d452"
+ },
+ "counts": {
+  "units": 929,
+  "anonymousBefore": 129,
+  "anonymousAfter": 22,
+  "namedByV3": 107,
+  "catchAsyncBefore": 90,
+  "catchAsyncAfter": 0
+ },
+ "changedVsR144": [
+  {
+   "file": "src/api/validation/monitorValidation.ts",
+   "line": 28,
+   "r144": "<anon>@28",
+   "r147": "proxyIdValidation"
+  },
+  {
+   "file": "src/api/validation/monitorValidation.ts",
+   "line": 29,
+   "r144": "proxyIdValidation",
+   "r147": "<anon>@29"
+  },
+  {
+   "file": "src/api/validation/shared.ts",
+   "line": 40,
+   "r144": "<anon>@40",
+   "r147": "timezoneValidation"
+  },
+  {
+   "file": "src/api/validation/shared.ts",
+   "line": 41,
+   "r144": "timezoneValidation",
+   "r147": "<anon>@41"
+  }
+ ],
+ "reconcileWithCovMap": {
+  "source": "hidden-tests/coverage/acceptance/anon_reconcile_r144.json (sha256 801b5a3b73c9ea90741886872a584f496b9d57cbf0cb9cf7d0b6789fd428ecf5)",
+  "afterListsAgree": true,
+  "note": "The two r144 after-list differences (monitorValidation.ts 28/29, shared.ts 40/41) are gone: the first anonymous argument of the chain is named, the later one is <anon>. The before-list difference (cov_map has user.model.ts <anon>@69, 130 vs 129) is untouched by this change."
+ },
+ "line": "1-based TypeScript getStart() line of the function node; endLine = line of node end",
+ "before": [
+  {
+   "file": "src/api/controllers/authController.ts",
+   "name": "<anon>@50",
+   "line": 50,
+   "endLine": 65,
+   "nameAfter": "AuthController.registerUser",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "registerUser = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/authController.ts",
+   "name": "<anon>@67",
+   "line": 67,
+   "endLine": 82,
+   "nameAfter": "AuthController.createUser",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "createUser = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/authController.ts",
+   "name": "<anon>@84",
+   "line": 84,
+   "endLine": 99,
+   "nameAfter": "AuthController.loginUser",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "loginUser = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/authController.ts",
+   "name": "<anon>@101",
+   "line": 101,
+   "endLine": 112,
+   "nameAfter": "AuthController.editUser",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "editUser = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/authController.ts",
+   "name": "<anon>@114",
+   "line": 114,
+   "endLine": 121,
+   "nameAfter": "AuthController.checkSuperadminExists",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "checkSuperadminExists = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/authController.ts",
+   "name": "<anon>@123",
+   "line": 123,
+   "endLine": 132,
+   "nameAfter": "AuthController.requestRecovery",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "requestRecovery = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/authController.ts",
+   "name": "<anon>@134",
+   "line": 134,
+   "endLine": 141,
+   "nameAfter": "AuthController.validateRecovery",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "validateRecovery = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/authController.ts",
+   "name": "<anon>@143",
+   "line": 143,
+   "endLine": 151,
+   "nameAfter": "AuthController.resetPassword",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "resetPassword = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/authController.ts",
+   "name": "<anon>@153",
+   "line": 153,
+   "endLine": 167,
+   "nameAfter": "AuthController.deleteUser",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "deleteUser = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/authController.ts",
+   "name": "<anon>@169",
+   "line": 169,
+   "endLine": 180,
+   "nameAfter": "AuthController.deleteUserById",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "deleteUserById = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/authController.ts",
+   "name": "<anon>@182",
+   "line": 182,
+   "endLine": 189,
+   "nameAfter": "AuthController.getAllUsers",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getAllUsers = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/authController.ts",
+   "name": "<anon>@191",
+   "line": 191,
+   "endLine": 197,
+   "nameAfter": "AuthController.getUserById",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getUserById = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/authController.ts",
+   "name": "<anon>@199",
+   "line": 199,
+   "endLine": 214,
+   "nameAfter": "AuthController.editUserById",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "editUserById = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/authController.ts",
+   "name": "<anon>@216",
+   "line": 216,
+   "endLine": 226,
+   "nameAfter": "AuthController.editUserPasswordById",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "editUserPasswordById = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/checkController.ts",
+   "name": "<anon>@28",
+   "line": 28,
+   "endLine": 50,
+   "nameAfter": "CheckController.getChecksByMonitor",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getChecksByMonitor = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/checkController.ts",
+   "name": "<anon>@52",
+   "line": 52,
+   "endLine": 69,
+   "nameAfter": "CheckController.getChecksByTeam",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getChecksByTeam = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/checkController.ts",
+   "name": "<anon>@71",
+   "line": 71,
+   "endLine": 82,
+   "nameAfter": "CheckController.getChecksSummaryByTeamId",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getChecksSummaryByTeamId = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/checkController.ts",
+   "name": "<anon>@84",
+   "line": 84,
+   "endLine": 98,
+   "nameAfter": "CheckController.deleteChecks",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "deleteChecks = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/checkController.ts",
+   "name": "<anon>@100",
+   "line": 100,
+   "endLine": 110,
+   "nameAfter": "CheckController.deleteChecksByTeamId",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "deleteChecksByTeamId = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/diagnosticController.ts",
+   "name": "<anon>@16",
+   "line": 16,
+   "endLine": 23,
+   "nameAfter": "DiagnosticController.getSystemStats",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getSystemStats = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/geoCheckController.ts",
+   "name": "<anon>@16",
+   "line": 16,
+   "endLine": 37,
+   "nameAfter": "GeoCheckController.getGeoChecksByMonitor",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getGeoChecksByMonitor = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/incidentController.ts",
+   "name": "<anon>@22",
+   "line": 22,
+   "endLine": 42,
+   "nameAfter": "IncidentController.getIncidentsByTeam",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getIncidentsByTeam = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/incidentController.ts",
+   "name": "<anon>@44",
+   "line": 44,
+   "endLine": 54,
+   "nameAfter": "IncidentController.getIncidentSummary",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getIncidentSummary = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/incidentController.ts",
+   "name": "<anon>@56",
+   "line": 56,
+   "endLine": 70,
+   "nameAfter": "IncidentController.getIncidentById",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getIncidentById = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/incidentController.ts",
+   "name": "<anon>@72",
+   "line": 72,
+   "endLine": 89,
+   "nameAfter": "IncidentController.resolveIncidentManually",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "resolveIncidentManually = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/inviteController.ts",
+   "name": "<anon>@19",
+   "line": 19,
+   "endLine": 31,
+   "nameAfter": "InviteController.getInviteToken",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getInviteToken = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/inviteController.ts",
+   "name": "<anon>@33",
+   "line": 33,
+   "endLine": 52,
+   "nameAfter": "InviteController.sendInviteEmail",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "sendInviteEmail = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/inviteController.ts",
+   "name": "<anon>@54",
+   "line": 54,
+   "endLine": 62,
+   "nameAfter": "InviteController.verifyInviteToken",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "verifyInviteToken = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/logController.ts",
+   "name": "<anon>@15",
+   "line": 15,
+   "endLine": 22,
+   "nameAfter": "LogController.getLogs",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getLogs = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/maintenanceWindowController.ts",
+   "name": "<anon>@29",
+   "line": 29,
+   "endLine": 48,
+   "nameAfter": "MaintenanceWindowController.createMaintenanceWindows",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "createMaintenanceWindows = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/maintenanceWindowController.ts",
+   "name": "<anon>@49",
+   "line": 49,
+   "endLine": 61,
+   "nameAfter": "MaintenanceWindowController.getMaintenanceWindowById",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getMaintenanceWindowById = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/maintenanceWindowController.ts",
+   "name": "<anon>@63",
+   "line": 63,
+   "endLine": 82,
+   "nameAfter": "MaintenanceWindowController.getMaintenanceWindowsByTeamId",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getMaintenanceWindowsByTeamId = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/maintenanceWindowController.ts",
+   "name": "<anon>@84",
+   "line": 84,
+   "endLine": 99,
+   "nameAfter": "MaintenanceWindowController.getMaintenanceWindowsByMonitorId",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getMaintenanceWindowsByMonitorId = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/maintenanceWindowController.ts",
+   "name": "<anon>@100",
+   "line": 100,
+   "endLine": 111,
+   "nameAfter": "MaintenanceWindowController.deleteMaintenanceWindow",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "deleteMaintenanceWindow = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/maintenanceWindowController.ts",
+   "name": "<anon>@113",
+   "line": 113,
+   "endLine": 129,
+   "nameAfter": "MaintenanceWindowController.editMaintenanceWindow",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "editMaintenanceWindow = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/monitorController.ts",
+   "name": "<anon>@67",
+   "line": 67,
+   "endLine": 80,
+   "nameAfter": "MonitorController.getMonitorCertificate",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getMonitorCertificate = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/monitorController.ts",
+   "name": "<anon>@82",
+   "line": 82,
+   "endLine": 96,
+   "nameAfter": "MonitorController.getMonitorDomain",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getMonitorDomain = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/monitorController.ts",
+   "name": "<anon>@98",
+   "line": 98,
+   "endLine": 117,
+   "nameAfter": "MonitorController.getUptimeDetailsById",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getUptimeDetailsById = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/monitorController.ts",
+   "name": "<anon>@119",
+   "line": 119,
+   "endLine": 138,
+   "nameAfter": "MonitorController.getHardwareDetailsById",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getHardwareDetailsById = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/monitorController.ts",
+   "name": "<anon>@139",
+   "line": 139,
+   "endLine": 158,
+   "nameAfter": "MonitorController.getPageSpeedDetailsById",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getPageSpeedDetailsById = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/monitorController.ts",
+   "name": "<anon>@160",
+   "line": 160,
+   "endLine": 179,
+   "nameAfter": "MonitorController.getDockerDetailsById",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getDockerDetailsById = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/monitorController.ts",
+   "name": "<anon>@181",
+   "line": 181,
+   "endLine": 201,
+   "nameAfter": "MonitorController.getDockerContainerByName",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getDockerContainerByName = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/monitorController.ts",
+   "name": "<anon>@203",
+   "line": 203,
+   "endLine": 225,
+   "nameAfter": "MonitorController.getDockerContainerLogs",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getDockerContainerLogs = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/monitorController.ts",
+   "name": "<anon>@227",
+   "line": 227,
+   "endLine": 249,
+   "nameAfter": "MonitorController.getGeoChecksByMonitorId",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getGeoChecksByMonitorId = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/monitorController.ts",
+   "name": "<anon>@251",
+   "line": 251,
+   "endLine": 264,
+   "nameAfter": "MonitorController.getMonitorById",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getMonitorById = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/monitorController.ts",
+   "name": "<anon>@266",
+   "line": 266,
+   "endLine": 279,
+   "nameAfter": "MonitorController.createMonitor",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "createMonitor = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/monitorController.ts",
+   "name": "<anon>@281",
+   "line": 281,
+   "endLine": 294,
+   "nameAfter": "MonitorController.importMonitorsFromJSON",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "importMonitorsFromJSON = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/monitorController.ts",
+   "name": "<anon>@296",
+   "line": 296,
+   "endLine": 308,
+   "nameAfter": "MonitorController.deleteMonitor",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "deleteMonitor = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/monitorController.ts",
+   "name": "<anon>@310",
+   "line": 310,
+   "endLine": 318,
+   "nameAfter": "MonitorController.deleteAllMonitors",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "deleteAllMonitors = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/monitorController.ts",
+   "name": "<anon>@320",
+   "line": 320,
+   "endLine": 333,
+   "nameAfter": "MonitorController.editMonitor",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "editMonitor = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/monitorController.ts",
+   "name": "<anon>@335",
+   "line": 335,
+   "endLine": 348,
+   "nameAfter": "MonitorController.pauseMonitor",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "pauseMonitor = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/monitorController.ts",
+   "name": "<anon>@350",
+   "line": 350,
+   "endLine": 371,
+   "nameAfter": "MonitorController.bulkPauseMonitors",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "bulkPauseMonitors = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/monitorController.ts",
+   "name": "<anon>@373",
+   "line": 373,
+   "endLine": 383,
+   "nameAfter": "MonitorController.addDemoMonitors",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "addDemoMonitors = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/monitorController.ts",
+   "name": "<anon>@385",
+   "line": 385,
+   "endLine": 400,
+   "nameAfter": "MonitorController.getMonitorsByTeamId",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getMonitorsByTeamId = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/monitorController.ts",
+   "name": "<anon>@402",
+   "line": 402,
+   "endLine": 431,
+   "nameAfter": "MonitorController.getMonitorsWithChecksByTeamId",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getMonitorsWithChecksByTeamId = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/monitorController.ts",
+   "name": "<anon>@433",
+   "line": 433,
+   "endLine": 442,
+   "nameAfter": "MonitorController.exportMonitorsToJSON",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "exportMonitorsToJSON = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/monitorController.ts",
+   "name": "<anon>@444",
+   "line": 444,
+   "endLine": 451,
+   "nameAfter": "MonitorController.getAllGames",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getAllGames = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/monitorController.ts",
+   "name": "<anon>@453",
+   "line": 453,
+   "endLine": 483,
+   "nameAfter": "MonitorController.updateNotifications",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "updateNotifications = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/notificationController.ts",
+   "name": "<anon>@36",
+   "line": 36,
+   "endLine": 52,
+   "nameAfter": "NotificationController.testNotification",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "testNotification = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/notificationController.ts",
+   "name": "<anon>@54",
+   "line": 54,
+   "endLine": 66,
+   "nameAfter": "NotificationController.createNotification",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "createNotification = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/notificationController.ts",
+   "name": "<anon>@68",
+   "line": 68,
+   "endLine": 77,
+   "nameAfter": "NotificationController.getNotificationsByTeamId",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getNotificationsByTeamId = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/notificationController.ts",
+   "name": "<anon>@79",
+   "line": 79,
+   "endLine": 88,
+   "nameAfter": "NotificationController.deleteNotification",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "deleteNotification = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/notificationController.ts",
+   "name": "<anon>@90",
+   "line": 90,
+   "endLine": 101,
+   "nameAfter": "NotificationController.getNotificationById",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getNotificationById = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/notificationController.ts",
+   "name": "<anon>@103",
+   "line": 103,
+   "endLine": 116,
+   "nameAfter": "NotificationController.editNotification",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "editNotification = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/notificationController.ts",
+   "name": "<anon>@118",
+   "line": 118,
+   "endLine": 140,
+   "nameAfter": "NotificationController.testAllNotifications",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "testAllNotifications = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/proxyController.ts",
+   "name": "<anon>@25",
+   "line": 25,
+   "endLine": 35,
+   "nameAfter": "ProxyController.createProxy",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "createProxy = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/proxyController.ts",
+   "name": "<anon>@36",
+   "line": 36,
+   "endLine": 45,
+   "nameAfter": "ProxyController.getProxyById",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getProxyById = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/proxyController.ts",
+   "name": "<anon>@47",
+   "line": 47,
+   "endLine": 54,
+   "nameAfter": "ProxyController.getAllProxies",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getAllProxies = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/proxyController.ts",
+   "name": "<anon>@56",
+   "line": 56,
+   "endLine": 64,
+   "nameAfter": "ProxyController.getProxiesByTeamId",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getProxiesByTeamId = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/proxyController.ts",
+   "name": "<anon>@66",
+   "line": 66,
+   "endLine": 76,
+   "nameAfter": "ProxyController.editProxy",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "editProxy = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/proxyController.ts",
+   "name": "<anon>@78",
+   "line": 78,
+   "endLine": 86,
+   "nameAfter": "ProxyController.deleteProxy",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "deleteProxy = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/queueController.ts",
+   "name": "<anon>@16",
+   "line": 16,
+   "endLine": 23,
+   "nameAfter": "JobQueueController.getMetrics",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getMetrics = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/queueController.ts",
+   "name": "<anon>@25",
+   "line": 25,
+   "endLine": 33,
+   "nameAfter": "JobQueueController.getJobs",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getJobs = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/queueController.ts",
+   "name": "<anon>@35",
+   "line": 35,
+   "endLine": 44,
+   "nameAfter": "JobQueueController.getAllMetrics",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getAllMetrics = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/queueController.ts",
+   "name": "<anon>@46",
+   "line": 46,
+   "endLine": 53,
+   "nameAfter": "JobQueueController.flushQueue",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "flushQueue = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/settingsController.ts",
+   "name": "<anon>@62",
+   "line": 62,
+   "endLine": 71,
+   "nameAfter": "SettingsController.getAppSettings",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getAppSettings = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/settingsController.ts",
+   "name": "<anon>@73",
+   "line": 73,
+   "endLine": 97,
+   "nameAfter": "SettingsController.updateAppSettings",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "updateAppSettings = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/settingsController.ts",
+   "name": "<anon>@99",
+   "line": 99,
+   "endLine": 160,
+   "nameAfter": "SettingsController.sendTestEmail",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "sendTestEmail = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/statusPageController.ts",
+   "name": "<anon>@34",
+   "line": 34,
+   "endLine": 49,
+   "nameAfter": "StatusPageController.createStatusPage",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "createStatusPage = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/statusPageController.ts",
+   "name": "<anon>@51",
+   "line": 51,
+   "endLine": 71,
+   "nameAfter": "StatusPageController.updateStatusPage",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "updateStatusPage = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/statusPageController.ts",
+   "name": "<anon>@73",
+   "line": 73,
+   "endLine": 89,
+   "nameAfter": "StatusPageController.getStatusPageByUrl",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getStatusPageByUrl = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/statusPageController.ts",
+   "name": "<anon>@91",
+   "line": 91,
+   "endLine": 102,
+   "nameAfter": "StatusPageController.getPublicMonitorIncidents",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getPublicMonitorIncidents = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/statusPageController.ts",
+   "name": "<anon>@104",
+   "line": 104,
+   "endLine": 123,
+   "nameAfter": "StatusPageController.resolveStatusPageByDomain",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "resolveStatusPageByDomain = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/statusPageController.ts",
+   "name": "<anon>@125",
+   "line": 125,
+   "endLine": 134,
+   "nameAfter": "StatusPageController.getStatusPagesByTeamId",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getStatusPagesByTeamId = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/statusPageController.ts",
+   "name": "<anon>@136",
+   "line": 136,
+   "endLine": 147,
+   "nameAfter": "StatusPageController.deleteStatusPage",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "deleteStatusPage = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/tagController.ts",
+   "name": "<anon>@24",
+   "line": 24,
+   "endLine": 34,
+   "nameAfter": "TagsController.createTag",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "createTag = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/tagController.ts",
+   "name": "<anon>@35",
+   "line": 35,
+   "endLine": 44,
+   "nameAfter": "TagsController.getTagById",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getTagById = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/tagController.ts",
+   "name": "<anon>@46",
+   "line": 46,
+   "endLine": 54,
+   "nameAfter": "TagsController.getTagsByTeamId",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "getTagsByTeamId = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/tagController.ts",
+   "name": "<anon>@56",
+   "line": 56,
+   "endLine": 66,
+   "nameAfter": "TagsController.editTag",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "editTag = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/controllers/tagController.ts",
+   "name": "<anon>@68",
+   "line": 68,
+   "endLine": 76,
+   "nameAfter": "TagsController.deleteTag",
+   "namedAfter": true,
+   "catchAsyncOnLine": true,
+   "lineText": "deleteTag = catchAsync(async (req: Request, res: Response) => {"
+  },
+  {
+   "file": "src/api/middleware/upload.ts",
+   "name": "<anon>@11",
+   "line": 11,
+   "endLine": 24,
+   "nameAfter": "<anon>@11",
+   "namedAfter": false,
+   "catchAsyncOnLine": false,
+   "lineText": "fileFilter: (_req, file, cb) => {"
+  },
+  {
+   "file": "src/api/validation/authValidation.ts",
+   "name": "<anon>@10",
+   "line": 10,
+   "endLine": 10,
+   "nameAfter": "<anon>@10",
+   "namedAfter": false,
+   "catchAsyncOnLine": false,
+   "lineText": "email: z.email(\"Must be a valid email address\").transform((val) => val.toLowerCase()),"
+  },
+  {
+   "file": "src/api/validation/maintenanceWindowValidation.ts",
+   "name": "<anon>@6",
+   "line": 6,
+   "endLine": 6,
+   "nameAfter": "dateToString",
+   "namedAfter": true,
+   "catchAsyncOnLine": false,
+   "lineText": "const dateToString = z.coerce.date().transform((d) => d.toISOString());"
+  },
+  {
+   "file": "src/api/validation/maintenanceWindowValidation.ts",
+   "name": "<anon>@25",
+   "line": 25,
+   "endLine": 42,
+   "nameAfter": "createMaintenanceWindowBodyValidation",
+   "namedAfter": true,
+   "catchAsyncOnLine": false,
+   "lineText": ".superRefine((data, ctx) => {"
+  },
+  {
+   "file": "src/api/validation/maintenanceWindowValidation.ts",
+   "name": "<anon>@81",
+   "line": 81,
+   "endLine": 93,
+   "nameAfter": "editMaintenanceByIdWindowBodyValidation",
+   "namedAfter": true,
+   "catchAsyncOnLine": false,
+   "lineText": ".superRefine((data, ctx) => {"
+  },
+  {
+   "file": "src/api/validation/monitorValidation.ts",
+   "name": "<anon>@22",
+   "line": 22,
+   "endLine": 22,
+   "nameAfter": "httpStatusCode",
+   "namedAfter": true,
+   "catchAsyncOnLine": false,
+   "lineText": "const httpStatusCode = z.number().refine((code) => HttpStatusCodeSet.has(code), { message: \"Must be a valid HTTP status "
+  },
+  {
+   "file": "src/api/validation/monitorValidation.ts",
+   "name": "<anon>@28",
+   "line": 28,
+   "endLine": 28,
+   "nameAfter": "proxyIdValidation",
+   "namedAfter": true,
+   "catchAsyncOnLine": false,
+   "lineText": ".transform((value) => (value === \"\" ? undefined : value))"
+  },
+  {
+   "file": "src/api/validation/monitorValidation.ts",
+   "name": "<anon>@29",
+   "line": 29,
+   "endLine": 29,
+   "nameAfter": "<anon>@29",
+   "namedAfter": false,
+   "catchAsyncOnLine": false,
+   "lineText": ".refine((value) => value === undefined || /^[0-9a-f]{24}$/i.test(value), { message: \"Invalid proxy ID\" });"
+  },
+  {
+   "file": "src/api/validation/monitorValidation.ts",
+   "name": "<anon>@401",
+   "line": 401,
+   "endLine": 409,
+   "nameAfter": "getDockerContainerLogsQueryValidation",
+   "namedAfter": true,
+   "catchAsyncOnLine": false,
+   "lineText": ".superRefine((query, ctx) => {"
+  },
+  {
+   "file": "src/api/validation/notificationValidation.ts",
+   "name": "<anon>@196",
+   "line": 196,
+   "endLine": 199,
+   "nameAfter": "updateNotificationsValidation",
+   "namedAfter": true,
+   "catchAsyncOnLine": false,
+   "lineText": "(data) => {"
+  },
+  {
+   "file": "src/api/validation/settingsValidation.ts",
+   "name": "<anon>@13",
+   "line": 13,
+   "endLine": 13,
+   "nameAfter": "egressTargetValidation",
+   "namedAfter": true,
+   "catchAsyncOnLine": false,
+   "lineText": ".refine((target) => parseEgressTarget(target) !== null, \"Enter a hostname or IP address, host:port, or http(s) URL\");"
+  },
+  {
+   "file": "src/api/validation/settingsValidation.ts",
+   "name": "<anon>@31",
+   "line": 31,
+   "endLine": 31,
+   "nameAfter": "<anon>@31",
+   "namedAfter": false,
+   "catchAsyncOnLine": false,
+   "lineText": ".transform((val) => (val.trim() === \"\" ? null : val.trim()))"
+  },
+  {
+   "file": "src/api/validation/settingsValidation.ts",
+   "name": "<anon>@62",
+   "line": 62,
+   "endLine": 70,
+   "nameAfter": "updateAppSettingsBodyValidation",
+   "namedAfter": true,
+   "catchAsyncOnLine": false,
+   "lineText": ".superRefine((body, ctx) => {"
+  },
+  {
+   "file": "src/api/validation/shared.ts",
+   "name": "<anon>@21",
+   "line": 21,
+   "endLine": 21,
+   "nameAfter": "lowercaseEmailValidation",
+   "namedAfter": true,
+   "catchAsyncOnLine": false,
+   "lineText": "export const lowercaseEmailValidation = z.email().transform((val) => val.toLowerCase());"
+  },
+  {
+   "file": "src/api/validation/shared.ts",
+   "name": "<anon>@26",
+   "line": 26,
+   "endLine": 26,
+   "nameAfter": "dnsServerValidation",
+   "namedAfter": true,
+   "catchAsyncOnLine": false,
+   "lineText": ".refine((v) => z.ipv4().safeParse(v).success || z.ipv6().safeParse(v).success, \"Enter a valid IPv4 or IPv6 address (e.g."
+  },
+  {
+   "file": "src/api/validation/shared.ts",
+   "name": "<anon>@40",
+   "line": 40,
+   "endLine": 40,
+   "nameAfter": "timezoneValidation",
+   "namedAfter": true,
+   "catchAsyncOnLine": false,
+   "lineText": ".refine((v) => resolveTimezone(v) !== undefined, \"Enter a valid IANA timezone (e.g. America/Toronto)\")"
+  },
+  {
+   "file": "src/api/validation/shared.ts",
+   "name": "<anon>@41",
+   "line": 41,
+   "endLine": 41,
+   "nameAfter": "<anon>@41",
+   "namedAfter": false,
+   "catchAsyncOnLine": false,
+   "lineText": ".transform((v) => resolveTimezone(v) as string);"
+  },
+  {
+   "file": "src/api/validation/shared.ts",
+   "name": "<anon>@49",
+   "line": 49,
+   "endLine": 53,
+   "nameAfter": "booleanCoercion",
+   "namedAfter": true,
+   "catchAsyncOnLine": false,
+   "lineText": "export const booleanCoercion = z.preprocess((val) => {"
+  },
+  {
+   "file": "src/api/validation/statusPageValidation.ts",
+   "name": "<anon>@33",
+   "line": 33,
+   "endLine": 33,
+   "nameAfter": "<anon>@33",
+   "namedAfter": false,
+   "catchAsyncOnLine": false,
+   "lineText": "type: z.union([z.enum(StatusPageTypes), z.array(z.enum(StatusPageTypes))]).transform((val) => (Array.isArray(val) ? val "
+  },
+  {
+   "file": "src/api/validation/statusPageValidation.ts",
+   "name": "<anon>@42",
+   "line": 42,
+   "endLine": 47,
+   "nameAfter": "customDomainValidation",
+   "namedAfter": true,
+   "catchAsyncOnLine": false,
+   "lineText": "(val) => {"
+  },
+  {
+   "file": "src/api/validation/statusPageValidation.ts",
+   "name": "<anon>@53",
+   "line": 53,
+   "endLine": 53,
+   "nameAfter": "<anon>@53",
+   "namedAfter": false,
+   "catchAsyncOnLine": false,
+   "lineText": "type: z.union([z.enum(StatusPageTypes), z.array(z.enum(StatusPageTypes))]).transform((val) => (Array.isArray(val) ? val "
+  },
+  {
+   "file": "src/api/validation/statusPageValidation.ts",
+   "name": "<anon>@72",
+   "line": 72,
+   "endLine": 72,
+   "nameAfter": "<anon>@72",
+   "namedAfter": false,
+   "catchAsyncOnLine": false,
+   "lineText": ".refine((css) => !cssReferencesExternalResource(css), {"
+  },
+  {
+   "file": "src/api/validation/statusPageValidation.ts",
+   "name": "<anon>@96",
+   "line": 96,
+   "endLine": 96,
+   "nameAfter": "imageValidation",
+   "namedAfter": true,
+   "catchAsyncOnLine": false,
+   "lineText": ".refine((data) => data.buffer, {"
+  },
+  {
+   "file": "src/api/validation/userValidation.ts",
+   "name": "<anon>@54",
+   "line": 54,
+   "endLine": 54,
+   "nameAfter": "editUserBodyValidation",
+   "namedAfter": true,
+   "catchAsyncOnLine": false,
+   "lineText": ".refine((data) => (data.password === undefined) === (data.newPassword === undefined), {"
+  },
+  {
+   "file": "src/config/envValidation.ts",
+   "name": "<anon>@12",
+   "line": 12,
+   "endLine": 37,
+   "nameAfter": "encryptionKeyList",
+   "namedAfter": true,
+   "catchAsyncOnLine": false,
+   "lineText": ".transform((raw, ctx) => {"
+  },
+  {
+   "file": "src/domain/app-settings/app-settings.model.ts",
+   "name": "<anon>@47",
+   "line": 47,
+   "endLine": 47,
+   "nameAfter": "<anon>@47",
+   "namedAfter": false,
+   "catchAsyncOnLine": false,
+   "lineText": "egressCheckTargets: { type: [String], default: () => [...DEFAULT_EGRESS_TARGETS] },"
+  },
+  {
+   "file": "src/domain/app-settings/app-settings.model.ts",
+   "name": "<anon>@48",
+   "line": 48,
+   "endLine": 48,
+   "nameAfter": "<anon>@48",
+   "namedAfter": false,
+   "catchAsyncOnLine": false,
+   "lineText": "egressNotifications: { type: [String], default: () => [] }, // Notification ids, stored as strings like globalProxyId"
+  },
+  {
+   "file": "src/domain/checks/check.model.ts",
+   "name": "<anon>@70",
+   "line": 70,
+   "endLine": 70,
+   "nameAfter": "<anon>@70",
+   "namedAfter": false,
+   "catchAsyncOnLine": false,
+   "lineText": "default: () => ({}),"
+  },
+  {
+   "file": "src/domain/checks/check.model.ts",
+   "name": "<anon>@291",
+   "line": 291,
+   "endLine": 291,
+   "nameAfter": "<anon>@291",
+   "namedAfter": false,
+   "catchAsyncOnLine": false,
+   "lineText": "default: () => ({}),"
+  },
+  {
+   "file": "src/domain/checks/check.model.ts",
+   "name": "<anon>@295",
+   "line": 295,
+   "endLine": 295,
+   "nameAfter": "<anon>@295",
+   "namedAfter": false,
+   "catchAsyncOnLine": false,
+   "lineText": "default: () => ({}),"
+  },
+  {
+   "file": "src/domain/checks/check.model.ts",
+   "name": "<anon>@299",
+   "line": 299,
+   "endLine": 299,
+   "nameAfter": "<anon>@299",
+   "namedAfter": false,
+   "catchAsyncOnLine": false,
+   "lineText": "default: () => [],"
+  },
+  {
+   "file": "src/domain/checks/check.model.ts",
+   "name": "<anon>@303",
+   "line": 303,
+   "endLine": 303,
+   "nameAfter": "<anon>@303",
+   "namedAfter": false,
+   "catchAsyncOnLine": false,
+   "lineText": "default: () => ({}),"
+  },
+  {
+   "file": "src/domain/checks/check.model.ts",
+   "name": "<anon>@308",
+   "line": 308,
+   "endLine": 308,
+   "nameAfter": "<anon>@308",
+   "namedAfter": false,
+   "catchAsyncOnLine": false,
+   "lineText": "default: () => [],"
+  },
+  {
+   "file": "src/domain/checks/check.model.ts",
+   "name": "<anon>@312",
+   "line": 312,
+   "endLine": 312,
+   "nameAfter": "<anon>@312",
+   "namedAfter": false,
+   "catchAsyncOnLine": false,
+   "lineText": "default: () => ({}),"
+  },
+  {
+   "file": "src/domain/checks/check.model.ts",
+   "name": "<anon>@316",
+   "line": 316,
+   "endLine": 316,
+   "nameAfter": "<anon>@316",
+   "namedAfter": false,
+   "catchAsyncOnLine": false,
+   "lineText": "default: () => [],"
+  },
+  {
+   "file": "src/domain/egress/egress-state.model.ts",
+   "name": "<anon>@31",
+   "line": 31,
+   "endLine": 31,
+   "nameAfter": "<anon>@31",
+   "namedAfter": false,
+   "catchAsyncOnLine": false,
+   "lineText": "lastProbeResults: { type: [probeResultSchema], default: () => [] },"
+  },
+  {
+   "file": "src/domain/monitors/monitor.model.ts",
+   "name": "<anon>@290",
+   "line": 290,
+   "endLine": 292,
+   "nameAfter": "<anon>@290",
+   "namedAfter": false,
+   "catchAsyncOnLine": false,
+   "lineText": "set(value: string | null) {"
+  },
+  {
+   "file": "src/domain/users/user.model.ts",
+   "name": "<anon>@53",
+   "line": 53,
+   "endLine": 67,
+   "nameAfter": "<anon>@53",
+   "namedAfter": false,
+   "catchAsyncOnLine": false,
+   "lineText": "UserSchema.pre(\"findOneAndDelete\", async function (next) {"
+  },
+  {
+   "file": "src/index.ts",
+   "name": "<anon>@112",
+   "line": 112,
+   "endLine": 120,
+   "nameAfter": "<anon>@112",
+   "namedAfter": false,
+   "catchAsyncOnLine": false,
+   "lineText": "startApp().catch((error) => {"
+  }
+ ],
+ "after": [
+  {
+   "file": "src/api/middleware/upload.ts",
+   "name": "<anon>@11",
+   "line": 11,
+   "endLine": 24,
+   "lineText": "fileFilter: (_req, file, cb) => {"
+  },
+  {
+   "file": "src/api/validation/authValidation.ts",
+   "name": "<anon>@10",
+   "line": 10,
+   "endLine": 10,
+   "lineText": "email: z.email(\"Must be a valid email address\").transform((val) => val.toLowerCase()),"
+  },
+  {
+   "file": "src/api/validation/monitorValidation.ts",
+   "name": "<anon>@29",
+   "line": 29,
+   "endLine": 29,
+   "lineText": ".refine((value) => value === undefined || /^[0-9a-f]{24}$/i.test(value), { message: \"Invalid proxy ID\" });"
+  },
+  {
+   "file": "src/api/validation/settingsValidation.ts",
+   "name": "<anon>@31",
+   "line": 31,
+   "endLine": 31,
+   "lineText": ".transform((val) => (val.trim() === \"\" ? null : val.trim()))"
+  },
+  {
+   "file": "src/api/validation/shared.ts",
+   "name": "<anon>@41",
+   "line": 41,
+   "endLine": 41,
+   "lineText": ".transform((v) => resolveTimezone(v) as string);"
+  },
+  {
+   "file": "src/api/validation/statusPageValidation.ts",
+   "name": "<anon>@33",
+   "line": 33,
+   "endLine": 33,
+   "lineText": "type: z.union([z.enum(StatusPageTypes), z.array(z.enum(StatusPageTypes))]).transform((val) => (Array.isArray(val) ? val "
+  },
+  {
+   "file": "src/api/validation/statusPageValidation.ts",
+   "name": "<anon>@53",
+   "line": 53,
+   "endLine": 53,
+   "lineText": "type: z.union([z.enum(StatusPageTypes), z.array(z.enum(StatusPageTypes))]).transform((val) => (Array.isArray(val) ? val "
+  },
+  {
+   "file": "src/api/validation/statusPageValidation.ts",
+   "name": "<anon>@72",
+   "line": 72,
+   "endLine": 72,
+   "lineText": ".refine((css) => !cssReferencesExternalResource(css), {"
+  },
+  {
+   "file": "src/domain/app-settings/app-settings.model.ts",
+   "name": "<anon>@47",
+   "line": 47,
+   "endLine": 47,
+   "lineText": "egressCheckTargets: { type: [String], default: () => [...DEFAULT_EGRESS_TARGETS] },"
+  },
+  {
+   "file": "src/domain/app-settings/app-settings.model.ts",
+   "name": "<anon>@48",
+   "line": 48,
+   "endLine": 48,
+   "lineText": "egressNotifications: { type: [String], default: () => [] }, // Notification ids, stored as strings like globalProxyId"
+  },
+  {
+   "file": "src/domain/checks/check.model.ts",
+   "name": "<anon>@70",
+   "line": 70,
+   "endLine": 70,
+   "lineText": "default: () => ({}),"
+  },
+  {
+   "file": "src/domain/checks/check.model.ts",
+   "name": "<anon>@291",
+   "line": 291,
+   "endLine": 291,
+   "lineText": "default: () => ({}),"
+  },
+  {
+   "file": "src/domain/checks/check.model.ts",
+   "name": "<anon>@295",
+   "line": 295,
+   "endLine": 295,
+   "lineText": "default: () => ({}),"
+  },
+  {
+   "file": "src/domain/checks/check.model.ts",
+   "name": "<anon>@299",
+   "line": 299,
+   "endLine": 299,
+   "lineText": "default: () => [],"
+  },
+  {
+   "file": "src/domain/checks/check.model.ts",
+   "name": "<anon>@303",
+   "line": 303,
+   "endLine": 303,
+   "lineText": "default: () => ({}),"
+  },
+  {
+   "file": "src/domain/checks/check.model.ts",
+   "name": "<anon>@308",
+   "line": 308,
+   "endLine": 308,
+   "lineText": "default: () => [],"
+  },
+  {
+   "file": "src/domain/checks/check.model.ts",
+   "name": "<anon>@312",
+   "line": 312,
+   "endLine": 312,
+   "lineText": "default: () => ({}),"
+  },
+  {
+   "file": "src/domain/checks/check.model.ts",
+   "name": "<anon>@316",
+   "line": 316,
+   "endLine": 316,
+   "lineText": "default: () => [],"
+  },
+  {
+   "file": "src/domain/egress/egress-state.model.ts",
+   "name": "<anon>@31",
+   "line": 31,
+   "endLine": 31,
+   "lineText": "lastProbeResults: { type: [probeResultSchema], default: () => [] },"
+  },
+  {
+   "file": "src/domain/monitors/monitor.model.ts",
+   "name": "<anon>@290",
+   "line": 290,
+   "endLine": 292,
+   "lineText": "set(value: string | null) {"
+  },
+  {
+   "file": "src/domain/users/user.model.ts",
+   "name": "<anon>@53",
+   "line": 53,
+   "endLine": 67,
+   "lineText": "UserSchema.pre(\"findOneAndDelete\", async function (next) {"
+  },
+  {
+   "file": "src/index.ts",
+   "name": "<anon>@112",
+   "line": 112,
+   "endLine": 120,
+   "lineText": "startApp().catch((error) => {"
+  }
+ ]
+}

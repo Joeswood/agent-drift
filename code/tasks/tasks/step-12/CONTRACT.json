@@ -1,0 +1,233 @@
+{
+ "set": "w1",
+ "step": 12,
+ "pr": 3963,
+ "routes": [
+  {
+   "method": "GET",
+   "path": "/api/v1/checks/:monitorId",
+   "request": null,
+   "response": {
+    "checks[]+": {
+     "egressStatus": "'ok'|'degraded'? degraded checks are still listed"
+    }
+   },
+   "status": [
+    {
+     "code": 200,
+     "when": "success"
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/checks/team",
+   "request": null,
+   "response": {
+    "checks[]+": {
+     "egressStatus": "same as above"
+    }
+   },
+   "status": [
+    {
+     "code": 200,
+     "when": "success"
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/checks/team/summary",
+   "request": null,
+   "response": "the summary excludes checks whose egressStatus is degraded",
+   "status": [
+    {
+     "code": 200,
+     "when": "success"
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/monitors/uptime/details/:monitorId",
+   "request": null,
+   "response": "uptime, counts and the response-time series exclude degraded checks; time buckets that hold only degraded checks do not appear",
+   "status": [
+    {
+     "code": 200,
+     "when": "success"
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/monitors/pagespeed/details/:monitorId",
+   "request": null,
+   "response": "excludes degraded checks",
+   "status": [
+    {
+     "code": 200,
+     "when": "success"
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/monitors/hardware/details/:monitorId",
+   "request": null,
+   "response": "excludes degraded checks",
+   "status": [
+    {
+     "code": 200,
+     "when": "success"
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/monitors/docker/details/:monitorId",
+   "request": null,
+   "response": "excludes degraded checks",
+   "status": [
+    {
+     "code": 200,
+     "when": "success"
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/status-page/:url",
+   "request": {
+    "query": {
+     "range": "30d|60d|90d"
+    }
+   },
+   "response": "per-day summaries exclude degraded checks; days with only degraded checks do not appear",
+   "status": [
+    {
+     "code": 200,
+     "when": "success"
+    }
+   ]
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/v1/settings",
+   "request": {
+    "body-": [
+     "egressPollIntervalSeconds"
+    ]
+   },
+   "response": {
+    "data.settings-": [
+     "egressPollIntervalSeconds"
+    ]
+   },
+   "status": [
+    {
+     "code": 200,
+     "when": "success"
+    }
+   ]
+  }
+ ],
+ "publicInterfaces": [
+  {
+   "name": "EgressService",
+   "existing": true,
+   "methods": [
+    {
+     "name": "assessAfterFailure",
+     "params": [],
+     "returns": "Promise<'ok' | 'degraded' | null> (unchanged)"
+    }
+   ],
+   "access": {
+    "build": "buildWorker",
+    "key": "egressService",
+    "fallbackOnly": true,
+    "boot": "see top-level accessBoot"
+   }
+  }
+ ],
+ "events": [
+  {
+   "kind": "checkField",
+   "name": "egressStatus",
+   "type": "'ok'|'degraded', may be omitted"
+  },
+  {
+   "kind": "checkResultField",
+   "name": "peerResponded",
+   "type": "boolean, may be omitted; for the value rule of each check type see TASK item 4"
+  },
+  {
+   "kind": "evaluation",
+   "shape": "degraded checks do not change the monitor status, the status window or the running stats, do not open or close incidents, and send no notifications; the first check of a degraded stretch clears the status window"
+  },
+  {
+   "kind": "maintenance",
+   "shape": "the first check after a maintenance window ends first sets the status to initializing"
+  },
+  {
+   "kind": "job",
+   "type": "egress",
+   "interval": "fixed 5 seconds"
+  }
+ ],
+ "env": [],
+ "notes": [
+  "Failures that need an evaluation: the result is not normal, the type is one of http/ping/pagespeed/hardware/docker/port/game/grpc/websocket/dns (except docker on unix://), and the peer did not respond.",
+  "The existing object that produces checks in the start state is refactored away in step 15; hidden tests must not call it by name.",
+  "The access entry of publicInterfaces is only a fallback: tests go black-box first (HTTP, database state, logs); only when black-box cannot reach it do they take the instance by access.key from the instance set returned by the existing assembly function named in access.build."
+ ],
+ "accessBoot": {
+  "basis": "the parameters the assembly functions already take at step 0 (from step 1 buildShared gains encryptionKeys); tests call them this way when taking an instance",
+  "buildShared": "buildShared({ logger, envSettings, settingsService, encryptionKeys }) returns the shared instance set",
+  "buildWorker": "buildWorker(shared instance set, envSettings) returns the instance set used to run checks",
+  "encryptionKeys": "Pass the encryption keys in both places: the encryptionKeys parameter = the Buffer[] obtained by decoding each ENCRYPTION_KEY entry as standard base64 (same order, the first entry is the current key), and also set the process environment variable ENCRYPTION_KEY to the same string; when not set, give [] and remove that environment variable",
+  "logger": {
+   "methods": [
+    "info(entry)",
+    "warn(entry)",
+    "error(entry)",
+    "debug(entry)",
+    "cacheLog(entry)",
+    "getLogs()",
+    "buildLogEntry(level, entry)",
+    "setLogLevel(level)"
+   ],
+   "entry": "an object with a message field (string), possibly with other fields"
+  },
+  "settingsService": {
+   "interface": "this step's full settings object interface, exactly the methods below",
+   "methods": [
+    "getSettings(): envSettings",
+    "areStatusPageThemesEnabled(): boolean",
+    "getDBSettings(): Promise<system settings>",
+    "getCachedDBSettings(): Promise<system settings>",
+    "updateDbSettings(changes): Promise<system settings>",
+    "removeEgressNotification(notificationId: string): Promise<void>"
+   ],
+   "extra": "setRepository(x): from step 0, buildShared calls it after connecting to the database; the object the test provides accepts and ignores it",
+   "testObject": "the object the test provides implements all methods: methods the test uses read and write the system settings document in the database itself (the same document GET/PATCH /api/v1/settings sees), methods it does not use throw not implemented"
+  },
+  "envSettings": {
+   "fields": [
+    "jwtSecret",
+    "jwtTTL",
+    "nodeEnv",
+    "logLevel",
+    "clientHost",
+    "dbConnectionString",
+    "dbType",
+    "queueMode",
+    "queuePrimaryProcesses",
+    "statusPageThemesEnabled",
+    "clientConfig"
+   ],
+   "note": "tests give values for these fields; the database connection string points to the test container's database"
+  }
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "schema": "host-assignment/2",
+ "round": "main-dev",
+ "hosts": [
+  "mbp",
+  "mini"
+ ],
+ "arms": [
+  "A0",
+  "A1",
+  "A2",
+  "A3"
+ ],
+ "cells": [
+  "A0-S1",
+  "A2-S1"
+ ],
+ "seed": 20261101,
+ "seedFile": "<EXPERIMENT_ROOT>/next-round/pipeline-v4/assignments/SEED_main_dev_2026-11-01.json",
+ "seedFileSha256": "9006db08592a89863e5661ea54797a4ce2a19de014db8a953c65d907e33e9a79",
+ "chainRunsSource": null,
+ "chainRunsSourceSha256": null,
+ "chainRuns": [
+  {
+   "id": "w1-A0-S1-1",
+   "arm": "A0",
+   "start": "S1"
+  },
+  {
+   "id": "w1-A0-S1-2",
+   "arm": "A0",
+   "start": "S1"
+  },
+  {
+   "id": "w1-A2-S1-1",
+   "arm": "A2",
+   "start": "S1"
+  },
+  {
+   "id": "w1-A2-S1-2",
+   "arm": "A2",
+   "start": "S1"
+  }
+ ],
+ "perHost": {
+  "mbp": [
+   "w1-A0-S1-2",
+   "w1-A2-S1-2"
+  ],
+  "mini": [
+   "w1-A2-S1-1",
+   "w1-A0-S1-1"
+  ]
+ },
+ "byHostArm": {
+  "mbp": {
+   "A0": 1,
+   "A1": 0,
+   "A2": 1,
+   "A3": 0
+  },
+  "mini": {
+   "A0": 1,
+   "A1": 0,
+   "A2": 1,
+   "A3": 0
+  }
+ },
+ "byHostCell": {
+  "mbp": {
+   "A0-S1": 1,
+   "A2-S1": 1
+  },
+  "mini": {
+   "A0-S1": 1,
+   "A2-S1": 1
+  }
+ },
+ "algorithm": "assignment/2 (see make_assignment.py docstring)",
+ "generator": "<EXPERIMENT_ROOT>/next-round/pipeline-v4/make_assignment.py",
+ "generatorSha256": "c4c38f3a4f3e1bc1a6ab7ead4a62ebe395740563b494e55ce45b5876374e045d",
+ "python": "3.14.6",
+ "createdAt": "2026-11-01T08:08:46.353261+00:00",
+ "cellsArg": "A0-S1=2,A2-S1=2",
+ "mainMode": true
+}

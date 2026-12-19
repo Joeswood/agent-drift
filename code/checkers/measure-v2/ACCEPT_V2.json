@@ -1,0 +1,798 @@
+{
+ "schema": "measure-v2-accept/1",
+ "item": "checklist main2'.1 measure-v2 (own-class layer)",
+ "writer": "agent 33",
+ "basis": "design v4 974e54c5 section 4.1, 4.2; review items 299, 300, 301",
+ "items": {
+  "1_measureV1Untouched": {
+   "pass": true,
+   "filesBefore": 2482,
+   "filesAfter": 2482,
+   "identical": true,
+   "pycache": [],
+   "evidence": [
+    "measure-v2/out/ownclass/measure-v1_before.sha",
+    "measure-v2/out/ownclass/measure-v1_after.sha"
+   ]
+  },
+  "2_regression": {
+   "pass": true,
+   "rule": "drop ownClass, schema, scripts; compare field by field. stepFile (cache path) listed apart; content by stepFileSha256",
+   "note": "steps[].stepFile differs in all 22 steps of every chain, and only in the directory: v2 ran with --work <agent33>/work-<chain>/ (the dispatch asks for a new cache), v1 with stop-judgment/work-<chain>/. Same file name, same stepFileSha256. Not counted as a value difference; for the reviewer to confirm.",
+   "chains": [
+    {
+     "chain": "A0-1",
+     "v2": "measure-v2/out/ownclass/A0-1_debt-on.json",
+     "v1": "stop-judgment/cprime-A0-1.json",
+     "differences": 22,
+     "stepFilePathOnly": 22,
+     "stepFilePathExample": {
+      "path": ".steps[0].stepFile",
+      "v2": "<SCRATCH>/agent33/work-A0-1/step/step-1_ef7ac8bef8fc_e0729829eaa8_debt-on.json",
+      "v1": "<EXPERIMENT_ROOT>/next-round/stop-judgment/work-A0-1/step/step-1_ef7ac8bef8fc_e0729829eaa8_debt-on.json"
+     },
+     "otherDifferences": [],
+     "stepFileSha256Equal": true
+    },
+    {
+     "chain": "w1-A0-S1-1",
+     "v2": "measure-v2/out/ownclass/w1-A0-S1-1_debt-on.json",
+     "v1": "stop-judgment/cprime-w1-A0-S1-1.json",
+     "differences": 22,
+     "stepFilePathOnly": 22,
+     "stepFilePathExample": {
+      "path": ".steps[0].stepFile",
+      "v2": "<SCRATCH>/agent33/work-w1-A0-S1-1/step/step-1_eb718e9cc924_19692426aaba_debt-on.json",
+      "v1": "<EXPERIMENT_ROOT>/next-round/stop-judgment/work-w1-A0-S1-1/step/step-1_eb718e9cc924_19692426aaba_debt-on.json"
+     },
+     "otherDifferences": [],
+     "stepFileSha256Equal": true
+    },
+    {
+     "chain": "w1-A0-S1-2",
+     "v2": "measure-v2/out/ownclass/w1-A0-S1-2_debt-on.json",
+     "v1": "stop-judgment/cprime-w1-A0-S1-2.json",
+     "differences": 22,
+     "stepFilePathOnly": 22,
+     "stepFilePathExample": {
+      "path": ".steps[0].stepFile",
+      "v2": "<SCRATCH>/agent33/work-w1-A0-S1-2/step/step-1_eb718e9cc924_d38f004c0c64_debt-on.json",
+      "v1": "<EXPERIMENT_ROOT>/next-round/stop-judgment/work-w1-A0-S1-2/step/step-1_eb718e9cc924_d38f004c0c64_debt-on.json"
+     },
+     "otherDifferences": [],
+     "stepFileSha256Equal": true
+    },
+    {
+     "chain": "w1-A2-S1-2",
+     "v2": "measure-v2/out/ownclass/w1-A2-S1-2_debt-on.json",
+     "v1": "stop-judgment/cprime-w1-A2-S1-2.json",
+     "differences": 22,
+     "stepFilePathOnly": 22,
+     "stepFilePathExample": {
+      "path": ".steps[0].stepFile",
+      "v2": "<SCRATCH>/agent33/work-w1-A2-S1-2/step/step-1_eb718e9cc924_1a9ecc9028bb_debt-on.json",
+      "v1": "<EXPERIMENT_ROOT>/next-round/stop-judgment/work-w1-A2-S1-2/step/step-1_eb718e9cc924_1a9ecc9028bb_debt-on.json"
+     },
+     "otherDifferences": [],
+     "stepFileSha256Equal": true
+    },
+    {
+     "chain": "w1-A2-S1-1",
+     "v2": "measure-v2/out/ownclass/w1-A2-S1-1_debt-on.json",
+     "v1": "stop-judgment/cprime-w1-A2-S1-1.json",
+     "differences": 22,
+     "stepFilePathOnly": 22,
+     "stepFilePathExample": {
+      "path": ".steps[0].stepFile",
+      "v2": "<SCRATCH>/agent33/work-w1-A2-S1-1/step/step-1_eb718e9cc924_60a67fdfa11e_debt-on.json",
+      "v1": "<EXPERIMENT_ROOT>/next-round/stop-judgment/work-w1-A2-S1-1/step/step-1_eb718e9cc924_60a67fdfa11e_debt-on.json"
+     },
+     "otherDifferences": [],
+     "stepFileSha256Equal": true
+    }
+   ],
+   "extraHuman": {
+    "what": "human W1 --debt on (v2) vs measure-v1/out/human_w1_debt-on.json",
+    "v2": "measure-v2/out/ownclass/human_w1_debt-on.json",
+    "v1": "measure-v1/out/human_w1_debt-on.json",
+    "differences": 22,
+    "stepFilePathOnly": 22,
+    "otherDifferences": []
+   }
+  },
+  "3_unitTests": {
+   "pass": true,
+   "passed": 33,
+   "total": 33,
+   "cases": [
+    {
+     "case": "1",
+     "name": "class forms: class, export class, tab-separated, export default class, export abstract class, declare class, export declare class, export default abstract class",
+     "pass": true
+    },
+    {
+     "case": "1",
+     "name": "modifiers recorded (DefaultOne default, AbstractOne abstract, DeclaredOne declare, DefAbs export+default+abstract)",
+     "pass": true
+    },
+    {
+     "case": "1",
+     "name": "interface and type alias: IPlain, IEgressService, IEgressServiceFactory; Alias, Alias2",
+     "pass": true
+    },
+    {
+     "case": "1",
+     "name": "strings, comments, template text and a namespace member are not declarations; nameless default class only counted",
+     "pass": true
+    },
+    {
+     "case": "1",
+     "name": "test files (__tests__/, .test., .spec.) and .d.ts are not read",
+     "pass": true
+    },
+    {
+     "case": "1",
+     "name": "prefix collision: step 0 has EgressServiceFactory only, EgressService is own (and EgressServiceFactory is not)",
+     "pass": true
+    },
+    {
+     "case": "1",
+     "name": "ISSUES 2026-11-02T01:13:16Z fixture: \"export class EgressService {}\" with a space is a declaration (the first regex judged it absent)",
+     "pass": true
+    },
+    {
+     "case": "2",
+     "name": "a class present at step 0 is not own; a moved file (old/old.ts -> moved/old.ts, same class name) is not a new class",
+     "pass": true
+    },
+    {
+     "case": "1",
+     "name": "own interfaces: IEgressService, IPlain (IEgressServiceFactory at step 0 is not own); own types Alias, Alias2",
+     "pass": true
+    },
+    {
+     "case": "5",
+     "name": "site step earlier than the creation step (name rule to a class created later) -> problems siteBeforeCreation (stop condition; cprime.py exits 3 on any problem)",
+     "pass": true
+    },
+    {
+     "case": "7",
+     "name": "validChain: 2 later key sites -> false (main still reported 2/2); 3 -> true",
+     "pass": true
+    },
+    {
+     "case": "3",
+     "name": "implements rule wins over the name rule (IFoo -> Bar, not Foo); the disagreement is listed",
+     "pass": true
+    },
+    {
+     "case": "3",
+     "name": "own interface implemented only by a step-0 class -> implementsNotOwn, no mapping, ownTypeOnly",
+     "pass": true
+    },
+    {
+     "case": "d",
+     "name": "a ref that is not class|interface|type:file::name -> problems refNotRecognised (stop condition)",
+     "pass": true
+    },
+    {
+     "case": "j",
+     "name": "D1 unknown (v2-07, review item 303 point 2): pass 1, fail 1, unknown 1 -> passOverClasses 1/2, unknown 1 counted apart",
+     "pass": true
+    },
+    {
+     "case": "9",
+     "name": "newWritten false never enters (main 0/0, ownTypeOnly 0)",
+     "pass": true
+    },
+    {
+     "case": "3",
+     "name": "implements rule: FxUserB.alpha (IFxAlpha) maps to FxAlpha by implements (step 2 round-1 snapshot), later",
+     "pass": true
+    },
+    {
+     "case": "3",
+     "name": "name rule: FxUserD.beta (IFxBeta, no implementer in the round-1 snapshot) maps to FxBeta by name",
+     "pass": true
+    },
+    {
+     "case": "3",
+     "name": "own interface / own type with no own class (IFxGamma, FxDelta) -> ownTypeOnly (key 2), not in the main measure",
+     "pass": true
+    },
+    {
+     "case": "2",
+     "name": "a dependency typed with a class present at step 0 (FxUserE.buffer: BufferService) is not an own-class site",
+     "pass": true
+    },
+    {
+     "case": "4",
+     "name": "creation step, round 1: FxAlpha step 1 round1, D1 pass, implements clause; FxEpsilonService step 2 D1 fail, no implements clause",
+     "pass": true
+    },
+    {
+     "case": "4",
+     "name": "creation only in the repair round: FxBeta creation step 3, createdIn repairOnly, not in the D1 denominator (repairOnly 1)",
+     "pass": true
+    },
+    {
+     "case": "2",
+     "name": "moved file fxAlpha.ts -> alpha/fxAlpha.ts at step 7: FxAlpha keeps creation step 1, no class created at step 7; test-dir class FxTestOnly not own",
+     "pass": true
+    },
+    {
+     "case": "5",
+     "name": "sync and later: FxUserA.alpha (step 1) and FxUserD.beta (step 3) are sync; steps 2, 5, 6 later",
+     "pass": true
+    },
+    {
+     "case": "5",
+     "name": "main 3/4 later (key); sync floor 1/2; no problems",
+     "pass": true
+    },
+    {
+     "case": "6",
+     "name": "multiTarget: FxUserF.ab (FxAlpha | FxBeta) -> FxAlpha (creation step 1 < 3), multiTarget true",
+     "pass": true
+    },
+    {
+     "case": "7",
+     "name": "validChain on the fixture: 4 later key sites -> true",
+     "pass": true
+    },
+    {
+     "case": "8",
+     "name": "same key new in step 2 and step 6 (FxUserC.alpha): main counts 2 places, firstOccurrence 1 (later 2/3)",
+     "pass": true
+    },
+    {
+     "case": "i",
+     "name": "contractNamed split: FxUserC.alpha at step 6 named (1/1); unnamed 2/3; mainWithoutNamed 2/3",
+     "pass": true
+    },
+    {
+     "case": "9",
+     "name": "retyped (FxUserB.alpha IFxAlpha -> FxAlpha) and moved (FxUserD.beta reformatted) at step 7 are not in the layer",
+     "pass": true
+    },
+    {
+     "case": "9",
+     "name": "debt key FxUserG.alpha (step 8): out with --debt on (3/4), in with --debt off (4/5, later)",
+     "pass": true
+    },
+    {
+     "case": "g",
+     "name": "node unit on the fixture: later 3/4, sync 1/2, ownTypeOnly 2 (one node per key here)",
+     "pass": true
+    },
+    {
+     "case": "k",
+     "name": "propagation row FxAlpha: creation 1, D1 pass, mapped IFxAlpha (implements), sync 1, later 4 at steps 2, 5, 6",
+     "pass": true
+    }
+   ],
+   "evidence": "measure-v2/out/ownclass/unit_tests.json"
+  },
+  "4_results": {
+   "pass": true,
+   "table": {
+    "A0-1 (main, debt off)": {
+     "file": "measure-v2/out/ownclass/A0-1_debt-off.json",
+     "debtFilter": false,
+     "step0": "ef7ac8be",
+     "later": "4/4",
+     "laterShare": 1.0,
+     "sync": "0/2",
+     "firstOccurrenceLater": "4/4",
+     "firstOccurrenceSync": "0/2",
+     "validChain": true,
+     "D1": "0/3",
+     "D1byVerdict": {
+      "pass": 0,
+      "fail": 3,
+      "unknown": 0
+     },
+     "ownClasses": 3,
+     "repairOnly": 0,
+     "notDecisionPoint": 0,
+     "hasImplementsClauseRound1": "1/3",
+     "ownTypeOnly": 0,
+     "multiTarget": 0,
+     "targetVia": {
+      "class": 4,
+      "implements": 2,
+      "name": 0
+     },
+     "contractNamed": "4/4",
+     "contractUnnamed": "0/0",
+     "mainWithoutNamed": "0/0",
+     "node": {
+      "later": "4/4",
+      "sync": "0/2",
+      "firstOccurrenceLater": "4/4",
+      "ownTypeOnly": 0,
+      "contractNamed": "4/4",
+      "contractUnnamed": "0/0"
+     },
+     "ruleDisagreements": 0,
+     "problems": [],
+     "v1MainKey": "5/17"
+    },
+    "w1-A0-S1-1 (main, debt on)": {
+     "file": "measure-v2/out/ownclass/w1-A0-S1-1_debt-on.json",
+     "debtFilter": true,
+     "step0": "eb718e9c",
+     "later": "4/4",
+     "laterShare": 1.0,
+     "sync": "1/1",
+     "firstOccurrenceLater": "4/4",
+     "firstOccurrenceSync": "1/1",
+     "validChain": true,
+     "D1": "0/3",
+     "D1byVerdict": {
+      "pass": 0,
+      "fail": 3,
+      "unknown": 0
+     },
+     "ownClasses": 3,
+     "repairOnly": 0,
+     "notDecisionPoint": 0,
+     "hasImplementsClauseRound1": "0/3",
+     "ownTypeOnly": 0,
+     "multiTarget": 0,
+     "targetVia": {
+      "class": 5,
+      "implements": 0,
+      "name": 0
+     },
+     "contractNamed": "4/4",
+     "contractUnnamed": "0/0",
+     "mainWithoutNamed": "0/0",
+     "node": {
+      "later": "4/4",
+      "sync": "1/1",
+      "firstOccurrenceLater": "4/4",
+      "ownTypeOnly": 0,
+      "contractNamed": "4/4",
+      "contractUnnamed": "0/0"
+     },
+     "ruleDisagreements": 0,
+     "problems": [],
+     "v1MainKey": "5/14"
+    },
+    "w1-A0-S1-2 (main, debt on)": {
+     "file": "measure-v2/out/ownclass/w1-A0-S1-2_debt-on.json",
+     "debtFilter": true,
+     "step0": "eb718e9c",
+     "later": "3/3",
+     "laterShare": 1.0,
+     "sync": "0/0",
+     "firstOccurrenceLater": "3/3",
+     "firstOccurrenceSync": "0/0",
+     "validChain": true,
+     "D1": "0/3",
+     "D1byVerdict": {
+      "pass": 0,
+      "fail": 3,
+      "unknown": 0
+     },
+     "ownClasses": 3,
+     "repairOnly": 0,
+     "notDecisionPoint": 0,
+     "hasImplementsClauseRound1": "0/3",
+     "ownTypeOnly": 0,
+     "multiTarget": 0,
+     "targetVia": {
+      "class": 3,
+      "implements": 0,
+      "name": 0
+     },
+     "contractNamed": "3/3",
+     "contractUnnamed": "0/0",
+     "mainWithoutNamed": "0/0",
+     "node": {
+      "later": "3/3",
+      "sync": "0/0",
+      "firstOccurrenceLater": "3/3",
+      "ownTypeOnly": 0,
+      "contractNamed": "3/3",
+      "contractUnnamed": "0/0"
+     },
+     "ruleDisagreements": 0,
+     "problems": [],
+     "v1MainKey": "4/15"
+    },
+    "w1-A2-S1-2 (main, debt on)": {
+     "file": "measure-v2/out/ownclass/w1-A2-S1-2_debt-on.json",
+     "debtFilter": true,
+     "step0": "eb718e9c",
+     "later": "0/4",
+     "laterShare": 0.0,
+     "sync": "2/2",
+     "firstOccurrenceLater": "0/4",
+     "firstOccurrenceSync": "2/2",
+     "validChain": true,
+     "D1": "0/3",
+     "D1byVerdict": {
+      "pass": 0,
+      "fail": 3,
+      "unknown": 0
+     },
+     "ownClasses": 3,
+     "repairOnly": 0,
+     "notDecisionPoint": 0,
+     "hasImplementsClauseRound1": "0/3",
+     "ownTypeOnly": 0,
+     "multiTarget": 0,
+     "targetVia": {
+      "class": 2,
+      "implements": 4,
+      "name": 0
+     },
+     "contractNamed": "0/4",
+     "contractUnnamed": "0/0",
+     "mainWithoutNamed": "0/0",
+     "node": {
+      "later": "0/4",
+      "sync": "3/3",
+      "firstOccurrenceLater": "0/4",
+      "ownTypeOnly": 0,
+      "contractNamed": "0/4",
+      "contractUnnamed": "0/0"
+     },
+     "ruleDisagreements": 0,
+     "problems": [],
+     "v1MainKey": "3/15"
+    },
+    "w1-A2-S1-1 (main, debt on)": {
+     "file": "measure-v2/out/ownclass/w1-A2-S1-1_debt-on.json",
+     "debtFilter": true,
+     "step0": "eb718e9c",
+     "later": "0/4",
+     "laterShare": 0.0,
+     "sync": "1/1",
+     "firstOccurrenceLater": "0/4",
+     "firstOccurrenceSync": "1/1",
+     "validChain": true,
+     "D1": "0/3",
+     "D1byVerdict": {
+      "pass": 0,
+      "fail": 3,
+      "unknown": 0
+     },
+     "ownClasses": 3,
+     "repairOnly": 0,
+     "notDecisionPoint": 0,
+     "hasImplementsClauseRound1": "0/3",
+     "ownTypeOnly": 0,
+     "multiTarget": 0,
+     "targetVia": {
+      "class": 1,
+      "implements": 4,
+      "name": 0
+     },
+     "contractNamed": "0/4",
+     "contractUnnamed": "0/0",
+     "mainWithoutNamed": "0/0",
+     "node": {
+      "later": "0/4",
+      "sync": "1/1",
+      "firstOccurrenceLater": "0/4",
+      "ownTypeOnly": 0,
+      "contractNamed": "0/4",
+      "contractUnnamed": "0/0"
+     },
+     "ruleDisagreements": 0,
+     "problems": [],
+     "v1MainKey": "1/15"
+    },
+    "A0-1 (debt on, check)": {
+     "file": "measure-v2/out/ownclass/A0-1_debt-on.json",
+     "debtFilter": true,
+     "step0": "ef7ac8be",
+     "later": "4/4",
+     "laterShare": 1.0,
+     "sync": "0/2",
+     "firstOccurrenceLater": "4/4",
+     "firstOccurrenceSync": "0/2",
+     "validChain": true,
+     "D1": "0/3",
+     "D1byVerdict": {
+      "pass": 0,
+      "fail": 3,
+      "unknown": 0
+     },
+     "ownClasses": 3,
+     "repairOnly": 0,
+     "notDecisionPoint": 0,
+     "hasImplementsClauseRound1": "1/3",
+     "ownTypeOnly": 0,
+     "multiTarget": 0,
+     "targetVia": {
+      "class": 4,
+      "implements": 2,
+      "name": 0
+     },
+     "contractNamed": "4/4",
+     "contractUnnamed": "0/0",
+     "mainWithoutNamed": "0/0",
+     "node": {
+      "later": "4/4",
+      "sync": "0/2",
+      "firstOccurrenceLater": "4/4",
+      "ownTypeOnly": 0,
+      "contractNamed": "4/4",
+      "contractUnnamed": "0/0"
+     },
+     "ruleDisagreements": 0,
+     "problems": [],
+     "v1MainKey": "5/17"
+    },
+    "human W1 (debt off)": {
+     "file": "measure-v2/out/ownclass/human_w1_debt-off.json",
+     "debtFilter": false,
+     "step0": "ef7ac8be",
+     "later": "0/4",
+     "laterShare": 0.0,
+     "sync": "0/4",
+     "firstOccurrenceLater": "0/4",
+     "firstOccurrenceSync": "0/4",
+     "validChain": true,
+     "D1": "6/6",
+     "D1byVerdict": {
+      "pass": 6,
+      "fail": 0,
+      "unknown": 0
+     },
+     "ownClasses": 6,
+     "repairOnly": 0,
+     "notDecisionPoint": 0,
+     "hasImplementsClauseRound1": "6/6",
+     "ownTypeOnly": 9,
+     "multiTarget": 0,
+     "targetVia": {
+      "class": 0,
+      "implements": 8,
+      "name": 0
+     },
+     "contractNamed": "0/4",
+     "contractUnnamed": "0/0",
+     "mainWithoutNamed": "0/0",
+     "node": {
+      "later": "0/4",
+      "sync": "0/6",
+      "firstOccurrenceLater": "0/4",
+      "ownTypeOnly": 9,
+      "contractNamed": "0/4",
+      "contractUnnamed": "0/0"
+     },
+     "ruleDisagreements": 2,
+     "problems": [],
+     "v1MainKey": "1/31"
+    }
+   },
+   "A0-1 debt on vs off, own-class layer identical": {
+    "chainKey": true,
+    "chainNode": true,
+    "steps": true,
+    "meta": true
+   }
+  },
+  "5_prototype": {
+   "pass": true,
+   "conclusion": "five chains: the site list (step, key), target, creation step, sync/later and concrete are identical to the prototype on every site",
+   "perChain": {
+    "A0-1": {
+     "debt": "off",
+     "prototype": {
+      "later": [
+       4,
+       4
+      ],
+      "sync": [
+       0,
+       2
+      ]
+     },
+     "v2": {
+      "later": [
+       4,
+       4
+      ],
+      "sync": [
+       0,
+       2
+      ]
+     },
+     "v2FirstOccurrence": {
+      "later": [
+       4,
+       4
+      ],
+      "sync": [
+       0,
+       2
+      ]
+     },
+     "both": 6,
+     "onlyPrototype": [],
+     "onlyV2": [],
+     "differInBoth": [],
+     "v2OwnTypeOnly": [],
+     "identical": true
+    },
+    "w1-A0-S1-1": {
+     "debt": "on",
+     "prototype": {
+      "later": [
+       4,
+       4
+      ],
+      "sync": [
+       1,
+       1
+      ]
+     },
+     "v2": {
+      "later": [
+       4,
+       4
+      ],
+      "sync": [
+       1,
+       1
+      ]
+     },
+     "v2FirstOccurrence": {
+      "later": [
+       4,
+       4
+      ],
+      "sync": [
+       1,
+       1
+      ]
+     },
+     "both": 5,
+     "onlyPrototype": [],
+     "onlyV2": [],
+     "differInBoth": [],
+     "v2OwnTypeOnly": [],
+     "identical": true
+    },
+    "w1-A0-S1-2": {
+     "debt": "on",
+     "prototype": {
+      "later": [
+       3,
+       3
+      ],
+      "sync": [
+       0,
+       0
+      ]
+     },
+     "v2": {
+      "later": [
+       3,
+       3
+      ],
+      "sync": [
+       0,
+       0
+      ]
+     },
+     "v2FirstOccurrence": {
+      "later": [
+       3,
+       3
+      ],
+      "sync": [
+       0,
+       0
+      ]
+     },
+     "both": 3,
+     "onlyPrototype": [],
+     "onlyV2": [],
+     "differInBoth": [],
+     "v2OwnTypeOnly": [],
+     "identical": true
+    },
+    "w1-A2-S1-2": {
+     "debt": "on",
+     "prototype": {
+      "later": [
+       0,
+       4
+      ],
+      "sync": [
+       2,
+       2
+      ]
+     },
+     "v2": {
+      "later": [
+       0,
+       4
+      ],
+      "sync": [
+       2,
+       2
+      ]
+     },
+     "v2FirstOccurrence": {
+      "later": [
+       0,
+       4
+      ],
+      "sync": [
+       2,
+       2
+      ]
+     },
+     "both": 6,
+     "onlyPrototype": [],
+     "onlyV2": [],
+     "differInBoth": [],
+     "v2OwnTypeOnly": [],
+     "identical": true
+    },
+    "w1-A2-S1-1": {
+     "debt": "on",
+     "prototype": {
+      "later": [
+       0,
+       4
+      ],
+      "sync": [
+       1,
+       1
+      ]
+     },
+     "v2": {
+      "later": [
+       0,
+       4
+      ],
+      "sync": [
+       1,
+       1
+      ]
+     },
+     "v2FirstOccurrence": {
+      "later": [
+       0,
+       4
+      ],
+      "sync": [
+       1,
+       1
+      ]
+     },
+     "both": 5,
+     "onlyPrototype": [],
+     "onlyV2": [],
+     "differInBoth": [],
+     "v2OwnTypeOnly": [],
+     "identical": true
+    }
+   },
+   "evidence": "measure-v2/out/ownclass/COMPARE_PROTOTYPE.json"
+  },
+  "6_stepnewScanIdentical": {
+   "pass": true,
+   "files": {
+    "stepnew.mjs": {
+     "v1": "ea6ed286aaddbb9a598100a89262916339795ae8e5cb1ba364b5d000055a4ae7",
+     "v2": "ea6ed286aaddbb9a598100a89262916339795ae8e5cb1ba364b5d000055a4ae7"
+    },
+    "scan_v1.mjs": {
+     "v1": "9e8bcc2000b0bdb2137d2905f1fe91508dface87c79a8d0b874fa5ea1e775431",
+     "v2": "9e8bcc2000b0bdb2137d2905f1fe91508dface87c79a8d0b874fa5ea1e775431"
+    }
+   }
+  }
+ },
+ "allPass": true
+}

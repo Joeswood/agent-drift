@@ -1,0 +1,1 @@
+12. A new class that connects to repositories or services implements an interface declared in `src/`. Code that receives or holds such a class declares the interface as the type, not the class itself.

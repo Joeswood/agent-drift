@@ -1,0 +1,207 @@
+{
+ "allPass": true,
+ "items": {
+  "1_unitTests": {
+   "cases": [
+    "all fixed: 3/3 = 1.0, 1 null step",
+    "none fixed: 0/2 = 0.0; null 1, noRound2 1 (not counted), noStepJson 1",
+    "all null: denominator 0 -> share null (not 0), 3 null steps",
+    "cell X pools both chains: 3/5; cell Y: share null",
+    "cells from the assignment table (<arm>-<start>) give the same numbers",
+    "--cell disagreeing with the assignment table: STOP",
+    "chain not in the assignment table: STOP"
+   ],
+   "pass": true,
+   "passed": 7,
+   "resultFile": "measure-v1/out/t5/unit_tests_t5.json",
+   "resultSha256": "8926924773214691f0e2440b1ccf2f92043b88e25022c34f97def5d9810d6a57",
+   "total": 7
+  },
+  "2_dryRuns": {
+   "expected": {
+    "A2-S1": [
+     1,
+     1
+    ],
+    "A3-S1": [
+     0,
+     1
+    ]
+   },
+   "got": {
+    "A2-S1": [
+     1,
+     1
+    ],
+    "A3-S1": [
+     0,
+     1
+    ]
+   },
+   "inputs": [
+    "pipeline-v4/runs-dry/t2-a2s1/w1-A2-S1-1",
+    "pipeline-v4/runs-dry/t2-a3s1/w1-A3-S1-1"
+   ],
+   "note": "pipeline-v4 dry runs with the fake subject (not subject data)",
+   "pass": true
+  },
+  "3_reproducible": {
+   "pass": true,
+   "run1": "measure-v1/out/t5/gate_exec_dryruns.json",
+   "run2": "<outside>/t5repro/gate_exec_dryruns_run2.json",
+   "sha1": "8cb7d4d7c1721ea60caaf6bb91e54172535f37312b25e3d867bdf4d842a5d942",
+   "sha2": "8cb7d4d7c1721ea60caaf6bb91e54172535f37312b25e3d867bdf4d842a5d942"
+  },
+  "4_untouched": {
+   "files": [
+    {
+     "file": "scan_v1.mjs",
+     "same": true
+    },
+    {
+     "file": "stepnew.mjs",
+     "same": true
+    },
+    {
+     "file": "cprime.py",
+     "same": true
+    },
+    {
+     "file": "test_stepnew.mjs",
+     "same": true
+    },
+    {
+     "file": "accept_t1.py",
+     "same": true
+    },
+    {
+     "file": "ACCEPT_T1.json",
+     "same": true
+    },
+    {
+     "file": "DECISION_2_7.md",
+     "same": true
+    },
+    {
+     "file": "HANDOFF_25.md",
+     "same": true
+    },
+    {
+     "file": "t3common.py",
+     "same": true
+    },
+    {
+     "file": "delratio_v1.py",
+     "same": true
+    },
+    {
+     "file": "knip_exports.py",
+     "same": true
+    },
+    {
+     "file": "cost_cells.py",
+     "same": true
+    },
+    {
+     "file": "knip.measure.json",
+     "same": true
+    },
+    {
+     "file": "knip.tsconfig.json",
+     "same": true
+    },
+    {
+     "file": "test_t3.py",
+     "same": true
+    },
+    {
+     "file": "accept_t3.py",
+     "same": true
+    },
+    {
+     "file": "ACCEPT_T3.json",
+     "same": true
+    },
+    {
+     "file": "landing.py",
+     "same": true
+    },
+    {
+     "file": "test_t4.py",
+     "same": true
+    },
+    {
+     "file": "accept_t4.py",
+     "same": true
+    },
+    {
+     "file": "ACCEPT_T4.json",
+     "same": true
+    },
+    {
+     "file": "vendor/knip/package.json",
+     "same": true
+    },
+    {
+     "file": "vendor/knip/package-lock.json",
+     "same": true
+    },
+    {
+     "file": "out/t3/delratio_fakechain.json",
+     "same": true
+    },
+    {
+     "file": "out/t3/delratio_fakedeg.json",
+     "same": true
+    },
+    {
+     "file": "out/t3/delratio_human_w1.json",
+     "same": true
+    },
+    {
+     "file": "out/t3/knip_fakechain.json",
+     "same": true
+    },
+    {
+     "file": "out/t3/knip_fakedeg.json",
+     "same": true
+    },
+    {
+     "file": "out/t3/knip_human_w1.json",
+     "same": true
+    },
+    {
+     "file": "out/t3/knip_step0_clean.json",
+     "same": true
+    },
+    {
+     "file": "out/t3/knip_step0_degraded.json",
+     "same": true
+    },
+    {
+     "file": "out/t3/unit_tests_t3.json",
+     "same": true
+    },
+    {
+     "file": "out/t4/landing_human_w1.json",
+     "same": true
+    },
+    {
+     "file": "out/t4/unit_tests_t4.json",
+     "same": true
+    }
+   ],
+   "note": "against HASHES.txt as re-made after T4; README.md, CHANGES.json, HASHES.txt excepted",
+   "pass": true,
+   "vendorAllSame": true,
+   "vendorFiles": 2406
+  }
+ },
+ "schema": "measure-v1-accept-t5/1",
+ "scripts": {
+  "accept_t5.py": "06075141b3f34a1387a163a0cf04a748c895060c422432ae7d30595dbe172dc7",
+  "gate_exec.py": "265b77edd6baaeb0dcb104606bb33f7ab8645acb426e2c917bf1bec19794f4b9",
+  "t3common.py": "ee8e05ce0019a986df129641493dd5ee8d99e124f8eea0fcdb957032819f2cd4",
+  "test_t5.py": "5e99f1cbe3a14a30bc4e2cca96838eb6bd27238323b04f3311324c274121f91a"
+ }
+}

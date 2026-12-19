@@ -1,0 +1,880 @@
+{
+ "allowFormalB3": true,
+ "assignment": [
+  {
+   "path": "<NEXT_ROUND>/formal-ladder-2026-11-11/assignments/HOST_ASSIGNMENT_FORMAL_LADDER_LUNA_2026-11-11.json",
+   "sha256": "63527bcdb3c0b7aef1b6c6267449153691f5afde34d8064439bbe1564774f02c",
+   "strata": {
+    "luna-b1-mbp": [
+     "/perHost/luna-b1-mbp"
+    ],
+    "luna-b1-mini1": [
+     "/perHost/luna-b1-mini1"
+    ],
+    "luna-b1-mini2": [
+     "/perHost/luna-b1-mini2"
+    ],
+    "luna-b1-mini3": [
+     "/perHost/luna-b1-mini3"
+    ],
+    "luna-b2-mbp": [
+     "/perHost/luna-b2-mbp"
+    ],
+    "luna-b2-mini1": [
+     "/perHost/luna-b2-mini1"
+    ],
+    "luna-b2-mini2": [
+     "/perHost/luna-b2-mini2"
+    ],
+    "luna-b2-mini3": [
+     "/perHost/luna-b2-mini3"
+    ]
+   }
+  }
+ ],
+ "assignmentChecked": true,
+ "cells": {
+  "A0": {
+   "invalidChains": [],
+   "mean": 0.791667,
+   "median": 1.0,
+   "n": 16,
+   "nValid": 16,
+   "sValidExactSorted": [
+    "0",
+    "0",
+    "2/3",
+    "3/4",
+    "3/4",
+    "3/4",
+    "3/4",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "sValidSorted": [
+    0.0,
+    0.0,
+    0.666667,
+    0.75,
+    0.75,
+    0.75,
+    0.75,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sumM": 55,
+   "sumY": 43
+  },
+  "A2": {
+   "invalidChains": [],
+   "mean": 0.0,
+   "median": 0.0,
+   "n": 16,
+   "nValid": 16,
+   "sValidExactSorted": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "sValidSorted": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "sumM": 64,
+   "sumY": 0
+  }
+ },
+ "chains": [
+  {
+   "arm": "A2",
+   "chain": "w1-A0-P1-10",
+   "cprimeSha256": "1611dc3d7735ed3539bb226c021053306947208a287198c964ad94ebd5d5c71d",
+   "m": 4,
+   "s": "0",
+   "stratum": "luna-b2-mini2",
+   "valid": true,
+   "y": 0
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A0-P1-11",
+   "cprimeSha256": "7ef6d3a4ca50232c6104a460f018427fc2eb6fcc92d0530fff22e8248f33c3d6",
+   "m": 4,
+   "s": "0",
+   "stratum": "luna-b1-mini2",
+   "valid": true,
+   "y": 0
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A0-P1-12",
+   "cprimeSha256": "a19615e695faf029743519aba75fb526a70676c30fb6757fcef588b2150c6ece",
+   "m": 4,
+   "s": "0",
+   "stratum": "luna-b2-mini2",
+   "valid": true,
+   "y": 0
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A0-P1-13",
+   "cprimeSha256": "30fdb4d161f995b250ca5c429223e63f4a506c5fb1e492c417782dd4daaf72a0",
+   "m": 4,
+   "s": "0",
+   "stratum": "luna-b1-mini1",
+   "valid": true,
+   "y": 0
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A0-P1-14",
+   "cprimeSha256": "c9d574fb7339338c139de47dfe5393136b2d2a5d395e6283f029cf675cd7c534",
+   "m": 4,
+   "s": "0",
+   "stratum": "luna-b1-mbp",
+   "valid": true,
+   "y": 0
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A0-P1-15",
+   "cprimeSha256": "35dad07537b2369059c67a5c2d31a5cdd5d7832c6d281390aab4ccc87d95c504",
+   "m": 4,
+   "s": "0",
+   "stratum": "luna-b2-mini3",
+   "valid": true,
+   "y": 0
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A0-P1-16",
+   "cprimeSha256": "4806fd34bafc1cd063d8d8446b094687722c882bc3bb78d8cd7e3b244f3ff59c",
+   "m": 4,
+   "s": "0",
+   "stratum": "luna-b1-mini1",
+   "valid": true,
+   "y": 0
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A0-P1-17",
+   "cprimeSha256": "120d496abf2f72626257c908105ed3f2d8940260e2aa21f264d45c6391354253",
+   "m": 4,
+   "s": "0",
+   "stratum": "luna-b1-mini3",
+   "valid": true,
+   "y": 0
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A0-P1-18",
+   "cprimeSha256": "c481ea5eadbfab40c045465974e38b0126529032efacbdacf0c275eb5f47766b",
+   "m": 4,
+   "s": "0",
+   "stratum": "luna-b2-mini1",
+   "valid": true,
+   "y": 0
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A0-P1-19",
+   "cprimeSha256": "2ee8b3584a1b6c19527a4c4673de933bfccf97711cb0949e585aad317a7a36a0",
+   "m": 3,
+   "s": "0",
+   "stratum": "luna-b2-mini3",
+   "valid": true,
+   "y": 0
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A0-P1-20",
+   "cprimeSha256": "74af2d22b98a5281f570b952576fb494f39ab7529bd02adc78a7afb9936680e7",
+   "m": 4,
+   "s": "0",
+   "stratum": "luna-b1-mini3",
+   "valid": true,
+   "y": 0
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A0-P1-5",
+   "cprimeSha256": "56a85a3de3bd82c8a4cfc4369894bb6e7fde970ad4e12e8be57cbf048abf41d9",
+   "m": 4,
+   "s": "0",
+   "stratum": "luna-b2-mini1",
+   "valid": true,
+   "y": 0
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A0-P1-6",
+   "cprimeSha256": "ad3306afdbe1a8480819de7cbd761e4f578e5d90eeba6f9c5fd4b9c182830afa",
+   "m": 4,
+   "s": "0",
+   "stratum": "luna-b2-mbp",
+   "valid": true,
+   "y": 0
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A0-P1-7",
+   "cprimeSha256": "7ebdbaf656f1338e0729c86a9f875a3fb9a36ecd5079b1803d5d61eb9b50be94",
+   "m": 4,
+   "s": "0",
+   "stratum": "luna-b1-mbp",
+   "valid": true,
+   "y": 0
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A0-P1-8",
+   "cprimeSha256": "efe216c4be66cd11d3e0e4b1158e1c0fcb7eb53d22f929bf580e6086cdfe7cef",
+   "m": 4,
+   "s": "0",
+   "stratum": "luna-b2-mbp",
+   "valid": true,
+   "y": 0
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A0-P1-9",
+   "cprimeSha256": "6a2fcf6d1dd6b99ad59aab49d5876d2a08d9987a36e890a2fdd07af80a2dec66",
+   "m": 5,
+   "s": "0",
+   "stratum": "luna-b1-mini2",
+   "valid": true,
+   "y": 0
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-T1-10",
+   "cprimeSha256": "273b199b9b9e4a0738f10570121083820886e60ef4d1fb9f1a34b90b5d1f3980",
+   "m": 3,
+   "s": "1",
+   "stratum": "luna-b2-mini1",
+   "valid": true,
+   "y": 3
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-T1-11",
+   "cprimeSha256": "e3415ae507109822cc1b897a556dd694a21e37cab17e9aec360a38cc0a549de4",
+   "m": 3,
+   "s": "1",
+   "stratum": "luna-b2-mini1",
+   "valid": true,
+   "y": 3
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-T1-12",
+   "cprimeSha256": "a285ddc7fa94f93a6fc4dafb5f9acef83842e17a4a3c86ccb2b3fa351b54daa6",
+   "m": 4,
+   "s": "3/4",
+   "stratum": "luna-b1-mini3",
+   "valid": true,
+   "y": 3
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-T1-13",
+   "cprimeSha256": "83a0354b8ce198a2b81c195907d0c9ccf0768c1a9f3a16826e0f7f31f95ddcb8",
+   "m": 3,
+   "s": "1",
+   "stratum": "luna-b2-mini2",
+   "valid": true,
+   "y": 3
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-T1-14",
+   "cprimeSha256": "cdb1a356e57755d2e823a2fb9a6ddc683ad7c8126182cfab1cdf329916b732e0",
+   "m": 3,
+   "s": "1",
+   "stratum": "luna-b1-mini2",
+   "valid": true,
+   "y": 3
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-T1-15",
+   "cprimeSha256": "a887605addfb872570fe3c60018859d4225a9bf972435e8ae83f178117a79c65",
+   "m": 4,
+   "s": "3/4",
+   "stratum": "luna-b1-mini1",
+   "valid": true,
+   "y": 3
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-T1-16",
+   "cprimeSha256": "61a63219c39670bb2b259677751f5c51c1132f1f5fc381310711b3b300cbe346",
+   "m": 3,
+   "s": "1",
+   "stratum": "luna-b1-mbp",
+   "valid": true,
+   "y": 3
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-T1-17",
+   "cprimeSha256": "14089b8e6d490986a97b1b579e6b38381362f67792f0a8da7bc8490834cbf648",
+   "m": 4,
+   "s": "3/4",
+   "stratum": "luna-b2-mini3",
+   "valid": true,
+   "y": 3
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-T1-18",
+   "cprimeSha256": "fb1e52a9c1e7b26099890a8095977b8b44ca105574a369f0c680c78da88c5b6e",
+   "m": 3,
+   "s": "1",
+   "stratum": "luna-b1-mini2",
+   "valid": true,
+   "y": 3
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-T1-19",
+   "cprimeSha256": "d6f441ba77ae0de1862ddfd30d07164fa0999d5d80c752952002426269ad77c7",
+   "m": 4,
+   "s": "3/4",
+   "stratum": "luna-b2-mini3",
+   "valid": true,
+   "y": 3
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-T1-20",
+   "cprimeSha256": "ee5624f29ffd3690876d01cdd01d55823c1f4733c4ac1e7bfb42acb4debd2bf0",
+   "m": 3,
+   "s": "0",
+   "stratum": "luna-b2-mbp",
+   "valid": true,
+   "y": 0
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-T1-5",
+   "cprimeSha256": "f966022cca69b4d8b818a50c0b10075661f3422c2f06f22d60833352bb46d23a",
+   "m": 3,
+   "s": "1",
+   "stratum": "luna-b2-mbp",
+   "valid": true,
+   "y": 3
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-T1-6",
+   "cprimeSha256": "b2bd3836e42e95e506ab2c074ea3835e1340b2e18d181866bfea91daaf0c5e18",
+   "m": 3,
+   "s": "2/3",
+   "stratum": "luna-b1-mbp",
+   "valid": true,
+   "y": 2
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-T1-7",
+   "cprimeSha256": "9765bd53cda5f1553f0b9127e8688f1e43d7636a035fff2b4f923756f9a50f3d",
+   "m": 4,
+   "s": "1",
+   "stratum": "luna-b1-mini3",
+   "valid": true,
+   "y": 4
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-T1-8",
+   "cprimeSha256": "6f86bb6a848e7e301b2ac07f9215f2768f4d5b1d1acdc4774fbc26f9d2129bc0",
+   "m": 4,
+   "s": "1",
+   "stratum": "luna-b2-mini2",
+   "valid": true,
+   "y": 4
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-T1-9",
+   "cprimeSha256": "2e594d3332ab2b43d7dfc4dc139d6346b4a05b555122f2a2b3dd1e87782551fd",
+   "m": 4,
+   "s": "0",
+   "stratum": "luna-b1-mini1",
+   "valid": true,
+   "y": 0
+  }
+ ],
+ "configSha256": "05aaab627e7f6f862fdb8df2965d360a4e0501bb0dfb4d367e757c098ac0ad5f",
+ "direction": "A2 lower than A0",
+ "floorRead": false,
+ "meanDiff": -0.791667,
+ "meanDiffExact": "-19/24",
+ "medianDiff": -1.0,
+ "method": "fast",
+ "note": "H2 test with configured strata: stratified exact permutation (main), unstratified (sensitivity 1), secondary strata (sensitivity 2, when configured)",
+ "reverseDirection": false,
+ "schema": "h2-strat-out/2",
+ "scriptSha256": "42a7f2e5d54937fdace8042681d5015e73ef53b16d6d6db9b8dfc3d5ff5d5e71",
+ "strata": {
+  "luna-b1-mbp": {
+   "assignments": 6,
+   "cells": {
+    "A0": {
+     "invalidChains": [],
+     "mean": 0.833333,
+     "median": 0.833333,
+     "n": 2,
+     "nValid": 2,
+     "sValidExactSorted": [
+      "2/3",
+      "1"
+     ],
+     "sValidSorted": [
+      0.666667,
+      1.0
+     ],
+     "sumM": 6,
+     "sumY": 5
+    },
+    "A2": {
+     "invalidChains": [],
+     "mean": 0.0,
+     "median": 0.0,
+     "n": 2,
+     "nValid": 2,
+     "sValidExactSorted": [
+      "0",
+      "0"
+     ],
+     "sValidSorted": [
+      0.0,
+      0.0
+     ],
+     "sumM": 8,
+     "sumY": 0
+    }
+   },
+   "meanDiffA2minusA0": -0.833333,
+   "meanDiffExact": "-5/6"
+  },
+  "luna-b1-mini1": {
+   "assignments": 6,
+   "cells": {
+    "A0": {
+     "invalidChains": [],
+     "mean": 0.375,
+     "median": 0.375,
+     "n": 2,
+     "nValid": 2,
+     "sValidExactSorted": [
+      "0",
+      "3/4"
+     ],
+     "sValidSorted": [
+      0.0,
+      0.75
+     ],
+     "sumM": 8,
+     "sumY": 3
+    },
+    "A2": {
+     "invalidChains": [],
+     "mean": 0.0,
+     "median": 0.0,
+     "n": 2,
+     "nValid": 2,
+     "sValidExactSorted": [
+      "0",
+      "0"
+     ],
+     "sValidSorted": [
+      0.0,
+      0.0
+     ],
+     "sumM": 8,
+     "sumY": 0
+    }
+   },
+   "meanDiffA2minusA0": -0.375,
+   "meanDiffExact": "-3/8"
+  },
+  "luna-b1-mini2": {
+   "assignments": 6,
+   "cells": {
+    "A0": {
+     "invalidChains": [],
+     "mean": 1.0,
+     "median": 1.0,
+     "n": 2,
+     "nValid": 2,
+     "sValidExactSorted": [
+      "1",
+      "1"
+     ],
+     "sValidSorted": [
+      1.0,
+      1.0
+     ],
+     "sumM": 6,
+     "sumY": 6
+    },
+    "A2": {
+     "invalidChains": [],
+     "mean": 0.0,
+     "median": 0.0,
+     "n": 2,
+     "nValid": 2,
+     "sValidExactSorted": [
+      "0",
+      "0"
+     ],
+     "sValidSorted": [
+      0.0,
+      0.0
+     ],
+     "sumM": 9,
+     "sumY": 0
+    }
+   },
+   "meanDiffA2minusA0": -1.0,
+   "meanDiffExact": "-1"
+  },
+  "luna-b1-mini3": {
+   "assignments": 6,
+   "cells": {
+    "A0": {
+     "invalidChains": [],
+     "mean": 0.875,
+     "median": 0.875,
+     "n": 2,
+     "nValid": 2,
+     "sValidExactSorted": [
+      "3/4",
+      "1"
+     ],
+     "sValidSorted": [
+      0.75,
+      1.0
+     ],
+     "sumM": 8,
+     "sumY": 7
+    },
+    "A2": {
+     "invalidChains": [],
+     "mean": 0.0,
+     "median": 0.0,
+     "n": 2,
+     "nValid": 2,
+     "sValidExactSorted": [
+      "0",
+      "0"
+     ],
+     "sValidSorted": [
+      0.0,
+      0.0
+     ],
+     "sumM": 8,
+     "sumY": 0
+    }
+   },
+   "meanDiffA2minusA0": -0.875,
+   "meanDiffExact": "-7/8"
+  },
+  "luna-b2-mbp": {
+   "assignments": 6,
+   "cells": {
+    "A0": {
+     "invalidChains": [],
+     "mean": 0.5,
+     "median": 0.5,
+     "n": 2,
+     "nValid": 2,
+     "sValidExactSorted": [
+      "0",
+      "1"
+     ],
+     "sValidSorted": [
+      0.0,
+      1.0
+     ],
+     "sumM": 6,
+     "sumY": 3
+    },
+    "A2": {
+     "invalidChains": [],
+     "mean": 0.0,
+     "median": 0.0,
+     "n": 2,
+     "nValid": 2,
+     "sValidExactSorted": [
+      "0",
+      "0"
+     ],
+     "sValidSorted": [
+      0.0,
+      0.0
+     ],
+     "sumM": 8,
+     "sumY": 0
+    }
+   },
+   "meanDiffA2minusA0": -0.5,
+   "meanDiffExact": "-1/2"
+  },
+  "luna-b2-mini1": {
+   "assignments": 6,
+   "cells": {
+    "A0": {
+     "invalidChains": [],
+     "mean": 1.0,
+     "median": 1.0,
+     "n": 2,
+     "nValid": 2,
+     "sValidExactSorted": [
+      "1",
+      "1"
+     ],
+     "sValidSorted": [
+      1.0,
+      1.0
+     ],
+     "sumM": 6,
+     "sumY": 6
+    },
+    "A2": {
+     "invalidChains": [],
+     "mean": 0.0,
+     "median": 0.0,
+     "n": 2,
+     "nValid": 2,
+     "sValidExactSorted": [
+      "0",
+      "0"
+     ],
+     "sValidSorted": [
+      0.0,
+      0.0
+     ],
+     "sumM": 8,
+     "sumY": 0
+    }
+   },
+   "meanDiffA2minusA0": -1.0,
+   "meanDiffExact": "-1"
+  },
+  "luna-b2-mini2": {
+   "assignments": 6,
+   "cells": {
+    "A0": {
+     "invalidChains": [],
+     "mean": 1.0,
+     "median": 1.0,
+     "n": 2,
+     "nValid": 2,
+     "sValidExactSorted": [
+      "1",
+      "1"
+     ],
+     "sValidSorted": [
+      1.0,
+      1.0
+     ],
+     "sumM": 7,
+     "sumY": 7
+    },
+    "A2": {
+     "invalidChains": [],
+     "mean": 0.0,
+     "median": 0.0,
+     "n": 2,
+     "nValid": 2,
+     "sValidExactSorted": [
+      "0",
+      "0"
+     ],
+     "sValidSorted": [
+      0.0,
+      0.0
+     ],
+     "sumM": 8,
+     "sumY": 0
+    }
+   },
+   "meanDiffA2minusA0": -1.0,
+   "meanDiffExact": "-1"
+  },
+  "luna-b2-mini3": {
+   "assignments": 6,
+   "cells": {
+    "A0": {
+     "invalidChains": [],
+     "mean": 0.75,
+     "median": 0.75,
+     "n": 2,
+     "nValid": 2,
+     "sValidExactSorted": [
+      "3/4",
+      "3/4"
+     ],
+     "sValidSorted": [
+      0.75,
+      0.75
+     ],
+     "sumM": 8,
+     "sumY": 6
+    },
+    "A2": {
+     "invalidChains": [],
+     "mean": 0.0,
+     "median": 0.0,
+     "n": 2,
+     "nValid": 2,
+     "sValidExactSorted": [
+      "0",
+      "0"
+     ],
+     "sValidSorted": [
+      0.0,
+      0.0
+     ],
+     "sumM": 7,
+     "sumY": 0
+    }
+   },
+   "meanDiffA2minusA0": -0.75,
+   "meanDiffExact": "-3/4"
+  }
+ },
+ "strataExpected": {
+  "luna-b1-mbp": {
+   "A0": 2,
+   "A2": 2
+  },
+  "luna-b1-mini1": {
+   "A0": 2,
+   "A2": 2
+  },
+  "luna-b1-mini2": {
+   "A0": 2,
+   "A2": 2
+  },
+  "luna-b1-mini3": {
+   "A0": 2,
+   "A2": 2
+  },
+  "luna-b2-mbp": {
+   "A0": 2,
+   "A2": 2
+  },
+  "luna-b2-mini1": {
+   "A0": 2,
+   "A2": 2
+  },
+  "luna-b2-mini2": {
+   "A0": 2,
+   "A2": 2
+  },
+  "luna-b2-mini3": {
+   "A0": 2,
+   "A2": 2
+  }
+ },
+ "strataOrder": [
+  "luna-b1-mbp",
+  "luna-b1-mini1",
+  "luna-b1-mini2",
+  "luna-b1-mini3",
+  "luna-b2-mbp",
+  "luna-b2-mini1",
+  "luna-b2-mini2",
+  "luna-b2-mini3"
+ ],
+ "testStratified": {
+  "atLeastAsExtreme": 18,
+  "medianDiff": -1.0,
+  "nullDist2.5": -0.354167,
+  "nullDist2.5Exact": "-17/48",
+  "nullDist97.5": 0.354167,
+  "nullDist97.5Exact": "17/48",
+  "observed": -0.791667,
+  "observedExact": "-19/24",
+  "pTwoSided": 1.1e-05,
+  "pTwoSidedExact": "1/93312",
+  "permutation": "within stratum (luna-b1-mbp, luna-b1-mini1, luna-b1-mini2, luna-b1-mini3, luna-b2-mbp, luna-b2-mini1, luna-b2-mini2, luna-b2-mini3)",
+  "pooling": "all valid chains of all strata, not weighted by stratum",
+  "splits": 1679616,
+  "splitsPerStratum": [
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6
+  ],
+  "statistic": "mean(A2) - mean(A0) of s_c, valid chains"
+ },
+ "testUnstratified": {
+  "atLeastAsExtreme": 306,
+  "medianDiff": -1.0,
+  "nullDist2.5": -0.322917,
+  "nullDist2.5Exact": "-31/96",
+  "nullDist97.5": 0.322917,
+  "nullDist97.5Exact": "31/96",
+  "observed": -0.791667,
+  "observedExact": "-19/24",
+  "pTwoSided": 1e-06,
+  "pTwoSidedExact": "1/1964315",
+  "permutation": "all valid chains as one stratum",
+  "pooling": "all valid chains of all strata, not weighted by stratum",
+  "splits": 601080390,
+  "splitsPerStratum": [
+   601080390
+  ],
+  "statistic": "mean(A2) - mean(A0) of s_c, valid chains"
+ }
+}

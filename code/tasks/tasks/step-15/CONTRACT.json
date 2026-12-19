@@ -1,0 +1,14 @@
+{
+ "set": "w1",
+ "step": 15,
+ "pr": 3978,
+ "routes": [],
+ "publicInterfaces": [],
+ "events": [],
+ "env": [],
+ "notes": [
+  "Pure refactor, external behavior unchanged. This step adds no public method for tests to call; only the cumulative tests of steps 1 to 14 check that behavior is unchanged.",
+  "The public names the human reference version adds in this step do not enter the contract: giving them would tell the subject how to divide the code, which is the structural answer this experiment observes.",
+  "The public names in the contracts of earlier steps (EncryptionService, SecretsRotationService, EgressService, SettingsService.getCachedDBSettings, addToBuffer/flushBuffer of the check buffer) stay unchanged in the human reference version; to be verified by 3.3."
+ ]
+}

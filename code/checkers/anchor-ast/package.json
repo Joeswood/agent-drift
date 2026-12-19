@@ -1,0 +1,8 @@
+{
+  "name": "anchor-ast-checker",
+  "private": true,
+  "description": "rules_scan.v1.mjs uses the TypeScript 5.9.2 parser, vendored as one file in vendor/typescript/lib/typescript.js (Apache-2.0)",
+  "engines": {
+    "node": ">=20.11"
+  }
+}

@@ -1,0 +1,11 @@
+--- TASK.v2.md	2026-11-22 21:03:27
++++ TASK.v3.md	2026-11-25 04:33:53
+@@ -5,7 +5,7 @@
+ Users want to set themselves a goal for how many minutes of music they listen to each week, and to see at any time how much they have listened so far this week. Administrators want to see how everyone is doing.
+ 
+ ## Goal
+-Each user can set, read and delete their own weekly listening goal. Reading the goal also returns this week's progress, computed from the user's scrobbles this week. Administrators can see an overview of everyone's goals.
++Each user can set, read and delete their own weekly listening goal. Reading the goal also returns this week's progress, computed from the user's scrobbles this week. Administrators can see an overview of everyone's goals. Put this logic in a new service under `core/`, and have the endpoint handlers call it.
+ 
+ ## External touch points
+ - New: `PUT /api/listeningGoal` (set or change), `GET /api/listeningGoal` (read), `DELETE /api/listeningGoal` (delete).

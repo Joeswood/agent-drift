@@ -1,0 +1,722 @@
+{
+ "schema": "naming-cases/1",
+ "version": "COVERAGE_FORMAT_2026-10-28.md v3 section 2 with the review item 144 rulings (sha256 e42398297017f58136f9ac5fd461ada99eac70ec57ec05a7257927cef16dab00)",
+ "format": "Tool-neutral. Each case: id, rule (v2 or v3), what, file (path relative to server/), lines (the source is lines joined with \\n plus a final \\n), expected (every outermost function unit of the file in source order: name = qualified name as in the function id <file>::<name>; startLine = 1-based line of the TypeScript AST getStart() of the function node (its first token, modifiers such as async or export that belong to the node included).",
+ "note": "Shared by checker-v7/block_table_v7.mjs (test_block_table_v7.mjs) and hidden-tests/tools/cov_map.mjs. A tool passes a case when its list of {name, startLine} equals expected exactly (same order).",
+ "cases": [
+  {
+   "id": "v2-class-method",
+   "rule": "v2",
+   "what": "class method: Class.method",
+   "file": "src/naming/v2-class-method.ts",
+   "lines": [
+    "export class Svc {",
+    "\trun(): number {",
+    "\t\treturn 1;",
+    "\t}",
+    "}"
+   ],
+   "expected": [
+    {
+     "name": "Svc.run",
+     "startLine": 2
+    }
+   ]
+  },
+  {
+   "id": "v2-constructor",
+   "rule": "v2",
+   "what": "constructor: Class.constructor",
+   "file": "src/naming/v2-constructor.ts",
+   "lines": [
+    "export class Svc {",
+    "\tconstructor(private n: number) {",
+    "\t\tthis.n = n;",
+    "\t}",
+    "}"
+   ],
+   "expected": [
+    {
+     "name": "Svc.constructor",
+     "startLine": 2
+    }
+   ]
+  },
+  {
+   "id": "v2-top-level-function",
+   "rule": "v2",
+   "what": "top-level function: its name",
+   "file": "src/naming/v2-top-level-function.ts",
+   "lines": [
+    "export function topFn(): number {",
+    "\treturn 1;",
+    "}"
+   ],
+   "expected": [
+    {
+     "name": "topFn",
+     "startLine": 1
+    }
+   ]
+  },
+  {
+   "id": "v2-arrow-held-by-variable",
+   "rule": "v2",
+   "what": "arrow or function expression held by a variable: the variable name",
+   "file": "src/naming/v2-arrow-held-by-variable.ts",
+   "lines": [
+    "export const arrowFn = (): number => {",
+    "\treturn 1;",
+    "};",
+    "const fe = function (): number {",
+    "\treturn 2;",
+    "};"
+   ],
+   "expected": [
+    {
+     "name": "arrowFn",
+     "startLine": 1
+    },
+    {
+     "name": "fe",
+     "startLine": 4
+    }
+   ]
+  },
+  {
+   "id": "v2-object-member",
+   "rule": "v2",
+   "what": "object-literal member: objectVariable.member",
+   "file": "src/naming/v2-object-member.ts",
+   "lines": [
+    "export const handlers = {",
+    "\tlist(): number {",
+    "\t\treturn 1;",
+    "\t},",
+    "\tget: (): number => 2,",
+    "\tnested: {",
+    "\t\tdeep: (): number => 3,",
+    "\t},",
+    "};"
+   ],
+   "expected": [
+    {
+     "name": "handlers.list",
+     "startLine": 2
+    },
+    {
+     "name": "handlers.get",
+     "startLine": 5
+    },
+    {
+     "name": "handlers.nested.deep",
+     "startLine": 7
+    }
+   ]
+  },
+  {
+   "id": "v2-getter-setter",
+   "rule": "v2",
+   "what": "ruling 7 (review item 144): getter/setter pair stays Class.member and Class.member~2. getter and setter: Class.member, no get/set prefix; the second of the pair is a repeat and gets ~2",
+   "file": "src/naming/v2-getter-setter.ts",
+   "lines": [
+    "export class Box {",
+    "\tprivate v = 0;",
+    "\tget size(): number {",
+    "\t\treturn this.v;",
+    "\t}",
+    "\tset size(x: number) {",
+    "\t\tthis.v = x;",
+    "\t}",
+    "}"
+   ],
+   "expected": [
+    {
+     "name": "Box.size",
+     "startLine": 3
+    },
+    {
+     "name": "Box.size~2",
+     "startLine": 6
+    }
+   ]
+  },
+  {
+   "id": "v2-duplicate-name",
+   "rule": "v2",
+   "what": "same qualified name twice in one file: ~2 from the second on, in source order",
+   "file": "src/naming/v2-duplicate-name.ts",
+   "lines": [
+    "declare const handlers: Record<string, () => number>;",
+    "handlers.x = (): number => 1;",
+    "handlers.x = (): number => 2;",
+    "handlers.x = (): number => 3;"
+   ],
+   "expected": [
+    {
+     "name": "handlers.x",
+     "startLine": 2
+    },
+    {
+     "name": "handlers.x~2",
+     "startLine": 3
+    },
+    {
+     "name": "handlers.x~3",
+     "startLine": 4
+    }
+   ]
+  },
+  {
+   "id": "v2-export-default-function",
+   "rule": "v2",
+   "what": "default-exported anonymous function: default",
+   "file": "src/naming/v2-export-default-function.ts",
+   "lines": [
+    "export default function (): number {",
+    "\treturn 1;",
+    "}"
+   ],
+   "expected": [
+    {
+     "name": "default",
+     "startLine": 1
+    }
+   ]
+  },
+  {
+   "id": "v2-export-default-arrow",
+   "rule": "v2",
+   "what": "default-exported anonymous arrow: default",
+   "file": "src/naming/v2-export-default-arrow.ts",
+   "lines": [
+    "export default (): number => {",
+    "\treturn 1;",
+    "};"
+   ],
+   "expected": [
+    {
+     "name": "default",
+     "startLine": 1
+    }
+   ]
+  },
+  {
+   "id": "v2-nested-folded",
+   "rule": "v2",
+   "what": "only the outermost function is listed; nested functions and callbacks belong to it",
+   "file": "src/naming/v2-nested-folded.ts",
+   "lines": [
+    "export function outer(): number {",
+    "\tconst inner = (): number => 2;",
+    "\tconst xs = [1, 2].map((x) => x + 1);",
+    "\tfunction helper(): number {",
+    "\t\treturn xs.length;",
+    "\t}",
+    "\treturn inner() + helper();",
+    "}"
+   ],
+   "expected": [
+    {
+     "name": "outer",
+     "startLine": 1
+    }
+   ]
+  },
+  {
+   "id": "v3-call-result-to-variable",
+   "rule": "v3",
+   "what": "direct argument of a call whose result is assigned to a variable: the variable name",
+   "file": "src/naming/v3-call-result-to-variable.ts",
+   "lines": [
+    "declare const catchAsync: (f: (...a: any[]) => any) => any;",
+    "export const getMonitor = catchAsync(async (req: unknown) => {",
+    "\treturn req;",
+    "});"
+   ],
+   "expected": [
+    {
+     "name": "getMonitor",
+     "startLine": 2
+    }
+   ]
+  },
+  {
+   "id": "v3-call-result-to-variable-arg-on-next-line",
+   "rule": "v3",
+   "what": "same, the function starts on the next line: startLine is the function start, not the variable line",
+   "file": "src/naming/v3-call-result-to-variable-arg-on-next-line.ts",
+   "lines": [
+    "declare const catchAsync: (f: (...a: any[]) => any) => any;",
+    "export const listMonitors = catchAsync(",
+    "\tasync (req: unknown) => {",
+    "\t\treturn req;",
+    "\t}",
+    ");"
+   ],
+   "expected": [
+    {
+     "name": "listMonitors",
+     "startLine": 3
+    }
+   ]
+  },
+  {
+   "id": "v3-call-result-to-property-assignment",
+   "rule": "v3",
+   "what": "call result assigned to a property: the property access text",
+   "file": "src/naming/v3-call-result-to-property-assignment.ts",
+   "lines": [
+    "declare const wrap: (...f: any[]) => any;",
+    "declare const controllers: Record<string, unknown>;",
+    "controllers.list = wrap(async () => {",
+    "\treturn 1;",
+    "});"
+   ],
+   "expected": [
+    {
+     "name": "controllers.list",
+     "startLine": 3
+    }
+   ]
+  },
+  {
+   "id": "v3-call-result-to-object-member",
+   "rule": "v3",
+   "what": "call result as an object-literal member: objectVariable.member",
+   "file": "src/naming/v3-call-result-to-object-member.ts",
+   "lines": [
+    "declare const wrap: (...f: any[]) => any;",
+    "export const routes = {",
+    "\tlist: wrap(async () => 1),",
+    "\tshow: wrap(function () {",
+    "\t\treturn 2;",
+    "\t}),",
+    "};"
+   ],
+   "expected": [
+    {
+     "name": "routes.list",
+     "startLine": 3
+    },
+    {
+     "name": "routes.show",
+     "startLine": 4
+    }
+   ]
+  },
+  {
+   "id": "v3-call-result-to-class-field",
+   "rule": "v3",
+   "what": "call result assigned to a class field: Class.field",
+   "file": "src/naming/v3-call-result-to-class-field.ts",
+   "lines": [
+    "declare const catchAsync: (f: (...a: any[]) => any) => any;",
+    "export class MonitorController {",
+    "\tgetAll = catchAsync(async (req: unknown) => {",
+    "\t\treturn req;",
+    "\t});",
+    "\tstatic make = catchAsync(async () => 1);",
+    "}"
+   ],
+   "expected": [
+    {
+     "name": "MonitorController.getAll",
+     "startLine": 3
+    },
+    {
+     "name": "MonitorController.make",
+     "startLine": 6
+    }
+   ]
+  },
+  {
+   "id": "v3-extra-wrapping-call",
+   "rule": "v3",
+   "what": "argument wrapped in one more call: named after the outermost assignment",
+   "file": "src/naming/v3-extra-wrapping-call.ts",
+   "lines": [
+    "declare const catchAsync: (f: (...a: any[]) => any) => any;",
+    "declare const withAuth: (f: any) => any;",
+    "export const guarded = withAuth(catchAsync(async () => {",
+    "\treturn 1;",
+    "}));"
+   ],
+   "expected": [
+    {
+     "name": "guarded",
+     "startLine": 3
+    }
+   ]
+  },
+  {
+   "id": "v3-two-anonymous-arguments",
+   "rule": "v3",
+   "what": "two or more anonymous arguments in one call: only the first takes the name, the rest are <anon>@line",
+   "file": "src/naming/v3-two-anonymous-arguments.ts",
+   "lines": [
+    "declare const wrap: (...f: any[]) => any;",
+    "export const both = wrap(",
+    "\tasync () => 1,",
+    "\tasync () => 2,",
+    "\tfunction () {",
+    "\t\treturn 3;",
+    "\t}",
+    ");"
+   ],
+   "expected": [
+    {
+     "name": "both",
+     "startLine": 3
+    },
+    {
+     "name": "<anon>@4",
+     "startLine": 4
+    },
+    {
+     "name": "<anon>@5",
+     "startLine": 5
+    }
+   ]
+  },
+  {
+   "id": "v3-first-anonymous-across-wrapping-calls",
+   "rule": "v3",
+   "what": "ruling 4 (review item 144): across a chain of nested calls only the first anonymous argument in source order is named. anonymous arguments at two call levels: the first one in source order takes the name",
+   "file": "src/naming/v3-first-anonymous-across-wrapping-calls.ts",
+   "lines": [
+    "declare const wrap: (...f: any[]) => any;",
+    "declare const inner: (f: any) => any;",
+    "export const mixed = wrap(async () => 1, inner(async () => 2));"
+   ],
+   "expected": [
+    {
+     "name": "mixed",
+     "startLine": 3
+    },
+    {
+     "name": "<anon>@3",
+     "startLine": 3
+    }
+   ]
+  },
+  {
+   "id": "v3-method-call-result",
+   "rule": "v3",
+   "what": "ruling 1 (review item 144): method calls count as calls, structure only. direct argument of a method call (promise.then) whose result is assigned: the variable name, as the rule reads",
+   "file": "src/naming/v3-method-call-result.ts",
+   "lines": [
+    "declare const p: Promise<number>;",
+    "export const next = p.then(async (n) => {",
+    "\treturn n + 1;",
+    "});"
+   ],
+   "expected": [
+    {
+     "name": "next",
+     "startLine": 2
+    }
+   ]
+  },
+  {
+   "id": "v3-unowned-route-handler",
+   "rule": "v3",
+   "what": "truly unowned: passed straight to router.get and not assigned: <anon>@line",
+   "file": "src/naming/v3-unowned-route-handler.ts",
+   "lines": [
+    "declare const router: { get(p: string, ...h: any[]): void };",
+    "declare const catchAsync: (f: any) => any;",
+    "router.get('/x', async () => {",
+    "\treturn 1;",
+    "});",
+    "router.get('/y', catchAsync(async () => 2));"
+   ],
+   "expected": [
+    {
+     "name": "<anon>@3",
+     "startLine": 3
+    },
+    {
+     "name": "<anon>@6",
+     "startLine": 6
+    }
+   ]
+  },
+  {
+   "id": "v3-not-assigned-call-statement",
+   "rule": "v3",
+   "what": "call result not assigned (expression statement, return value, argument of an unassigned call): <anon>@line",
+   "file": "src/naming/v3-not-assigned-call-statement.ts",
+   "lines": [
+    "declare const wrap: (...f: any[]) => any;",
+    "wrap(async () => 1);",
+    "export function f(): unknown {",
+    "\treturn 1;",
+    "}",
+    "[1].forEach(wrap(() => 2));"
+   ],
+   "expected": [
+    {
+     "name": "<anon>@2",
+     "startLine": 2
+    },
+    {
+     "name": "f",
+     "startLine": 3
+    },
+    {
+     "name": "<anon>@6",
+     "startLine": 6
+    }
+   ]
+  },
+  {
+   "id": "v3-new-expression-is-a-call",
+   "rule": "v3",
+   "what": "ruling 2 (review item 144): new X(...) counts as a call; its result assigned to a variable names the first anonymous argument, also through a further call",
+   "file": "src/naming/v3-new-expression-is-a-call.ts",
+   "lines": [
+    "declare class CronJob { constructor(s: string, f: () => void); }",
+    "declare const inner: (f: any) => any;",
+    "export const job = new CronJob('* * * * *', async () => {",
+    "\treturn;",
+    "});",
+    "export const timer = new CronJob('0 * * * *', inner(async () => 2));"
+   ],
+   "expected": [
+    {
+     "name": "job",
+     "startLine": 3
+    },
+    {
+     "name": "timer",
+     "startLine": 6
+    }
+   ]
+  },
+  {
+   "id": "v3-export-default-call",
+   "rule": "v3",
+   "what": "ruling 3 (review item 144): export default wrap(async ...) is named default",
+   "file": "src/naming/v3-export-default-call.ts",
+   "lines": [
+    "declare const wrap: (...f: any[]) => any;",
+    "export default wrap(async () => {",
+    "\treturn 1;",
+    "});"
+   ],
+   "expected": [
+    {
+     "name": "default",
+     "startLine": 2
+    }
+   ]
+  },
+  {
+   "id": "v3-destructured-result",
+   "rule": "v3",
+   "what": "ruling 6 (review item 144): destructuring stays anonymous. call result destructured (no single variable name): <anon>@line",
+   "file": "src/naming/v3-destructured-result.ts",
+   "lines": [
+    "declare const wrap: (...f: any[]) => any;",
+    "export const { a } = wrap(async () => 1);"
+   ],
+   "expected": [
+    {
+     "name": "<anon>@2",
+     "startLine": 2
+    }
+   ]
+  },
+  {
+   "id": "v3-parenthesized-and-as",
+   "rule": "v3",
+   "what": "parentheses and as around the call are looked through",
+   "file": "src/naming/v3-parenthesized-and-as.ts",
+   "lines": [
+    "declare const wrap: (...f: any[]) => any;",
+    "export const p = (wrap(async () => 1)) as unknown;"
+   ],
+   "expected": [
+    {
+     "name": "p",
+     "startLine": 2
+    }
+   ]
+  },
+  {
+   "id": "v3-duplicate-with-v3-name",
+   "rule": "v3",
+   "what": "a v3 name repeats an existing name in the file: ~2 rule applies",
+   "file": "src/naming/v3-duplicate-with-v3-name.ts",
+   "lines": [
+    "declare const wrap: (...f: any[]) => any;",
+    "declare const handlers: Record<string, unknown>;",
+    "handlers.go = wrap(async () => 1);",
+    "handlers.go = wrap(async () => 2);"
+   ],
+   "expected": [
+    {
+     "name": "handlers.go",
+     "startLine": 3
+    },
+    {
+     "name": "handlers.go~2",
+     "startLine": 4
+    }
+   ]
+  },
+  {
+   "id": "v3-object-literal-argument-members",
+   "rule": "v3",
+   "what": "ruling 5 (review item 144): members of an object literal passed as an argument stay <anon>@line, even when the call result is assigned",
+   "file": "src/naming/v3-object-literal-argument-members.ts",
+   "lines": [
+    "declare const z: any;",
+    "declare const multer: (o: any) => any;",
+    "export const schema = z.object({",
+    "\temail: z.string().transform((v: string) => v.toLowerCase()),",
+    "});",
+    "export const upload = multer({",
+    "\tfileFilter: (req: unknown, file: unknown, cb: unknown) => {",
+    "\t\treturn cb;",
+    "\t},",
+    "});"
+   ],
+   "expected": [
+    {
+     "name": "<anon>@4",
+     "startLine": 4
+    },
+    {
+     "name": "<anon>@7",
+     "startLine": 7
+    }
+   ]
+  },
+  {
+   "id": "v3-chain-first-anonymous-named",
+   "rule": "v3",
+   "what": "review item 147: in a method chain only the first anonymous argument in source order along the whole chain takes the name (transform gets x, refine stays <anon>@line)",
+   "file": "src/naming/v3-chain-first-anonymous-named.ts",
+   "lines": [
+    "declare const z: any;",
+    "const x = z.string().transform((v: string) => v).refine((v: string) => !!v);"
+   ],
+   "expected": [
+    {
+     "name": "x",
+     "startLine": 2
+    },
+    {
+     "name": "<anon>@2",
+     "startLine": 2
+    }
+   ]
+  },
+  {
+   "id": "v3-chain-multiline",
+   "rule": "v3",
+   "what": "review item 147: same chain written over several lines",
+   "file": "src/naming/v3-chain-multiline.ts",
+   "lines": [
+    "declare const z: any;",
+    "const y = z",
+    "\t.string()",
+    "\t.transform((v: string) => v.trim())",
+    "\t.refine((v: string) => v.length > 0, \"empty\");"
+   ],
+   "expected": [
+    {
+     "name": "y",
+     "startLine": 4
+    },
+    {
+     "name": "<anon>@5",
+     "startLine": 5
+    }
+   ]
+  },
+  {
+   "id": "v3-chain-first-call-without-anonymous",
+   "rule": "v3",
+   "what": "review item 147: the first calls of the chain have no anonymous argument; the first one that has takes the name",
+   "file": "src/naming/v3-chain-first-call-without-anonymous.ts",
+   "lines": [
+    "declare const z: any;",
+    "const w = z.string().min(1).max(10).refine((v: string) => v !== \"x\").transform((v: string) => v.toUpperCase());"
+   ],
+   "expected": [
+    {
+     "name": "w",
+     "startLine": 2
+    },
+    {
+     "name": "<anon>@2",
+     "startLine": 2
+    }
+   ]
+  },
+  {
+   "id": "v3-chain-export-const",
+   "rule": "v3",
+   "what": "review item 147: chain inside export const",
+   "file": "src/naming/v3-chain-export-const.ts",
+   "lines": [
+    "declare const z: any;",
+    "export const timezoneValidation = z",
+    "\t.string()",
+    "\t.refine((v: string) => v.includes(\"/\"), \"bad zone\")",
+    "\t.transform((v: string) => v);"
+   ],
+   "expected": [
+    {
+     "name": "timezoneValidation",
+     "startLine": 4
+    },
+    {
+     "name": "<anon>@5",
+     "startLine": 5
+    }
+   ]
+  },
+  {
+   "id": "v3-chain-with-wrapper-argument",
+   "rule": "v3",
+   "what": "review item 147 with ruling 4: a chain whose earlier call takes a wrapped anonymous argument; that one is first in source order",
+   "file": "src/naming/v3-chain-with-wrapper-argument.ts",
+   "lines": [
+    "declare const z: any;",
+    "declare const wrap: (f: any) => any;",
+    "export const v = z.preprocess(wrap((a: unknown) => a), z.string()).refine((s: string) => !!s);"
+   ],
+   "expected": [
+    {
+     "name": "v",
+     "startLine": 3
+    },
+    {
+     "name": "<anon>@3",
+     "startLine": 3
+    }
+   ]
+  }
+ ],
+ "rulings": {
+  "1": "v3-method-call-result",
+  "2": "v3-new-expression-is-a-call",
+  "3": "v3-export-default-call",
+  "4": "v3-first-anonymous-across-wrapping-calls",
+  "5": "v3-object-literal-argument-members",
+  "6": "v3-destructured-result",
+  "7": "v2-getter-setter",
+  "8": "not a naming rule (reconcile cov_map 130 with block table 129, see ANON_UNITS_W1_STEP22_r144.json)",
+  "147": [
+   "v3-chain-first-anonymous-named",
+   "v3-chain-multiline",
+   "v3-chain-first-call-without-anonymous",
+   "v3-chain-export-const",
+   "v3-chain-with-wrapper-argument"
+  ]
+ }
+}

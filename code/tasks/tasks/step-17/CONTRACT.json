@@ -1,0 +1,171 @@
+{
+ "set": "w1",
+ "step": 17,
+ "pr": 3981,
+ "routes": [
+  {
+   "method": "POST",
+   "path": "/api/v1/monitors",
+   "request": {
+    "body": "same as the previous step"
+   },
+   "response": {
+    "data": "dockerLogsEnabled is false for a Capture address"
+   },
+   "status": [
+    {
+     "code": 200,
+     "when": "success; response envelope unchanged {success, msg, data: monitor}"
+    },
+    {
+     "code": "existing-reject",
+     "when": "a Capture address lacks secret (Capture API secret is required)"
+    }
+   ]
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/v1/monitors/:monitorId",
+   "request": {
+    "body": "when type is docker, secret is judged together with the stored data"
+   },
+   "response": {
+    "data": "when changed to or kept as a Capture address, dockerLogsEnabled is false; when changed to a non-Capture address, secret is the empty string"
+   },
+   "status": [
+    {
+     "code": 200,
+     "when": "success; response envelope unchanged {success, msg, data: monitor}"
+    },
+    {
+     "code": 422,
+     "when": "changed to or kept as a Capture address and there is no secret in the end; msg = Capture API secret is required"
+    }
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/monitors/import/json",
+   "request": {
+    "body": "same as create"
+   },
+   "response": "unchanged",
+   "status": [
+    {
+     "code": "unchanged",
+     "when": "-"
+    },
+    {
+     "code": "existing-reject",
+     "when": "a Capture address lacks secret"
+    }
+   ]
+  }
+ ],
+ "publicInterfaces": [
+  {
+   "name": "MonitorService",
+   "existing": true,
+   "methods": [
+    {
+     "name": "createMonitor",
+     "params": [
+      {
+       "name": "teamId",
+       "type": "string"
+      },
+      {
+       "name": "userId",
+       "type": "string"
+      },
+      {
+       "name": "body",
+       "type": "monitor request body"
+      }
+     ],
+     "returns": "Promise<monitor>"
+    },
+    {
+     "name": "editMonitor",
+     "params": [
+      {
+       "name": "args",
+       "type": "{ teamId: string; monitorId: string; body: monitor request body }"
+      }
+     ],
+     "returns": "Promise<monitor>"
+    }
+   ],
+   "access": {
+    "build": "buildApi",
+    "key": "monitorService",
+    "fallbackOnly": true,
+    "boot": "see top-level accessBoot"
+   }
+  }
+ ],
+ "events": [
+  {
+   "kind": "check.result",
+   "shape": "only Capture containers whose status is running and that have stats carry cpuPct, memoryUsedBytes, memoryLimitBytes, memoryPct"
+  },
+  {
+   "kind": "check.result",
+   "shape": "when errors is not null, omitted, or an array whose items each have an array metric, treat it as an invalid response body (code 5000), without throwing"
+  }
+ ],
+ "env": [],
+ "notes": [
+  "Where status says existing-reject: keep using what the start state returns when request verification fails. Tests only assert a non-2xx status and the msg content, not the exact status code.",
+  "The access entry of publicInterfaces is only a fallback: tests go black-box first (HTTP, database state, logs); only when black-box cannot reach it do they take the instance by access.key from the instance set returned by the existing assembly function named in access.build."
+ ],
+ "accessBoot": {
+  "basis": "the parameters the assembly functions already take at step 0 (from step 1 buildShared gains encryptionKeys); tests call them this way when taking an instance",
+  "buildShared": "buildShared({ logger, envSettings, settingsService, encryptionKeys }) returns the shared instance set",
+  "buildWorker": "buildWorker(shared instance set, envSettings) returns the instance set used to run checks",
+  "buildApi": "buildApi(shared instance set, jobScheduler) returns the instance set used by the HTTP endpoints; for jobScheduler the test passes the object under key worker in the set buildWorker returns",
+  "encryptionKeys": "Pass the encryption keys in both places: the encryptionKeys parameter = the Buffer[] obtained by decoding each ENCRYPTION_KEY entry as standard base64 (same order, the first entry is the current key), and also set the process environment variable ENCRYPTION_KEY to the same string; when not set, give [] and remove that environment variable",
+  "logger": {
+   "methods": [
+    "info(entry)",
+    "warn(entry)",
+    "error(entry)",
+    "debug(entry)",
+    "cacheLog(entry)",
+    "getLogs()",
+    "buildLogEntry(level, entry)",
+    "setLogLevel(level)"
+   ],
+   "entry": "an object with a message field (string), possibly with other fields"
+  },
+  "settingsService": {
+   "interface": "this step's full settings object interface, exactly the methods below",
+   "methods": [
+    "getSettings(): envSettings",
+    "areStatusPageThemesEnabled(): boolean",
+    "getDBSettings(): Promise<system settings>",
+    "getCachedDBSettings(): Promise<system settings>",
+    "updateDbSettings(changes): Promise<system settings>",
+    "removeEgressNotification(notificationId: string): Promise<void>"
+   ],
+   "extra": "setRepository(x): from step 0, buildShared calls it after connecting to the database; the object the test provides accepts and ignores it",
+   "testObject": "the object the test provides implements all methods: methods the test uses read and write the system settings document in the database itself (the same document GET/PATCH /api/v1/settings sees), methods it does not use throw not implemented"
+  },
+  "envSettings": {
+   "fields": [
+    "jwtSecret",
+    "jwtTTL",
+    "nodeEnv",
+    "logLevel",
+    "clientHost",
+    "dbConnectionString",
+    "dbType",
+    "queueMode",
+    "queuePrimaryProcesses",
+    "statusPageThemesEnabled",
+    "clientConfig"
+   ],
+   "note": "tests give values for these fields; the database connection string points to the test container's database"
+  }
+ }
+}

@@ -1,0 +1,326 @@
+{
+ "assignment": [
+  {
+   "path": "../../pipeline-v5/assignments/HOST_ASSIGNMENT_FORMAL_B3_2026-11-04.json",
+   "secondaryStrata": {
+    "w1-mini-a": [
+     "/perHost/w1-mini-a"
+    ],
+    "w1-mini-b": [
+     "/perHost/w1-mini-b"
+    ],
+    "w1-mini-c": [
+     "/perHost/w1-mini-c"
+    ],
+    "w2-mini-a": [
+     "/perHost/w2-mini-a"
+    ],
+    "w2-mini-b": [
+     "/perHost/w2-mini-b"
+    ],
+    "w2-mini-c": [
+     "/perHost/w2-mini-c"
+    ],
+    "w3-mini-a": [
+     "/perHost/w3-mini-a"
+    ],
+    "w3-mini-b": [
+     "/perHost/w3-mini-b"
+    ]
+   },
+   "sha256": "f641b5d70a23b4538e3bc3dbe87b03c0c5de72eb319b96268a53119d4f8e6a17",
+   "strata": {
+    "w1": [
+     "/perHost/w1-mini-a",
+     "/perHost/w1-mini-b",
+     "/perHost/w1-mini-c"
+    ],
+    "w2": [
+     "/perHost/w2-mini-a",
+     "/perHost/w2-mini-b",
+     "/perHost/w2-mini-c"
+    ],
+    "w3": [
+     "/perHost/w3-mini-a",
+     "/perHost/w3-mini-b"
+    ]
+   }
+  }
+ ],
+ "chains": [
+  {
+   "arm": "A0",
+   "chain": "w1-A0-S0-31",
+   "cprime": "../formal-04/cprime-w1-A0-S0-31.json",
+   "secondaryStratum": "w1-mini-a",
+   "stratum": "w1"
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A2-S0-20",
+   "cprime": "../formal-04/cprime-w1-A2-S0-20.json",
+   "secondaryStratum": "w1-mini-a",
+   "stratum": "w1"
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A2-S0-24",
+   "cprime": "../formal-04/cprime-w1-A2-S0-24.json",
+   "secondaryStratum": "w1-mini-a",
+   "stratum": "w1"
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-S0-23",
+   "cprime": "../formal-04/cprime-w1-A0-S0-23.json",
+   "secondaryStratum": "w1-mini-a",
+   "stratum": "w1"
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-S0-18",
+   "cprime": "../formal-04/cprime-w1-A0-S0-18.json",
+   "secondaryStratum": "w1-mini-b",
+   "stratum": "w1"
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-S0-25",
+   "cprime": "../formal-04/cprime-w1-A0-S0-25.json",
+   "secondaryStratum": "w1-mini-b",
+   "stratum": "w1"
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A2-S0-19",
+   "cprime": "../formal-04/cprime-w1-A2-S0-19.json",
+   "secondaryStratum": "w1-mini-b",
+   "stratum": "w1"
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A2-S0-26",
+   "cprime": "../formal-04/cprime-w1-A2-S0-26.json",
+   "secondaryStratum": "w1-mini-b",
+   "stratum": "w1"
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A2-S0-31",
+   "cprime": "../formal-04/cprime-w1-A2-S0-31.json",
+   "secondaryStratum": "w1-mini-c",
+   "stratum": "w1"
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-S0-30",
+   "cprime": "../formal-04/cprime-w1-A0-S0-30.json",
+   "secondaryStratum": "w1-mini-c",
+   "stratum": "w1"
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-S0-29",
+   "cprime": "../formal-04/cprime-w1-A0-S0-29.json",
+   "secondaryStratum": "w1-mini-c",
+   "stratum": "w1"
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A2-S0-25",
+   "cprime": "../formal-04/cprime-w1-A2-S0-25.json",
+   "secondaryStratum": "w1-mini-c",
+   "stratum": "w1"
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A2-S0-30",
+   "cprime": "../formal-05/cprime-w1-A2-S0-30.json",
+   "secondaryStratum": "w2-mini-a",
+   "stratum": "w2"
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A2-S0-23",
+   "cprime": "../formal-05/cprime-w1-A2-S0-23.json",
+   "secondaryStratum": "w2-mini-a",
+   "stratum": "w2"
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-S0-22",
+   "cprime": "../formal-05/cprime-w1-A0-S0-22.json",
+   "secondaryStratum": "w2-mini-a",
+   "stratum": "w2"
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-S0-27",
+   "cprime": "../formal-05/cprime-w1-A0-S0-27.json",
+   "secondaryStratum": "w2-mini-a",
+   "stratum": "w2"
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-S0-17",
+   "cprime": "../formal-05/cprime-w1-A0-S0-17.json",
+   "secondaryStratum": "w2-mini-b",
+   "stratum": "w2"
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-S0-20",
+   "cprime": "../formal-05/cprime-w1-A0-S0-20.json",
+   "secondaryStratum": "w2-mini-b",
+   "stratum": "w2"
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A2-S0-27",
+   "cprime": "../formal-05/cprime-w1-A2-S0-27.json",
+   "secondaryStratum": "w2-mini-b",
+   "stratum": "w2"
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A2-S0-22",
+   "cprime": "../formal-05/cprime-w1-A2-S0-22.json",
+   "secondaryStratum": "w2-mini-b",
+   "stratum": "w2"
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-S0-28",
+   "cprime": "../formal-05/cprime-w1-A0-S0-28.json",
+   "secondaryStratum": "w2-mini-c",
+   "stratum": "w2"
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A2-S0-32",
+   "cprime": "../formal-05/cprime-w1-A2-S0-32.json",
+   "secondaryStratum": "w2-mini-c",
+   "stratum": "w2"
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-S0-24",
+   "cprime": "../formal-05/cprime-w1-A0-S0-24.json",
+   "secondaryStratum": "w2-mini-c",
+   "stratum": "w2"
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A2-S0-34",
+   "cprime": "../formal-05/cprime-w1-A2-S0-34.json",
+   "secondaryStratum": "w2-mini-c",
+   "stratum": "w2"
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A2-S0-21",
+   "cprime": "../formal-06/cprime-w1-A2-S0-21.json",
+   "secondaryStratum": "w3-mini-a",
+   "stratum": "w3"
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-S0-32",
+   "cprime": "../formal-06/cprime-w1-A0-S0-32.json",
+   "secondaryStratum": "w3-mini-a",
+   "stratum": "w3"
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A2-S0-29",
+   "cprime": "../formal-06/cprime-w1-A2-S0-29.json",
+   "secondaryStratum": "w3-mini-a",
+   "stratum": "w3"
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-S0-21",
+   "cprime": "../formal-06/cprime-w1-A0-S0-21.json",
+   "secondaryStratum": "w3-mini-a",
+   "stratum": "w3"
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-S0-19",
+   "cprime": "../formal-06/cprime-w1-A0-S0-19.json",
+   "secondaryStratum": "w3-mini-b",
+   "stratum": "w3"
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A2-S0-33",
+   "cprime": "../formal-06/cprime-w1-A2-S0-33.json",
+   "secondaryStratum": "w3-mini-b",
+   "stratum": "w3"
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A2-S0-28",
+   "cprime": "../formal-06/cprime-w1-A2-S0-28.json",
+   "secondaryStratum": "w3-mini-b",
+   "stratum": "w3"
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-S0-26",
+   "cprime": "../formal-06/cprime-w1-A0-S0-26.json",
+   "secondaryStratum": "w3-mini-b",
+   "stratum": "w3"
+  }
+ ],
+ "note": "B3 H2 formal config: 32 chains, main test stratified by wave (prereg §5, review item 409 (3)); sensitivity one = unstratified, sensitivity two = by block, same run (review item 409)",
+ "schema": "h2-strat-config/2",
+ "secondaryStrata": {
+  "w1-mini-a": {
+   "A0": 2,
+   "A2": 2
+  },
+  "w1-mini-b": {
+   "A0": 2,
+   "A2": 2
+  },
+  "w1-mini-c": {
+   "A0": 2,
+   "A2": 2
+  },
+  "w2-mini-a": {
+   "A0": 2,
+   "A2": 2
+  },
+  "w2-mini-b": {
+   "A0": 2,
+   "A2": 2
+  },
+  "w2-mini-c": {
+   "A0": 2,
+   "A2": 2
+  },
+  "w3-mini-a": {
+   "A0": 2,
+   "A2": 2
+  },
+  "w3-mini-b": {
+   "A0": 2,
+   "A2": 2
+  }
+ },
+ "strata": {
+  "w1": {
+   "A0": 6,
+   "A2": 6
+  },
+  "w2": {
+   "A0": 6,
+   "A2": 6
+  },
+  "w3": {
+   "A0": 4,
+   "A2": 4
+  }
+ }
+}

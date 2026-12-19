@@ -1,0 +1,43 @@
+{
+ "set": "w1",
+ "step": 11,
+ "pr": 3957,
+ "routes": [],
+ "publicInterfaces": [
+  {
+   "name": "NotificationMessageBuilder",
+   "existing": true,
+   "methods": [
+    {
+     "name": "extractThresholdBreaches",
+     "params": [
+      {
+       "name": "monitor",
+       "type": "monitor"
+      },
+      {
+       "name": "statusResponse",
+       "type": "check result"
+      }
+     ],
+     "returns": "breach item[] (signature unchanged)"
+    }
+   ],
+   "access": {
+    "build": "buildShared",
+    "key": "notificationMessageBuilder",
+    "fallbackOnly": true
+   }
+  }
+ ],
+ "events": [
+  {
+   "kind": "threshold",
+   "shape": "temp is listed only when the highest temperature is strictly greater than tempAlertThreshold; equal is not listed"
+  }
+ ],
+ "env": [],
+ "notes": [
+  "The access entry of publicInterfaces is only a fallback: tests go black-box first (HTTP, database state, logs); only when black-box cannot reach it do they take the instance by access.key from the instance set returned by the existing assembly function named in access.build."
+ ]
+}

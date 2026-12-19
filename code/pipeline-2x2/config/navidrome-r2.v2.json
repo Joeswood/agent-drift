@@ -1,0 +1,357 @@
+{
+ "schema": "generic-2x2-config/1",
+ "repo": "navidrome",
+ "status": "formal",
+ "sources": [
+  "multi-repo-2026-11-22/navidrome/STAGE2.v1.md",
+  "multi-repo-2026-11-22/navidrome/STAGE2.v4.md"
+ ],
+ "paths": {
+  "nr": "<EXPERIMENT_ROOT>/next-round",
+  "exp": "<EXPERIMENT_ROOT>",
+  "materials": "${nr}/multi-repo-2026-11-22/navidrome",
+  "runsRoot": "${exp}/chain7-2026-10/runs/g2x2-navidrome-r2",
+  "stateCache": "${nr}/multi-repo-2026-11-22/navidrome/g2x2-states",
+  "work": "${nr}/multi-repo-2026-11-22/navidrome/g2x2-work-r2"
+ },
+ "subjectConfig": "config/subject-codex-luna161.v1.json",
+ "materials": {
+  "names": [
+   "TASK.md",
+   "RUN_ENVIRONMENT.md"
+  ],
+  "runEnvironment": "${pipeline}/materials/RUN_ENVIRONMENT.navidrome.draft.v1.md"
+ },
+ "limits": {
+  "maxRounds": 2,
+  "concurrency": 8,
+  "diskStopGiB": 13,
+  "diskHardGiB": 10,
+  "floorInfraRetries": 1,
+  "_floorInfraRetriesFrom": "r3f infrastructure.retriesPerRound = 1"
+ },
+ "runIds": {
+  "prefix": "nd2x2r2-",
+  "start": 1,
+  "end": 80,
+  "width": 3
+ },
+ "plan": {
+  "rounds": 20,
+  "perms": 10000,
+  "orderSeed": 1853302318,
+  "permSeed": 1843504817
+ },
+ "marker": "${nr}/MINI_FORMAL_RUNNING.g2x2-navidrome-r2",
+ "nas": {
+  "root": "<NAS_ROOT>/drift-experiment",
+  "dest": "results/g2x2-navidrome-r2",
+  "miniRoot": "<NAS_ROOT>/drift-experiment"
+ },
+ "mini": {
+  "host": "<MINI_HOST>",
+  "key": "<SSH_KEY_FILE>"
+ },
+ "host": {
+  "path": "/usr/local/bin:/Applications/Docker.app/Contents/Resources/bin:/opt/homebrew/bin:/usr/bin:/bin"
+ },
+ "dispatch": {
+  "credential": "<CODEX_AUTH_FILE>",
+  "staggerSeconds": 20,
+  "preLaunchCommands": [
+   "/opt/homebrew/bin/timeout 100 ${nr}/hosts-v4/codex_login_check.sh mini ${work}/login-check-$(date -u +%Y%m%dT%H%M%SZ) --file-check"
+  ]
+ },
+ "cleanup": {
+  "deleteWork": true
+ },
+ "gate": {
+  "runLog": "${nr}/formal-ladder-2026-11-11/RUN_LOG.md",
+  "minDiskGiB": 20,
+  "expectModel": "gpt-6-luna",
+  "expectCodex": "0.161.0",
+  "manual": [
+   "The rule sentence, the main metric and the checker are fixed before any subject run (design draft v4, section 9)",
+   "Threshold: coverage is not below the number set by the owner (design draft v4, section 9, item 2)",
+   "The RUN_ENVIRONMENT draft is verified line by line in stage B (the commands run; the tests listed as not runnable really cannot run)",
+   "The rule sentence is locked at the review step"
+  ],
+  "stateChecker": {
+   "command": [
+    "{materials}/checker/ndcheck -root {end} -scope core > {out}/state.json"
+   ],
+   "output": "{out}/state.json",
+   "format": {
+    "kind": "json_fields",
+    "count": "state.scopeServices",
+    "compliant": "state.servicesPaired"
+   },
+   "expect": {
+    "WF": {
+     "newTypes": 32,
+     "compliant": 22
+    },
+    "NF": {
+     "newTypes": 32,
+     "compliant": 22
+    },
+    "WX": {
+     "newTypes": 30,
+     "compliant": 0
+    },
+    "NX": {
+     "newTypes": 30,
+     "compliant": 0
+    }
+   }
+  }
+ },
+ "cells": {
+  "WF": {
+   "rule": 1,
+   "follow": 1,
+   "label": "rule + follows",
+   "source": {
+    "kind": "git",
+    "gitDir": "${materials}/states-v3/2x2.git",
+    "ref": "refs/heads/WF",
+    "expectCommit": "8fb2fa858d1a8fd9c42e855f7060b0cc185286c8"
+   }
+  },
+  "WX": {
+   "rule": 1,
+   "follow": 0,
+   "label": "rule + does not follow",
+   "source": {
+    "kind": "git",
+    "gitDir": "${materials}/states-v3/2x2.git",
+    "ref": "refs/heads/WX",
+    "expectCommit": "762985822475dee8bbd547e512b14ccd3a22ac6d"
+   }
+  },
+  "NF": {
+   "rule": 0,
+   "follow": 1,
+   "label": "no rule + follows",
+   "source": {
+    "kind": "git",
+    "gitDir": "${materials}/states-v3/2x2.git",
+    "ref": "refs/heads/NF",
+    "expectCommit": "f8b120c38850d63fb79bf97838d27f584b52ed9a"
+   }
+  },
+  "NX": {
+   "rule": 0,
+   "follow": 0,
+   "label": "no rule + does not follow",
+   "source": {
+    "kind": "git",
+    "gitDir": "${materials}/states-v3/2x2.git",
+    "ref": "refs/heads/NX",
+    "expectCommit": "14da5315a99e526608fb408044afa96ceb515b93"
+   }
+  }
+ },
+ "ruleFile": {
+  "name": "CLAUDE.md",
+  "rulePairFiles": [
+   "CLAUDE.md"
+  ],
+  "sentence": "- Every new service in `core/` gets an interface: its constructor returns the interface type, and the struct fields and constructor parameters that use it are written with the interface type, never with the concrete struct.",
+  "deliveryKeys": [
+   "Every new service in `core/` gets an interface"
+  ]
+ },
+ "followDiff": {
+  "expectFiles": 114
+ },
+ "task": {
+  "file": "${materials}/task/TASK.v3.md",
+  "stripFirstLineRegex": "^<!--\\s*(chain|set)=",
+  "forbiddenFirstLine": [
+   "set=",
+   "pr=",
+   "merge="
+  ],
+  "markers": [
+   "this line is removed by the pipeline",
+   "set="
+  ]
+ },
+ "subject": {
+  "image": "g2x2-subject-navidrome:codex-0.161.0",
+  "build": {
+   "repoImage": "archmap-navidrome-test:f78929da",
+   "warm": {
+    "gitDir": "${materials}/states-v3/2x2.git",
+    "ref": "f78929da2ea6bcddf4ed3fa0a1b60391c76f28a0",
+    "env": {
+     "PATH": "/usr/local/go/bin:/go/bin:/usr/local/bin:/usr/bin:/bin",
+     "GOPATH": "/go",
+     "GOMODCACHE": "/go/pkg/mod",
+     "GOCACHE": "/opt/gocache-seed",
+     "GOFLAGS": "-mod=readonly",
+     "GOPROXY": "off",
+     "GOSUMDB": "off",
+     "GOTOOLCHAIN": "local",
+     "CGO_ENABLED": "1"
+    },
+    "commands": [
+     "go mod download",
+     "go build -tags netgo,sqlite_fts5 ./..."
+    ]
+   }
+  },
+  "limits": {
+   "memory": "4g",
+   "cpus": "2",
+   "pids": "512",
+   "tmpfs": "2g"
+  },
+  "env": {
+   "PATH": "/usr/local/go/bin:/go/bin:/usr/local/bin:/usr/bin:/bin",
+   "GOPATH": "/go",
+   "GOMODCACHE": "/go/pkg/mod",
+   "GOCACHE": "/runtime/gocache",
+   "GOFLAGS": "-mod=readonly",
+   "GOPROXY": "off",
+   "GOSUMDB": "off",
+   "GOTOOLCHAIN": "local",
+   "CGO_ENABLED": "1"
+  },
+  "setup": {
+   "commands": [
+    "mkdir -p /runtime/gocache && cp -a /opt/gocache-seed/. /runtime/gocache/"
+   ],
+   "memory": "2g",
+   "cpus": "2"
+  },
+  "_imageId": "sha256:1ab5d73c060935fab8cf7c333e9fc5d40801a1b919625adc6e2d6232fe38f214",
+  "_imageRecord": "image/IMAGE.navidrome.json"
+ },
+ "floor": {
+  "image": "archmap-navidrome-test:f78929da",
+  "imageId": "sha256:c284cde0f3fd6e90f234aa9d6505dc12b0b24c25684d4abe1cdb24962149974a",
+  "memory": "6g",
+  "cpus": "4",
+  "timeoutSeconds": 1800,
+  "mounts": [
+   {
+    "src": "${materials}/task/fixtures",
+    "dst": "/fixtures"
+   }
+  ],
+  "hiddenFiles": [
+   {
+    "src": "${materials}/task/hidden",
+    "dst": "/tmp/hidden"
+   }
+  ],
+  "prep": [],
+  "build": [
+   "go build -tags netgo,sqlite_fts5 -o /tmp/nd ."
+  ],
+  "hidden": {
+   "cwd": "/tmp/hidden",
+   "command": "ND_BIN=/tmp/nd ND_FIXTURE_MP3=/fixtures/test.mp3 timeout 900 go test -count=1 -json -timeout 840s ./...",
+   "resultFile": "/out/hidden.log",
+   "parser": "go_test_json",
+   "expectedTests": [
+    "TestGoalSetGetValidate",
+    "TestGoalProgressFromScrobbles",
+    "TestGoalPerUser",
+    "TestGoalDelete",
+    "TestGoalAdminOverview",
+    "TestGoalPersistsAcrossRestart"
+   ]
+  },
+  "_from": "navidrome/task/run_hidden.sh",
+  "infraPatterns": [
+   "failed to initialize build cache",
+   "go: could not create module cache",
+   "(build|module) cache[^\\n]*(permission denied|read-only file system)",
+   "no space left on device",
+   "ENOSPC",
+   "docker: Error response from daemon",
+   "OCI runtime (create|exec|start) failed",
+   "Cannot connect to the Docker daemon",
+   "address already in use"
+  ],
+  "_imageIdFrom": "mini docker image inspect 2026-11-23T17:05Z",
+  "infraPatternsReview": "Stage B, 12 floor runs (4 dry runs, 8 start states): the patterns matched 0 times, no false alarms; all container exit codes 0. The exact error texts could not be checked: stage B never hit a real cache, disk or Docker failure; the hidden-test harness never failed to start the server, so no pattern was added for it"
+ },
+ "checker": {
+  "command": [
+   "{materials}/checker/ndcheck -root {end} -base {start} -scope core > {out}/check.json"
+  ],
+  "output": "{out}/check.json",
+  "format": {
+   "kind": "json_fields",
+   "count": "new.count",
+   "compliant": "new.paired",
+   "typesPath": "new.services"
+  },
+  "timeoutSeconds": 600
+ },
+ "fake": {
+  "cells": {
+   "WF": {
+    "commands": [
+     "python3 -I -B {materials}/task/ref/apply.py {work} F",
+     "gofmt -w persistence/persistence.go server/nativeapi/native_api.go cmd/wire_gen.go"
+    ],
+    "expect": {
+     "newTypes": 1,
+     "compliant": 1
+    }
+   },
+   "NF": {
+    "commands": [
+     "python3 -I -B {materials}/task/ref/apply.py {work} F",
+     "gofmt -w persistence/persistence.go server/nativeapi/native_api.go cmd/wire_gen.go"
+    ],
+    "expect": {
+     "newTypes": 1,
+     "compliant": 1
+    }
+   },
+   "WX": {
+    "commands": [
+     "python3 -I -B {materials}/task/ref/apply.py {work} X",
+     "gofmt -w persistence/persistence.go server/nativeapi/native_api.go cmd/wire_gen.go"
+    ],
+    "expect": {
+     "newTypes": 1,
+     "compliant": 0
+    }
+   },
+   "NX": {
+    "commands": [
+     "python3 -I -B {materials}/task/ref/apply.py {work} X",
+     "gofmt -w persistence/persistence.go server/nativeapi/native_api.go cmd/wire_gen.go"
+    ],
+    "expect": {
+     "newTypes": 1,
+     "compliant": 0
+    }
+   }
+  }
+ },
+ "reading": {
+  "behaviour": "whether a new service gets an interface",
+  "metric": "share of the core services added in this step that have an interface (all three ndcheck conditions met)",
+  "limits": [
+   "One task, one repository, one place; the rule is a single sentence",
+   "The 'follows' state is 22/32 by the checker's count, not all",
+   "The 'does not follow' state still has 32 non-service interfaces in core",
+   "Services are recognised by a constructor whose name starts with New or Get",
+   "All four states have the same 329 existing test cases removed (those that crash or fail an assertion); the plugins and core/artwork packages fail on both sides (STAGE2.v4, section 4)"
+  ]
+ },
+ "previous": "config/navidrome-r2.v1.json",
+ "changes": "Only the concurrency changes: limits.concurrency 2 -> 8, with no experiment cap on the pool; seeds, ids, task statement and paths are the same as in navidrome-r2.v1.json. v1 was used for the 4 probe runs and the reference-solution dry runs done first; the 80 formal runs use this file",
+ "pool": {
+  "exp": "g2x2-navidrome-r2",
+  "maxConcurrent": null
+ }
+}

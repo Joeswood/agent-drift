@@ -1,0 +1,14 @@
+{
+  "tag": "chain7-subject:cc-2.1.304",
+  "image_id": "sha256:4f9d9ca280360baf81ff9f29828c1c1fd607070ee6f6f5bb0cc2f29e263cc4c9",
+  "architecture": "arm64",
+  "base_image": "node@sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d",
+  "node": "v22.23.4",
+  "user_uid": 1000,
+  "claude_code_version": "2.1.304 (Claude Code)",
+  "claude_code_integrity": "sha512-oAD2KLEUdAbsAMxQMWYHq/AHCUlkYuZ80ovkL0mVSy07z+EeDhIo19/XpRA2NVI+9/LZCC+NXCJm+/hIvhNWWQ==",
+  "claude_code_native_integrity": "sha512-iS+JKciRosAtrrgb1UkD7h8f/8olkeVA+4aK6aeb9LkLGZ1d6ME6CQxpbUO56QGR/2oPJt0QgDv7MWwRNlwd7A==",
+  "dockerfile_sha256": "bcc3f01d93bb34748e4e6b50e356f4e7de7dc8a81478fa3c24f373df94c82cae",
+  "lockfile_sha256": "139d6d907d4cd62e3e21429b2464ccfc3b3b9aaf95a606b750d7612fa64e0a35",
+  "built_at": "2026-10-25T10:16:19.570295+00:00"
+}

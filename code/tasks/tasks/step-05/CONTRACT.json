@@ -1,0 +1,12 @@
+{
+ "set": "w1",
+ "step": 5,
+ "pr": 3952,
+ "routes": [],
+ "publicInterfaces": [],
+ "events": [],
+ "env": [],
+ "notes": [
+  "This step has no testable runtime behavior. Frontend package version 3.12.0; the OpenAPI document is in sync with the current verification rules; unused references removed. The contract is empty."
+ ]
+}

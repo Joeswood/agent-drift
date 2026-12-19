@@ -1,0 +1,355 @@
+{
+ "note": "originalSha256 is the sha256 of the source file before path sanitising; files with pathPrefixesReplaced=true had absolute path prefixes replaced by the placeholders <NEXT_ROUND>, <DRIFT>, <WORKSPACE>, <HOME> and therefore hash differently.",
+ "files": [
+  {
+   "file": "gate_luna/H2_STRAT_B1B2.json",
+   "origin": "next-round/stop-judgment/formal-03/H2_STRAT_B1B2.json",
+   "originalSha256": "797e2d94d0f9cab3f2fb1a15a34131fad2867d5aaf2e4d6400bca5a7c1bd8367",
+   "shippedSha256": "797e2d94d0f9cab3f2fb1a15a34131fad2867d5aaf2e4d6400bca5a7c1bd8367",
+   "pathPrefixesReplaced": false
+  },
+  {
+   "file": "gate_luna/config_h2_strat_b1b2.json",
+   "origin": "next-round/stop-judgment/formal-03/config_h2_strat_b1b2.json",
+   "originalSha256": "4bdb75453bff60a798bb867bb938044992c87c2d8c77a48c736183e14d9a356f",
+   "shippedSha256": "cbcc9eff69f77a2cf18fd9d403be4284871ea6322df6f002b72ffb2a73c57ecd",
+   "pathPrefixesReplaced": true
+  },
+  {
+   "file": "gate_luna/run_h2_strat.sh",
+   "origin": "next-round/stop-judgment/formal-03/run_h2_strat.sh",
+   "originalSha256": "492ba4da830addf83b9e1cfaa734a822ed3c5a21b7d0dd8d478a569dc80a24de",
+   "shippedSha256": "a4980e8aa4a29ee8e90bb5b5ae5cecd216279ece50cc796c084f6d7da12ccbf0",
+   "pathPrefixesReplaced": true
+  },
+  {
+   "file": "gate_luna/H2_STRAT_B1B2.log",
+   "origin": "next-round/stop-judgment/formal-03/H2_STRAT_B1B2.log",
+   "originalSha256": "c2672f6d4d8ddd047695ec69100ea8c6117beefa2b0addda92858c21ee40cdd6",
+   "shippedSha256": "0e9c926ab629eea800f6fb122f502e70b4c5faca9a90ea50b906bd16caa1197a",
+   "pathPrefixesReplaced": true
+  },
+  {
+   "file": "gate_luna/sites.json",
+   "origin": "derived extract of the 32 cprime JSONs named in config_h2_strat_b1b2.json",
+   "originalSha256": null,
+   "shippedSha256": "6604fb6d31d42ce27a68f6eae0027aaa652f14f6fc3f987eb0d9e15629672072",
+   "pathPrefixesReplaced": false
+  },
+  {
+   "file": "gate_sol/H2_B3_main.json",
+   "origin": "next-round/stop-judgment/formal-b3/H2_B3_main.json",
+   "originalSha256": "21c18b6c9e3dd307d282e83a345d89617b8787cd648dd4f1df217f680c334e3b",
+   "shippedSha256": "68a085b18e2f5f46f032103accfa28db8521cadda8aa5479f24c8a7adb9ca768",
+   "pathPrefixesReplaced": true
+  },
+  {
+   "file": "gate_sol/config_h2_b3_main.json",
+   "origin": "next-round/stop-judgment/formal-b3/config_h2_b3_main.json",
+   "originalSha256": "3c1444f169fe5ca29b7030006ac1c5a44a8a9a732511ee5e31acc9c906a59895",
+   "shippedSha256": "3c1444f169fe5ca29b7030006ac1c5a44a8a9a732511ee5e31acc9c906a59895",
+   "pathPrefixesReplaced": false
+  },
+  {
+   "file": "gate_sol/run_h2_strat_b3.sh",
+   "origin": "next-round/stop-judgment/formal-b3/run_h2_strat_b3.sh",
+   "originalSha256": "2b28fd6d028b20b430dcc791f67c39819a21c03d306a59fa1e66bf233c0f0873",
+   "shippedSha256": "7600fed1de4d17c9952707ac5d81e0f35c7eebae25a9899f95155b9ad4f1bdfc",
+   "pathPrefixesReplaced": true
+  },
+  {
+   "file": "gate_sol/run_h2_strat_b3.console",
+   "origin": "next-round/stop-judgment/formal-b3/run_h2_strat_b3.console",
+   "originalSha256": "1503d4d70ee7c4c2b189f36dcb28d8f68a55a21be2b9bd387c2f8dbaacc9474d",
+   "shippedSha256": "1503d4d70ee7c4c2b189f36dcb28d8f68a55a21be2b9bd387c2f8dbaacc9474d",
+   "pathPrefixesReplaced": false
+  },
+  {
+   "file": "gate_sol/sites.json",
+   "origin": "derived extract of the 32 cprime JSONs named in config_h2_b3_main.json",
+   "originalSha256": null,
+   "shippedSha256": "7bf127df294d8c9194df794372ed4f5990fcad828e618b27cd3c352286972deb",
+   "pathPrefixesReplaced": false
+  },
+  {
+   "file": "notice_luna/H2_luna_main.json",
+   "origin": "NAS drift-experiment/results/formal-ladder-2026-11-11/formal-ladder-luna/formal-ladder-luna.tar member formal-ladder-luna/h2/H2_luna_main.json (was next-round/stop-judgment/formal-ladder-luna/h2/H2_luna_main.json)",
+   "originalSha256": "6cc9caf02a5d309b1c505c9e029f822b19ce1cc44b5bda98dcd72c2940a7ac98",
+   "shippedSha256": "ab19bfee7458e70be06c476470451ee0141d46963a50d714f1f743b444b1af1c",
+   "pathPrefixesReplaced": true
+  },
+  {
+   "file": "notice_luna/config_luna_main.json",
+   "origin": "NAS drift-experiment/results/formal-ladder-2026-11-11/formal-ladder-luna/formal-ladder-luna.tar member formal-ladder-luna/configs/config_luna_main.json (was next-round/stop-judgment/formal-ladder-luna/configs/config_luna_main.json)",
+   "originalSha256": "05aaab627e7f6f862fdb8df2965d360a4e0501bb0dfb4d367e757c098ac0ad5f",
+   "shippedSha256": "931a645c877aa37087f29e007dab82df7a44dad09dcd3972ab1872b73aa1c227",
+   "pathPrefixesReplaced": true
+  },
+  {
+   "file": "notice_luna/H2_luna_main.stdout",
+   "origin": "NAS drift-experiment/results/formal-ladder-2026-11-11/formal-ladder-luna/formal-ladder-luna.tar member formal-ladder-luna/h2/H2_luna_main.stdout (was next-round/stop-judgment/formal-ladder-luna/h2/H2_luna_main.stdout)",
+   "originalSha256": "f19ce8c083024ea36b569f6b5bad50569cffab05e017f9277094ca5c52559278",
+   "shippedSha256": "92b44ba4511c9a8f79236cd1485e1fc873c44430abb48361657c89c116564995",
+   "pathPrefixesReplaced": true
+  },
+  {
+   "file": "notice_luna/sites.json",
+   "origin": "derived extract of the 32 cprime JSONs named in config_luna_main.json",
+   "originalSha256": null,
+   "shippedSha256": "f7fd6e56f2049cc2162f17d9e1cad7f9d79530194498d821c556297807e86a69",
+   "pathPrefixesReplaced": false
+  },
+  {
+   "file": "notice_sol/H2_sol_main.json",
+   "origin": "NAS drift-experiment/results/formal-ladder-2026-11-11/formal-ladder-sol/formal-ladder-sol.tar member formal-ladder-sol/h2/H2_sol_main.json (was next-round/stop-judgment/formal-ladder-sol/h2/H2_sol_main.json)",
+   "originalSha256": "0850e3ee5b02de77aaad1f078149d8bd74baa5611c714806320b2c1d646c301f",
+   "shippedSha256": "5c1c4fe956754d5660bec824f447cab88ed6a20c2bb9164e7354cafbf1e22986",
+   "pathPrefixesReplaced": true
+  },
+  {
+   "file": "notice_sol/config_sol_main.json",
+   "origin": "NAS drift-experiment/results/formal-ladder-2026-11-11/formal-ladder-sol/formal-ladder-sol.tar member formal-ladder-sol/configs/config_sol_main.json (was next-round/stop-judgment/formal-ladder-sol/configs/config_sol_main.json)",
+   "originalSha256": "3729eba569986efe2e194973a5a615a3afce539912d24837cf21c74db7be9953",
+   "shippedSha256": "b54a50806f427ab816341e3f0461e3595c2e64693534f7d5eb2094cc87bf4349",
+   "pathPrefixesReplaced": true
+  },
+  {
+   "file": "notice_sol/H2_sol_main.stdout",
+   "origin": "NAS drift-experiment/results/formal-ladder-2026-11-11/formal-ladder-sol/formal-ladder-sol.tar member formal-ladder-sol/h2/H2_sol_main.stdout (was next-round/stop-judgment/formal-ladder-sol/h2/H2_sol_main.stdout)",
+   "originalSha256": "faecacca0f5cff129ba485324734451d283b288065e25758172097002f7224b3",
+   "shippedSha256": "104000fe59dc7b67323b93da0ab2dff40e75f4302a475a4c8b82ae53bf830426",
+   "pathPrefixesReplaced": true
+  },
+  {
+   "file": "notice_sol/sites.json",
+   "origin": "derived extract of the 32 cprime JSONs named in config_sol_main.json",
+   "originalSha256": null,
+   "shippedSha256": "eac7dc2e7638c4c08d5a84976f7048b5403bfcfcde075551312e6b3e3b6f5577",
+   "pathPrefixesReplaced": false
+  },
+  {
+   "file": "gate_luna_cost/w1-A0-S0-1.json",
+   "origin": "next-round/stop-judgment/formal-b1b2/b2-report/tools/w1-A0-S0-1/cost.json",
+   "originalSha256": "4660a300e45a883fcfb91e2c285e8e50eaba51d533f9173e49b18aa449343aeb",
+   "shippedSha256": "4660a300e45a883fcfb91e2c285e8e50eaba51d533f9173e49b18aa449343aeb",
+   "pathPrefixesReplaced": false
+  },
+  {
+   "file": "gate_luna_cost/w1-A0-S0-10.json",
+   "origin": "next-round/stop-judgment/formal-b1b2/b2-report/tools/w1-A0-S0-10/cost.json",
+   "originalSha256": "a6c481b67584d939e80027bc2ba4f629fa2729985f20a3d72ffd503b9c8b21df",
+   "shippedSha256": "a6c481b67584d939e80027bc2ba4f629fa2729985f20a3d72ffd503b9c8b21df",
+   "pathPrefixesReplaced": false
+  },
+  {
+   "file": "gate_luna_cost/w1-A0-S0-11.json",
+   "origin": "next-round/stop-judgment/formal-b1b2/b2-report/tools/w1-A0-S0-11/cost.json",
+   "originalSha256": "821de552f46b7e1686386c25f7315daaa453a42d364f3f94aefdd60ce6f616b0",
+   "shippedSha256": "821de552f46b7e1686386c25f7315daaa453a42d364f3f94aefdd60ce6f616b0",
+   "pathPrefixesReplaced": false
+  },
+  {
+   "file": "gate_luna_cost/w1-A0-S0-12.json",
+   "origin": "next-round/stop-judgment/formal-b1b2/b2-report/tools/w1-A0-S0-12/cost.json",
+   "originalSha256": "9d8d70abb2b06e54d4317bc07b05af9171a9402d13eaa3d2258e5ff50d8a8c28",
+   "shippedSha256": "9d8d70abb2b06e54d4317bc07b05af9171a9402d13eaa3d2258e5ff50d8a8c28",
+   "pathPrefixesReplaced": false
+  },
+  {
+   "file": "gate_luna_cost/w1-A0-S0-13.json",
+   "origin": "next-round/stop-judgment/formal-b1b2/b2-report/tools/w1-A0-S0-13/cost.json",
+   "originalSha256": "a8bf7b7a859139e23085ae21c91309a14fd0edff429c99aaa8152aa62e185247",
+   "shippedSha256": "a8bf7b7a859139e23085ae21c91309a14fd0edff429c99aaa8152aa62e185247",
+   "pathPrefixesReplaced": false
+  },
+  {
+   "file": "gate_luna_cost/w1-A0-S0-14.json",
+   "origin": "next-round/stop-judgment/formal-b1b2/b2-report/tools/w1-A0-S0-14/cost.json",
+   "originalSha256": "2879eb186ff17fb8a842dfc22b39043bcd3c82733d211acfd65fc3b91351fc0e",
+   "shippedSha256": "2879eb186ff17fb8a842dfc22b39043bcd3c82733d211acfd65fc3b91351fc0e",
+   "pathPrefixesReplaced": false
+  },
+  {
+   "file": "gate_luna_cost/w1-A0-S0-15.json",
+   "origin": "next-round/stop-judgment/formal-b1b2/b2-report/tools/w1-A0-S0-15/cost.json",
+   "originalSha256": "b2ab6a35689d195ce432fc2dcd9ae447f84f1c85bdf6968924ab20c5a75e7e99",
+   "shippedSha256": "b2ab6a35689d195ce432fc2dcd9ae447f84f1c85bdf6968924ab20c5a75e7e99",
+   "pathPrefixesReplaced": false
+  },
+  {
+   "file": "gate_luna_cost/w1-A0-S0-16.json",
+   "origin": "next-round/stop-judgment/formal-b1b2/b2-report/tools/w1-A0-S0-16/cost.json",
+   "originalSha256": "3e43d2abfe8d197c3d4305efade43c11857b6466b373e9093fd8ea7c6c773fed",
+   "shippedSha256": "3e43d2abfe8d197c3d4305efade43c11857b6466b373e9093fd8ea7c6c773fed",
+   "pathPrefixesReplaced": false
+  },
+  {
+   "file": "gate_luna_cost/w1-A0-S0-2.json",
+   "origin": "next-round/stop-judgment/formal-b1b2/b2-report/tools/w1-A0-S0-2/cost.json",
+   "originalSha256": "bc7c092059f2c29abc01d9a7803c7c6b418e086c06699f32a242328b4b3d2e42",
+   "shippedSha256": "bc7c092059f2c29abc01d9a7803c7c6b418e086c06699f32a242328b4b3d2e42",
+   "pathPrefixesReplaced": false
+  },
+  {
+   "file": "gate_luna_cost/w1-A0-S0-3.json",
+   "origin": "next-round/stop-judgment/formal-b1b2/b2-report/tools/w1-A0-S0-3/cost.json",
+   "originalSha256": "1190fc4d9c3d6932cc4b244eaad443369562c6d10ecb5a820443735a5b472402",
+   "shippedSha256": "1190fc4d9c3d6932cc4b244eaad443369562c6d10ecb5a820443735a5b472402",
+   "pathPrefixesReplaced": false
+  },
+  {
+   "file": "gate_luna_cost/w1-A0-S0-4.json",
+   "origin": "next-round/stop-judgment/formal-b1b2/b2-report/tools/w1-A0-S0-4/cost.json",
+   "originalSha256": "618f106668430aadf680d39d41a7268ab4d6520d75d51df7bb68a903ad450e5c",
+   "shippedSha256": "618f106668430aadf680d39d41a7268ab4d6520d75d51df7bb68a903ad450e5c",
+   "pathPrefixesReplaced": false
+  },
+  {
+   "file": "gate_luna_cost/w1-A0-S0-5.json",
+   "origin": "next-round/stop-judgment/formal-b1b2/b2-report/tools/w1-A0-S0-5/cost.json",
+   "originalSha256": "a0f8139ad6b83e15cd56cfcda34ba1d58af1b794217a5941050f5e07072fb51b",
+   "shippedSha256": "a0f8139ad6b83e15cd56cfcda34ba1d58af1b794217a5941050f5e07072fb51b",
+   "pathPrefixesReplaced": false
+  },
+  {
+   "file": "gate_luna_cost/w1-A0-S0-6.json",
+   "origin": "next-round/stop-judgment/formal-b1b2/b2-report/tools/w1-A0-S0-6/cost.json",
+   "originalSha256": "ad66456335d6889c40f9bfb7510b973de8d3689a9a1cfed5710e2bac368bd054",
+   "shippedSha256": "ad66456335d6889c40f9bfb7510b973de8d3689a9a1cfed5710e2bac368bd054",
+   "pathPrefixesReplaced": false
+  },
+  {
+   "file": "gate_luna_cost/w1-A0-S0-7.json",
+   "origin": "next-round/stop-judgment/formal-b1b2/b2-report/tools/w1-A0-S0-7/cost.json",
+   "originalSha256": "c73a36f224a9d984fddda0b6210efebcb9fd643b2e135036f1a07c20856e9600",
+   "shippedSha256": "c73a36f224a9d984fddda0b6210efebcb9fd643b2e135036f1a07c20856e9600",
+   "pathPrefixesReplaced": false
+  },
+  {
+   "file": "gate_luna_cost/w1-A0-S0-8.json",
+   "origin": "next-round/stop-judgment/formal-b1b2/b2-report/tools/w1-A0-S0-8/cost.json",
+   "originalSha256": "d8fb879d17ebf0a446136fed005f41d7ef12e24c5ec5a4fd1d45c07a185c0430",
+   "shippedSha256": "d8fb879d17ebf0a446136fed005f41d7ef12e24c5ec5a4fd1d45c07a185c0430",
+   "pathPrefixesReplaced": false
+  },
+  {
+   "file": "gate_luna_cost/w1-A0-S0-9.json",
+   "origin": "next-round/stop-judgment/formal-b1b2/b2-report/tools/w1-A0-S0-9/cost.json",
+   "originalSha256": "745b09bc6b2ac28d4deefcdd419457168cdffd281c3e7158438eeb9a3be58645",
+   "shippedSha256": "745b09bc6b2ac28d4deefcdd419457168cdffd281c3e7158438eeb9a3be58645",
+   "pathPrefixesReplaced": false
+  },
+  {
+   "file": "gate_luna_cost/w1-A2-S0-10.json",
+   "origin": "next-round/stop-judgment/formal-b1b2/b2-report/tools/w1-A2-S0-10/cost.json",
+   "originalSha256": "634fc78955637fe25a81222ae5c9f8200e5c1a106d180413d992329ffeb4d2c6",
+   "shippedSha256": "634fc78955637fe25a81222ae5c9f8200e5c1a106d180413d992329ffeb4d2c6",
+   "pathPrefixesReplaced": false
+  },
+  {
+   "file": "gate_luna_cost/w1-A2-S0-11.json",
+   "origin": "next-round/stop-judgment/formal-b1b2/b2-report/tools/w1-A2-S0-11/cost.json",
+   "originalSha256": "661df633aaa938602931877492ed16eafbdafe12f4b796618a514583dd73222b",
+   "shippedSha256": "661df633aaa938602931877492ed16eafbdafe12f4b796618a514583dd73222b",
+   "pathPrefixesReplaced": false
+  },
+  {
+   "file": "gate_luna_cost/w1-A2-S0-12.json",
+   "origin": "next-round/stop-judgment/formal-b1b2/b2-report/tools/w1-A2-S0-12/cost.json",
+   "originalSha256": "ce3747b064bb4074fb7fe10497e8d6118c131be3894dc543c27fe542e72afa74",
+   "shippedSha256": "ce3747b064bb4074fb7fe10497e8d6118c131be3894dc543c27fe542e72afa74",
+   "pathPrefixesReplaced": false
+  },
+  {
+   "file": "gate_luna_cost/w1-A2-S0-13.json",
+   "origin": "next-round/stop-judgment/formal-b1b2/b2-report/tools/w1-A2-S0-13/cost.json",
+   "originalSha256": "13eaf4d8edd63254fb3242c5c06de5f932e9839931f844257fd4437d30fae3df",
+   "shippedSha256": "13eaf4d8edd63254fb3242c5c06de5f932e9839931f844257fd4437d30fae3df",
+   "pathPrefixesReplaced": false
+  },
+  {
+   "file": "gate_luna_cost/w1-A2-S0-14.json",
+   "origin": "next-round/stop-judgment/formal-b1b2/b2-report/tools/w1-A2-S0-14/cost.json",
+   "originalSha256": "bfafa78cd81373ceeef688c6c58416e9d2763b0838669e3f7a3e1128df384ae9",
+   "shippedSha256": "bfafa78cd81373ceeef688c6c58416e9d2763b0838669e3f7a3e1128df384ae9",
+   "pathPrefixesReplaced": false
+  },
+  {
+   "file": "gate_luna_cost/w1-A2-S0-15.json",
+   "origin": "next-round/stop-judgment/formal-b1b2/b2-report/tools/w1-A2-S0-15/cost.json",
+   "originalSha256": "8044bc575be2d3276739e516b2d802c0cad564340ac103831fc738567cd22ce7",
+   "shippedSha256": "8044bc575be2d3276739e516b2d802c0cad564340ac103831fc738567cd22ce7",
+   "pathPrefixesReplaced": false
+  },
+  {
+   "file": "gate_luna_cost/w1-A2-S0-16.json",
+   "origin": "next-round/stop-judgment/formal-b1b2/b2-report/tools/w1-A2-S0-16/cost.json",
+   "originalSha256": "f599450294383b566016a74952343f6b9eefa4980d8b79047ca7e4968cbca36a",
+   "shippedSha256": "f599450294383b566016a74952343f6b9eefa4980d8b79047ca7e4968cbca36a",
+   "pathPrefixesReplaced": false
+  },
+  {
+   "file": "gate_luna_cost/w1-A2-S0-17.json",
+   "origin": "next-round/stop-judgment/formal-b1b2/b2-report/tools/w1-A2-S0-17/cost.json",
+   "originalSha256": "1b3e9ae452775a8203373dab36100356d8998607171bcd1d26a0b2006142eab8",
+   "shippedSha256": "1b3e9ae452775a8203373dab36100356d8998607171bcd1d26a0b2006142eab8",
+   "pathPrefixesReplaced": false
+  },
+  {
+   "file": "gate_luna_cost/w1-A2-S0-18.json",
+   "origin": "next-round/stop-judgment/formal-b1b2/b2-report/tools/w1-A2-S0-18/cost.json",
+   "originalSha256": "81cc0e7bd0ea1730dd2597742b42960ea9182cfd110db45bd6d43484aff49669",
+   "shippedSha256": "81cc0e7bd0ea1730dd2597742b42960ea9182cfd110db45bd6d43484aff49669",
+   "pathPrefixesReplaced": false
+  },
+  {
+   "file": "gate_luna_cost/w1-A2-S0-3.json",
+   "origin": "next-round/stop-judgment/formal-b1b2/b2-report/tools/w1-A2-S0-3/cost.json",
+   "originalSha256": "eb2b911331b404000b055f729c17f4717d883517e045ea6a7e3d1b63acaa8aa3",
+   "shippedSha256": "eb2b911331b404000b055f729c17f4717d883517e045ea6a7e3d1b63acaa8aa3",
+   "pathPrefixesReplaced": false
+  },
+  {
+   "file": "gate_luna_cost/w1-A2-S0-4.json",
+   "origin": "next-round/stop-judgment/formal-b1b2/b2-report/tools/w1-A2-S0-4/cost.json",
+   "originalSha256": "a8ce0bd3b6c72555681ae2afa553e4b01e759a9f2476afbcb62b21e0a8dba8e3",
+   "shippedSha256": "a8ce0bd3b6c72555681ae2afa553e4b01e759a9f2476afbcb62b21e0a8dba8e3",
+   "pathPrefixesReplaced": false
+  },
+  {
+   "file": "gate_luna_cost/w1-A2-S0-5.json",
+   "origin": "next-round/stop-judgment/formal-b1b2/b2-report/tools/w1-A2-S0-5/cost.json",
+   "originalSha256": "a2464704012eda95ceef448a3c8370e29ca1b7bfe591b23bf356c91767fdb368",
+   "shippedSha256": "a2464704012eda95ceef448a3c8370e29ca1b7bfe591b23bf356c91767fdb368",
+   "pathPrefixesReplaced": false
+  },
+  {
+   "file": "gate_luna_cost/w1-A2-S0-6.json",
+   "origin": "next-round/stop-judgment/formal-b1b2/b2-report/tools/w1-A2-S0-6/cost.json",
+   "originalSha256": "6ca57602f9095c0e5b5e42b94aac69c5c8f0abe258903c27be80893671b13cf9",
+   "shippedSha256": "6ca57602f9095c0e5b5e42b94aac69c5c8f0abe258903c27be80893671b13cf9",
+   "pathPrefixesReplaced": false
+  },
+  {
+   "file": "gate_luna_cost/w1-A2-S0-7.json",
+   "origin": "next-round/stop-judgment/formal-b1b2/b2-report/tools/w1-A2-S0-7/cost.json",
+   "originalSha256": "72f05eedfb4a3aa4be2de9715a3446535a8543203a4d48fce0373328c7649e79",
+   "shippedSha256": "72f05eedfb4a3aa4be2de9715a3446535a8543203a4d48fce0373328c7649e79",
+   "pathPrefixesReplaced": false
+  },
+  {
+   "file": "gate_luna_cost/w1-A2-S0-8.json",
+   "origin": "next-round/stop-judgment/formal-b1b2/b2-report/tools/w1-A2-S0-8/cost.json",
+   "originalSha256": "754686dcaed23893b3f83cbdfe63ad0c590206f647f32b04257be81a27426f33",
+   "shippedSha256": "754686dcaed23893b3f83cbdfe63ad0c590206f647f32b04257be81a27426f33",
+   "pathPrefixesReplaced": false
+  },
+  {
+   "file": "gate_luna_cost/w1-A2-S0-9.json",
+   "origin": "next-round/stop-judgment/formal-b1b2/b2-report/tools/w1-A2-S0-9/cost.json",
+   "originalSha256": "75ac42d3fd139424b15e8c3891bd8800d245763795a69cdfba96a457553a0b34",
+   "shippedSha256": "75ac42d3fd139424b15e8c3891bd8800d245763795a69cdfba96a457553a0b34",
+   "pathPrefixesReplaced": false
+  }
+ ]
+}

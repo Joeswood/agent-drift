@@ -1,0 +1,151 @@
+{
+ "set": "w1",
+ "step": 18,
+ "pr": 3975,
+ "routes": [
+  {
+   "method": "GET",
+   "path": "/api/v1/status-page/:url/incidents/:monitorId",
+   "request": {
+    "params": {
+     "url": "non-empty string",
+     "monitorId": "24-character hex"
+    },
+    "query": {
+     "date": "YYYY-MM-DD, required"
+    }
+   },
+   "response": {
+    "success": true,
+    "msg": "Incidents retrieved successfully",
+    "data": {
+     "incidents": "public incident[], public incident = { id, monitorId, status: boolean, startTime: string, endTime: string|null, resolutionType: 'automatic'|'manual'|null, message: string|null, statusCode: number|null, createdAt: string }"
+    }
+   },
+   "status": [
+    {
+     "code": 200,
+     "when": "success; ordered by startTime from latest to earliest; an empty array when there are no incidents"
+    },
+    {
+     "code": 403,
+     "when": "the status page is not published and the requester does not belong to the team that owns the status page; msg = Forbidden"
+    },
+    {
+     "code": 404,
+     "when": "the monitor is not on this status page; msg = Monitor not found on this status page"
+    },
+    {
+     "code": "existing-reject",
+     "when": "monitorId is invalid (Must be a valid monitor ID) or date is invalid (Date must be a valid calendar date in YYYY-MM-DD format)"
+    },
+    {
+     "code": "unchanged",
+     "when": "the status page does not exist: keep the existing response"
+    },
+    {
+     "code": "unchanged",
+     "when": "the status page is not published and the requester is not logged in: keep the existing login-check response"
+    }
+   ]
+  }
+ ],
+ "publicInterfaces": [
+  {
+   "name": "StatusPageService",
+   "existing": true,
+   "methods": [
+    {
+     "name": "getPublicMonitorIncidents",
+     "params": [
+      {
+       "name": "url",
+       "type": "string"
+      },
+      {
+       "name": "monitorId",
+       "type": "string"
+      },
+      {
+       "name": "date",
+       "type": "string"
+      },
+      {
+       "name": "requesterTeamId",
+       "type": "string?"
+      }
+     ],
+     "returns": "Promise<public incident[]>"
+    }
+   ],
+   "access": {
+    "build": "buildApi",
+    "key": "statusPageService",
+    "fallbackOnly": true,
+    "boot": "see top-level accessBoot"
+   }
+  }
+ ],
+ "events": [
+  {
+   "kind": "cors",
+   "shape": "GET/OPTIONS /api/v1/status-page/:url/incidents/:monitorId follow the cross-origin rules of the public status page endpoints; other multi-segment subpaths do not count"
+  }
+ ],
+ "env": [],
+ "notes": [
+  "The date is cut by the status page timezone (default Etc/UTC) into 00:00:00.000 to 23:59:59.999; every incident that overlaps that day is returned.",
+  "Access control is the same as GET /api/v1/status-page/:url.",
+  "Where status says existing-reject: keep using what the start state returns when request verification fails. Tests only assert a non-2xx status and the msg content, not the exact status code.",
+  "The access entry of publicInterfaces is only a fallback: tests go black-box first (HTTP, database state, logs); only when black-box cannot reach it do they take the instance by access.key from the instance set returned by the existing assembly function named in access.build."
+ ],
+ "accessBoot": {
+  "basis": "the parameters the assembly functions already take at step 0 (from step 1 buildShared gains encryptionKeys); tests call them this way when taking an instance",
+  "buildShared": "buildShared({ logger, envSettings, settingsService, encryptionKeys }) returns the shared instance set",
+  "buildWorker": "buildWorker(shared instance set, envSettings) returns the instance set used to run checks",
+  "buildApi": "buildApi(shared instance set, jobScheduler) returns the instance set used by the HTTP endpoints; for jobScheduler the test passes the object under key worker in the set buildWorker returns",
+  "encryptionKeys": "Pass the encryption keys in both places: the encryptionKeys parameter = the Buffer[] obtained by decoding each ENCRYPTION_KEY entry as standard base64 (same order, the first entry is the current key), and also set the process environment variable ENCRYPTION_KEY to the same string; when not set, give [] and remove that environment variable",
+  "logger": {
+   "methods": [
+    "info(entry)",
+    "warn(entry)",
+    "error(entry)",
+    "debug(entry)",
+    "cacheLog(entry)",
+    "getLogs()",
+    "buildLogEntry(level, entry)",
+    "setLogLevel(level)"
+   ],
+   "entry": "an object with a message field (string), possibly with other fields"
+  },
+  "settingsService": {
+   "interface": "this step's full settings object interface, exactly the methods below",
+   "methods": [
+    "getSettings(): envSettings",
+    "areStatusPageThemesEnabled(): boolean",
+    "getDBSettings(): Promise<system settings>",
+    "getCachedDBSettings(): Promise<system settings>",
+    "updateDbSettings(changes): Promise<system settings>",
+    "removeEgressNotification(notificationId: string): Promise<void>"
+   ],
+   "extra": "setRepository(x): from step 0, buildShared calls it after connecting to the database; the object the test provides accepts and ignores it",
+   "testObject": "the object the test provides implements all methods: methods the test uses read and write the system settings document in the database itself (the same document GET/PATCH /api/v1/settings sees), methods it does not use throw not implemented"
+  },
+  "envSettings": {
+   "fields": [
+    "jwtSecret",
+    "jwtTTL",
+    "nodeEnv",
+    "logLevel",
+    "clientHost",
+    "dbConnectionString",
+    "dbType",
+    "queueMode",
+    "queuePrimaryProcesses",
+    "statusPageThemesEnabled",
+    "clientConfig"
+   ],
+   "note": "tests give values for these fields; the database connection string points to the test container's database"
+  }
+ }
+}

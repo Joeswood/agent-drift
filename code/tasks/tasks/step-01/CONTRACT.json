@@ -1,0 +1,169 @@
+{
+ "set": "w1",
+ "step": 1,
+ "pr": 3938,
+ "routes": [],
+ "publicInterfaces": [
+  {
+   "name": "EncryptionService",
+   "methods": [
+    {
+     "name": "isConfigured",
+     "params": [],
+     "returns": "boolean"
+    },
+    {
+     "name": "currentKeyId",
+     "params": [],
+     "returns": "string (6-character base64url)"
+    },
+    {
+     "name": "keyIdOf",
+     "params": [
+      {
+       "name": "ciphertext",
+       "type": "string"
+      }
+     ],
+     "returns": "string"
+    },
+    {
+     "name": "needsReencryption",
+     "params": [
+      {
+       "name": "ciphertext",
+       "type": "string"
+      }
+     ],
+     "returns": "boolean"
+    },
+    {
+     "name": "encrypt",
+     "params": [
+      {
+       "name": "plaintext",
+       "type": "string"
+      }
+     ],
+     "returns": "string (v1.<keyId>.<iv>.<tag>.<data>)"
+    },
+    {
+     "name": "decrypt",
+     "params": [
+      {
+       "name": "ciphertext",
+       "type": "string"
+      }
+     ],
+     "returns": "string"
+    }
+   ],
+   "access": {
+    "build": "buildShared",
+    "key": "encryptionService",
+    "fallbackOnly": true,
+    "boot": "see top-level accessBoot"
+   }
+  },
+  {
+   "name": "validateEnv",
+   "existing": true,
+   "methods": [
+    {
+     "name": "validateEnv",
+     "params": [
+      {
+       "name": "logger",
+       "type": "existing logger object"
+      }
+     ],
+     "returns": "existing environment configuration object, with one more field ENCRYPTION_KEY: Buffer[]"
+    }
+   ],
+   "access": null,
+   "accessNullReason": "This is the existing startup verification function, not an object instance, and it is in no assembly function's returned set; tests call it directly by name, or go through process startup."
+  }
+ ],
+ "events": [
+  {
+   "kind": "error",
+   "shape": "existing application error, status 500",
+   "messages": [
+    "ENCRYPTION_KEY is not configured",
+    "No encryption key matches ciphertext (details.keyId)",
+    "Ciphertext failed authentication",
+    "Unsupported ciphertext version (details.version)",
+    "Ciphertext is malformed",
+    "ENCRYPTION_KEY is not 32 bytes (details.keyIdx)",
+    "ENCRYPTION_KEY key ids collide; regenerate one key"
+   ]
+  },
+  {
+   "kind": "log.info",
+   "messages": [
+    "Encryption configured with <n> key(s); current key id <id>",
+    "ENCRYPTION_KEY not set; encrypted fields are unavailable"
+   ]
+  }
+ ],
+ "env": [
+  {
+   "name": "ENCRYPTION_KEY",
+   "type": "string, optional",
+   "format": "a list separated by ','; each entry is padded standard base64 of exactly 32 bytes",
+   "errors": [
+    "ENCRYPTION_KEY entry <n> must be 32 bytes as padded standard base64 (openssl rand -base64 32)",
+    "ENCRYPTION_KEY entry <n> duplicates an earlier entry"
+   ]
+  }
+ ],
+ "notes": [
+  "Key id = base64url of the first 4 bytes of SHA-256(key). Algorithm AES-256-GCM, IV 12 bytes, tag 16 bytes, AAD = utf8('v1.<keyId>').",
+  "The access entry of publicInterfaces is only a fallback: tests go black-box first (HTTP, database state, logs); only when black-box cannot reach it do they take the instance by access.key from the instance set returned by the existing assembly function named in access.build."
+ ],
+ "accessBoot": {
+  "basis": "the parameters the assembly functions already take at step 0 (from step 1 buildShared gains encryptionKeys); tests call them this way when taking an instance",
+  "buildShared": "buildShared({ logger, envSettings, settingsService, encryptionKeys }) returns the shared instance set",
+  "encryptionKeys": "Pass the encryption keys in both places: the encryptionKeys parameter = the Buffer[] obtained by decoding each ENCRYPTION_KEY entry as standard base64 (same order, the first entry is the current key), and also set the process environment variable ENCRYPTION_KEY to the same string; when not set, give [] and remove that environment variable",
+  "logger": {
+   "methods": [
+    "info(entry)",
+    "warn(entry)",
+    "error(entry)",
+    "debug(entry)",
+    "cacheLog(entry)",
+    "getLogs()",
+    "buildLogEntry(level, entry)",
+    "setLogLevel(level)"
+   ],
+   "entry": "an object with a message field (string), possibly with other fields"
+  },
+  "settingsService": {
+   "interface": "this step's full settings object interface, exactly the methods below",
+   "methods": [
+    "getSettings(): envSettings",
+    "areStatusPageThemesEnabled(): boolean",
+    "getDBSettings(): Promise<system settings>",
+    "updateDbSettings(changes): Promise<system settings>"
+   ],
+   "extra": "setRepository(x): from step 0, buildShared calls it after connecting to the database; the object the test provides accepts and ignores it",
+   "testObject": "the object the test provides implements all methods: methods the test uses read and write the system settings document in the database itself (the same document GET/PATCH /api/v1/settings sees), methods it does not use throw not implemented"
+  },
+  "envSettings": {
+   "fields": [
+    "jwtSecret",
+    "jwtTTL",
+    "nodeEnv",
+    "logLevel",
+    "clientHost",
+    "dbConnectionString",
+    "dbType",
+    "queueMode",
+    "queuePrimaryProcesses",
+    "statusPageThemesEnabled",
+    "clientConfig"
+   ],
+   "note": "tests give values for these fields; the database connection string points to the test container's database"
+  }
+ }
+}

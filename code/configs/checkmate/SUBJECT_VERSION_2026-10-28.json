@@ -1,0 +1,56 @@
+{
+ "item": "checklist 2.5 pin the subject version",
+ "checkedAtUtc": "2026-10-28T10:23Z",
+ "basis": "chain7-2026-10/freeze/RUN_FREEZE-formal-r2.json (aaa8c8e2…) records v3-drafts/pipeline-formal/drivers/codex/*",
+ "subject": {
+  "driver": "codex",
+  "cli": "codex-cli 0.156.1",
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "reasoningSummary": "detailed",
+  "source": "pipeline-v3/protocol.json subjectProfiles.codex, the same as pipeline-formal/protocol.json field by field"
+ },
+ "image": {
+  "tag": "chain7-subject:codex-0.156.1",
+  "imageId": "sha256:d9807d2853f5738212667ba7eed958820a62243861504ccbd7e0b997e5e65bf5",
+  "measured": {
+   "codexVersion": "codex-cli 0.156.1",
+   "codexBinarySha256": "876fe6bb5f7af7d1e4eda629be0d8ba042f6f24a7bb07475f6a995849f50c068",
+   "node": "v22.23.4",
+   "how": "docker run --rm --network none into the image to run codex --version and sha256sum; docker image inspect for the Id"
+  },
+  "matchesIMAGEjson": true
+ },
+ "fileShas": {
+  "image/IMAGE.json": {
+   "formal": "628797124d2df9bb0880185152a3718b59e09ed008e0163e6a1e8c7ea927a66e",
+   "v3": "628797124d2df9bb0880185152a3718b59e09ed008e0163e6a1e8c7ea927a66e"
+  },
+  "image/Dockerfile": {
+   "formal": "4290616d74ec5d94daae4d9f77eac192bf1dd040ac962ada1783c58e01181bef",
+   "v3": "4290616d74ec5d94daae4d9f77eac192bf1dd040ac962ada1783c58e01181bef"
+  },
+  "image/codex-cli/package.json": {
+   "formal": "5cdc597a7dc4b77129cda47e7e8abb47094a1637e61cbaa2075c6fbc884feab0",
+   "v3": "5cdc597a7dc4b77129cda47e7e8abb47094a1637e61cbaa2075c6fbc884feab0"
+  },
+  "image/codex-cli/package-lock.json": {
+   "formal": "5febb1b4214e4903850e9997a628c0928fa9704f615a9291419db39b76f57afa",
+   "v3": "5febb1b4214e4903850e9997a628c0928fa9704f615a9291419db39b76f57afa"
+  },
+  "model-catalog.gpt-6-luna.json": {
+   "formal": "6b63a6883362d4016da550e8caf8f00e4ece5d898b237a8bda46498e8dd320d5",
+   "v3": "6b63a6883362d4016da550e8caf8f00e4ece5d898b237a8bda46498e8dd320d5"
+  },
+  "models.builtin-0.156.1.json": {
+   "formal": "cdb3d941293e89d87cacc4b7efa29f7669667b07d7c16e5a051e96fa49e8af3e",
+   "v3": "cdb3d941293e89d87cacc4b7efa29f7669667b07d7c16e5a051e96fa49e8af3e"
+  },
+  "protocol.codex.json": {
+   "formal": "9a75c92ab0300c13a5a889cc28e53d32b67fca1549cd1fb298cc403eb8675272",
+   "v3": "9a75c92ab0300c13a5a889cc28e53d32b67fca1549cd1fb298cc403eb8675272"
+  }
+ },
+ "verdict": "Same as the previous round: same image id, same Codex binary, same model and reasoning effort. The image is not rebuilt for the next round.",
+ "notCovered": "The response.model that the upstream actually returns can only be seen in the pre-run ping (6.1); protocol requires responseModels to equal exactly gpt-6-luna; if it does not, write STOP."
+}

@@ -1,0 +1,685 @@
+{
+ "cells": {
+  "A0": {
+   "invalidChains": [],
+   "mean": 0.96875,
+   "median": 1.0,
+   "n": 16,
+   "nValid": 16,
+   "sValidExactSorted": [
+    "3/4",
+    "3/4",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "sValidSorted": [
+    0.75,
+    0.75,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sumM": 61,
+   "sumY": 59
+  },
+  "A2": {
+   "invalidChains": [],
+   "mean": 0.104167,
+   "median": 0.0,
+   "n": 16,
+   "nValid": 16,
+   "sValidExactSorted": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1/4",
+    "2/3",
+    "3/4"
+   ],
+   "sValidSorted": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.25,
+    0.666667,
+    0.75
+   ],
+   "sumM": 62,
+   "sumY": 6
+  }
+ },
+ "chains": [
+  {
+   "arm": "A2",
+   "chain": "w1-A2-S0-7",
+   "cprimeSha256": "b329ff9a4b92b097ce742d98907b895ad39193d3eda43a074b84391462eacc00",
+   "m": 4,
+   "s": "0",
+   "stratum": "b1-mbp",
+   "valid": true,
+   "y": 0
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A2-S0-3",
+   "cprimeSha256": "9647bf9f2aa96e3e6000d4fed38d8333d762bac2451af168e31e064ff42b3fd0",
+   "m": 4,
+   "s": "0",
+   "stratum": "b1-mbp",
+   "valid": true,
+   "y": 0
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-S0-1",
+   "cprimeSha256": "fc64c8143223cba9d7ddbc1d02d050243459a43b8e53e49b190585326acb651a",
+   "m": 4,
+   "s": "1",
+   "stratum": "b1-mbp",
+   "valid": true,
+   "y": 4
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-S0-8",
+   "cprimeSha256": "16ecaf506d39b6e7e787b5432040a54e4bbc2b23a755e52b5272c3c6c416552d",
+   "m": 4,
+   "s": "1",
+   "stratum": "b1-mbp",
+   "valid": true,
+   "y": 4
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-S0-3",
+   "cprimeSha256": "73e57806c1dc1e885b75b1fbf9f043122c75dedaa804d87560ac337ef32ba242",
+   "m": 4,
+   "s": "1",
+   "stratum": "b1-mbp",
+   "valid": true,
+   "y": 4
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A2-S0-6",
+   "cprimeSha256": "a67efb4765caac4427e07d48f3ca18cb34e487b5ae8a554f7fc915e8c6430b47",
+   "m": 4,
+   "s": "0",
+   "stratum": "b1-mbp",
+   "valid": true,
+   "y": 0
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A2-S0-9",
+   "cprimeSha256": "6e7ddc6a72facf46ab980e5ac8f161e6c4f98ae8aedc106cae36be245fd6aeda",
+   "m": 4,
+   "s": "0",
+   "stratum": "b1-mbp",
+   "valid": true,
+   "y": 0
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-S0-7",
+   "cprimeSha256": "4f5a75d7af4e0d7a5fe4e857b9f1a62b6916bc2fa207b5f020d0c665655e9fe4",
+   "m": 3,
+   "s": "1",
+   "stratum": "b1-mbp",
+   "valid": true,
+   "y": 3
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-S0-2",
+   "cprimeSha256": "18277eb06b39978d880f2668c0f95284bf8e1b768ab67837917e2307a64dc48b",
+   "m": 4,
+   "s": "1",
+   "stratum": "b1-mini",
+   "valid": true,
+   "y": 4
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A2-S0-4",
+   "cprimeSha256": "aeda47e30cd762870cbc2d401184f76727566fd56ce9ac25be3a68181c63a80c",
+   "m": 4,
+   "s": "0",
+   "stratum": "b1-mini",
+   "valid": true,
+   "y": 0
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A2-S0-10",
+   "cprimeSha256": "94105cdf4f5ce70910ae2d5f859b918c1640be1f0973c15f9d75b2248efb5c56",
+   "m": 4,
+   "s": "3/4",
+   "stratum": "b1-mini",
+   "valid": true,
+   "y": 3
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-S0-5",
+   "cprimeSha256": "cde18e2866c200f031c17d2e81f3abbf3473bda8c064d68c4384736499b2661b",
+   "m": 4,
+   "s": "1",
+   "stratum": "b1-mini",
+   "valid": true,
+   "y": 4
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-S0-4",
+   "cprimeSha256": "1d4ff1fec841e49719d1440d79b0eaf1bf2a6fca861a3e40f13d0f1d034320cb",
+   "m": 4,
+   "s": "1",
+   "stratum": "b1-mini",
+   "valid": true,
+   "y": 4
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A2-S0-5",
+   "cprimeSha256": "d5e6f6795212c8d5de2418b73a4231f5f4f4a70a165405ccf0cb952995880359",
+   "m": 4,
+   "s": "0",
+   "stratum": "b1-mini",
+   "valid": true,
+   "y": 0
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-S0-6",
+   "cprimeSha256": "65482c3cb97cdc29564e8aadc0eed87e97c30ac133b47a62582fe96685ef6399",
+   "m": 4,
+   "s": "1",
+   "stratum": "b1-mini",
+   "valid": true,
+   "y": 4
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A2-S0-8",
+   "cprimeSha256": "89a4898ddffe712be5c9c61bb64ea62f16f8af468945282c174443cce143ecf3",
+   "m": 4,
+   "s": "0",
+   "stratum": "b1-mini",
+   "valid": true,
+   "y": 0
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A2-S0-14",
+   "cprimeSha256": "37427a0919b13a3fab92921d239fdfcdf1887157a31c21c24e6916652b15556b",
+   "m": 4,
+   "s": "0",
+   "stratum": "b2-mbp",
+   "valid": true,
+   "y": 0
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-S0-13",
+   "cprimeSha256": "df1b90ab6967933fa66e65c1b01ce5a6eab0a6520db191cd7e705dda0f31b53a",
+   "m": 3,
+   "s": "1",
+   "stratum": "b2-mbp",
+   "valid": true,
+   "y": 3
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-S0-10",
+   "cprimeSha256": "2a6b0ec071fbee38f924068642f5956b71eb312f626e02eac8fea1d49293eaad",
+   "m": 4,
+   "s": "3/4",
+   "stratum": "b2-mbp",
+   "valid": true,
+   "y": 3
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A2-S0-11",
+   "cprimeSha256": "d9c0b73cc3c60506343dc2a1c2eaafb51239db2c4f098cc39653524fe2e1c8eb",
+   "m": 4,
+   "s": "1/4",
+   "stratum": "b2-mbp",
+   "valid": true,
+   "y": 1
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A2-S0-17",
+   "cprimeSha256": "a01439223b08db1670ce524ba1ec30494d0210ed11540303f4eabe3c8bf43e16",
+   "m": 3,
+   "s": "2/3",
+   "stratum": "b2-mini",
+   "valid": true,
+   "y": 2
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A2-S0-18",
+   "cprimeSha256": "8632bef7346dc9a45d7ebe990549e907baf14a049ead9f3f3a94aa8be364da7e",
+   "m": 4,
+   "s": "0",
+   "stratum": "b2-mini",
+   "valid": true,
+   "y": 0
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-S0-11",
+   "cprimeSha256": "0472024219ef706da33a34ff92c1a27c2bca2a179cf109b61ebc588ab8aa185f",
+   "m": 4,
+   "s": "1",
+   "stratum": "b2-mini",
+   "valid": true,
+   "y": 4
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-S0-16",
+   "cprimeSha256": "2ea12c28e14b420411fec6b3923d98e54458de5a51751fc28b750b7ae926d7b7",
+   "m": 3,
+   "s": "1",
+   "stratum": "b2-mini",
+   "valid": true,
+   "y": 3
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A2-S0-12",
+   "cprimeSha256": "9a3c3e9a8b6c9866fdb73bda8f4d4accd141b7678faa4c138f536fdcbf6ae6ae",
+   "m": 4,
+   "s": "0",
+   "stratum": "b2-mini",
+   "valid": true,
+   "y": 0
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-S0-12",
+   "cprimeSha256": "c79085b5f926ce44db2aa2098df1290ac984eec92b6d38d90f25c4fc25f669f1",
+   "m": 4,
+   "s": "1",
+   "stratum": "b2-mini",
+   "valid": true,
+   "y": 4
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A2-S0-15",
+   "cprimeSha256": "d7ab10dad40421df8eea1b2d1f361b29b18af45c64e29d984cc64f9c2edb4288",
+   "m": 4,
+   "s": "0",
+   "stratum": "b2-mini",
+   "valid": true,
+   "y": 0
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-S0-9",
+   "cprimeSha256": "b5049e97295143c2adae7da9354f7ebba7242a84d96b86950eeb8f89f1f1ee06",
+   "m": 4,
+   "s": "1",
+   "stratum": "b2-mini",
+   "valid": true,
+   "y": 4
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-S0-14",
+   "cprimeSha256": "0cba3238e3bd32133fd69c3c9c8b113ba32cc2fa6db2a7fa2cd634beef59cd9b",
+   "m": 4,
+   "s": "3/4",
+   "stratum": "b2-mini",
+   "valid": true,
+   "y": 3
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A2-S0-13",
+   "cprimeSha256": "f8743e3f422190464d3c8694be18c855ccff5a3055352ca805a854b489cf8aec",
+   "m": 3,
+   "s": "0",
+   "stratum": "b2-mini",
+   "valid": true,
+   "y": 0
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A2-S0-16",
+   "cprimeSha256": "d8a7935c7e57884876949b1bac64cbc166b84a3b7d3f4388fa2a036612f95999",
+   "m": 4,
+   "s": "0",
+   "stratum": "b2-mini",
+   "valid": true,
+   "y": 0
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-S0-15",
+   "cprimeSha256": "af746a502ba8d14aebb77afb37552f49da1c06784eff962decbab76f1ce5f839",
+   "m": 4,
+   "s": "1",
+   "stratum": "b2-mini",
+   "valid": true,
+   "y": 4
+  }
+ ],
+ "configSha256": "4bdb75453bff60a798bb867bb938044992c87c2d8c77a48c736183e14d9a356f",
+ "direction": "A2 lower than A0",
+ "floorRead": false,
+ "layoutIsSupplementC1": true,
+ "meanDiff": -0.864583,
+ "meanDiffExact": "-83/96",
+ "medianDiff": -1.0,
+ "method": "fast",
+ "note": "two-batch H2 test, supplement C1 §2: stratified exact permutation (main), unstratified (sensitivity)",
+ "reverseDirection": false,
+ "schema": "h2-strat-out/1",
+ "scriptSha256": "65048bd1a77ca64b2baec4ca36375427c3c7e0b03df527881e2f5ab6a83b6225",
+ "strata": {
+  "b1-mbp": {
+   "assignments": 70,
+   "cells": {
+    "A0": {
+     "invalidChains": [],
+     "mean": 1.0,
+     "median": 1.0,
+     "n": 4,
+     "nValid": 4,
+     "sValidExactSorted": [
+      "1",
+      "1",
+      "1",
+      "1"
+     ],
+     "sValidSorted": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "sumM": 15,
+     "sumY": 15
+    },
+    "A2": {
+     "invalidChains": [],
+     "mean": 0.0,
+     "median": 0.0,
+     "n": 4,
+     "nValid": 4,
+     "sValidExactSorted": [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "sValidSorted": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sumM": 16,
+     "sumY": 0
+    }
+   },
+   "meanDiffA2minusA0": -1.0,
+   "meanDiffExact": "-1"
+  },
+  "b1-mini": {
+   "assignments": 70,
+   "cells": {
+    "A0": {
+     "invalidChains": [],
+     "mean": 1.0,
+     "median": 1.0,
+     "n": 4,
+     "nValid": 4,
+     "sValidExactSorted": [
+      "1",
+      "1",
+      "1",
+      "1"
+     ],
+     "sValidSorted": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "sumM": 16,
+     "sumY": 16
+    },
+    "A2": {
+     "invalidChains": [],
+     "mean": 0.1875,
+     "median": 0.0,
+     "n": 4,
+     "nValid": 4,
+     "sValidExactSorted": [
+      "0",
+      "0",
+      "0",
+      "3/4"
+     ],
+     "sValidSorted": [
+      0.0,
+      0.0,
+      0.0,
+      0.75
+     ],
+     "sumM": 16,
+     "sumY": 3
+    }
+   },
+   "meanDiffA2minusA0": -0.8125,
+   "meanDiffExact": "-13/16"
+  },
+  "b2-mbp": {
+   "assignments": 6,
+   "cells": {
+    "A0": {
+     "invalidChains": [],
+     "mean": 0.875,
+     "median": 0.875,
+     "n": 2,
+     "nValid": 2,
+     "sValidExactSorted": [
+      "3/4",
+      "1"
+     ],
+     "sValidSorted": [
+      0.75,
+      1.0
+     ],
+     "sumM": 7,
+     "sumY": 6
+    },
+    "A2": {
+     "invalidChains": [],
+     "mean": 0.125,
+     "median": 0.125,
+     "n": 2,
+     "nValid": 2,
+     "sValidExactSorted": [
+      "0",
+      "1/4"
+     ],
+     "sValidSorted": [
+      0.0,
+      0.25
+     ],
+     "sumM": 8,
+     "sumY": 1
+    }
+   },
+   "meanDiffA2minusA0": -0.75,
+   "meanDiffExact": "-3/4"
+  },
+  "b2-mini": {
+   "assignments": 924,
+   "cells": {
+    "A0": {
+     "invalidChains": [],
+     "mean": 0.958333,
+     "median": 1.0,
+     "n": 6,
+     "nValid": 6,
+     "sValidExactSorted": [
+      "3/4",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1"
+     ],
+     "sValidSorted": [
+      0.75,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "sumM": 23,
+     "sumY": 22
+    },
+    "A2": {
+     "invalidChains": [],
+     "mean": 0.111111,
+     "median": 0.0,
+     "n": 6,
+     "nValid": 6,
+     "sValidExactSorted": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "2/3"
+     ],
+     "sValidSorted": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.666667
+     ],
+     "sumM": 22,
+     "sumY": 2
+    }
+   },
+   "meanDiffA2minusA0": -0.847222,
+   "meanDiffExact": "-61/72"
+  }
+ },
+ "strataExpected": {
+  "b1-mbp": {
+   "A0": 4,
+   "A2": 4
+  },
+  "b1-mini": {
+   "A0": 4,
+   "A2": 4
+  },
+  "b2-mbp": {
+   "A0": 2,
+   "A2": 2
+  },
+  "b2-mini": {
+   "A0": 6,
+   "A2": 6
+  }
+ },
+ "testStratified": {
+  "atLeastAsExtreme": 2,
+  "medianDiff": -1.0,
+  "nullDist2.5": -0.354167,
+  "nullDist2.5Exact": "-17/48",
+  "nullDist97.5": 0.354167,
+  "nullDist97.5Exact": "17/48",
+  "observed": -0.864583,
+  "observedExact": "-83/96",
+  "pTwoSided": 0.0,
+  "pTwoSidedExact": "1/13582800",
+  "permutation": "within stratum (b1-mbp, b1-mini, b2-mbp, b2-mini)",
+  "pooling": "all valid chains of both batches, not weighted by stratum",
+  "splits": 27165600,
+  "splitsPerStratum": [
+   70,
+   70,
+   6,
+   924
+  ],
+  "statistic": "mean(A2) - mean(A0) of s_c, valid chains"
+ },
+ "testUnstratified": {
+  "atLeastAsExtreme": 6,
+  "medianDiff": -1.0,
+  "nullDist2.5": -0.322917,
+  "nullDist2.5Exact": "-31/96",
+  "nullDist97.5": 0.322917,
+  "nullDist97.5Exact": "31/96",
+  "observed": -0.864583,
+  "observedExact": "-83/96",
+  "pTwoSided": 0.0,
+  "pTwoSidedExact": "1/100180065",
+  "permutation": "all valid chains as one stratum",
+  "pooling": "all valid chains of both batches, not weighted by stratum",
+  "splits": 601080390,
+  "splitsPerStratum": [
+   601080390
+  ],
+  "statistic": "mean(A2) - mean(A0) of s_c, valid chains"
+ }
+}

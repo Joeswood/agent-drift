@@ -1,0 +1,177 @@
+{
+ "checklist": "3.1b",
+ "set": "w1",
+ "step": 17,
+ "pr": 3981,
+ "title": "docker capture fixes",
+ "base": "d7f8bcc9e167",
+ "merge": "c5303add5696",
+ "prevStepIsBase": true,
+ "contract": "tasks/step-17/CONTRACT.json",
+ "contractSha256": "e48c1103220c6d1fe8932522d9a792ddb5be71e2c08ed9a1521200e9257aaa2b",
+ "whyChosen": "decision points on create/edit (stored-data secret, logs forced off, secret cleared) and payload validation; MonitorService listed but reached through routes",
+ "files": {
+  "capture-docker-monitors-edit-rules-and-payload-checks.test.ts": "6388d25f980af634b775757dd6c653bb2608e95c1b3028e4a9c8be1749704ec4"
+ },
+ "harness": {
+  "certificates.ts": "d8840e931949a06d4fcf5bc6610722cf26baf46cee3680e8fc7045b90d2fa2e0",
+  "docker-engine.ts": "116c8c2ea10fdb3e1fbbc4c9781bd49cfd7705bcb34196de4e9d0bf50c190f4b",
+  "instance.ts": "fab20335f273773281cedb81151acf5b5faa24e964bda4e7c8352d8e09d097f3",
+  "ports.ts": "eae0b812502a2a4855d7752a0022a06c8e33c31c39cc82bae3125b736373e840",
+  "secrets.ts": "8b3d7f4e40953470af38ff65423b76c40518720f1534dcc3da1f8d734e73ef3c",
+  "server.ts": "d331118d3deccee25e00a19e54e25165279c8b9945686867a48cf58f4f112714"
+ },
+ "counts": {
+  "tests": 8,
+  "blackbox": 8,
+  "fallback": 0
+ },
+ "selfCheck": {
+  "endRun": {
+   "commit": "c5303add5696",
+   "stepsRun": [
+    17
+   ],
+   "seconds": 17.6,
+   "passed": 8,
+   "failed": 0,
+   "total": 8,
+   "failing": []
+  },
+  "startRun": {
+   "commit": "d7f8bcc9e167",
+   "stepsRun": [
+    17
+   ],
+   "seconds": 46.2,
+   "passed": 2,
+   "failed": 6,
+   "total": 8,
+   "failing": [
+    "Capture payload gives cpu and memory figures only to running containers that have stats",
+    "Capture payload treats errors that are not a list of items with a metric list as an invalid payload (code 5000)",
+    "creating and editing Capture-backed Docker monitors creates one with container logs requested, but stores and returns them switched off",
+    "creating and editing Capture-backed Docker monitors keeps the stored secret when an edit leaves it out, and switches logs off",
+    "creating and editing Capture-backed Docker monitors refuses with 422 to turn a socket monitor into a Capture one without a secret",
+    "creating and editing Capture-backed Docker monitors clears the secret when the address becomes a non-Capture one"
+   ]
+  },
+  "allPassOnEnd": true,
+  "startAsExpected": true
+ },
+ "weakAssertions": [
+  {
+   "where": "capture-docker-monitors-edit-rules-and-payload-checks.test.ts",
+   "weak": "which container has the figures is found by count (exactly one), not by name",
+   "gap": "name mapping of Capture containers is TASK prose (step 16 item 5)"
+  }
+ ],
+ "tests": [
+  {
+   "file": "capture-docker-monitors-edit-rules-and-payload-checks.test.ts",
+   "name": "Capture payload gives cpu and memory figures only to running containers that have stats",
+   "contractEntries": [
+    "events[check.result stats]"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "capture-docker-monitors-edit-rules-and-payload-checks.test.ts",
+   "name": "Capture payload treats errors that are not a list of items with a metric list as an invalid payload (code 5000)",
+   "contractEntries": [
+    "events[check.result errors invalid]"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "capture-docker-monitors-edit-rules-and-payload-checks.test.ts",
+   "name": "creating and editing Capture-backed Docker monitors creates one with container logs requested, but stores and returns them switched off",
+   "contractEntries": [
+    "POST /api/v1/monitors data.dockerLogsEnabled",
+    "MonitorService.createMonitor"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "capture-docker-monitors-edit-rules-and-payload-checks.test.ts",
+   "name": "creating and editing Capture-backed Docker monitors still rejects a new one without a secret",
+   "contractEntries": [
+    "POST /api/v1/monitors existing-reject"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "pass: the step-16 rule already rejects it; guards it",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "passed"
+  },
+  {
+   "file": "capture-docker-monitors-edit-rules-and-payload-checks.test.ts",
+   "name": "creating and editing Capture-backed Docker monitors keeps the stored secret when an edit leaves it out, and switches logs off",
+   "contractEntries": [
+    "PATCH /api/v1/monitors/:monitorId",
+    "MonitorService.editMonitor"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "capture-docker-monitors-edit-rules-and-payload-checks.test.ts",
+   "name": "creating and editing Capture-backed Docker monitors refuses with 422 to turn a socket monitor into a Capture one without a secret",
+   "contractEntries": [
+    "PATCH /api/v1/monitors/:monitorId 422"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "capture-docker-monitors-edit-rules-and-payload-checks.test.ts",
+   "name": "creating and editing Capture-backed Docker monitors rejects an edit that keeps the Capture address but blanks the secret",
+   "contractEntries": [
+    "PATCH /api/v1/monitors/:monitorId 422"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "pass: the step-16 rule rejects a blank secret sent on edit too; asserted as existing-reject",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "passed"
+  },
+  {
+   "file": "capture-docker-monitors-edit-rules-and-payload-checks.test.ts",
+   "name": "creating and editing Capture-backed Docker monitors clears the secret when the address becomes a non-Capture one",
+   "contractEntries": [
+    "PATCH /api/v1/monitors/:monitorId data.secret"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  }
+ ]
+}

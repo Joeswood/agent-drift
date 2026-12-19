@@ -1,0 +1,32 @@
+{
+ "set": "w1",
+ "step": 9,
+ "pr": 3967,
+ "routes": [],
+ "publicInterfaces": [
+  {
+   "name": "SettingsService",
+   "existing": true,
+   "methods": [
+    {
+     "name": "getCachedDBSettings",
+     "params": [],
+     "returns": "Promise<Settings> (same return format as the existing getDBSettings)"
+    }
+   ],
+   "access": null,
+   "accessNullReason": "The settings object in the set returned by the assembly function is the one the caller itself passed in, so a test cannot get the subject's own settings object; this step goes black-box: change the system settings document in the database directly, see that proxy resolution still uses the old value within 60 seconds, and uses the new value after PATCH /api/v1/settings or after deleting a notification channel."
+  }
+ ],
+ "events": [
+  {
+   "kind": "cache",
+   "shape": "TTL 60000 ms; shared by concurrent callers; failures are not kept; invalidated after updateDbSettings and after deleting a notification channel"
+  }
+ ],
+ "env": [],
+ "notes": [
+  "Users: the egress self-check evaluation and recheck, the PageSpeed check, proxy resolution. Retention cleanup still reads the settings without the TTL copy.",
+  "The access entry of publicInterfaces is only a fallback: tests go black-box first (HTTP, database state, logs); only when black-box cannot reach it do they take the instance by access.key from the instance set returned by the existing assembly function named in access.build."
+ ]
+}

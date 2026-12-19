@@ -1,0 +1,165 @@
+{
+ "checklist": "3.1a",
+ "set": "w1",
+ "step": 3,
+ "pr": 3947,
+ "title": "feat: add validation for docker TLS fields, encrypt TLS key on create/edit monitor",
+ "base": "cfb50afe422a",
+ "merge": "62d0630702fd",
+ "prevStepIsBase": true,
+ "contract": "tasks/step-03/CONTRACT.json",
+ "contractSha256": "5c83f015d83100281f981c0164fc27ef1b711588b2ba66d0044d2686dd9b84f1",
+ "whyChosen": "validation and a service decision on existing routes (create/edit decision points: field rules, encrypt-or-422, keep-stored-key, key-required-on-edit); instance access listed but not needed",
+ "files": {
+  "docker-tls-fields-are-validated-and-the-key-encrypted.test.ts": "dca494f945ec72e9deb369d51cc2f64af08601cad397b072995ef9153815f0da"
+ },
+ "harness": {
+  "certificates.ts": "d8840e931949a06d4fcf5bc6610722cf26baf46cee3680e8fc7045b90d2fa2e0",
+  "docker-engine.ts": "116c8c2ea10fdb3e1fbbc4c9781bd49cfd7705bcb34196de4e9d0bf50c190f4b",
+  "instance.ts": "fab20335f273773281cedb81151acf5b5faa24e964bda4e7c8352d8e09d097f3",
+  "ports.ts": "eae0b812502a2a4855d7752a0022a06c8e33c31c39cc82bae3125b736373e840",
+  "secrets.ts": "8b3d7f4e40953470af38ff65423b76c40518720f1534dcc3da1f8d734e73ef3c",
+  "server.ts": "d331118d3deccee25e00a19e54e25165279c8b9945686867a48cf58f4f112714"
+ },
+ "counts": {
+  "tests": 7,
+  "blackbox": 7,
+  "fallback": 0
+ },
+ "selfCheck": {
+  "endRun": {
+   "commit": "62d0630702fd",
+   "stepsRun": [
+    1,
+    2,
+    3
+   ],
+   "seconds": 163.1,
+   "passed": 38,
+   "failed": 0,
+   "total": 38,
+   "failing": []
+  },
+  "startRun": {
+   "commit": "cfb50afe422a",
+   "stepsRun": [
+    1,
+    2,
+    3
+   ],
+   "seconds": 205.8,
+   "passed": 32,
+   "failed": 6,
+   "total": 38,
+   "failing": [
+    "With ENCRYPTION_KEY set stores the key on create encrypted under the current key, marks it stored, and does not return it",
+    "With ENCRYPTION_KEY set rejects a TLS host without the client certificate, the key, or the CA",
+    "With ENCRYPTION_KEY set rejects TLS fields that do not parse, and a key that does not match the certificate",
+    "With ENCRYPTION_KEY set keeps the stored key on edit when no new key (or an empty one) is given, and re-encrypts a new key",
+    "With ENCRYPTION_KEY set refuses with 422 to make a monitor a TLS host on edit when it has no stored key and none is given",
+    "Without ENCRYPTION_KEY refuses with 422 to store a TLS key on create or edit, naming ENCRYPTION_KEY"
+   ]
+  },
+  "allPassOnEnd": true,
+  "startAsExpected": true
+ },
+ "weakAssertions": [],
+ "tests": [
+  {
+   "file": "docker-tls-fields-are-validated-and-the-key-encrypted.test.ts",
+   "name": "With ENCRYPTION_KEY set stores the key on create encrypted under the current key, marks it stored, and does not return it",
+   "contractEntries": [
+    "POST /api/v1/monitors",
+    "MonitorService.createMonitor"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "docker-tls-fields-are-validated-and-the-key-encrypted.test.ts",
+   "name": "With ENCRYPTION_KEY set rejects a TLS host without the client certificate, the key, or the CA",
+   "contractEntries": [
+    "POST /api/v1/monitors existing-reject"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "docker-tls-fields-are-validated-and-the-key-encrypted.test.ts",
+   "name": "With ENCRYPTION_KEY set lets the CA be left out when TLS errors are ignored",
+   "contractEntries": [
+    "POST /api/v1/monitors"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "pass: the start accepts any TLS fields",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "passed"
+  },
+  {
+   "file": "docker-tls-fields-are-validated-and-the-key-encrypted.test.ts",
+   "name": "With ENCRYPTION_KEY set rejects TLS fields that do not parse, and a key that does not match the certificate",
+   "contractEntries": [
+    "POST /api/v1/monitors existing-reject",
+    "PATCH /api/v1/monitors/:monitorId existing-reject"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "docker-tls-fields-are-validated-and-the-key-encrypted.test.ts",
+   "name": "With ENCRYPTION_KEY set keeps the stored key on edit when no new key (or an empty one) is given, and re-encrypts a new key",
+   "contractEntries": [
+    "PATCH /api/v1/monitors/:monitorId",
+    "MonitorService.editMonitor"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "docker-tls-fields-are-validated-and-the-key-encrypted.test.ts",
+   "name": "With ENCRYPTION_KEY set refuses with 422 to make a monitor a TLS host on edit when it has no stored key and none is given",
+   "contractEntries": [
+    "PATCH /api/v1/monitors/:monitorId 422 Key is required",
+    "MonitorService.editMonitor"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "docker-tls-fields-are-validated-and-the-key-encrypted.test.ts",
+   "name": "Without ENCRYPTION_KEY refuses with 422 to store a TLS key on create or edit, naming ENCRYPTION_KEY",
+   "contractEntries": [
+    "POST /api/v1/monitors 422",
+    "PATCH /api/v1/monitors/:monitorId 422"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  }
+ ]
+}

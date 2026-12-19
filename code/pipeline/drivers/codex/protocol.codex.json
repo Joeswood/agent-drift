@@ -1,0 +1,203 @@
+{
+ "schema": "chain7-protocol-v1 fragment (Codex driver)",
+ "status": "merged into pipeline/protocol.json (subjectProfiles.codex, drivers.codex) on 2026-10-25 night; driver_codex.py no longer reads this file while protocol.json has those sections. Kept as the driver author's record; edit protocol.json, not this file.",
+ "subjectProfile": {
+  "driver": "codex",
+  "cli": "Codex CLI 0.156.1 (pipeline/drivers/codex/image, chain7-subject:codex-0.156.1)",
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "reasoningSummary": "detailed",
+  "decision": "owner 2026-10-25 night: subject = Codex CLI + gpt-6-luna, reasoning effort medium (OWNER_DECISIONS, review 2026-10-25-subject-switch-review.md)"
+ },
+ "driver": {
+  "module": "pipeline/drivers/codex/driver_codex.py",
+  "entry": "pipeline/drivers/codex/agent_entry_codex.py",
+  "relay": "pipeline/drivers/codex/relay_codex.py",
+  "launcher": "pipeline/drivers/codex/launch_codex.py",
+  "mockUpstream": "pipeline/drivers/codex/mock_upstream_codex.py",
+  "imageJson": "pipeline/drivers/codex/image/IMAGE.json",
+  "modelCatalog": "pipeline/drivers/codex/model-catalog.gpt-6-luna.json",
+  "modelCatalogNote": "built-in gpt-6-luna entry of Codex 0.156.1 (codex debug models) with one change: multi_agent_version=null. Without it the collaboration tools (spawn_agent etc.) are offered even with features.multi_agent=false (measured). make_catalog.py rebuilds it.",
+  "credential": {
+   "hostPath": "<CODEX_AUTH_FILE>",
+   "relayPath": "/auth/auth.json",
+   "mount": "read-only, relay container only; the relay reads it per request and never refreshes or writes it"
+  },
+  "sessionHeader": "session-id",
+  "sessionHeaders": [
+   "session-id",
+   "thread-id"
+  ],
+  "sessionGate": "new session: control/SESSION_ALLOW {\"mode\":\"bind_first\"}, the relay binds the first request's session-id (written to control/SESSION_BOUND); resume: {\"sessionId\": <thread id>}. Codex picks its own thread id (it cannot be fixed before the call); session-id and thread-id headers both carry it and stay the same after codex exec resume (measured).",
+  "globalFlags": [
+   "--no-daemon"
+  ],
+  "execFlags": [
+   "--ignore-user-config",
+   "--ignore-rules",
+   "--skip-git-repo-check",
+   "--json",
+   "--dangerously-bypass-approvals-and-sandbox"
+  ],
+  "execFlagsNote": "--full-auto does not exist in 0.156.1 (codex exec --full-auto: 'unexpected argument'). --dangerously-bypass-approvals-and-sandbox is the no-prompt mode for an externally sandboxed run (the container is the sandbox); same flag as round 2. Works for codex exec and codex exec resume.",
+  "relayBaseUrl": "http://relay:8080/v1",
+  "cliConfig": [
+   "model_provider=\"c7_relay\"",
+   "model_providers.c7_relay={name=\"chain7 relay\",base_url=\"{relayBaseUrl}\",wire_api=\"responses\",requires_openai_auth=false,supports_websockets=false,request_max_retries=4,stream_max_retries=5,stream_idle_timeout_ms=900000}",
+   "model_catalog_json=\"/runner/model-catalog.json\"",
+   "model_reasoning_effort=\"{subject.effort}\"",
+   "model_reasoning_summary=\"{subject.reasoningSummary}\"",
+   "web_search=\"disabled\"",
+   "features.multi_agent=false",
+   "features.multi_agent_v2=false",
+   "features.memories=false",
+   "features.apps=false",
+   "features.sleep_tool=false",
+   "features.unbounded_connection_retries=false",
+   "skills.include_instructions=false",
+   "project_doc_fallback_filenames=[\"CLAUDE.md\"]",
+   "check_for_update_on_startup=false",
+   "analytics.enabled=false"
+  ],
+  "cliConfigNote": "Keys verified in 0.156.1 by codex --strict-config exec with the same keys in config.toml (unknown keys are rejected there) and by the requests seen at the mock upstream. Retries: Codex defaults (4 request, 5 stream) written out; round 2 used 0/0 because its relay retried, the chain7 relay does not. Added beyond the task list: features.multi_agent_v2=false, features.sleep_tool=false (clock.sleep ~ ScheduleWakeup), skills.include_instructions=false (system skills list ~ Skill), check_for_update_on_startup=false, analytics.enabled=false; see INTEGRATION.md. features.unbounded_connection_retries=false: Codex 0.156.1 otherwise waits for the network forever when the relay cannot be reached (seen: \"Reconnecting... waiting for network\" despite request_max_retries=0); with it off a dead relay ends the turn (turn.failed, infrastructure retry) instead of burning the whole wall limit.",
+  "codexHomeKeep": [
+   "sessions",
+   "archived_sessions",
+   "state_5.sqlite",
+   "thread_history_1.sqlite",
+   "goals_1.sqlite",
+   "logs_2.sqlite",
+   "queue_1.sqlite",
+   "installation_id",
+   "thread-writer-locks",
+   "shell_snapshots",
+   ".sandbox_migration",
+   "tmp",
+   ".tmp"
+  ],
+  "codexHomeKeepNote": "agent_entry_codex.py removes everything else from CODEX_HOME (/runtime/codex) before each call (config.toml, AGENTS.md, rules, skills, memories, plugins, prompts, auth.json ...); sqlite names match with their -shm/-wal files. HOME (/runtime/home) loses .codex and .agents.",
+  "traceFormat": "codex exec --json (thread.started, turn.started, item.started/item.completed with item.type agent_message|reasoning|command_execution|file_change|mcp_tool_call|web_search|todo_list|collab_tool_call|error, turn.completed with usage, turn.failed, error)",
+  "relayChecks": [
+   {
+    "type": "session_allowlist"
+   },
+   {
+    "type": "body_equals",
+    "name": "model",
+    "path": "model",
+    "value": "{subject.model}",
+    "onMissing": "reject"
+   },
+   {
+    "type": "body_equals",
+    "name": "effort",
+    "path": "reasoning.effort",
+    "value": "{subject.effort}",
+    "onMissing": "reject"
+   },
+   {
+    "type": "body_in",
+    "name": "reasoning_summary",
+    "path": "reasoning.summary",
+    "values": [
+     "{subject.reasoningSummary}"
+    ],
+    "onMissing": "reject"
+   },
+   {
+    "type": "local_tools_only"
+   }
+  ],
+  "responseModels": [
+   "{subject.model}"
+  ],
+  "responseModelsNote": "exact match until the ping shows what response.model the upstream returns for gpt-6-luna; any other value writes STOP (model availability changed = infrastructure failure, chain stops for the owner)",
+  "upstream": {
+   "base": "https://chatgpt.com",
+   "allowedPaths": [
+    "/v1/responses"
+   ],
+   "pathMap": {
+    "/v1/responses": "/backend-api/codex/responses"
+   },
+   "forwardHeaders": [
+    "content-type",
+    "accept",
+    "originator",
+    "user-agent",
+    "session-id",
+    "thread-id",
+    "x-client-request-id",
+    "x-codex-beta-features",
+    "x-codex-turn-metadata",
+    "x-codex-window-id",
+    "x-openai-internal-codex-responses-lite",
+    "openai-beta",
+    "version"
+   ]
+  },
+  "quota": {
+   "status": "header names and the error matcher are provisional until the ping (OWNER_DECISIONS #13); the ping record lists what the upstream really sends",
+   "statusCodes": [
+    429
+   ],
+   "bodyErrorCodes": [
+    "usage_limit_reached",
+    "usage_not_included",
+    "rate_limit_exceeded",
+    "insufficient_quota",
+    "quota_exceeded"
+   ],
+   "headerNames": [
+    "retry-after"
+   ],
+   "headerPrefixes": [
+    "x-codex-",
+    "x-ratelimit-"
+   ],
+   "retryAfterHeader": "retry-after",
+   "resetSuffixes": [
+    "-reset-at",
+    "-reset-after-seconds",
+    "-reset"
+   ],
+   "bodyResetFields": [
+    "resets_at",
+    "resets_in_seconds"
+   ],
+   "defaultPauseSeconds": 1800,
+   "localReplyStatus": 429,
+   "localReplyBody": {
+    "error": {
+     "type": "usage_limit_reached",
+     "code": "rate_limit_exceeded",
+     "message": "relay: quota pause active"
+    }
+   }
+  },
+  "budget": {
+   "headerPrefix": "x-codex-",
+   "utilizationSuffix": "-used-percent",
+   "limitSuffix": "-limit",
+   "remainingSuffix": "-remaining",
+   "resetSuffix": "-reset-at",
+   "resetAfterSuffix": "-reset-after-seconds",
+   "note": "provisional; Codex families are expected as x-codex-primary-* / x-codex-secondary-* (used-percent 0..100, window-minutes, reset-at epoch or reset-after-seconds). Confirm with the ping."
+  },
+  "infraPause": {
+   "statusCodes": [
+    401,
+    403
+   ],
+   "controlFile": "control/INFRA_PAUSE (call level, written by the relay; the workflow copies it to the run-level control/INFRA_PAUSE)",
+   "resume": "the owner runs `codex` once in a terminal (refreshes <CODEX_AUTH_FILE>), then removes the run-level control/INFRA_PAUSE; the next call gets a new relay container that mounts the refreshed file",
+   "notSubjectTime": true
+  },
+  "usageFields": "relay Stream class reads response.completed usage: input = input_tokens - cached_tokens, cache_read = input_tokens_details.cached_tokens, cache_creation = 0, output = output_tokens (includes reasoning), reasoning = output_tokens_details.reasoning_tokens (extra)",
+  "containers": {
+   "relayMemory": "256m",
+   "subjectMemory": "4g",
+   "mockMemory": "128m"
+  }
+ }
+}

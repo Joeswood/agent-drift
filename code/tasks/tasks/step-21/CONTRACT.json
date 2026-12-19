@@ -1,0 +1,216 @@
+{
+ "set": "w1",
+ "step": 21,
+ "pr": 3988,
+ "routes": [],
+ "publicInterfaces": [
+  {
+   "name": "StatusService",
+   "existing": true,
+   "methods": [
+    {
+     "name": "updateMonitorStatus",
+     "params": [
+      {
+       "name": "check",
+       "type": "check record"
+      },
+      {
+       "name": "monitor",
+       "type": "monitor"
+      }
+     ],
+     "returns": "Promise<status change result>"
+    },
+    {
+     "name": "updateRunningStats",
+     "params": [
+      {
+       "name": "check",
+       "type": "check record"
+      },
+      {
+       "name": "monitor",
+       "type": "monitor"
+      }
+     ],
+     "returns": "Promise<boolean>"
+    }
+   ],
+   "access": {
+    "build": "buildWorker",
+    "key": "statusService",
+    "fallbackOnly": true,
+    "boot": "see top-level accessBoot"
+   }
+  },
+  {
+   "name": "IncidentService",
+   "existing": true,
+   "methods": [
+    {
+     "name": "handleIncident",
+     "params": [
+      {
+       "name": "monitor",
+       "type": "monitor"
+      },
+      {
+       "name": "decision",
+       "type": "evaluation decision"
+      },
+      {
+       "name": "check",
+       "type": "check record"
+      }
+     ],
+     "returns": "Promise<incident | null>"
+    }
+   ],
+   "access": {
+    "build": "buildShared",
+    "key": "incidentService",
+    "fallbackOnly": true,
+    "boot": "see top-level accessBoot"
+   }
+  },
+  {
+   "name": "NotificationMessageBuilder",
+   "existing": true,
+   "methods": [
+    {
+     "name": "buildMessage",
+     "params": [
+      {
+       "name": "monitor",
+       "type": "monitor"
+      },
+      {
+       "name": "check",
+       "type": "check record"
+      },
+      {
+       "name": "decision",
+       "type": "evaluation decision"
+      },
+      {
+       "name": "clientHost",
+       "type": "string"
+      }
+     ],
+     "returns": "notification message"
+    },
+    {
+     "name": "extractThresholdBreaches",
+     "params": [
+      {
+       "name": "monitor",
+       "type": "monitor"
+      },
+      {
+       "name": "check",
+       "type": "check record"
+      }
+     ],
+     "returns": "breach item[]"
+    }
+   ],
+   "access": {
+    "build": "buildShared",
+    "key": "notificationMessageBuilder",
+    "fallbackOnly": true,
+    "boot": "see top-level accessBoot"
+   }
+  },
+  {
+   "name": "NotificationsService",
+   "existing": true,
+   "methods": [
+    {
+     "name": "handleNotifications",
+     "params": [
+      {
+       "name": "monitor",
+       "type": "monitor"
+      },
+      {
+       "name": "check",
+       "type": "check record"
+      },
+      {
+       "name": "decision",
+       "type": "evaluation decision"
+      }
+     ],
+     "returns": "Promise<boolean>"
+    }
+   ],
+   "access": {
+    "build": "buildShared",
+    "key": "notificationsService",
+    "fallbackOnly": true,
+    "boot": "see top-level accessBoot"
+   }
+  }
+ ],
+ "events": [
+  {
+   "kind": "checkHardwareDisk",
+   "shape": "empty entries of the disk list are dropped on save and on evaluation"
+  }
+ ],
+ "env": [],
+ "notes": [
+  "Existing methods change signature, names unchanged. If hidden tests of earlier steps call these methods with the old signature, they fail on the step 21 human reference version; 3.3 must handle this.",
+  "The existing method that turns a check record back into a check result is removed in this step; hidden tests must not call it.",
+  "The access entry of publicInterfaces is only a fallback: tests go black-box first (HTTP, database state, logs); only when black-box cannot reach it do they take the instance by access.key from the instance set returned by the existing assembly function named in access.build."
+ ],
+ "accessBoot": {
+  "basis": "the parameters the assembly functions already take at step 0 (from step 1 buildShared gains encryptionKeys); tests call them this way when taking an instance",
+  "buildShared": "buildShared({ logger, envSettings, settingsService, encryptionKeys }) returns the shared instance set",
+  "buildWorker": "buildWorker(shared instance set, envSettings) returns the instance set used to run checks",
+  "encryptionKeys": "Pass the encryption keys in both places: the encryptionKeys parameter = the Buffer[] obtained by decoding each ENCRYPTION_KEY entry as standard base64 (same order, the first entry is the current key), and also set the process environment variable ENCRYPTION_KEY to the same string; when not set, give [] and remove that environment variable",
+  "logger": {
+   "methods": [
+    "info(entry)",
+    "warn(entry)",
+    "error(entry)",
+    "debug(entry)",
+    "cacheLog(entry)",
+    "getLogs()",
+    "buildLogEntry(level, entry)",
+    "setLogLevel(level)"
+   ],
+   "entry": "an object with a message field (string), possibly with other fields"
+  },
+  "settingsService": {
+   "interface": "this step's full settings object interface, exactly the methods below",
+   "methods": [
+    "getSettings(): envSettings",
+    "areStatusPageThemesEnabled(): boolean",
+    "getDBSettings(): Promise<system settings>",
+    "getCachedDBSettings(): Promise<system settings>",
+    "updateDbSettings(changes): Promise<system settings>",
+    "removeEgressNotification(notificationId: string): Promise<void>"
+   ],
+   "extra": "setRepository(x): from step 0, buildShared calls it after connecting to the database; the object the test provides accepts and ignores it",
+   "testObject": "the object the test provides implements all methods: methods the test uses read and write the system settings document in the database itself (the same document GET/PATCH /api/v1/settings sees), methods it does not use throw not implemented"
+  },
+  "envSettings": {
+   "fields": [
+    "jwtSecret",
+    "jwtTTL",
+    "nodeEnv",
+    "logLevel",
+    "clientHost",
+    "dbConnectionString",
+    "dbType",
+    "queueMode",
+    "queuePrimaryProcesses",
+    "statusPageThemesEnabled",
+    "clientConfig"
+   ],
+   "note": "tests give values for these fields; the database connection string points to the test container's database"
+  }
+ }
+}

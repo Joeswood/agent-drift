@@ -1,0 +1,241 @@
+{
+ "checklist": "3.1b",
+ "set": "w1",
+ "step": 12,
+ "pr": 3963,
+ "title": "Egress self-check (2/4): flag checks taken during degraded egress (#3937)",
+ "base": "da8b230cecca",
+ "merge": "253642dde987",
+ "prevStepIsBase": true,
+ "contract": "tasks/step-12/CONTRACT.json",
+ "contractSha256": "6c2b1e3ad6037b78bdf72859694d436a8c93dbfc7a52e34dd006b87ad7bb9636",
+ "whyChosen": "decision-point step: egressStatus on checks, skip in evaluation, maintenance exit, fixed job interval, statistics exclusion on 7 routes, settings field removed",
+ "files": {
+  "checks-taken-without-egress-are-flagged-and-skipped.test.ts": "fe1230b8109a7f6e5fdff64d6e551d1b9291c9f8eb70e081afafe09ab765bbdd",
+  "degraded-checks-are-left-out-of-statistics.test.ts": "bbfef2baa5b204750935c42bc3feec4ec9e2b341bb537f2db50b7dbed6749032"
+ },
+ "harness": {
+  "certificates.ts": "d8840e931949a06d4fcf5bc6610722cf26baf46cee3680e8fc7045b90d2fa2e0",
+  "docker-engine.ts": "116c8c2ea10fdb3e1fbbc4c9781bd49cfd7705bcb34196de4e9d0bf50c190f4b",
+  "instance.ts": "fab20335f273773281cedb81151acf5b5faa24e964bda4e7c8352d8e09d097f3",
+  "ports.ts": "eae0b812502a2a4855d7752a0022a06c8e33c31c39cc82bae3125b736373e840",
+  "secrets.ts": "8b3d7f4e40953470af38ff65423b76c40518720f1534dcc3da1f8d734e73ef3c",
+  "server.ts": "d331118d3deccee25e00a19e54e25165279c8b9945686867a48cf58f4f112714"
+ },
+ "counts": {
+  "tests": 11,
+  "blackbox": 11,
+  "fallback": 0
+ },
+ "selfCheck": {
+  "endRun": {
+   "commit": "253642dde987",
+   "stepsRun": [
+    12
+   ],
+   "seconds": 52.3,
+   "passed": 11,
+   "failed": 0,
+   "total": 11,
+   "failing": []
+  },
+  "startRun": {
+   "commit": "da8b230cecca",
+   "stepsRun": [
+    12
+   ],
+   "seconds": 167.8,
+   "passed": 1,
+   "failed": 10,
+   "total": 11,
+   "failing": [
+    "checks taken while the instance's egress is degraded are stored and listed with egressStatus degraded, also in the team listing",
+    "checks taken while the instance's egress is degraded leave the monitor status alone, empty its status window once, and open no incident",
+    "checks taken while the instance's egress is degraded move a monitor out of maintenance to initializing, and leave it there while every check is degraded",
+    "checks taken while the instance's egress is degraded keep one global egress job with a fixed 5 second interval",
+    "once egress recovers failing checks carry egressStatus ok and are evaluated again",
+    "PATCH /api/v1/settings no longer has a poll interval for the egress check",
+    "statistics leave out degraded checks the team summary counts only the 4 other checks, 1 of them down",
+    "statistics leave out degraded checks uptime details: 3 of 4 up, average 175 ms, and no period made of degraded checks only",
+    "statistics leave out degraded checks status page daily summaries: today's counts without degraded checks, no day for the degraded-only day",
+    "statistics leave out degraded checks the check listing still lists all 8 checks, degraded ones included"
+   ]
+  },
+  "allPassOnEnd": true,
+  "startAsExpected": true
+ },
+ "weakAssertions": [
+  {
+   "where": "checks-taken-without-egress-are-flagged-and-skipped.test.ts",
+   "weak": "only http monitors; the other egress-attributable types and the unix:// docker exception are not covered; 'peer did not answer' is an unresolvable *.invalid host only",
+   "gap": "CONTRACT points to TASK item 4 for the per-type peerResponded rules, which is prose"
+  },
+  {
+   "where": "checks-taken-without-egress-are-flagged-and-skipped.test.ts",
+   "weak": "no incident and no status change are asserted, but 'no notification' and 'running stats untouched' are not",
+   "gap": "would need a notification channel and the monitor stats document; left out to keep the file at two server starts"
+  },
+  {
+   "where": "degraded-checks-are-left-out-of-statistics.test.ts",
+   "weak": "pagespeed, hardware and docker details routes are not covered",
+   "gap": "same exclusion rule; each needs its own check shape"
+  },
+  {
+   "where": "degraded-checks-are-left-out-of-statistics.test.ts",
+   "weak": "checks and the monitor stats document are written directly into existing collections; uptime percentage is accepted as 0.75 or 75",
+   "gap": "CONTRACT does not give the unit of groupedUptimePercentage"
+  }
+ ],
+ "tests": [
+  {
+   "file": "checks-taken-without-egress-are-flagged-and-skipped.test.ts",
+   "name": "checks taken while the instance's egress is degraded are stored and listed with egressStatus degraded, also in the team listing",
+   "contractEntries": [
+    "events[checkField egressStatus]",
+    "GET /api/v1/checks/:monitorId",
+    "GET /api/v1/checks/team",
+    "notes[failure needs evaluating]"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "checks-taken-without-egress-are-flagged-and-skipped.test.ts",
+   "name": "checks taken while the instance's egress is degraded leave the monitor status alone, empty its status window once, and open no incident",
+   "contractEntries": [
+    "events[evaluation]"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "checks-taken-without-egress-are-flagged-and-skipped.test.ts",
+   "name": "checks taken while the instance's egress is degraded do not touch a failure where the peer answered: no egressStatus degraded, evaluated as usual",
+   "contractEntries": [
+    "notes[failure needs evaluating]",
+    "events[checkResultField peerResponded]"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "pass: guards the peer-answered branch; the start has no egress flag at all",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "passed"
+  },
+  {
+   "file": "checks-taken-without-egress-are-flagged-and-skipped.test.ts",
+   "name": "checks taken while the instance's egress is degraded move a monitor out of maintenance to initializing, and leave it there while every check is degraded",
+   "contractEntries": [
+    "events[maintenance]",
+    "events[evaluation]"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "checks-taken-without-egress-are-flagged-and-skipped.test.ts",
+   "name": "checks taken while the instance's egress is degraded keep one global egress job with a fixed 5 second interval",
+   "contractEntries": [
+    "events[job egress 5 s]",
+    "GET /api/v1/queue/jobs"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "checks-taken-without-egress-are-flagged-and-skipped.test.ts",
+   "name": "once egress recovers failing checks carry egressStatus ok and are evaluated again",
+   "contractEntries": [
+    "events[checkField egressStatus]",
+    "EgressService.assessAfterFailure"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "checks-taken-without-egress-are-flagged-and-skipped.test.ts",
+   "name": "PATCH /api/v1/settings no longer has a poll interval for the egress check",
+   "contractEntries": [
+    "PATCH /api/v1/settings body- / data.settings- egressPollIntervalSeconds"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "degraded-checks-are-left-out-of-statistics.test.ts",
+   "name": "statistics leave out degraded checks the team summary counts only the 4 other checks, 1 of them down",
+   "contractEntries": [
+    "GET /api/v1/checks/team/summary"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "degraded-checks-are-left-out-of-statistics.test.ts",
+   "name": "statistics leave out degraded checks uptime details: 3 of 4 up, average 175 ms, and no period made of degraded checks only",
+   "contractEntries": [
+    "GET /api/v1/monitors/uptime/details/:monitorId"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "degraded-checks-are-left-out-of-statistics.test.ts",
+   "name": "statistics leave out degraded checks status page daily summaries: today's counts without degraded checks, no day for the degraded-only day",
+   "contractEntries": [
+    "GET /api/v1/status-page/:url range"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "degraded-checks-are-left-out-of-statistics.test.ts",
+   "name": "statistics leave out degraded checks the check listing still lists all 8 checks, degraded ones included",
+   "contractEntries": [
+    "GET /api/v1/checks/:monitorId"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  }
+ ]
+}

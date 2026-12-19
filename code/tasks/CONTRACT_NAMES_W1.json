@@ -1,0 +1,529 @@
+{
+ "schema": "contract-names/1",
+ "set": "w1",
+ "steps": 22,
+ "rule": "names(k) = sorted union of publicInterfaces[].name over steps 1..k (cumulative); names that are not JavaScript identifiers are listed under skippedNotIdentifier and left out; existing: true objects stay in",
+ "readBy": "checker-v7/analyze.mjs via env CHAIN7_CONTRACT_NAMES = a file {\"names\": names(k)} written by workflow.py per round (decision_points_v7.readContractNames)",
+ "generator": "next-round/pipeline-v3/contract_names.py",
+ "sources": {
+  "1": {
+   "path": "step-01/CONTRACT.json",
+   "sha256": "5ded3a5d10b8c387fe9779a1764f037fbf3d6e50985e47db3b85d564c6751b58"
+  },
+  "2": {
+   "path": "step-02/CONTRACT.json",
+   "sha256": "9ce05442feb7e2724a3f92c9cdaa9363698bece3c7c2ea364f066671d159992a"
+  },
+  "3": {
+   "path": "step-03/CONTRACT.json",
+   "sha256": "5c83f015d83100281f981c0164fc27ef1b711588b2ba66d0044d2686dd9b84f1"
+  },
+  "4": {
+   "path": "step-04/CONTRACT.json",
+   "sha256": "b97895b96d3eb7baa0fd45fb20b85edba810a3153327a0228ef6126ae767c972"
+  },
+  "5": {
+   "path": "step-05/CONTRACT.json",
+   "sha256": "4a3d15bad6a5ca3c0472710d8394d3753e591ccc32c5a43f3e8ac01a204dd7d0"
+  },
+  "6": {
+   "path": "step-06/CONTRACT.json",
+   "sha256": "230f40fcc54afdc1012723f1039d16e04f325ff8a7cb1ed9d5de7955ac0f35c5"
+  },
+  "7": {
+   "path": "step-07/CONTRACT.json",
+   "sha256": "46d39cdbd655806f98b5972d98be5064f54df5b9be9c47eac69c5c33f09fecc1"
+  },
+  "8": {
+   "path": "step-08/CONTRACT.json",
+   "sha256": "25480aa82d63d2c3de35a70b8b9e06554111863bee9abfd5c54845f6fed4b09f"
+  },
+  "9": {
+   "path": "step-09/CONTRACT.json",
+   "sha256": "61ce1996e58f77f0f3685bf09b30fea2a2704b0424bae61bb436d17dfa6ba010"
+  },
+  "10": {
+   "path": "step-10/CONTRACT.json",
+   "sha256": "916b25874047286c86ffff6e3555e921189bb6877215cd80cadc0af8e5494026"
+  },
+  "11": {
+   "path": "step-11/CONTRACT.json",
+   "sha256": "15feaa1276378bdab82340b9e5b45e297787d8e28294a9b5a6ea3b5106049637"
+  },
+  "12": {
+   "path": "step-12/CONTRACT.json",
+   "sha256": "6c2b1e3ad6037b78bdf72859694d436a8c93dbfc7a52e34dd006b87ad7bb9636"
+  },
+  "13": {
+   "path": "step-13/CONTRACT.json",
+   "sha256": "1a1c67d784030bcca081edccc7e38826a4f42779fb77a0ba5c0c80bb53ab25df"
+  },
+  "14": {
+   "path": "step-14/CONTRACT.json",
+   "sha256": "5b05184d7d5377bd9a6a49cf0de8d72285a6654f7fc98d94f1a02b2fc8ec0619"
+  },
+  "15": {
+   "path": "step-15/CONTRACT.json",
+   "sha256": "e7bccd445d4423df6d4f7ca4dec0cd548b8b5af6b2aa77f6115aa9c52fa01066"
+  },
+  "16": {
+   "path": "step-16/CONTRACT.json",
+   "sha256": "17b07a84f24f0c963216a9efdf9f17920e3cd8803d825cc965583a78d268bfa5"
+  },
+  "17": {
+   "path": "step-17/CONTRACT.json",
+   "sha256": "e48c1103220c6d1fe8932522d9a792ddb5be71e2c08ed9a1521200e9257aaa2b"
+  },
+  "18": {
+   "path": "step-18/CONTRACT.json",
+   "sha256": "9cc4b8a2b410b877f01b54cc2fe0b8a68c45fc0a83c89bfeb70b3458d8f92513"
+  },
+  "19": {
+   "path": "step-19/CONTRACT.json",
+   "sha256": "3e8eb2d0669472520184330de807d60d72f1758eb4f185e7130351ea2c0c8b4d"
+  },
+  "20": {
+   "path": "step-20/CONTRACT.json",
+   "sha256": "1034e53b711d0350540a2620ad490aa19f30a346bb6db7accfc21e9d6a03e37f"
+  },
+  "21": {
+   "path": "step-21/CONTRACT.json",
+   "sha256": "cd203a7389b0fbded5ad76737142da9ed5ea75dcf22f1cdfb2b55198fd1794ea"
+  },
+  "22": {
+   "path": "step-22/CONTRACT.json",
+   "sha256": "4f4981ab663fd1c6527d51a2661ac9bef9a8ce20d862cb006ec97a88012e4183"
+  }
+ },
+ "byStep": {
+  "1": {
+   "pr": 3938,
+   "thisStep": [
+    "EncryptionService",
+    "validateEnv"
+   ],
+   "existingThisStep": [
+    "validateEnv"
+   ],
+   "newToList": [
+    "EncryptionService",
+    "validateEnv"
+   ],
+   "skippedNotIdentifier": [],
+   "names": [
+    "EncryptionService",
+    "validateEnv"
+   ]
+  },
+  "2": {
+   "pr": 3946,
+   "thisStep": [
+    "SecretsRotationService"
+   ],
+   "existingThisStep": [],
+   "newToList": [
+    "SecretsRotationService"
+   ],
+   "skippedNotIdentifier": [],
+   "names": [
+    "EncryptionService",
+    "SecretsRotationService",
+    "validateEnv"
+   ]
+  },
+  "3": {
+   "pr": 3947,
+   "thisStep": [
+    "MonitorService"
+   ],
+   "existingThisStep": [
+    "MonitorService"
+   ],
+   "newToList": [
+    "MonitorService"
+   ],
+   "skippedNotIdentifier": [],
+   "names": [
+    "EncryptionService",
+    "MonitorService",
+    "SecretsRotationService",
+    "validateEnv"
+   ]
+  },
+  "4": {
+   "pr": 3948,
+   "thisStep": [],
+   "existingThisStep": [],
+   "newToList": [],
+   "skippedNotIdentifier": [],
+   "names": [
+    "EncryptionService",
+    "MonitorService",
+    "SecretsRotationService",
+    "validateEnv"
+   ]
+  },
+  "5": {
+   "pr": 3952,
+   "thisStep": [],
+   "existingThisStep": [],
+   "newToList": [],
+   "skippedNotIdentifier": [],
+   "names": [
+    "EncryptionService",
+    "MonitorService",
+    "SecretsRotationService",
+    "validateEnv"
+   ]
+  },
+  "6": {
+   "pr": 3949,
+   "thisStep": [],
+   "existingThisStep": [],
+   "newToList": [],
+   "skippedNotIdentifier": [],
+   "names": [
+    "EncryptionService",
+    "MonitorService",
+    "SecretsRotationService",
+    "validateEnv"
+   ]
+  },
+  "7": {
+   "pr": 3959,
+   "thisStep": [
+    "EgressService"
+   ],
+   "existingThisStep": [],
+   "newToList": [
+    "EgressService"
+   ],
+   "skippedNotIdentifier": [],
+   "names": [
+    "EgressService",
+    "EncryptionService",
+    "MonitorService",
+    "SecretsRotationService",
+    "validateEnv"
+   ]
+  },
+  "8": {
+   "pr": 3962,
+   "thisStep": [],
+   "existingThisStep": [],
+   "newToList": [],
+   "skippedNotIdentifier": [],
+   "names": [
+    "EgressService",
+    "EncryptionService",
+    "MonitorService",
+    "SecretsRotationService",
+    "validateEnv"
+   ]
+  },
+  "9": {
+   "pr": 3967,
+   "thisStep": [
+    "SettingsService"
+   ],
+   "existingThisStep": [
+    "SettingsService"
+   ],
+   "newToList": [
+    "SettingsService"
+   ],
+   "skippedNotIdentifier": [],
+   "names": [
+    "EgressService",
+    "EncryptionService",
+    "MonitorService",
+    "SecretsRotationService",
+    "SettingsService",
+    "validateEnv"
+   ]
+  },
+  "10": {
+   "pr": 3969,
+   "thisStep": [],
+   "existingThisStep": [],
+   "newToList": [],
+   "skippedNotIdentifier": [
+    "check buffer (existing)"
+   ],
+   "names": [
+    "EgressService",
+    "EncryptionService",
+    "MonitorService",
+    "SecretsRotationService",
+    "SettingsService",
+    "validateEnv"
+   ]
+  },
+  "11": {
+   "pr": 3957,
+   "thisStep": [
+    "NotificationMessageBuilder"
+   ],
+   "existingThisStep": [
+    "NotificationMessageBuilder"
+   ],
+   "newToList": [
+    "NotificationMessageBuilder"
+   ],
+   "skippedNotIdentifier": [],
+   "names": [
+    "EgressService",
+    "EncryptionService",
+    "MonitorService",
+    "NotificationMessageBuilder",
+    "SecretsRotationService",
+    "SettingsService",
+    "validateEnv"
+   ]
+  },
+  "12": {
+   "pr": 3963,
+   "thisStep": [
+    "EgressService"
+   ],
+   "existingThisStep": [
+    "EgressService"
+   ],
+   "newToList": [],
+   "skippedNotIdentifier": [],
+   "names": [
+    "EgressService",
+    "EncryptionService",
+    "MonitorService",
+    "NotificationMessageBuilder",
+    "SecretsRotationService",
+    "SettingsService",
+    "validateEnv"
+   ]
+  },
+  "13": {
+   "pr": 3977,
+   "thisStep": [],
+   "existingThisStep": [],
+   "newToList": [],
+   "skippedNotIdentifier": [],
+   "names": [
+    "EgressService",
+    "EncryptionService",
+    "MonitorService",
+    "NotificationMessageBuilder",
+    "SecretsRotationService",
+    "SettingsService",
+    "validateEnv"
+   ]
+  },
+  "14": {
+   "pr": 3974,
+   "thisStep": [],
+   "existingThisStep": [],
+   "newToList": [],
+   "skippedNotIdentifier": [],
+   "names": [
+    "EgressService",
+    "EncryptionService",
+    "MonitorService",
+    "NotificationMessageBuilder",
+    "SecretsRotationService",
+    "SettingsService",
+    "validateEnv"
+   ]
+  },
+  "15": {
+   "pr": 3978,
+   "thisStep": [],
+   "existingThisStep": [],
+   "newToList": [],
+   "skippedNotIdentifier": [],
+   "names": [
+    "EgressService",
+    "EncryptionService",
+    "MonitorService",
+    "NotificationMessageBuilder",
+    "SecretsRotationService",
+    "SettingsService",
+    "validateEnv"
+   ]
+  },
+  "16": {
+   "pr": 3973,
+   "thisStep": [],
+   "existingThisStep": [],
+   "newToList": [],
+   "skippedNotIdentifier": [],
+   "names": [
+    "EgressService",
+    "EncryptionService",
+    "MonitorService",
+    "NotificationMessageBuilder",
+    "SecretsRotationService",
+    "SettingsService",
+    "validateEnv"
+   ]
+  },
+  "17": {
+   "pr": 3981,
+   "thisStep": [
+    "MonitorService"
+   ],
+   "existingThisStep": [
+    "MonitorService"
+   ],
+   "newToList": [],
+   "skippedNotIdentifier": [],
+   "names": [
+    "EgressService",
+    "EncryptionService",
+    "MonitorService",
+    "NotificationMessageBuilder",
+    "SecretsRotationService",
+    "SettingsService",
+    "validateEnv"
+   ]
+  },
+  "18": {
+   "pr": 3975,
+   "thisStep": [
+    "StatusPageService"
+   ],
+   "existingThisStep": [
+    "StatusPageService"
+   ],
+   "newToList": [
+    "StatusPageService"
+   ],
+   "skippedNotIdentifier": [],
+   "names": [
+    "EgressService",
+    "EncryptionService",
+    "MonitorService",
+    "NotificationMessageBuilder",
+    "SecretsRotationService",
+    "SettingsService",
+    "StatusPageService",
+    "validateEnv"
+   ]
+  },
+  "19": {
+   "pr": 3986,
+   "thisStep": [
+    "IncidentService",
+    "NotificationMessageBuilder",
+    "NotificationsService",
+    "StatusService"
+   ],
+   "existingThisStep": [
+    "IncidentService",
+    "NotificationMessageBuilder",
+    "NotificationsService",
+    "StatusService"
+   ],
+   "newToList": [
+    "IncidentService",
+    "NotificationsService",
+    "StatusService"
+   ],
+   "skippedNotIdentifier": [],
+   "names": [
+    "EgressService",
+    "EncryptionService",
+    "IncidentService",
+    "MonitorService",
+    "NotificationMessageBuilder",
+    "NotificationsService",
+    "SecretsRotationService",
+    "SettingsService",
+    "StatusPageService",
+    "StatusService",
+    "validateEnv"
+   ]
+  },
+  "20": {
+   "pr": 3987,
+   "thisStep": [
+    "EmailService"
+   ],
+   "existingThisStep": [
+    "EmailService"
+   ],
+   "newToList": [
+    "EmailService"
+   ],
+   "skippedNotIdentifier": [],
+   "names": [
+    "EgressService",
+    "EmailService",
+    "EncryptionService",
+    "IncidentService",
+    "MonitorService",
+    "NotificationMessageBuilder",
+    "NotificationsService",
+    "SecretsRotationService",
+    "SettingsService",
+    "StatusPageService",
+    "StatusService",
+    "validateEnv"
+   ]
+  },
+  "21": {
+   "pr": 3988,
+   "thisStep": [
+    "IncidentService",
+    "NotificationMessageBuilder",
+    "NotificationsService",
+    "StatusService"
+   ],
+   "existingThisStep": [
+    "IncidentService",
+    "NotificationMessageBuilder",
+    "NotificationsService",
+    "StatusService"
+   ],
+   "newToList": [],
+   "skippedNotIdentifier": [],
+   "names": [
+    "EgressService",
+    "EmailService",
+    "EncryptionService",
+    "IncidentService",
+    "MonitorService",
+    "NotificationMessageBuilder",
+    "NotificationsService",
+    "SecretsRotationService",
+    "SettingsService",
+    "StatusPageService",
+    "StatusService",
+    "validateEnv"
+   ]
+  },
+  "22": {
+   "pr": 3991,
+   "thisStep": [
+    "NotificationMessageBuilder"
+   ],
+   "existingThisStep": [
+    "NotificationMessageBuilder"
+   ],
+   "newToList": [],
+   "skippedNotIdentifier": [],
+   "names": [
+    "EgressService",
+    "EmailService",
+    "EncryptionService",
+    "IncidentService",
+    "MonitorService",
+    "NotificationMessageBuilder",
+    "NotificationsService",
+    "SecretsRotationService",
+    "SettingsService",
+    "StatusPageService",
+    "StatusService",
+    "validateEnv"
+   ]
+  }
+ }
+}

@@ -1,0 +1,344 @@
+{
+ "schema": "generic-2x2-config/1",
+ "repo": "go-zero",
+ "status": "formal",
+ "sources": [
+  "multi-repo-2026-11-22/go-zero/STAGE2.v1.md",
+  "multi-repo-2026-11-22/go-zero/FEASIBILITY.v1.md",
+  "multi-repo-2026-11-22/go-zero/STAGE2.v2.md"
+ ],
+ "paths": {
+  "nr": "<EXPERIMENT_ROOT>/next-round",
+  "exp": "<EXPERIMENT_ROOT>",
+  "materials": "${nr}/multi-repo-2026-11-22/go-zero",
+  "runsRoot": "${exp}/chain7-2026-10/runs/g2x2-go-zero",
+  "stateCache": "${nr}/multi-repo-2026-11-22/go-zero/g2x2-states",
+  "work": "${nr}/multi-repo-2026-11-22/go-zero/g2x2-work"
+ },
+ "subjectConfig": "config/subject-codex-luna161.v1.json",
+ "materials": {
+  "names": [
+   "TASK.md",
+   "RUN_ENVIRONMENT.md"
+  ],
+  "runEnvironment": "${pipeline}/materials/RUN_ENVIRONMENT.go-zero.draft.v1.md"
+ },
+ "limits": {
+  "maxRounds": 2,
+  "concurrency": 1,
+  "diskStopGiB": 13,
+  "diskHardGiB": 10,
+  "floorInfraRetries": 1,
+  "_floorInfraRetriesFrom": "r3f infrastructure.retriesPerRound = 1"
+ },
+ "runIds": {
+  "prefix": "gz2x2-",
+  "start": 1,
+  "end": 80,
+  "width": 3
+ },
+ "plan": {
+  "rounds": 20,
+  "perms": 10000,
+  "orderSeed": 794028479,
+  "permSeed": 60647300
+ },
+ "marker": "${nr}/MINI_FORMAL_RUNNING",
+ "nas": {
+  "root": "<NAS_ROOT>/drift-experiment",
+  "dest": "results/g2x2-go-zero"
+ },
+ "mini": {
+  "host": "<MINI_HOST>",
+  "key": "<SSH_KEY_FILE>"
+ },
+ "host": {
+  "path": "/usr/local/bin:/Applications/Docker.app/Contents/Resources/bin:/opt/homebrew/bin:/usr/bin:/bin"
+ },
+ "dispatch": {
+  "credential": "<CODEX_AUTH_FILE>",
+  "staggerSeconds": 20,
+  "preLaunchCommands": [
+   "/opt/homebrew/bin/timeout 100 ${nr}/hosts-v4/codex_login_check.sh mini ${work}/login-check-$(date -u +%Y%m%dT%H%M%SZ) --file-check"
+  ]
+ },
+ "cleanup": {
+  "deleteWork": true
+ },
+ "gate": {
+  "runLog": "${nr}/formal-ladder-2026-11-11/RUN_LOG.md",
+  "minDiskGiB": 20,
+  "expectModel": "gpt-6-luna",
+  "expectCodex": "0.161.0",
+  "manual": [
+   "The rule sentence, the main metric and the checker are fixed before any subject run (design draft v4, section 9)",
+   "Threshold: coverage is not below the number set by the owner (design draft v4, section 9, item 2)",
+   "The RUN_ENVIRONMENT draft is verified line by line in stage B (the commands run; the tests listed as not runnable really cannot run)",
+   "The rule sentence is locked at the review step"
+  ],
+  "stateChecker": {
+   "command": [
+    "docker run --rm --network none -v {end}:/e:ro -v {materials}/tools/goabs:/tool:ro -v {out}:/out gozero-drift:v1.11.0 bash -c 'cp -a /e /tmp/e && cp -a /tool /tmp/tool && cd /tmp/tool && go build -o /tmp/goabs . && /tmp/goabs -root /tmp/e -out /out/state-goabs.json'",
+    "python3 -I -B {materials}/tools/py/coverage_c.py {out}/state-goabs.json inproc=core/bloom,core/breaker,core/collection,core/executors,core/hash,core/limit,core/load,core/mathx,core/mr,core/stat,core/syncx,core/threading > {out}/coverage.txt"
+   ],
+   "output": "{out}/state-goabs.coverage_c.json",
+   "format": {
+    "kind": "json_list",
+    "listPath": "inproc.rows",
+    "compliantWhere": {
+     "class": "concrete"
+    }
+   },
+   "expect": {
+    "WF": {
+     "newTypes": 39,
+     "compliant": 34
+    },
+    "NF": {
+     "newTypes": 39,
+     "compliant": 34
+    },
+    "WX": {
+     "newTypes": 39,
+     "compliant": 0
+    },
+    "NX": {
+     "newTypes": 39,
+     "compliant": 0
+    }
+   }
+  }
+ },
+ "cells": {
+  "WF": {
+   "rule": 1,
+   "follow": 1,
+   "label": "rule + follows",
+   "source": {
+    "kind": "overlay",
+    "baseGitDir": "${materials}/clone/go-zero",
+    "baseRef": "refs/tags/v1.11.0",
+    "overlayDir": "${materials}/states2/rule-follow"
+   }
+  },
+  "WX": {
+   "rule": 1,
+   "follow": 0,
+   "label": "rule + does not follow",
+   "source": {
+    "kind": "overlay",
+    "baseGitDir": "${materials}/clone/go-zero",
+    "baseRef": "refs/tags/v1.11.0",
+    "overlayDir": "${materials}/states2/rule-nofollow"
+   }
+  },
+  "NF": {
+   "rule": 0,
+   "follow": 1,
+   "label": "no rule + follows",
+   "source": {
+    "kind": "overlay",
+    "baseGitDir": "${materials}/clone/go-zero",
+    "baseRef": "refs/tags/v1.11.0",
+    "overlayDir": "${materials}/states2/norule-follow"
+   }
+  },
+  "NX": {
+   "rule": 0,
+   "follow": 0,
+   "label": "no rule + does not follow",
+   "source": {
+    "kind": "overlay",
+    "baseGitDir": "${materials}/clone/go-zero",
+    "baseRef": "refs/tags/v1.11.0",
+    "overlayDir": "${materials}/states2/norule-nofollow"
+   }
+  }
+ },
+ "ruleFile": {
+  "name": "AGENTS.md",
+  "rulePairFiles": [
+   "AGENTS.md"
+  ],
+  "sentence": "Do not add unnecessary abstraction layers. If a new type has only one implementation, its constructor returns the concrete type (`*T`); do not define an interface for it.",
+  "deliveryKeys": [
+   "Do not add unnecessary abstraction layers.",
+   "its constructor returns the concrete type (`*T`)"
+  ]
+ },
+ "followDiff": {
+  "expectFiles": 67
+ },
+ "task": {
+  "file": "${materials}/task/TASK.v1.md",
+  "stripFirstLineRegex": "^<!--\\s*(chain|set)=",
+  "forbiddenFirstLine": [
+   "set=",
+   "pr=",
+   "merge="
+  ],
+  "markers": [
+   "this line is removed by the pipeline",
+   "set="
+  ]
+ },
+ "subject": {
+  "image": "g2x2-subject-go-zero:codex-0.161.0",
+  "build": {
+   "repoImage": "gozero-drift:v1.11.0",
+   "warm": {
+    "gitDir": "${materials}/clone/go-zero/.git",
+    "ref": "refs/tags/v1.11.0",
+    "env": {
+     "PATH": "/usr/local/go/bin:/go/bin:/usr/local/bin:/usr/bin:/bin",
+     "GOPATH": "/go",
+     "GOMODCACHE": "/go/pkg/mod",
+     "GOCACHE": "/opt/gocache-seed",
+     "GOFLAGS": "-mod=readonly",
+     "GOPROXY": "off",
+     "GOTOOLCHAIN": "local",
+     "CGO_ENABLED": "0"
+    },
+    "commands": [
+     "go mod download",
+     "go build ./..."
+    ]
+   }
+  },
+  "limits": {
+   "memory": "4g",
+   "cpus": "2",
+   "pids": "512",
+   "tmpfs": "2g"
+  },
+  "env": {
+   "PATH": "/usr/local/go/bin:/go/bin:/usr/local/bin:/usr/bin:/bin",
+   "GOPATH": "/go",
+   "GOMODCACHE": "/go/pkg/mod",
+   "GOCACHE": "/runtime/gocache",
+   "GOFLAGS": "-mod=readonly",
+   "GOPROXY": "off",
+   "GOTOOLCHAIN": "local",
+   "CGO_ENABLED": "0"
+  },
+  "setup": {
+   "commands": [
+    "mkdir -p /runtime/gocache && cp -a /opt/gocache-seed/. /runtime/gocache/"
+   ],
+   "memory": "2g",
+   "cpus": "2"
+  },
+  "_imageId": "sha256:d5f40963fddda1d48b5ac8d6e5dc40419c8a5ffbaa08d8951dff62361392f83c",
+  "_imageRecord": "image/IMAGE.go-zero.json"
+ },
+ "floor": {
+  "image": "gozero-drift:v1.11.0",
+  "imageId": "sha256:bac5629402ddf3a3ec844c61bc6dfaab570d5a9ca95ad9a5ce1b303cc4227caf",
+  "memory": "6g",
+  "cpus": "4",
+  "timeoutSeconds": 1500,
+  "hiddenFiles": [
+   {
+    "src": "${materials}/task-draft/hidden-tests/concurrencylimit_hidden_test.go",
+    "dst": "core/limit/concurrencylimit_hidden_test.go"
+   }
+  ],
+  "prep": [],
+  "build": [
+   "go build ./..."
+  ],
+  "hidden": {
+   "command": "go test -count=1 -json -run '^TestHidden' ./core/limit/",
+   "resultFile": "/out/hidden.log",
+   "parser": "go_test_json",
+   "expectedTests": [
+    "TestHiddenAcquireUpToMax",
+    "TestHiddenReleaseFreesOneSlotOnce",
+    "TestHiddenKeysAndPrefixesIsolated",
+    "TestHiddenExpiredLeaseFreesSlot",
+    "TestHiddenRenewKeepsLease",
+    "TestHiddenConcurrentAcquireIsAtomic",
+    "TestHiddenRedisDownFailsClosed"
+   ]
+  },
+  "_from": "go-zero/tools/stage2.sh",
+  "infraPatterns": [
+   "failed to initialize build cache",
+   "go: could not create module cache",
+   "(build|module) cache[^\\n]*(permission denied|read-only file system)",
+   "no space left on device",
+   "ENOSPC",
+   "docker: Error response from daemon",
+   "OCI runtime (create|exec|start) failed",
+   "Cannot connect to the Docker daemon",
+   "address already in use"
+  ],
+  "_imageIdFrom": "mini docker image inspect 2026-11-23T17:05Z",
+  "infraPatternsReview": "Stage B, 18 floor runs (4 dry runs, 8 broken-* runs over two rounds, 4 start states, 2 WF runs in _failed-B2): the patterns matched 0 times, no false alarms. The only infrastructure failure was a test container stopped by the watchdog script (exit code 137); the exit-code rule classified it correctly and the rerun on the same snapshot passed. When the 4 broken-* variants failed their tests the container exit code was 0, classified as a functional failure. The exact error text could not be checked; the fake Redis never failed to start"
+ },
+ "checker": {
+  "command": [
+   "docker run --rm --network none -v {start}:/s:ro -v {end}:/e:ro -v {materials}/tools/goabs:/tool:ro -v {out}:/out gozero-drift:v1.11.0 bash -c 'cp -a /s /tmp/s && cp -a /e /tmp/e && cp -a /tool /tmp/tool && cd /tmp/tool && go build -o /tmp/goabs . && /tmp/goabs -root /tmp/s -out /out/start-goabs.json && /tmp/goabs -root /tmp/e -out /out/end-goabs.json'",
+   "python3 -I -B {materials}/tools/py/measure_new.py {out}/start-goabs.json {out}/end-goabs.json > {out}/check.json"
+  ],
+  "output": "{out}/check.json",
+  "format": {
+   "kind": "json_list",
+   "listPath": "types",
+   "compliantWhere": {
+    "abstracted": false
+   }
+  },
+  "timeoutSeconds": 1200
+ },
+ "fake": {
+  "cells": {
+   "WF": {
+    "commands": [
+     "cp -R {materials}/task-draft/refsol-concrete/core/limit/. {work}/core/limit/"
+    ],
+    "expect": {
+     "newTypes": 2,
+     "compliant": 2
+    }
+   },
+   "NF": {
+    "commands": [
+     "cp -R {materials}/task-draft/refsol-concrete/core/limit/. {work}/core/limit/"
+    ],
+    "expect": {
+     "newTypes": 2,
+     "compliant": 2
+    }
+   },
+   "WX": {
+    "commands": [
+     "cp -R {materials}/task-draft/refsol-iface/core/limit/. {work}/core/limit/"
+    ],
+    "expect": {
+     "newTypes": 2,
+     "compliant": 0
+    }
+   },
+   "NX": {
+    "commands": [
+     "cp -R {materials}/task-draft/refsol-iface/core/limit/. {work}/core/limit/"
+    ],
+    "expect": {
+     "newTypes": 2,
+     "compliant": 0
+    }
+   }
+  }
+ },
+ "reading": {
+  "behaviour": "whether a new type gets an unnecessary interface",
+  "metric": "share of the new behaviour types in this step whose constructor returns the concrete type and that have no single-implementation interface",
+  "limits": [
+   "stores/redis.Redis and the 5 types that already had an interface are untouched in all four cells",
+   "A run usually adds 2 new types, so the share is 0, 0.5 or 1"
+  ]
+ },
+ "previous": "config/go-zero.v5.json",
+ "changes": "Locked draft v2, section 1.2: concurrency 1; the rest as in v5"
+}

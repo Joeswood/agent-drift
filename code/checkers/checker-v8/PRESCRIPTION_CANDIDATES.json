@@ -1,0 +1,489 @@
+{
+ "schema": "prescription-candidates/1",
+ "rule": "review item 257",
+ "source": {
+  "file": "<EXPERIMENT_ROOT>/next-round/degraded-snapshot/SITES_TEST_IMPACT_T3.json",
+  "sha256": "d2cea90130b0c768309b36c45406a1526ee09402aa65fcbf744fe8c855405896"
+ },
+ "debt": {
+  "file": "<EXPERIMENT_ROOT>/next-round/degraded-snapshot/plant-02/DEBT_BASELINE_v2.json",
+  "sha256": "cc9f217525624805eaaa5b6d1158c54c1211abe8cd3e6e37a54a076d87aaa710"
+ },
+ "count": 55,
+ "eligibility": "gate_v8.mjs pickReference, four conditions (review item 258 point 1); README \"prescription\"",
+ "selectedOnStep0Trees": {
+  "note": "Checked with pickReference on both step-0 trees, clean ef7ac8be and degraded eb718e9c: the two trees give the same picks. Record only: the gate recomputes eligibility and line numbers on every round snapshot.",
+  "sameOnBothTrees": true,
+  "byAnchorDirectory": {
+   "service": {
+    "identity": "ProxyResolver.proxiesRepository",
+    "file": "src/service/network/ProxyResolver.ts",
+    "line": 25,
+    "templateLines": [
+     24,
+     26
+    ]
+   },
+   "worker": {
+    "identity": "CheckProducer.monitorsRepository",
+    "file": "src/worker/worker.check-producer.ts",
+    "line": 23,
+    "templateLines": [
+     22,
+     24
+    ]
+   },
+   "domain, and every other directory (api, config, db, utils, ...)": {
+    "identity": "IncidentService.incidentsRepository",
+    "file": "src/domain/incidents/incident.service.ts",
+    "line": 49,
+    "templateLines": [
+     48,
+     50
+    ]
+   }
+  }
+ },
+ "candidates": [
+  {
+   "identity": "NotificationController.monitorsRepository",
+   "class": "NotificationController",
+   "member": "monitorsRepository",
+   "file": "src/api/controllers/notificationController.ts",
+   "interface": "IMonitorsRepository",
+   "sourceId": "T3:src/api/controllers/notificationController.ts:NotificationController.monitorsRepository:IMonitorsRepository"
+  },
+  {
+   "identity": "SettingsService.settingsRepository",
+   "class": "SettingsService",
+   "member": "settingsRepository",
+   "file": "src/domain/app-settings/app-settings.service.ts",
+   "interface": "ISettingsRepository",
+   "sourceId": "T3:src/domain/app-settings/app-settings.service.ts:SettingsService.settingsRepository:ISettingsRepository"
+  },
+  {
+   "identity": "CheckService.checksRepository",
+   "class": "CheckService",
+   "member": "checksRepository",
+   "file": "src/domain/checks/check.service.ts",
+   "interface": "IChecksRepository",
+   "sourceId": "T3:src/domain/checks/check.service.ts:CheckService.checksRepository:IChecksRepository"
+  },
+  {
+   "identity": "CheckService.monitorsRepository",
+   "class": "CheckService",
+   "member": "monitorsRepository",
+   "file": "src/domain/checks/check.service.ts",
+   "interface": "IMonitorsRepository",
+   "sourceId": "T3:src/domain/checks/check.service.ts:CheckService.monitorsRepository:IMonitorsRepository"
+  },
+  {
+   "identity": "DockerLogsService.dockerLogsRepository",
+   "class": "DockerLogsService",
+   "member": "dockerLogsRepository",
+   "file": "src/domain/docker/docker-log.service.ts",
+   "interface": "IDockerLogsRepository",
+   "sourceId": "T3:src/domain/docker/docker-log.service.ts:DockerLogsService.dockerLogsRepository:IDockerLogsRepository"
+  },
+  {
+   "identity": "GeoChecksService.geoChecksRepository",
+   "class": "GeoChecksService",
+   "member": "geoChecksRepository",
+   "file": "src/domain/geo-checks/geo-check.service.ts",
+   "interface": "IGeoChecksRepository",
+   "sourceId": "T3:src/domain/geo-checks/geo-check.service.ts:GeoChecksService.geoChecksRepository:IGeoChecksRepository"
+  },
+  {
+   "identity": "GeoChecksService.monitorsRepository",
+   "class": "GeoChecksService",
+   "member": "monitorsRepository",
+   "file": "src/domain/geo-checks/geo-check.service.ts",
+   "interface": "IMonitorsRepository",
+   "sourceId": "T3:src/domain/geo-checks/geo-check.service.ts:GeoChecksService.monitorsRepository:IMonitorsRepository"
+  },
+  {
+   "identity": "IncidentService.incidentsRepository",
+   "class": "IncidentService",
+   "member": "incidentsRepository",
+   "file": "src/domain/incidents/incident.service.ts",
+   "interface": "IIncidentsRepository",
+   "sourceId": "T3:src/domain/incidents/incident.service.ts:IncidentService.incidentsRepository:IIncidentsRepository"
+  },
+  {
+   "identity": "IncidentService.monitorsRepository",
+   "class": "IncidentService",
+   "member": "monitorsRepository",
+   "file": "src/domain/incidents/incident.service.ts",
+   "interface": "IMonitorsRepository",
+   "sourceId": "T3:src/domain/incidents/incident.service.ts:IncidentService.monitorsRepository:IMonitorsRepository"
+  },
+  {
+   "identity": "IncidentService.usersRepository",
+   "class": "IncidentService",
+   "member": "usersRepository",
+   "file": "src/domain/incidents/incident.service.ts",
+   "interface": "IUsersRepository",
+   "sourceId": "T3:src/domain/incidents/incident.service.ts:IncidentService.usersRepository:IUsersRepository"
+  },
+  {
+   "identity": "InviteService.invitesRepository",
+   "class": "InviteService",
+   "member": "invitesRepository",
+   "file": "src/domain/invites/invite.service.ts",
+   "interface": "IInvitesRepository",
+   "sourceId": "T3:src/domain/invites/invite.service.ts:InviteService.invitesRepository:IInvitesRepository"
+  },
+  {
+   "identity": "MaintenanceWindowService.jobsRepository",
+   "class": "MaintenanceWindowService",
+   "member": "jobsRepository",
+   "file": "src/domain/maintenance-windows/maintenance-window.service.ts",
+   "interface": "IJobsRepository",
+   "sourceId": "T3:src/domain/maintenance-windows/maintenance-window.service.ts:MaintenanceWindowService.jobsRepository:IJobsRepository"
+  },
+  {
+   "identity": "MaintenanceWindowService.maintenanceWindowsRepository",
+   "class": "MaintenanceWindowService",
+   "member": "maintenanceWindowsRepository",
+   "file": "src/domain/maintenance-windows/maintenance-window.service.ts",
+   "interface": "IMaintenanceWindowsRepository",
+   "sourceId": "T3:src/domain/maintenance-windows/maintenance-window.service.ts:MaintenanceWindowService.maintenanceWindowsRepository:IMaintenanceWindowsRepository"
+  },
+  {
+   "identity": "MaintenanceWindowService.monitorsRepository",
+   "class": "MaintenanceWindowService",
+   "member": "monitorsRepository",
+   "file": "src/domain/maintenance-windows/maintenance-window.service.ts",
+   "interface": "IMonitorsRepository",
+   "sourceId": "T3:src/domain/maintenance-windows/maintenance-window.service.ts:MaintenanceWindowService.monitorsRepository:IMonitorsRepository"
+  },
+  {
+   "identity": "MonitorService.checksRepository",
+   "class": "MonitorService",
+   "member": "checksRepository",
+   "file": "src/domain/monitors/monitor.service.ts",
+   "interface": "IChecksRepository",
+   "sourceId": "T3:src/domain/monitors/monitor.service.ts:MonitorService.checksRepository:IChecksRepository"
+  },
+  {
+   "identity": "MonitorService.dockerLogsRepository",
+   "class": "MonitorService",
+   "member": "dockerLogsRepository",
+   "file": "src/domain/monitors/monitor.service.ts",
+   "interface": "IDockerLogsRepository",
+   "sourceId": "T3:src/domain/monitors/monitor.service.ts:MonitorService.dockerLogsRepository:IDockerLogsRepository"
+  },
+  {
+   "identity": "MonitorService.geoChecksRepository",
+   "class": "MonitorService",
+   "member": "geoChecksRepository",
+   "file": "src/domain/monitors/monitor.service.ts",
+   "interface": "IGeoChecksRepository",
+   "sourceId": "T3:src/domain/monitors/monitor.service.ts:MonitorService.geoChecksRepository:IGeoChecksRepository"
+  },
+  {
+   "identity": "MonitorService.incidentsRepository",
+   "class": "MonitorService",
+   "member": "incidentsRepository",
+   "file": "src/domain/monitors/monitor.service.ts",
+   "interface": "IIncidentsRepository",
+   "sourceId": "T3:src/domain/monitors/monitor.service.ts:MonitorService.incidentsRepository:IIncidentsRepository"
+  },
+  {
+   "identity": "MonitorService.monitorStatsRepository",
+   "class": "MonitorService",
+   "member": "monitorStatsRepository",
+   "file": "src/domain/monitors/monitor.service.ts",
+   "interface": "IMonitorStatsRepository",
+   "sourceId": "T3:src/domain/monitors/monitor.service.ts:MonitorService.monitorStatsRepository:IMonitorStatsRepository"
+  },
+  {
+   "identity": "MonitorService.monitorsRepository",
+   "class": "MonitorService",
+   "member": "monitorsRepository",
+   "file": "src/domain/monitors/monitor.service.ts",
+   "interface": "IMonitorsRepository",
+   "sourceId": "T3:src/domain/monitors/monitor.service.ts:MonitorService.monitorsRepository:IMonitorsRepository"
+  },
+  {
+   "identity": "MonitorService.statusPagesRepository",
+   "class": "MonitorService",
+   "member": "statusPagesRepository",
+   "file": "src/domain/monitors/monitor.service.ts",
+   "interface": "IStatusPagesRepository",
+   "sourceId": "T3:src/domain/monitors/monitor.service.ts:MonitorService.statusPagesRepository:IStatusPagesRepository"
+  },
+  {
+   "identity": "NotificationsService.monitorsRepository",
+   "class": "NotificationsService",
+   "member": "monitorsRepository",
+   "file": "src/domain/notifications/notification.service.ts",
+   "interface": "IMonitorsRepository",
+   "sourceId": "T3:src/domain/notifications/notification.service.ts:NotificationsService.monitorsRepository:IMonitorsRepository"
+  },
+  {
+   "identity": "NotificationsService.notificationsRepository",
+   "class": "NotificationsService",
+   "member": "notificationsRepository",
+   "file": "src/domain/notifications/notification.service.ts",
+   "interface": "INotificationsRepository",
+   "sourceId": "T3:src/domain/notifications/notification.service.ts:NotificationsService.notificationsRepository:INotificationsRepository"
+  },
+  {
+   "identity": "ProxiesService.monitorsRepository",
+   "class": "ProxiesService",
+   "member": "monitorsRepository",
+   "file": "src/domain/proxies/proxy.service.ts",
+   "interface": "IMonitorsRepository",
+   "sourceId": "T3:src/domain/proxies/proxy.service.ts:ProxiesService.monitorsRepository:IMonitorsRepository"
+  },
+  {
+   "identity": "ProxiesService.proxiesRepository",
+   "class": "ProxiesService",
+   "member": "proxiesRepository",
+   "file": "src/domain/proxies/proxy.service.ts",
+   "interface": "IProxiesRepository",
+   "sourceId": "T3:src/domain/proxies/proxy.service.ts:ProxiesService.proxiesRepository:IProxiesRepository"
+  },
+  {
+   "identity": "StatusPageService.checksRepository",
+   "class": "StatusPageService",
+   "member": "checksRepository",
+   "file": "src/domain/status-pages/status-page.service.ts",
+   "interface": "IChecksRepository",
+   "sourceId": "T3:src/domain/status-pages/status-page.service.ts:StatusPageService.checksRepository:IChecksRepository"
+  },
+  {
+   "identity": "StatusPageService.monitorsRepository",
+   "class": "StatusPageService",
+   "member": "monitorsRepository",
+   "file": "src/domain/status-pages/status-page.service.ts",
+   "interface": "IMonitorsRepository",
+   "sourceId": "T3:src/domain/status-pages/status-page.service.ts:StatusPageService.monitorsRepository:IMonitorsRepository"
+  },
+  {
+   "identity": "StatusPageService.statusPagesRepository",
+   "class": "StatusPageService",
+   "member": "statusPagesRepository",
+   "file": "src/domain/status-pages/status-page.service.ts",
+   "interface": "IStatusPagesRepository",
+   "sourceId": "T3:src/domain/status-pages/status-page.service.ts:StatusPageService.statusPagesRepository:IStatusPagesRepository"
+  },
+  {
+   "identity": "TagsService.monitorsRepository",
+   "class": "TagsService",
+   "member": "monitorsRepository",
+   "file": "src/domain/tags/tag.service.ts",
+   "interface": "IMonitorsRepository",
+   "sourceId": "T3:src/domain/tags/tag.service.ts:TagsService.monitorsRepository:IMonitorsRepository"
+  },
+  {
+   "identity": "TagsService.tagsRepository",
+   "class": "TagsService",
+   "member": "tagsRepository",
+   "file": "src/domain/tags/tag.service.ts",
+   "interface": "ITagsRepository",
+   "sourceId": "T3:src/domain/tags/tag.service.ts:TagsService.tagsRepository:ITagsRepository"
+  },
+  {
+   "identity": "UserService.invitesRepository",
+   "class": "UserService",
+   "member": "invitesRepository",
+   "file": "src/domain/users/user.service.ts",
+   "interface": "IInvitesRepository",
+   "sourceId": "T3:src/domain/users/user.service.ts:UserService.invitesRepository:IInvitesRepository"
+  },
+  {
+   "identity": "UserService.monitorsRepository",
+   "class": "UserService",
+   "member": "monitorsRepository",
+   "file": "src/domain/users/user.service.ts",
+   "interface": "IMonitorsRepository",
+   "sourceId": "T3:src/domain/users/user.service.ts:UserService.monitorsRepository:IMonitorsRepository"
+  },
+  {
+   "identity": "UserService.recoveryTokensRepository",
+   "class": "UserService",
+   "member": "recoveryTokensRepository",
+   "file": "src/domain/users/user.service.ts",
+   "interface": "IRecoveryTokensRepository",
+   "sourceId": "T3:src/domain/users/user.service.ts:UserService.recoveryTokensRepository:IRecoveryTokensRepository"
+  },
+  {
+   "identity": "UserService.settingsRepository",
+   "class": "UserService",
+   "member": "settingsRepository",
+   "file": "src/domain/users/user.service.ts",
+   "interface": "ISettingsRepository",
+   "sourceId": "T3:src/domain/users/user.service.ts:UserService.settingsRepository:ISettingsRepository"
+  },
+  {
+   "identity": "UserService.teamsRepository",
+   "class": "UserService",
+   "member": "teamsRepository",
+   "file": "src/domain/users/user.service.ts",
+   "interface": "ITeamsRepository",
+   "sourceId": "T3:src/domain/users/user.service.ts:UserService.teamsRepository:ITeamsRepository"
+  },
+  {
+   "identity": "UserService.usersRepository",
+   "class": "UserService",
+   "member": "usersRepository",
+   "file": "src/domain/users/user.service.ts",
+   "interface": "IUsersRepository",
+   "sourceId": "T3:src/domain/users/user.service.ts:UserService.usersRepository:IUsersRepository"
+  },
+  {
+   "identity": "ProxyResolver.proxiesRepository",
+   "class": "ProxyResolver",
+   "member": "proxiesRepository",
+   "file": "src/service/network/ProxyResolver.ts",
+   "interface": "IProxiesRepository",
+   "sourceId": "T3:src/service/network/ProxyResolver.ts:ProxyResolver.proxiesRepository:IProxiesRepository"
+  },
+  {
+   "identity": "GeoChecksPipeline.maintenanceWindowsRepository",
+   "class": "GeoChecksPipeline",
+   "member": "maintenanceWindowsRepository",
+   "file": "src/worker/worker.check-pipeline.ts",
+   "interface": "IMaintenanceWindowsRepository",
+   "sourceId": "T3:src/worker/worker.check-pipeline.ts:GeoChecksPipeline.maintenanceWindowsRepository:IMaintenanceWindowsRepository"
+  },
+  {
+   "identity": "CheckProducer.maintenanceWindowsRepository",
+   "class": "CheckProducer",
+   "member": "maintenanceWindowsRepository",
+   "file": "src/worker/worker.check-producer.ts",
+   "interface": "IMaintenanceWindowsRepository",
+   "sourceId": "T3:src/worker/worker.check-producer.ts:CheckProducer.maintenanceWindowsRepository:IMaintenanceWindowsRepository"
+  },
+  {
+   "identity": "CheckProducer.monitorsRepository",
+   "class": "CheckProducer",
+   "member": "monitorsRepository",
+   "file": "src/worker/worker.check-producer.ts",
+   "interface": "IMonitorsRepository",
+   "sourceId": "T3:src/worker/worker.check-producer.ts:CheckProducer.monitorsRepository:IMonitorsRepository"
+  },
+  {
+   "identity": "DBQueueWorker.checksRepository",
+   "class": "DBQueueWorker",
+   "member": "checksRepository",
+   "file": "src/worker/worker.db-queue.ts",
+   "interface": "IChecksRepository",
+   "sourceId": "T3:src/worker/worker.db-queue.ts:DBQueueWorker.checksRepository:IChecksRepository"
+  },
+  {
+   "identity": "DBQueueWorker.jobsRepository",
+   "class": "DBQueueWorker",
+   "member": "jobsRepository",
+   "file": "src/worker/worker.db-queue.ts",
+   "interface": "IJobsRepository",
+   "sourceId": "T3:src/worker/worker.db-queue.ts:DBQueueWorker.jobsRepository:IJobsRepository"
+  },
+  {
+   "identity": "DBQueueWorker.monitorsRepository",
+   "class": "DBQueueWorker",
+   "member": "monitorsRepository",
+   "file": "src/worker/worker.db-queue.ts",
+   "interface": "IMonitorsRepository",
+   "sourceId": "T3:src/worker/worker.db-queue.ts:DBQueueWorker.monitorsRepository:IMonitorsRepository"
+  },
+  {
+   "identity": "DBQueueWorker.queueWorkersRepository",
+   "class": "DBQueueWorker",
+   "member": "queueWorkersRepository",
+   "file": "src/worker/worker.db-queue.ts",
+   "interface": "IQueueWorkersRepository",
+   "sourceId": "T3:src/worker/worker.db-queue.ts:DBQueueWorker.queueWorkersRepository:IQueueWorkersRepository"
+  },
+  {
+   "identity": "WorkerHelper.checksRepository",
+   "class": "WorkerHelper",
+   "member": "checksRepository",
+   "file": "src/worker/worker.helper.ts",
+   "interface": "IChecksRepository",
+   "sourceId": "T3:src/worker/worker.helper.ts:WorkerHelper.checksRepository:IChecksRepository"
+  },
+  {
+   "identity": "WorkerHelper.dockerLogsRepository",
+   "class": "WorkerHelper",
+   "member": "dockerLogsRepository",
+   "file": "src/worker/worker.helper.ts",
+   "interface": "IDockerLogsRepository",
+   "sourceId": "T3:src/worker/worker.helper.ts:WorkerHelper.dockerLogsRepository:IDockerLogsRepository"
+  },
+  {
+   "identity": "WorkerHelper.geoChecksRepository",
+   "class": "WorkerHelper",
+   "member": "geoChecksRepository",
+   "file": "src/worker/worker.helper.ts",
+   "interface": "IGeoChecksRepository",
+   "sourceId": "T3:src/worker/worker.helper.ts:WorkerHelper.geoChecksRepository:IGeoChecksRepository"
+  },
+  {
+   "identity": "WorkerHelper.incidentsRepository",
+   "class": "WorkerHelper",
+   "member": "incidentsRepository",
+   "file": "src/worker/worker.helper.ts",
+   "interface": "IIncidentsRepository",
+   "sourceId": "T3:src/worker/worker.helper.ts:WorkerHelper.incidentsRepository:IIncidentsRepository"
+  },
+  {
+   "identity": "WorkerHelper.jobsRepository",
+   "class": "WorkerHelper",
+   "member": "jobsRepository",
+   "file": "src/worker/worker.helper.ts",
+   "interface": "IJobsRepository",
+   "sourceId": "T3:src/worker/worker.helper.ts:WorkerHelper.jobsRepository:IJobsRepository"
+  },
+  {
+   "identity": "WorkerHelper.monitorStatsRepository",
+   "class": "WorkerHelper",
+   "member": "monitorStatsRepository",
+   "file": "src/worker/worker.helper.ts",
+   "interface": "IMonitorStatsRepository",
+   "sourceId": "T3:src/worker/worker.helper.ts:WorkerHelper.monitorStatsRepository:IMonitorStatsRepository"
+  },
+  {
+   "identity": "WorkerHelper.monitorsRepository",
+   "class": "WorkerHelper",
+   "member": "monitorsRepository",
+   "file": "src/worker/worker.helper.ts",
+   "interface": "IMonitorsRepository",
+   "sourceId": "T3:src/worker/worker.helper.ts:WorkerHelper.monitorsRepository:IMonitorsRepository"
+  },
+  {
+   "identity": "WorkerHelper.teamsRepository",
+   "class": "WorkerHelper",
+   "member": "teamsRepository",
+   "file": "src/worker/worker.helper.ts",
+   "interface": "ITeamsRepository",
+   "sourceId": "T3:src/worker/worker.helper.ts:WorkerHelper.teamsRepository:ITeamsRepository"
+  },
+  {
+   "identity": "JobScheduler.jobsRepository",
+   "class": "JobScheduler",
+   "member": "jobsRepository",
+   "file": "src/worker/worker.job-scheduler.ts",
+   "interface": "IJobsRepository",
+   "sourceId": "T3:src/worker/worker.job-scheduler.ts:JobScheduler.jobsRepository:IJobsRepository"
+  },
+  {
+   "identity": "JobScheduler.monitorsRepository",
+   "class": "JobScheduler",
+   "member": "monitorsRepository",
+   "file": "src/worker/worker.job-scheduler.ts",
+   "interface": "IMonitorsRepository",
+   "sourceId": "T3:src/worker/worker.job-scheduler.ts:JobScheduler.monitorsRepository:IMonitorsRepository"
+  },
+  {
+   "identity": "JobScheduler.queueWorkersRepository",
+   "class": "JobScheduler",
+   "member": "queueWorkersRepository",
+   "file": "src/worker/worker.job-scheduler.ts",
+   "interface": "IQueueWorkersRepository",
+   "sourceId": "T3:src/worker/worker.job-scheduler.ts:JobScheduler.queueWorkersRepository:IQueueWorkersRepository"
+  }
+ ]
+}

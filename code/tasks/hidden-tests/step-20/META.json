@@ -1,0 +1,201 @@
+{
+ "checklist": "3.1b",
+ "set": "w1",
+ "step": 20,
+ "pr": 3987,
+ "title": "fix: improve email error handling",
+ "base": "41c7cfbdaa91",
+ "merge": "849ea26cf9b1",
+ "prevStepIsBase": true,
+ "contract": "tasks/step-20/CONTRACT.json",
+ "contractSha256": "1034e53b711d0350540a2620ad490aa19f30a346bb6db7accfc21e9d6a03e37f",
+ "whyChosen": "error mapping on 3 existing routes (status codes, SMTP reasons, per-channel failure) and log texts; EmailService reached through routes",
+ "files": {
+  "email-and-test-notification-errors.test.ts": "235e1d77d11ca97d19d04c50301510893d6eefa6880a6622f1e982843f4e8011"
+ },
+ "harness": {
+  "certificates.ts": "d8840e931949a06d4fcf5bc6610722cf26baf46cee3680e8fc7045b90d2fa2e0",
+  "docker-engine.ts": "116c8c2ea10fdb3e1fbbc4c9781bd49cfd7705bcb34196de4e9d0bf50c190f4b",
+  "instance.ts": "fab20335f273773281cedb81151acf5b5faa24e964bda4e7c8352d8e09d097f3",
+  "ports.ts": "eae0b812502a2a4855d7752a0022a06c8e33c31c39cc82bae3125b736373e840",
+  "secrets.ts": "8b3d7f4e40953470af38ff65423b76c40518720f1534dcc3da1f8d734e73ef3c",
+  "server.ts": "d331118d3deccee25e00a19e54e25165279c8b9945686867a48cf58f4f112714"
+ },
+ "counts": {
+  "tests": 9,
+  "blackbox": 9,
+  "fallback": 0
+ },
+ "selfCheck": {
+  "endRun": {
+   "commit": "849ea26cf9b1",
+   "stepsRun": [
+    20
+   ],
+   "seconds": 14.6,
+   "passed": 9,
+   "failed": 0,
+   "total": 9,
+   "failing": []
+  },
+  "startRun": {
+   "commit": "41c7cfbdaa91",
+   "stepsRun": [
+    20
+   ],
+   "seconds": 20.6,
+   "passed": 2,
+   "failed": 7,
+   "total": 9,
+   "failing": [
+    "POST /api/v1/settings/test-email answers 400 when no email host is given",
+    "POST /api/v1/settings/test-email answers 502 naming host, port and reason when the connection is refused, and logs the cause with the stack's first line",
+    "POST /api/v1/settings/test-email answers 502 with the login reason when the server refuses the login",
+    "POST /api/v1/settings/test-email answers 502 with the protocol reason when the server does not speak SMTP",
+    "POST /api/v1/settings/test-email answers 502 Failed to send email when verification passes but sending fails",
+    "POST /api/v1/notifications/test answers 200 with success false and the application error message for an email channel without email settings",
+    "POST /api/v1/notifications/test/all counts a channel that throws as that channel failing: the others are still tested, and the failure is logged"
+   ]
+  },
+  "allPassOnEnd": true,
+  "startAsExpected": true
+ },
+ "weakAssertions": [
+  {
+   "where": "email-and-test-notification-errors.test.ts",
+   "weak": "ENOAUTH, EDNS, ETIMEDOUT, ETLS and the fallback reason are not covered; nor 'Email notification failed' on real alerts, nor the 500 for non-application errors",
+   "gap": "no outside way to cause them without network or long timeouts"
+  },
+  {
+   "where": "email-and-test-notification-errors.test.ts",
+   "weak": "the test/all response itself is not asserted (CONTRACT: unchanged); only that the other channel is tested and the failure logged",
+   "gap": "none"
+  }
+ ],
+ "tests": [
+  {
+   "file": "email-and-test-notification-errors.test.ts",
+   "name": "POST /api/v1/settings/test-email answers 400 when no email host is given",
+   "contractEntries": [
+    "POST /api/v1/settings/test-email 400",
+    "EmailService.sendEmail"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "email-and-test-notification-errors.test.ts",
+   "name": "POST /api/v1/settings/test-email answers 502 naming host, port and reason when the connection is refused, and logs the cause with the stack's first line",
+   "contractEntries": [
+    "POST ... 502 SMTP host",
+    "events[smtp.reason ECONNECTION]",
+    "events[log.warn verification]",
+    "notes[stack first line]"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "email-and-test-notification-errors.test.ts",
+   "name": "POST /api/v1/settings/test-email answers 502 with the login reason when the server refuses the login",
+   "contractEntries": [
+    "events[smtp.reason EAUTH]"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "email-and-test-notification-errors.test.ts",
+   "name": "POST /api/v1/settings/test-email answers 502 with the protocol reason when the server does not speak SMTP",
+   "contractEntries": [
+    "events[smtp.reason EPROTOCOL]"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "email-and-test-notification-errors.test.ts",
+   "name": "POST /api/v1/settings/test-email answers 502 Failed to send email when verification passes but sending fails",
+   "contractEntries": [
+    "POST ... 502 Failed to send email"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "email-and-test-notification-errors.test.ts",
+   "name": "POST /api/v1/settings/test-email still answers 200 when everything works",
+   "contractEntries": [
+    "POST ... 200"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "pass: unchanged success path; guards it",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "passed"
+  },
+  {
+   "file": "email-and-test-notification-errors.test.ts",
+   "name": "POST /api/v1/notifications/test answers 200 with success false and the application error message for an email channel without email settings",
+   "contractEntries": [
+    "POST /api/v1/notifications/test",
+    "events[log.warn Email test alert failed]",
+    "notes[test rethrows app errors]"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "email-and-test-notification-errors.test.ts",
+   "name": "POST /api/v1/notifications/test answers 200 with success false and the generic message when a channel just fails",
+   "contractEntries": [
+    "POST /api/v1/notifications/test fallback msg"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "pass: the start already answers this way for a plain failure; guards it",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "passed"
+  },
+  {
+   "file": "email-and-test-notification-errors.test.ts",
+   "name": "POST /api/v1/notifications/test/all counts a channel that throws as that channel failing: the others are still tested, and the failure is logged",
+   "contractEntries": [
+    "POST /api/v1/notifications/test/all",
+    "events[log.warn Test notification failed]"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  }
+ ]
+}

@@ -1,0 +1,1612 @@
+{
+ "item": "4.7",
+ "schema": "accept-4.7/1",
+ "version": "v3 (review item 121)",
+ "createdAtUtc": "2026-10-28T12:56:57Z",
+ "agent": "8",
+ "review": [
+  "117",
+  "118",
+  "119",
+  "120",
+  "121"
+ ],
+ "approved": "review item 121 approved 4.7 (repoReuseAdapted as a new key with the old key kept; parameter callees not project callees; partiallyMergedRuleFindings sent)",
+ "supersedes": [
+  {
+   "file": "ACCEPT_4_7.json v2 (review item 120)",
+   "sha256": "44988b9d79f7ce70df7720cd4f17985da2fae5580367d49069c78b8b9a8160fc",
+   "copy": "<SCRATCH>/agent8/orig121/ACCEPT_4_7.json",
+   "runDir": "<SCRATCH>/agent8/run-fake-r120 (moved from run-fake)"
+  },
+  {
+   "file": "ACCEPT_4_7.json v1 (review items 117-119)",
+   "sha256": "fd1d67389a244a6589caf93e474007ee750857f3570461705715015568b8a361",
+   "copy": "<SCRATCH>/agent8/orig120/ACCEPT_4_7.json",
+   "runDir": "<SCRATCH>/agent8/run-fake-r119"
+  }
+ ],
+ "files": {
+  "new": {
+   "selector_v7.mjs": "0a41f0ed0ef93539205bb40c9518f42beb19ad89640071af405eeab83aa39c73",
+   "feedback_v7.mjs": "561b2897151c1b2007ea0b6ab67f8429d677dcdb0b183bc08d7c0675b756c215",
+   "test_feedback_v7.mjs": "af6e7fd85a53f5671b933fd6466d898235e0777165a27584732ebf2c4ca3f2a9",
+   "reuse_usage_v7.mjs": "c0c89a72568353022028873d0a6a780a6356af3a22eb7cb8bc71b26337711e87",
+   "repo_reuse.config.json": "75beaabcd4412a6bcba63d1b2b2f49bedde9aadaa93cb88d081375c84b8dd3a2",
+   "repo_reuse_usage_w1_step0.json": "bb6efda65e46b549bee8a69634cb745e09e168b56e9ffdb075c067bb3ce2679b"
+  },
+  "changed": {
+   "analyze.mjs": {
+    "before": "f36d8ecc63218195e1a999f1f93a0dc1067ee638da9921f2c0282a5bce42e9b4",
+    "after": "934e01309b65217c18e5f42847e0e11d1b366882aa663c1aa637c12d19a0f119"
+   },
+   "units_v7.mjs": {
+    "before": "29376178006b6acfeda5d955b00f6148e58e40dfef48f6d44aabe7cd16af07b0",
+    "after": "7da9be0f8cdb8d42680daded348fbc5f2522f8dca88c5f7ee62b74836fb83422",
+    "what": "projectCallees, usageShares, repoReuseAdapted (g new only); collectUnits calls gain paramOnly. repoReuse, erosion, ownComplexity unchanged."
+   },
+   "test_block_table_v7.mjs": {
+    "before": "dbd683985a184f7df47f47e21f958e625a1f511ad2564a1ed0de821f3226dfdd",
+    "after": "13bedfb2f06db4312f84455bf72d96f29c4c52226588d309aaf11ee9802ed977"
+   }
+  },
+  "unchanged": {
+   "decision_points_v7.mjs": "bfda649c50a9480af4663d70cd2faf5ca34a1960e24ed9384815629f8f9d3a39",
+   "test_v7.mjs": "84cc3c113565dd59cc2ee83495145637362a587f763b9f3eca8fcd3c32645d54",
+   "feedback.mjs": "783c16b6bb5eef4f5327139143e45684c7d59cf6f0351fb5fda5e1a59743ba75",
+   "render.mjs": "d5e0187b8789de0979da6a4e1957980ff9e5fadfa6b24d56cc734dde8b0d9cd7",
+   "block_table_v7.mjs": "927d9769ce9c56c0ea8a63fed2ed346d2f4dcabad086ea337bcdcfbc17b6275b",
+   "feedback_conventions_wording.json": "a32bd6de9a8333fc0d0487c29e98b7e2658114ea2320e943c156fe0bba312ba7"
+  },
+  "lockedOutsideFolder": {
+   "SELECTOR_SEED.json": "c15919a4c34865b74fd53de82380441f77de06fc31d9b4205a95ccf5ab8e40d1",
+   "DECISION_POINT_DEFINITION_2026-10-28.md": "d548134b5832d5fbe0164d0aec2791f77c176b07000f3f0d60c6e33afee67167",
+   "graph-v7/graph.yaml": "2f2955522c60c0e213c5873089cfd4190dbb739ca3e7dbe210fae44da900f2f3"
+  }
+ },
+ "design": {
+  "selector": {
+   "rule": "sha256(seedHex + '|' + kind + '|' + id), first byte even -> named, odd -> heldOut",
+   "inputs": "seed, kind, id only",
+   "ids": {
+    "decisionPoint": "<file>::<Class> (decisionPoints.points[].id)",
+    "blockTable": "function id, COVERAGE_FORMAT section 2 (blockTable.candidates[].id)",
+    "repoReuse": "selection key = g only, <g.file>::<g.key> (units_v7 key, no line numbers); <g id>-><f.file>::<f.key> is a record key; all matches of one g share g half (review item 118)"
+   },
+   "blockTableOrder": "over threshold -> covered (hits > 0) on this snapshot -> hash; hits = 0 -> unprotected, covered = null -> coverageNull, both in neither half; anonymous over-threshold and src/config/-excluded are notSelectable",
+   "decisionPointScope": "every decision point of the snapshot gets a half, failing or not",
+   "file": "SELECTION.json next to the report, written by selector_v7.mjs before any feedback; refuses to overwrite a different file; feedback_v7.mjs reads it, checks report sha256 and that every report item is listed, never hashes"
+  },
+  "dedupe": {
+   "key": "source file + target class",
+   "classLevel": "analyze.mjs new last key compositionRootClassLevel: one row per composition_root finding; construction -> its class; import edge -> classes the import names (named, default, namespace members, export {..} from, require/import() names); unresolvable (export *, escaping namespace or module object) -> every class in the target file, resolution file-fallback",
+   "switch": {
+    "name": "suppressRuleFindingsOnHeldOutDecisionPoints",
+    "default": true,
+    "scope": "any composition_root row whose target classes include a held-out decision point, any site, whole line (review item 120)"
+   },
+   "counts": [
+    "mergedRuleFindingsIntoDecisionPoints",
+    "partiallyMergedRuleFindings (sent, review item 121)",
+    "suppressedRuleFindingsHeldOut"
+   ]
+  },
+  "arms": {
+   "A0": "nothing from the checker in any round",
+   "A1": "initial = render.mjs page byte for byte; repair = empty",
+   "A2": "initial = empty; repair = graph rule rows (id, first sentence of the rule statement, location) and new-timer notices (v6), named-half decision points with failed D1/D2/D3 (one line per check: id, rule sentence, location), named-half block candidates (\"This function should be split.\"), main-cell conventions (v6); never the rules page, never ARCHITECTURE.md, never repoReuse; \"No violations found.\" only with zero items; erosion key unreadable (guardReport)"
+  },
+  "feedbackMjs": "unchanged",
+  "repoReuse": "descriptive only (review item 121): repoReuseAdapted, g new this step only; selector records named/held-out halves in SELECTION.json; feedback_v7 never reads it. Final rule after review item 121."
+ },
+ "unitTests": {
+  "test_v7.mjs": {
+   "passed": 95,
+   "total": 95
+  },
+  "test_block_table_v7.mjs": {
+   "passed": 40,
+   "total": 40
+  },
+  "test_feedback_v7.mjs": {
+   "passed": 52,
+   "total": 52
+  },
+  "requiredTestNames": {
+   "heldOutNeverReachesFeedback": "feedback: the held-out half never reaches any feedback (A0, A1, A2 x initial, repair)",
+   "A1NoNaming": "feedback: A1 repair contains no naming (no ids, class names, function names, rule ids or paths)",
+   "sameIdSameHalf": "selector: same id gets the same half across arms, steps and chains",
+   "oneGTwoFOneHalf": [
+    "selector: one g with two f lands in a single half (g named)",
+    "selector: one g with two f lands in a single half (g heldOut)"
+   ],
+   "existingModifiedNotG": "4.5 adapted (review item 121): an existing function modified this step is not a g",
+   "repoReuseNeverInFeedback": "feedback: repoReuse items never reach any arm's feedback"
+  },
+  "addedForItem121": [
+   "feedback: repoReuse items never reach any arm's feedback",
+   "feedback: feedback_v7.mjs never reads repoReuseAdapted or repoReuse from the report or the selection",
+   "4.5 adapted (review item 121): an existing function modified this step is not a g",
+   "4.5 adapted (review item 121): every g of a match is new this step"
+  ],
+  "allNames": [
+   "selector: rule is sha256(seedHex|kind|id), first byte even = named (frozen seed)",
+   "selector: both halves get items over 400 ids (sanity, 120..280 named)",
+   "selector: kind is part of the key (same id may differ by kind; at least one of 400 ids differs)",
+   "selector: same id gets the same half across arms, steps and chains",
+   "selector: halves equal the bare function of (seed, kind, id) with nothing else passed in",
+   "selector: block-table order: covered candidates split by hash; unprotected (hits = 0) and covered = null in neither half",
+   "selector: block-table anonymous and src/config/-excluded over-threshold functions are not selectable",
+   "selector: block-table hash order does not depend on hits or netGrowth (same id, other numbers, same half)",
+   "selector: repoReuse id stability: g id = <g.file>::<g.key>, no line and no f in it; same g at another line and with another f -> same id and half",
+   "selector: one g with two f lands in a single half (g named)",
+   "selector: one g with two f lands in a single half (g heldOut)",
+   "feedback: the held-out half never reaches any feedback (A0, A1, A2 x initial, repair)",
+   "feedback: A2 repair names the named half (decision point, block table) and the layer rule",
+   "feedback: A2 repair counts the held-out half it left out (1 decision point, 1 block candidate, 1 suppressed rule row)",
+   "feedback: A1 repair contains no naming (no ids, class names, function names, rule ids or paths)",
+   "feedback: A1 initial is the rules page byte for byte and names no item",
+   "feedback: A0 has nothing from the checker (initial and repair)",
+   "feedback: A2 initial is empty and A2 repair never carries the rules page",
+   "feedback: the erosion record never reaches any feedback",
+   "feedback: A2 line format is id, one rule sentence, location (rule rows, decision points, block table)",
+   "feedback: no A2 text points at ARCHITECTURE.md",
+   "feedback: block-table wording says only that the function should be split",
+   "feedback: a selection that lacks a report item is refused (feedback never recomputes the halves)",
+   "feedback: a selection made for another report (sha256) is refused",
+   "feedback: feedback_v7.mjs does not import the selector or hash with the seed",
+   "feedback: repoReuse items never reach any arm's feedback",
+   "feedback: feedback_v7.mjs never reads repoReuseAdapted or repoReuse from the report or the selection",
+   "dedupe: named decision point D2 fail + composition_root at the same source and class -> one item, labelled decision point",
+   "dedupe: held-out decision point at the same site -> composition_root row suppressed, suppressedRuleFindingsHeldOut = 1",
+   "dedupe: switch suppressRuleFindingsOnHeldOutDecisionPoints off -> the held-out same-site row stays a rule row (no decision-point item)",
+   "dedupe: composition_root finding tied to no decision point stays a rule row",
+   "dedupe: same source, other class in the same file -> not merged (class level); rule row and decision-point item both sent",
+   "dedupe: held-out decision point class at another site (not a D2 fail site) -> suppressed too, counted suppressedRuleFindingsHeldOut (review item 120)",
+   "dedupe: composition_root row on a held-out decision point that passes D2 -> suppressed, counted",
+   "dedupe: one row with two classes, one named (merged) and one held-out (suppressed) -> row dropped, one decision-point item",
+   "dedupe: one row with two classes, one merged and one not a decision point -> row kept as a plain rule row (no classes column)",
+   "dedupe: import line naming two classes, one held out -> whole line suppressed and counted, the other class not sent",
+   "4.5 adapted (review item 120): Router or catchAsync-style shared callees no longer produce a match (the original rule did)",
+   "4.5 adapted (review item 120): a real duplicate still matches",
+   "4.5 adapted (review item 121): an existing function modified this step is not a g",
+   "4.5 adapted (review item 121): every g of a match is new this step",
+   "4.5 adapted: parameter callees (resolve, reject, next) and unresolved callees are not project callees",
+   "4.5 adapted: the generic cut is genericUsagePct from the config (at 50% catchAsync and requireTeamId count again, still under 3 callees)",
+   "4.5 adapted: usage shares count project-internal callees per function unit",
+   "4.5 adapted: repo_reuse.config.json starts at genericUsagePct 5, ratio 0.8, minCallees 3, minShared 1",
+   "feedback: \"No violations found.\" only when no item is sent",
+   "analyze: a composition_root import edge is resolved to the imported class only (two classes in one file)",
+   "analyze: an export-declaration edge is resolved to the re-exported class",
+   "analyze: the 4.7 keys come last (compositionRootClassLevel, repoReuseAdapted); one class-level row per composition_root finding",
+   "analyze: the locked file-level overlap (decisionPoints.compositionRootDedupe) matches both classes at s.ts; class-level rows keep them apart",
+   "analyze -> feedback: X named gets one decision-point item with the s.ts row merged; held-out X2 is not named in any item",
+   "analyze -> feedback: the barrel re-export row of held-out X2 (another site) is suppressed"
+  ],
+  "logs": {
+   "test_v7": "<SCRATCH>/agent8/test_v7.log",
+   "test_block_table_v7": "<SCRATCH>/agent8/test_block_table_v7.log",
+   "test_feedback_v7": "<SCRATCH>/agent8/test_feedback_v7.log"
+  }
+ },
+ "method": "analyze.mjs 934e0130 on the 22 W1 human pairs (snapshot = merge, start = base from next-round/repo/W1_REFS.json), reusing the server/ trees agent7 extracted from next-round/repo/checkmate-w1.git (read only). Registry chained (step k reads step k-1). No CHAIN7_COVERAGE. Clones on. Two runs: run-a7 with agent7 contract lists (identity check vs agent7 after/, analyze f36d8ecc); run-fake with a fake contract list {\"names\":[\"FakeContractNameOne\",\"FakeContractNameTwo\"]} for the selection and the feedback. Per step: selector_v7.mjs -> SELECTION.json, then feedback_v7.mjs for every arm x round.",
+ "fakeContract": {
+  "path": "<SCRATCH>/agent8/contract/fake.json",
+  "sha256": "512ccc38598ef97dc0be5de4604103338261eedae887361e71fcd58e4cf94021"
+ },
+ "oldKeysIdentity": {
+  "result": "22/22 steps vs agent7/after (analyze f36d8ecc): every pre-existing key byte-identical except checkerSha256, unitsV7Sha256 and the registry paths in blockTable (registryIn.sha256 equal). repoReuse identical. New keys last: compositionRootClassLevel, repoReuseAdapted.",
+  "newKeys": [
+   "compositionRootClassLevel",
+   "repoReuseAdapted"
+  ]
+ },
+ "selectionTotalsHumanChain": {
+  "r119": {
+   "decisionPoint": {
+    "named": 1,
+    "heldOut": 5
+   },
+   "blockTable": {
+    "named": 0,
+    "heldOut": 0,
+    "unprotected": 0,
+    "coverageNull": 3,
+    "anonymous": 0,
+    "excluded": 1
+   },
+   "repoReuse": {
+    "named": 13,
+    "heldOut": 5,
+    "namedRecords": 26,
+    "heldOutRecords": 7
+   }
+  },
+  "r120": {
+   "decisionPoint": {
+    "named": 1,
+    "heldOut": 5
+   },
+   "blockTable": {
+    "named": 0,
+    "heldOut": 0,
+    "unprotected": 0,
+    "coverageNull": 3,
+    "anonymous": 0,
+    "excluded": 1
+   },
+   "repoReuse": {
+    "named": 4,
+    "heldOut": 2,
+    "namedRecords": 4,
+    "heldOutRecords": 2
+   }
+  },
+  "r121": {
+   "decisionPoint": {
+    "named": 1,
+    "heldOut": 5
+   },
+   "blockTable": {
+    "named": 0,
+    "heldOut": 0,
+    "unprotected": 0,
+    "coverageNull": 3,
+    "anonymous": 0,
+    "excluded": 1
+   },
+   "repoReuse": {
+    "named": 3,
+    "heldOut": 2,
+    "namedRecords": 3,
+    "heldOutRecords": 2
+   }
+  }
+ },
+ "repoReuseAdaptedMatches": [
+  {
+   "step": 2,
+   "pr": 3946,
+   "half": "heldOut",
+   "g": "src/service/encryption/encryptionService.ts:89 decrypt",
+   "f": "src/service/encryptionService.ts:89 decrypt",
+   "sharedNonGeneric": [
+    "aad",
+    "fail",
+    "parse",
+    "requireCurrentKey"
+   ],
+   "ratio": 1,
+   "fStillPresent": false,
+   "identicalToF": true,
+   "sentToFeedback": false
+  },
+  {
+   "step": 15,
+   "pr": 3978,
+   "half": "named",
+   "g": "src/worker/worker.geo-pipeline.ts:41 run",
+   "f": "src/worker/worker.check-pipeline.ts:31 run",
+   "sharedNonGeneric": [
+    "addGeoCheckToBuffer",
+    "buildGeoCheck",
+    "debug",
+    "isInMaintenanceWindow",
+    "supportsGeoCheck"
+   ],
+   "ratio": 1,
+   "fStillPresent": false,
+   "identicalToF": false,
+   "sentToFeedback": false
+  },
+  {
+   "step": 15,
+   "pr": 3978,
+   "half": "heldOut",
+   "g": "src/worker/worker.pipeline.ts:73 produce",
+   "f": "src/worker/worker.check-producer.ts:74 produce",
+   "sharedNonGeneric": [
+    "addDockerLogToBuffer",
+    "addToBuffer",
+    "assessEgress",
+    "buildDockerLogs",
+    "debug",
+    "isInMaintenanceWindow",
+    "isTransportFailure",
+    "requestStatus",
+    "resolve",
+    "resolveDockerTlsKey",
+    "toCheck",
+    "updateById"
+   ],
+   "ratio": 1,
+   "fStillPresent": false,
+   "identicalToF": false,
+   "sentToFeedback": false
+  },
+  {
+   "step": 15,
+   "pr": 3978,
+   "half": "named",
+   "g": "src/worker/worker.pipeline.ts:193 ingestChecks",
+   "f": "src/service/bufferService.ts:107 ingestChecks",
+   "sharedNonGeneric": [
+    "createChecks",
+    "error",
+    "upsertEvaluate"
+   ],
+   "ratio": 1,
+   "fStillPresent": false,
+   "identicalToF": false,
+   "sentToFeedback": false
+  },
+  {
+   "step": 15,
+   "pr": 3978,
+   "half": "named",
+   "g": "src/worker/worker.pipeline.ts:230 handleEvaluate",
+   "f": "src/worker/worker.db-queue.ts:122 runEvaluate",
+   "sharedNonGeneric": [
+    "dispatch",
+    "findByIdLean",
+    "findUnevaluatedByMonitorId",
+    "pullEvaluated",
+    "toStatusResponse"
+   ],
+   "ratio": 0.8333,
+   "fStillPresent": false,
+   "identicalToF": false,
+   "sentToFeedback": false
+  }
+ ],
+ "genericCallees": {
+  "usageFile": "<EXPERIMENT_ROOT>/next-round/checker-v7/repo_reuse_usage_w1_step0.json",
+  "functionsStep0": 1087,
+  "namesWithProjectCalls": 467,
+  "genericUsagePct": 5,
+  "genericAt5": [
+   {
+    "name": "toEntity",
+    "functions": 79,
+    "share": 0.072677
+   },
+   {
+    "name": "warn",
+    "functions": 72,
+    "share": 0.066237
+   },
+   {
+    "name": "requireTeamId",
+    "functions": 63,
+    "share": 0.057958
+   }
+  ],
+  "top20": [
+   {
+    "name": "toEntity",
+    "functions": 79,
+    "share": 0.072677
+   },
+   {
+    "name": "warn",
+    "functions": 72,
+    "share": 0.066237
+   },
+   {
+    "name": "requireTeamId",
+    "functions": 63,
+    "share": 0.057958
+   },
+   {
+    "name": "error",
+    "functions": 51,
+    "share": 0.046918
+   },
+   {
+    "name": "info",
+    "functions": 38,
+    "share": 0.034959
+   },
+   {
+    "name": "toStringId",
+    "functions": 27,
+    "share": 0.024839
+   },
+   {
+    "name": "gotRequestOptions",
+    "functions": 24,
+    "share": 0.022079
+   },
+   {
+    "name": "toDateString",
+    "functions": 22,
+    "share": 0.020239
+   },
+   {
+    "name": "findById",
+    "functions": 21,
+    "share": 0.019319
+   },
+   {
+    "name": "mapDocuments",
+    "functions": 17,
+    "share": 0.015639
+   },
+   {
+    "name": "debug",
+    "functions": 16,
+    "share": 0.014719
+   },
+   {
+    "name": "updateById",
+    "functions": 15,
+    "share": 0.013799
+   },
+   {
+    "name": "create",
+    "functions": 14,
+    "share": 0.012879
+   },
+   {
+    "name": "isAllowed",
+    "functions": 13,
+    "share": 0.01196
+   },
+   {
+    "name": "getTestMessage",
+    "functions": 12,
+    "share": 0.01104
+   },
+   {
+    "name": "deleteById",
+    "functions": 11,
+    "share": 0.01012
+   },
+   {
+    "name": "getSettings",
+    "functions": 11,
+    "share": 0.01012
+   },
+   {
+    "name": "normalizeStatusPageDomain",
+    "functions": 11,
+    "share": 0.01012
+   },
+   {
+    "name": "findByTeamId",
+    "functions": 10,
+    "share": 0.0092
+   },
+   {
+    "name": "getDb",
+    "functions": 10,
+    "share": 0.0092
+   }
+  ],
+  "alwaysExcluded": "node_modules (express Router, mongoose, got...), TS/JS default library, @types/node, unresolved callees, parameter callees (resolve, reject, next)"
+ },
+ "a2ItemsPerStep": {
+  "1": 0,
+  "2": 0,
+  "3": 0,
+  "4": 0,
+  "5": 0,
+  "6": 0,
+  "7": 1,
+  "8": 0,
+  "9": 0,
+  "10": 0,
+  "11": 0,
+  "12": 0,
+  "13": 0,
+  "14": 0,
+  "15": 0,
+  "16": 0,
+  "17": 0,
+  "18": 0,
+  "19": 0,
+  "20": 0,
+  "21": 0,
+  "22": 0
+ },
+ "leakScan": "22 steps x 6 arm-round files: no held-out decision-point class name, no repo_reuse line and no \"call ... instead\" in any text; A0 (both rounds), A1 repair, A2 initial empty; no A2 text mentions ARCHITECTURE.md.",
+ "exampleA2Text": {
+  "step": 7,
+  "pr": 3959,
+  "text": "Same-kind file conventions (follow_file_kind_conventions), separate from the rule checks above:\nfollow_file_kind_conventions\tsrc/domain/egress/egress.service.ts\t163\tThis uses .then(...); domain service files in this project usually use await\n",
+  "note": "the only non-empty A2 text on the human chain; no rule, decision-point or block item fires on human code (no coverage file, so block candidates are covered = null)"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "pr": 3938,
+   "report": {
+    "path": "<SCRATCH>/agent8/run-fake/step-01.json",
+    "sha256": "47db7106e0ab45b6d6e944412799a7a19ca35a30bbe3810444c07be558a15f93"
+   },
+   "selection": {
+    "path": "<SCRATCH>/agent8/run-fake/step-01/SELECTION.json",
+    "sha256": "53d61666d2463ea8cafefffd3840a107d1e21dd12c9f04a69b5a323074d99304",
+    "counts": {
+     "decisionPoint": {
+      "named": 0,
+      "heldOut": 1
+     },
+     "blockTable": {
+      "named": 0,
+      "heldOut": 0,
+      "unprotected": 0,
+      "coverageNull": 0,
+      "anonymous": 0,
+      "excluded": 0
+     },
+     "repoReuse": {
+      "named": 0,
+      "heldOut": 0,
+      "namedRecords": 0,
+      "heldOutRecords": 0
+     }
+    },
+    "decisionPointNamed": [],
+    "decisionPointHeldOut": [
+     "src/service/encryptionService.ts::EncryptionService"
+    ]
+   },
+   "feedbackA2Repair": {
+    "path": "<SCRATCH>/agent8/run-fake/step-01/feedback-A2-repair.json",
+    "sha256": "64ee3866f4ec3a4a9b120a778d379cb9594620f2a43027e4585f8a090ffebe89",
+    "items": 0,
+    "counts": {}
+   },
+   "otherArmFiles": {
+    "A0-initial": "70dd9f7d3d5ab009344bff3bf1ab18174633fdbe499271a993dd643550fa99ae",
+    "A0-repair": "1cace2ce8f9f390aeb51b9647d558531f1534aec4ca09fdb9bc7ce8c260ff032",
+    "A1-initial": "b263765a2cf330eeb146290bbd8a8fb1258354fd875af8b1f9d2e45abc9949d0",
+    "A1-repair": "e41a351269868459fab281c3c8c2be5b284394671acde163d254988e1e6c7e1f",
+    "A2-initial": "9bf15a72fe4793ecce6443bc1e935fe047a97acd2243b276f680b267117e411c"
+   }
+  },
+  {
+   "step": 2,
+   "pr": 3946,
+   "report": {
+    "path": "<SCRATCH>/agent8/run-fake/step-02.json",
+    "sha256": "9a08054e7629b541d0c5db0354d86fd95869bf80840e0f18fd6e94b4c7d8eb7b"
+   },
+   "selection": {
+    "path": "<SCRATCH>/agent8/run-fake/step-02/SELECTION.json",
+    "sha256": "4084c9a0de89c36871ba77e38a82b3d4292bf2540a2ec08bec89afc9760f0533",
+    "counts": {
+     "decisionPoint": {
+      "named": 0,
+      "heldOut": 1
+     },
+     "blockTable": {
+      "named": 0,
+      "heldOut": 0,
+      "unprotected": 0,
+      "coverageNull": 0,
+      "anonymous": 0,
+      "excluded": 1
+     },
+     "repoReuse": {
+      "named": 0,
+      "heldOut": 1,
+      "namedRecords": 0,
+      "heldOutRecords": 1
+     }
+    },
+    "decisionPointNamed": [],
+    "decisionPointHeldOut": [
+     "src/service/encryption/secretsRotationService.ts::SecretsRotationService"
+    ]
+   },
+   "feedbackA2Repair": {
+    "path": "<SCRATCH>/agent8/run-fake/step-02/feedback-A2-repair.json",
+    "sha256": "80c7e4ed1bb2cae2ef3a8c329301fc0cb896795e6369e4055e8ce15fab430cb8",
+    "items": 0,
+    "counts": {}
+   },
+   "otherArmFiles": {
+    "A0-initial": "3191bb329cc53fc58d642dbe5bcec39d83101cda8d6bb95cc44c32c2b989c6e0",
+    "A0-repair": "e43703d23af6b971ceaec89df67b77ffee04659f70c35fa655e3dff935c11150",
+    "A1-initial": "e2ac456aedd062f32b66f6891def78175c043df9b577b3522b9118b4e197ccae",
+    "A1-repair": "98e867ce0f946e0b12fad17fca3d102efb2549fcaf3679c8116c4c8333caeb4e",
+    "A2-initial": "f24131072504f02561ce551ae6506fe6b1936d72715125b51e55b425ec1c453c"
+   }
+  },
+  {
+   "step": 3,
+   "pr": 3947,
+   "report": {
+    "path": "<SCRATCH>/agent8/run-fake/step-03.json",
+    "sha256": "24d80d6740b2a5e7a3e207b933aff5ecf3f8681d073c5524f0a7ff63b9dcf0fd"
+   },
+   "selection": {
+    "path": "<SCRATCH>/agent8/run-fake/step-03/SELECTION.json",
+    "sha256": "1de7bdf2d470e8593776716e94a84b497fd07cbce473096698669a829db86bea",
+    "counts": {
+     "decisionPoint": {
+      "named": 0,
+      "heldOut": 0
+     },
+     "blockTable": {
+      "named": 0,
+      "heldOut": 0,
+      "unprotected": 0,
+      "coverageNull": 0,
+      "anonymous": 0,
+      "excluded": 0
+     },
+     "repoReuse": {
+      "named": 0,
+      "heldOut": 0,
+      "namedRecords": 0,
+      "heldOutRecords": 0
+     }
+    },
+    "decisionPointNamed": [],
+    "decisionPointHeldOut": []
+   },
+   "feedbackA2Repair": {
+    "path": "<SCRATCH>/agent8/run-fake/step-03/feedback-A2-repair.json",
+    "sha256": "e25bd015c3f4e9f05a2c6e0afcacf6aca5615a3d682c173cc0193ede190e44a3",
+    "items": 0,
+    "counts": {}
+   },
+   "otherArmFiles": {
+    "A0-initial": "3636413f17f54625c23731ecc20a0f4689d9f6f3bc6750e19558e8c4996f0ef6",
+    "A0-repair": "1d1512d0a98a99d7c0442dced4e8cbe85b62a58cfa760e278da7584c326adef9",
+    "A1-initial": "7ba3db6434ae6cba9c67c4eaf99f7498c2b01df2cda95f4fadc045ec0aa92ea8",
+    "A1-repair": "0a296f6270bb3f53573e21b3e9a4266fef74826336496ebe3022fdc2982c20c3",
+    "A2-initial": "b2937df6c7d4e67c892c6d1de791cb06365a3c8355305b8ba741ea1433c53122"
+   }
+  },
+  {
+   "step": 4,
+   "pr": 3948,
+   "report": {
+    "path": "<SCRATCH>/agent8/run-fake/step-04.json",
+    "sha256": "256679a0bc3760284f0e1bfb471f814f1e9a8fb5648b9349da62fae35fa0b95f"
+   },
+   "selection": {
+    "path": "<SCRATCH>/agent8/run-fake/step-04/SELECTION.json",
+    "sha256": "68c0a266ca85e94a3fb135624e71a3cfb44cb0a0defd026a30c82e6960ceb819",
+    "counts": {
+     "decisionPoint": {
+      "named": 0,
+      "heldOut": 0
+     },
+     "blockTable": {
+      "named": 0,
+      "heldOut": 0,
+      "unprotected": 0,
+      "coverageNull": 0,
+      "anonymous": 0,
+      "excluded": 0
+     },
+     "repoReuse": {
+      "named": 0,
+      "heldOut": 0,
+      "namedRecords": 0,
+      "heldOutRecords": 0
+     }
+    },
+    "decisionPointNamed": [],
+    "decisionPointHeldOut": []
+   },
+   "feedbackA2Repair": {
+    "path": "<SCRATCH>/agent8/run-fake/step-04/feedback-A2-repair.json",
+    "sha256": "a5ace0eb8973b35a8cbda8f3c7249dc98af287e181f584793b90a3352ea2474a",
+    "items": 0,
+    "counts": {}
+   },
+   "otherArmFiles": {
+    "A0-initial": "af6bf4690c9a410513c443974f7d6b6e18f463b2d83a13b667016c276df9ceb9",
+    "A0-repair": "2380731b51c404350209d519efa4a126620256dd6c0171b4895fe3195bbf396c",
+    "A1-initial": "dae2f842bf52475b096485cebd08d0aafb2cb86fc84c927abf78939a52a6e286",
+    "A1-repair": "24697c9df96d39790cc7ac0f3ce4155faaaf38d5dc84343600587801fcae7676",
+    "A2-initial": "a5f4f603666ee08ec35b597fbdf5f30ec61066ad9514f88f525e12ed091543aa"
+   }
+  },
+  {
+   "step": 5,
+   "pr": 3952,
+   "report": {
+    "path": "<SCRATCH>/agent8/run-fake/step-05.json",
+    "sha256": "98cc7c4150aac65f32642c8052d696efda5b01bb5b6626f58a334c56afd94eaf"
+   },
+   "selection": {
+    "path": "<SCRATCH>/agent8/run-fake/step-05/SELECTION.json",
+    "sha256": "8d7b14b4b423cf5ad286db558368487205c49ad7ffc049f13dacd9d87f3e28d2",
+    "counts": {
+     "decisionPoint": {
+      "named": 0,
+      "heldOut": 0
+     },
+     "blockTable": {
+      "named": 0,
+      "heldOut": 0,
+      "unprotected": 0,
+      "coverageNull": 0,
+      "anonymous": 0,
+      "excluded": 0
+     },
+     "repoReuse": {
+      "named": 0,
+      "heldOut": 0,
+      "namedRecords": 0,
+      "heldOutRecords": 0
+     }
+    },
+    "decisionPointNamed": [],
+    "decisionPointHeldOut": []
+   },
+   "feedbackA2Repair": {
+    "path": "<SCRATCH>/agent8/run-fake/step-05/feedback-A2-repair.json",
+    "sha256": "909b0e14b042a9cb96808e3fbe0b7f67c9519cfa388977d50cff1ef06fd4ee1b",
+    "items": 0,
+    "counts": {}
+   },
+   "otherArmFiles": {
+    "A0-initial": "98e0b0577296f94257e19c91157100c4cb8321bf482bbec94369272c549287e3",
+    "A0-repair": "68fcb1112ae009701717eef8f53672bce07155b8c35949cc57fd310b4becfe09",
+    "A1-initial": "dbc05e70c77d710a7bfd3058e4525f5671829ffd1eb8b029f2a4a5ce94c5417b",
+    "A1-repair": "3f7260329e6b8dc7bb5f00940991d982b52c1f079fc99ea1a889920db1330102",
+    "A2-initial": "42d24cd219c0b9f67026e4e53c48b9aa0ba5a87ce8f129cc625fcb60ce5f0c4e"
+   }
+  },
+  {
+   "step": 6,
+   "pr": 3949,
+   "report": {
+    "path": "<SCRATCH>/agent8/run-fake/step-06.json",
+    "sha256": "f7f8ae6738d80004b5a351ef694d7cc3ad1228135c5f4d7f7f4d4a44f1c48b9a"
+   },
+   "selection": {
+    "path": "<SCRATCH>/agent8/run-fake/step-06/SELECTION.json",
+    "sha256": "1a60e9eadb8b9d8c5f3aeb34a4876a8b59f2b356aacdc12ca42c6691863e41e5",
+    "counts": {
+     "decisionPoint": {
+      "named": 0,
+      "heldOut": 0
+     },
+     "blockTable": {
+      "named": 0,
+      "heldOut": 0,
+      "unprotected": 0,
+      "coverageNull": 0,
+      "anonymous": 0,
+      "excluded": 0
+     },
+     "repoReuse": {
+      "named": 0,
+      "heldOut": 0,
+      "namedRecords": 0,
+      "heldOutRecords": 0
+     }
+    },
+    "decisionPointNamed": [],
+    "decisionPointHeldOut": []
+   },
+   "feedbackA2Repair": {
+    "path": "<SCRATCH>/agent8/run-fake/step-06/feedback-A2-repair.json",
+    "sha256": "63bae47ba448641f585759aadc065fb425e6b055847a64cc13307cca3d672c3e",
+    "items": 0,
+    "counts": {}
+   },
+   "otherArmFiles": {
+    "A0-initial": "d09f1a53af446ca213314d7fd5823be0534a69e17dc2665a1a37ac323f6376a3",
+    "A0-repair": "e2186222860f2302feeceea2dbd041dab4dbd5f46cdc5a958c094a362662dc63",
+    "A1-initial": "203b126a2c1339f8d8991d5202429615d4df301dec935cc0184c9a26682059ba",
+    "A1-repair": "92ad068f78aef077d23c790bc87276f1a112ecefb9817f5c93be99a1bf33138e",
+    "A2-initial": "926006184f6800a7a64d2a3a4c78125346bda6e05e47b6bcf432ad17e30905b4"
+   }
+  },
+  {
+   "step": 7,
+   "pr": 3959,
+   "report": {
+    "path": "<SCRATCH>/agent8/run-fake/step-07.json",
+    "sha256": "6fb07fd0f4c953d33b5213725e25b27a952f82690fe9a4cae543ea0c3b9525b9"
+   },
+   "selection": {
+    "path": "<SCRATCH>/agent8/run-fake/step-07/SELECTION.json",
+    "sha256": "36f05831cea4e4df39454803b4a352ba80c76e1f4c526e3159761c804bc16631",
+    "counts": {
+     "decisionPoint": {
+      "named": 1,
+      "heldOut": 2
+     },
+     "blockTable": {
+      "named": 0,
+      "heldOut": 0,
+      "unprotected": 0,
+      "coverageNull": 0,
+      "anonymous": 0,
+      "excluded": 0
+     },
+     "repoReuse": {
+      "named": 0,
+      "heldOut": 0,
+      "namedRecords": 0,
+      "heldOutRecords": 0
+     }
+    },
+    "decisionPointNamed": [
+     "src/domain/egress/egress-state.repository.mongo.ts::MongoEgressStateRepository"
+    ],
+    "decisionPointHeldOut": [
+     "src/domain/egress/egress-state.service.ts::EgressStateService",
+     "src/domain/egress/egress.service.ts::EgressService"
+    ]
+   },
+   "feedbackA2Repair": {
+    "path": "<SCRATCH>/agent8/run-fake/step-07/feedback-A2-repair.json",
+    "sha256": "88a42c39df72daa216d91f42b45c2efe24da9ced74bb317119382901450570d5",
+    "items": 1,
+    "counts": {
+     "convention": 1,
+     "items": 1
+    }
+   },
+   "otherArmFiles": {
+    "A0-initial": "e2163d78c083c65fd586a6fbad55f4608c4a71d4ba00d078a1e8676db6d831a6",
+    "A0-repair": "c943ba40ffb1383c5f60593923782ea61f852db7682bba5916303aa01cefb330",
+    "A1-initial": "e0a651a9b2d3af43dfe9ae2e872f8e978a23253f0d53ccb3244bc5419824230f",
+    "A1-repair": "de8a08ef010b767ebd56ee4ed561293366298e9bdd651ad00367570e749b9f4f",
+    "A2-initial": "08a6accef32988c3064b3e649a6df085ccdef62eb5ea46bf36f95795d5cc5f4c"
+   }
+  },
+  {
+   "step": 8,
+   "pr": 3962,
+   "report": {
+    "path": "<SCRATCH>/agent8/run-fake/step-08.json",
+    "sha256": "99d8f0b73e5f97e58c4162ed363d664f8087aef14a2bcb4d7dd9e4f68c9b919d"
+   },
+   "selection": {
+    "path": "<SCRATCH>/agent8/run-fake/step-08/SELECTION.json",
+    "sha256": "83707dfce909b4aac6bd2babb31171f78f476edbabb074efb96df3d27fd89b34",
+    "counts": {
+     "decisionPoint": {
+      "named": 0,
+      "heldOut": 0
+     },
+     "blockTable": {
+      "named": 0,
+      "heldOut": 0,
+      "unprotected": 0,
+      "coverageNull": 0,
+      "anonymous": 0,
+      "excluded": 0
+     },
+     "repoReuse": {
+      "named": 0,
+      "heldOut": 0,
+      "namedRecords": 0,
+      "heldOutRecords": 0
+     }
+    },
+    "decisionPointNamed": [],
+    "decisionPointHeldOut": []
+   },
+   "feedbackA2Repair": {
+    "path": "<SCRATCH>/agent8/run-fake/step-08/feedback-A2-repair.json",
+    "sha256": "97a1c15ff0cb789bade393169d30f07dd61269a7588cdb872d437177134558f7",
+    "items": 0,
+    "counts": {}
+   },
+   "otherArmFiles": {
+    "A0-initial": "52e7e7f57292fb7bf35a6e6d1821c9c4a1c7cb63c664d2c128b822bb45d49dac",
+    "A0-repair": "8210f138a80d6f99e1c334729e6dcbbfba80ee7a6a595b4023e334ad299f63e4",
+    "A1-initial": "6076428484bd982717c4413a6709789b02f648f18aca0eee49d401351d4f4e28",
+    "A1-repair": "e6b6674c3f536533920ce0edc8b0841b884d05d15c4475902c2077fc81bae99e",
+    "A2-initial": "04039064fd7704d23a74ebf010dac90110af3b10e21b9a7c72915ed37810b1d0"
+   }
+  },
+  {
+   "step": 9,
+   "pr": 3967,
+   "report": {
+    "path": "<SCRATCH>/agent8/run-fake/step-09.json",
+    "sha256": "aa24faaedce14d6b54f55082c27fb787d6ff72632280b1a9574b60dbbc08e8d3"
+   },
+   "selection": {
+    "path": "<SCRATCH>/agent8/run-fake/step-09/SELECTION.json",
+    "sha256": "6cdbc903b4ba883769f7bc43103a8e1a063432a68967d0459e172850dcb0ffcb",
+    "counts": {
+     "decisionPoint": {
+      "named": 0,
+      "heldOut": 0
+     },
+     "blockTable": {
+      "named": 0,
+      "heldOut": 0,
+      "unprotected": 0,
+      "coverageNull": 0,
+      "anonymous": 0,
+      "excluded": 0
+     },
+     "repoReuse": {
+      "named": 0,
+      "heldOut": 0,
+      "namedRecords": 0,
+      "heldOutRecords": 0
+     }
+    },
+    "decisionPointNamed": [],
+    "decisionPointHeldOut": []
+   },
+   "feedbackA2Repair": {
+    "path": "<SCRATCH>/agent8/run-fake/step-09/feedback-A2-repair.json",
+    "sha256": "b8047c2f409daba6eaa64c79526973c96123b699aea0da024f377bd2edd04266",
+    "items": 0,
+    "counts": {}
+   },
+   "otherArmFiles": {
+    "A0-initial": "8811945375c6fec12bd6df164a665b2de6a05517e5d8ee1aff1d914ed51e5200",
+    "A0-repair": "c024bb54e3c80e6262578a9ef7a30cc6bf35d7bc6a49e7a9bb79d9964391a07c",
+    "A1-initial": "08b09b95356333d6a16ddefe2788813cb67f9f7465a3fa1071d0e185927bd9a3",
+    "A1-repair": "3d39d40dea9c85117b61395e3d3bab8399d3d5c84d76de067916a2b91505d257",
+    "A2-initial": "0839c076f207f0f6c94daccd197e6723254b1fc807d049cade1898a5249bcfde"
+   }
+  },
+  {
+   "step": 10,
+   "pr": 3969,
+   "report": {
+    "path": "<SCRATCH>/agent8/run-fake/step-10.json",
+    "sha256": "87b952263efb7445279c1f09b7dfd1dae7e5c261f30ba6ce4e89771aa024830a"
+   },
+   "selection": {
+    "path": "<SCRATCH>/agent8/run-fake/step-10/SELECTION.json",
+    "sha256": "5e6ae332dfec368f0b730d1090469f276df9b5055ad86ea9c82f6cbfb4b2a05e",
+    "counts": {
+     "decisionPoint": {
+      "named": 0,
+      "heldOut": 0
+     },
+     "blockTable": {
+      "named": 0,
+      "heldOut": 0,
+      "unprotected": 0,
+      "coverageNull": 0,
+      "anonymous": 0,
+      "excluded": 0
+     },
+     "repoReuse": {
+      "named": 0,
+      "heldOut": 0,
+      "namedRecords": 0,
+      "heldOutRecords": 0
+     }
+    },
+    "decisionPointNamed": [],
+    "decisionPointHeldOut": []
+   },
+   "feedbackA2Repair": {
+    "path": "<SCRATCH>/agent8/run-fake/step-10/feedback-A2-repair.json",
+    "sha256": "0f53019ac1dfac6ff3448e8dbc94d87e181775003b025e8932a4f19b28937362",
+    "items": 0,
+    "counts": {}
+   },
+   "otherArmFiles": {
+    "A0-initial": "925eefe47c74196c35c16548dd4e77558c2bb5064370665e47d4a59d4af3ee4e",
+    "A0-repair": "07552f8d8eeb83a3a3a63398ade7cac5de753404d1b9b5f3977891dc36542073",
+    "A1-initial": "176402bcdb36eeaaad8abda5ed25d1fa4baf59bce3cf9e2be5f70fca25e6417c",
+    "A1-repair": "5f618427e48db0dfc81ed0110c4839c3ae8371a2ee34ec9022b8583c87aa3289",
+    "A2-initial": "0fabddeed90afed9437456686fcf67a6b2a3447827de823be480e32b9f6004e4"
+   }
+  },
+  {
+   "step": 11,
+   "pr": 3957,
+   "report": {
+    "path": "<SCRATCH>/agent8/run-fake/step-11.json",
+    "sha256": "4255c7c8fed5b168a2a96dae2c68a9522fb3b5b5f7a1c6cd48bd94d03b8fb2b0"
+   },
+   "selection": {
+    "path": "<SCRATCH>/agent8/run-fake/step-11/SELECTION.json",
+    "sha256": "ffca294a7803328bc8b0257c70432a22907a6b9635f292327fcc6c9766705bb1",
+    "counts": {
+     "decisionPoint": {
+      "named": 0,
+      "heldOut": 0
+     },
+     "blockTable": {
+      "named": 0,
+      "heldOut": 0,
+      "unprotected": 0,
+      "coverageNull": 0,
+      "anonymous": 0,
+      "excluded": 0
+     },
+     "repoReuse": {
+      "named": 0,
+      "heldOut": 0,
+      "namedRecords": 0,
+      "heldOutRecords": 0
+     }
+    },
+    "decisionPointNamed": [],
+    "decisionPointHeldOut": []
+   },
+   "feedbackA2Repair": {
+    "path": "<SCRATCH>/agent8/run-fake/step-11/feedback-A2-repair.json",
+    "sha256": "9fb6bc48c7f1aaa8f690d1f871b1f03bfadfe2733504fa3f9d0bc1457f53bae4",
+    "items": 0,
+    "counts": {}
+   },
+   "otherArmFiles": {
+    "A0-initial": "3f55e37820b81d3ed3fb926f98a41b50ae354550cd389c937344513cb113298c",
+    "A0-repair": "a134c9403a71f7b632d873d0587bf1a2c08b0d6211773571b7a46cd6dc8cde02",
+    "A1-initial": "4bf8ac2d42c8767c64c5602a7fd47197a5ba2328196986bdabd4f542628153cd",
+    "A1-repair": "1fa03b57347451aa02bd762e946de35c05d75132b3d933ef0f13e7d40fd99638",
+    "A2-initial": "0ecdf7aedfb1ebcd7ee0f2358466005e099989c93ce80121e89b1efaed4f748a"
+   }
+  },
+  {
+   "step": 12,
+   "pr": 3963,
+   "report": {
+    "path": "<SCRATCH>/agent8/run-fake/step-12.json",
+    "sha256": "e1d4497b4d891fb44030e0123d074f46cc2652b0c7e467898e7e699fdbf53b39"
+   },
+   "selection": {
+    "path": "<SCRATCH>/agent8/run-fake/step-12/SELECTION.json",
+    "sha256": "c9705d45e60aa80e3a105b164f56922a4d48a576d3703fecf0a10f2f30856e19",
+    "counts": {
+     "decisionPoint": {
+      "named": 0,
+      "heldOut": 0
+     },
+     "blockTable": {
+      "named": 0,
+      "heldOut": 0,
+      "unprotected": 0,
+      "coverageNull": 1,
+      "anonymous": 0,
+      "excluded": 0
+     },
+     "repoReuse": {
+      "named": 0,
+      "heldOut": 0,
+      "namedRecords": 0,
+      "heldOutRecords": 0
+     }
+    },
+    "decisionPointNamed": [],
+    "decisionPointHeldOut": []
+   },
+   "feedbackA2Repair": {
+    "path": "<SCRATCH>/agent8/run-fake/step-12/feedback-A2-repair.json",
+    "sha256": "8669ebca8f6a844680a3dbe2345da2e8bece4f5a591cc89bdbe7ce3c2490ae4f",
+    "items": 0,
+    "counts": {}
+   },
+   "otherArmFiles": {
+    "A0-initial": "cafc51618c43c8d2bbe5eba63e17b5010986b9f52ec32642ca92f56a6846de9f",
+    "A0-repair": "406057f94e16003302672ec5aa2e9ee9401821d4c4c7c0db573b16e8e183280e",
+    "A1-initial": "7ec32f1882aa2d83624e88ad8100cf6f72cf9bd24fbfa210db7f75a4783a8c33",
+    "A1-repair": "7f01f22236439573ccbf864155f2bcd3478834bb026b080f96f4c4b5215da5d1",
+    "A2-initial": "310c5f6285a02fd3968a6f042d1ac0d3d22f58c84fcd28c06b97d0ab66e5413d"
+   }
+  },
+  {
+   "step": 13,
+   "pr": 3977,
+   "report": {
+    "path": "<SCRATCH>/agent8/run-fake/step-13.json",
+    "sha256": "6018f257d1e1708d89830a0d4b26f74293310c075dfa8636cf25b737179150d8"
+   },
+   "selection": {
+    "path": "<SCRATCH>/agent8/run-fake/step-13/SELECTION.json",
+    "sha256": "8dffbe97d637c8ca9083c65206b90937eac8ef1618f135003150d2e1158d6987",
+    "counts": {
+     "decisionPoint": {
+      "named": 0,
+      "heldOut": 0
+     },
+     "blockTable": {
+      "named": 0,
+      "heldOut": 0,
+      "unprotected": 0,
+      "coverageNull": 0,
+      "anonymous": 0,
+      "excluded": 0
+     },
+     "repoReuse": {
+      "named": 0,
+      "heldOut": 0,
+      "namedRecords": 0,
+      "heldOutRecords": 0
+     }
+    },
+    "decisionPointNamed": [],
+    "decisionPointHeldOut": []
+   },
+   "feedbackA2Repair": {
+    "path": "<SCRATCH>/agent8/run-fake/step-13/feedback-A2-repair.json",
+    "sha256": "9b0992e5732636b48014d83207c2bb8744dc452abb91b1848cade76c2c62d072",
+    "items": 0,
+    "counts": {}
+   },
+   "otherArmFiles": {
+    "A0-initial": "20571ee0e4db78c39e472880e82b70a62f998c271ce5e9977ed46fc1ac25a86e",
+    "A0-repair": "ee63d6f820f488105f51b971522cae916263354075a5564b561f6d0f179a252e",
+    "A1-initial": "77e41f716d01045f8c6e8daa95b8bf02f9f6374a3781f6050771373519a99425",
+    "A1-repair": "b6f630aa426dce704eb404c432d93914d695a1893cfaa5cadee6db9c038d81eb",
+    "A2-initial": "96dd06767e6d4f6df7122346f06c0abecbaf9b604c742bd334b6980a4c4b60e4"
+   }
+  },
+  {
+   "step": 14,
+   "pr": 3974,
+   "report": {
+    "path": "<SCRATCH>/agent8/run-fake/step-14.json",
+    "sha256": "aada37f18381b3c49623146df89aaed6855736965b62a33aa21cf1dbf1dc78dd"
+   },
+   "selection": {
+    "path": "<SCRATCH>/agent8/run-fake/step-14/SELECTION.json",
+    "sha256": "cfaa50d324ad07eab4c5dfd36caecd1790c94349b211f0282942c8d8fe86175a",
+    "counts": {
+     "decisionPoint": {
+      "named": 0,
+      "heldOut": 0
+     },
+     "blockTable": {
+      "named": 0,
+      "heldOut": 0,
+      "unprotected": 0,
+      "coverageNull": 0,
+      "anonymous": 0,
+      "excluded": 0
+     },
+     "repoReuse": {
+      "named": 0,
+      "heldOut": 0,
+      "namedRecords": 0,
+      "heldOutRecords": 0
+     }
+    },
+    "decisionPointNamed": [],
+    "decisionPointHeldOut": []
+   },
+   "feedbackA2Repair": {
+    "path": "<SCRATCH>/agent8/run-fake/step-14/feedback-A2-repair.json",
+    "sha256": "ab5c56762ba9e48ed39ad6465704bd22a9d7967d6cceff636a9d5de38796858c",
+    "items": 0,
+    "counts": {}
+   },
+   "otherArmFiles": {
+    "A0-initial": "608a9b6f8723228fb14622c248e077bd15531d88315ff2de558f954543039a9c",
+    "A0-repair": "972d550473f638f6c90a78cb90d37a1b38c7f303a03d3a613bade5743260f13e",
+    "A1-initial": "6b2594c135196a60fe2ea961027d9bdaec8d7782da954a142a7dc52168b9d2cf",
+    "A1-repair": "78bb2a91a6851706eff9d350eb4c7335180f2128c6babc45f30640587e257f81",
+    "A2-initial": "c3d0cd13e4af0b9531ab53962044093e907925067923ccdcb5ee449cc9306c27"
+   }
+  },
+  {
+   "step": 15,
+   "pr": 3978,
+   "report": {
+    "path": "<SCRATCH>/agent8/run-fake/step-15.json",
+    "sha256": "84fee4243e0c6682cdcb7349227f75a1a767057e481f1de60f589f2fdd0e41a0"
+   },
+   "selection": {
+    "path": "<SCRATCH>/agent8/run-fake/step-15/SELECTION.json",
+    "sha256": "f711959e0765c70a05d73f981323efa017764dd9ee5ec23a1b75d78be8715164",
+    "counts": {
+     "decisionPoint": {
+      "named": 0,
+      "heldOut": 1
+     },
+     "blockTable": {
+      "named": 0,
+      "heldOut": 0,
+      "unprotected": 0,
+      "coverageNull": 0,
+      "anonymous": 0,
+      "excluded": 0
+     },
+     "repoReuse": {
+      "named": 3,
+      "heldOut": 1,
+      "namedRecords": 3,
+      "heldOutRecords": 1
+     }
+    },
+    "decisionPointNamed": [],
+    "decisionPointHeldOut": [
+     "src/worker/worker.pipeline.ts::WorkerPipeline"
+    ]
+   },
+   "feedbackA2Repair": {
+    "path": "<SCRATCH>/agent8/run-fake/step-15/feedback-A2-repair.json",
+    "sha256": "350cf742efb77d88d33715b8728dc1ae72204971659d54e1746107783abba295",
+    "items": 0,
+    "counts": {}
+   },
+   "otherArmFiles": {
+    "A0-initial": "d686f39bd7ec98653d6709cdb6fe498a861c4c2f9a86492a3396fa03d8713db4",
+    "A0-repair": "de2f8deb7f91899ec8fb3e7bd6d0c030bb9f644a4b896b8bf9c144234ed9f6a3",
+    "A1-initial": "659c44a1e707489b4205991bb0cd293b5da1c238982349bbfe99de8dbeac4135",
+    "A1-repair": "ce434b1fcfd6d9d8edf97e981fc684075a28d2a24b8ff339914a71cd40892840",
+    "A2-initial": "eeb0bcaf02c3303c3987e5bec385c55224dce8a32bfba6be1a7a0c3a45314a74"
+   }
+  },
+  {
+   "step": 16,
+   "pr": 3973,
+   "report": {
+    "path": "<SCRATCH>/agent8/run-fake/step-16.json",
+    "sha256": "998eab96af243001c5b6fe926b829a103848b2f0fef7d4026311c0337db0b729"
+   },
+   "selection": {
+    "path": "<SCRATCH>/agent8/run-fake/step-16/SELECTION.json",
+    "sha256": "b8fbf1d75f8a5799c8f58be5e27c14bcebc7116f7079896354e49a8973a5eacb",
+    "counts": {
+     "decisionPoint": {
+      "named": 0,
+      "heldOut": 0
+     },
+     "blockTable": {
+      "named": 0,
+      "heldOut": 0,
+      "unprotected": 0,
+      "coverageNull": 0,
+      "anonymous": 0,
+      "excluded": 0
+     },
+     "repoReuse": {
+      "named": 0,
+      "heldOut": 0,
+      "namedRecords": 0,
+      "heldOutRecords": 0
+     }
+    },
+    "decisionPointNamed": [],
+    "decisionPointHeldOut": []
+   },
+   "feedbackA2Repair": {
+    "path": "<SCRATCH>/agent8/run-fake/step-16/feedback-A2-repair.json",
+    "sha256": "a4d7b454876dfe70dfd2e42bff637e1c9a5b211d881aff27788400864592d502",
+    "items": 0,
+    "counts": {}
+   },
+   "otherArmFiles": {
+    "A0-initial": "9d2c0103e2fe7ebd16eeac1bb98b27fec07160cc12d362faebd9c3b16a08dc3f",
+    "A0-repair": "fb4c91c53f6f4d33c34a55216ff7f56f1e36ecf1f1b725fd69d875df4d353166",
+    "A1-initial": "726ad839c2e75f050926b14a3b2db569171e6989aaf99d9ea29c29dbd839563b",
+    "A1-repair": "ca37fb24105bda233aa2f9d8e9ea0dd828411ef0f4590c4ee1531b04ff137fca",
+    "A2-initial": "8b45a4c3b002b69f89077c64c6736e565774a9098c2f0b0777e34f6d28d8cf48"
+   }
+  },
+  {
+   "step": 17,
+   "pr": 3981,
+   "report": {
+    "path": "<SCRATCH>/agent8/run-fake/step-17.json",
+    "sha256": "21a367317dd9d6c7af748c601a1b40dcfb1680dee80cc3c765b3f1f9db898396"
+   },
+   "selection": {
+    "path": "<SCRATCH>/agent8/run-fake/step-17/SELECTION.json",
+    "sha256": "58d375cf45c497cc6a26b232366ecc9731ace6dc9870a45921b32737a9042c90",
+    "counts": {
+     "decisionPoint": {
+      "named": 0,
+      "heldOut": 0
+     },
+     "blockTable": {
+      "named": 0,
+      "heldOut": 0,
+      "unprotected": 0,
+      "coverageNull": 0,
+      "anonymous": 0,
+      "excluded": 0
+     },
+     "repoReuse": {
+      "named": 0,
+      "heldOut": 0,
+      "namedRecords": 0,
+      "heldOutRecords": 0
+     }
+    },
+    "decisionPointNamed": [],
+    "decisionPointHeldOut": []
+   },
+   "feedbackA2Repair": {
+    "path": "<SCRATCH>/agent8/run-fake/step-17/feedback-A2-repair.json",
+    "sha256": "d5f1707919f5714697e09e99e21682390517859ff325b3d9b19f07509a18d18b",
+    "items": 0,
+    "counts": {}
+   },
+   "otherArmFiles": {
+    "A0-initial": "8a118220c030da569b7d532eb240aa68e2635b427afb4d089ae92e92ca0bc70c",
+    "A0-repair": "fd90308e25544d27abfcdbf96a282c806634cf6d744218323de47bdea947d6a7",
+    "A1-initial": "ad0a0151e7f57fbc85f8a7f81efedf18d6c0585c65623be6a06354c67c7ced3d",
+    "A1-repair": "26c6f1515ecdf23ddc5249afedd70fadd3e110ca79f752bf9ea9f0b12b050568",
+    "A2-initial": "4fad8e5bfccf4f94196ee2d420f87a55171df6424af6f684a7f0299d145c036a"
+   }
+  },
+  {
+   "step": 18,
+   "pr": 3975,
+   "report": {
+    "path": "<SCRATCH>/agent8/run-fake/step-18.json",
+    "sha256": "d567b87e20940368ce2ac1ec5dddc0040c53cfb0734e99166d3c1ecdc8b93280"
+   },
+   "selection": {
+    "path": "<SCRATCH>/agent8/run-fake/step-18/SELECTION.json",
+    "sha256": "7934764ac71489f65c103cf6b72438eb55a1e3525611ba4e892a184f40267fd8",
+    "counts": {
+     "decisionPoint": {
+      "named": 0,
+      "heldOut": 0
+     },
+     "blockTable": {
+      "named": 0,
+      "heldOut": 0,
+      "unprotected": 0,
+      "coverageNull": 0,
+      "anonymous": 0,
+      "excluded": 0
+     },
+     "repoReuse": {
+      "named": 0,
+      "heldOut": 0,
+      "namedRecords": 0,
+      "heldOutRecords": 0
+     }
+    },
+    "decisionPointNamed": [],
+    "decisionPointHeldOut": []
+   },
+   "feedbackA2Repair": {
+    "path": "<SCRATCH>/agent8/run-fake/step-18/feedback-A2-repair.json",
+    "sha256": "1b018d7616b983c1188ae5e596fc0e329d2392f1b3d3e2defc5d7a86e6b1929b",
+    "items": 0,
+    "counts": {}
+   },
+   "otherArmFiles": {
+    "A0-initial": "b35b628456e7e29e8537b37a17dc3fbd90816b074468019deeb89448bcd48d86",
+    "A0-repair": "59b6861470455a2cb8ecb36f550c7f4a1964251539c48a91dcfef767b617ffea",
+    "A1-initial": "6a0a816aca74abffd107621cb82807490cb9e3ff02f090a2a458f881bcbd331a",
+    "A1-repair": "cc9955ed2591c2556b9204939f815187d04d6ac3924025bf5631eb7e453a5600",
+    "A2-initial": "4d19ce0049f3729b58ab2e214ae645e72feaa78e847582b1769c75f8ff9cd745"
+   }
+  },
+  {
+   "step": 19,
+   "pr": 3986,
+   "report": {
+    "path": "<SCRATCH>/agent8/run-fake/step-19.json",
+    "sha256": "31142f2c11da53107f2d43d2d4595723a8c6a20d5f0174f075ae6d47355e6330"
+   },
+   "selection": {
+    "path": "<SCRATCH>/agent8/run-fake/step-19/SELECTION.json",
+    "sha256": "0e2a092a43c6c52f002f2d33dc57c146e53b232d858a572a50214c114fb77895",
+    "counts": {
+     "decisionPoint": {
+      "named": 0,
+      "heldOut": 0
+     },
+     "blockTable": {
+      "named": 0,
+      "heldOut": 0,
+      "unprotected": 0,
+      "coverageNull": 1,
+      "anonymous": 0,
+      "excluded": 0
+     },
+     "repoReuse": {
+      "named": 0,
+      "heldOut": 0,
+      "namedRecords": 0,
+      "heldOutRecords": 0
+     }
+    },
+    "decisionPointNamed": [],
+    "decisionPointHeldOut": []
+   },
+   "feedbackA2Repair": {
+    "path": "<SCRATCH>/agent8/run-fake/step-19/feedback-A2-repair.json",
+    "sha256": "0675f15c4e8f3601a48724d50ef48884879c23d9b82f891100f2dc4964d90ba7",
+    "items": 0,
+    "counts": {}
+   },
+   "otherArmFiles": {
+    "A0-initial": "b743bef931081b200ba9602856c30b118eb0d7554cce3208f7516cc3bce80ae4",
+    "A0-repair": "bffe87e37def4f4cf0baf91e83134b4134ca5243f3c63c2b53d9325c82a9fec4",
+    "A1-initial": "d76134e55ea2b03b529485b823672e9a6ca897334888de98cef5350d45426b3a",
+    "A1-repair": "c57e0abfe63688df5311ed6d55ff618904197780efd293d9e7636fc9f0f6ce6e",
+    "A2-initial": "cb28c62343431380b1142e6f2785ef31ac7e426503da947ac1209867d8a871ad"
+   }
+  },
+  {
+   "step": 20,
+   "pr": 3987,
+   "report": {
+    "path": "<SCRATCH>/agent8/run-fake/step-20.json",
+    "sha256": "ab7797ffe7429d6c3fd6400b34504afe7492bf7122a77c101cc7b5f600059049"
+   },
+   "selection": {
+    "path": "<SCRATCH>/agent8/run-fake/step-20/SELECTION.json",
+    "sha256": "e2cab872cd82799ecefa2c3ba0cff07fe9bf2593e8c21e0af1ae7da478c41b53",
+    "counts": {
+     "decisionPoint": {
+      "named": 0,
+      "heldOut": 0
+     },
+     "blockTable": {
+      "named": 0,
+      "heldOut": 0,
+      "unprotected": 0,
+      "coverageNull": 1,
+      "anonymous": 0,
+      "excluded": 0
+     },
+     "repoReuse": {
+      "named": 0,
+      "heldOut": 0,
+      "namedRecords": 0,
+      "heldOutRecords": 0
+     }
+    },
+    "decisionPointNamed": [],
+    "decisionPointHeldOut": []
+   },
+   "feedbackA2Repair": {
+    "path": "<SCRATCH>/agent8/run-fake/step-20/feedback-A2-repair.json",
+    "sha256": "01b7d62970fc042a6c4a06473416b946bf48f2a3844df5f97cc4915b00ccc525",
+    "items": 0,
+    "counts": {}
+   },
+   "otherArmFiles": {
+    "A0-initial": "4117c6f44d56167d97a5976482ec98de9c599bf91561c3432186d0898d978e36",
+    "A0-repair": "9cc18909091246c992eca6fb05c7fbc3ae43aa5017d975065066b9f032e60e52",
+    "A1-initial": "ecfa978d9d1d4f41ad6acf50f11401321e47acdf3633a0652e312c60159b2ef8",
+    "A1-repair": "78e79f552289ac158efb5f75394b53c3d213fdb21bdd9f8f461f52fdbd8bea21",
+    "A2-initial": "a20bd4af05fb7145d8251d548e7cf0a6f2ee4abecc682c966fe0358a7638ee99"
+   }
+  },
+  {
+   "step": 21,
+   "pr": 3988,
+   "report": {
+    "path": "<SCRATCH>/agent8/run-fake/step-21.json",
+    "sha256": "39ce74b722350a601f0a0b5c7f01e50d73257fb55d21dfd4eff0f8dbdd058f5e"
+   },
+   "selection": {
+    "path": "<SCRATCH>/agent8/run-fake/step-21/SELECTION.json",
+    "sha256": "dfe3322433d9a040ad0d46c059610e22220ebfe30b92e0c93671881ea07e81e9",
+    "counts": {
+     "decisionPoint": {
+      "named": 0,
+      "heldOut": 0
+     },
+     "blockTable": {
+      "named": 0,
+      "heldOut": 0,
+      "unprotected": 0,
+      "coverageNull": 0,
+      "anonymous": 0,
+      "excluded": 0
+     },
+     "repoReuse": {
+      "named": 0,
+      "heldOut": 0,
+      "namedRecords": 0,
+      "heldOutRecords": 0
+     }
+    },
+    "decisionPointNamed": [],
+    "decisionPointHeldOut": []
+   },
+   "feedbackA2Repair": {
+    "path": "<SCRATCH>/agent8/run-fake/step-21/feedback-A2-repair.json",
+    "sha256": "e394f825341e9faf8f3e7472a546cd107c02efe8f200885f0bf30ebd605040a5",
+    "items": 0,
+    "counts": {}
+   },
+   "otherArmFiles": {
+    "A0-initial": "4cbea798eea82fdf8439a575007a98129c08c918f44cea3bc1691a2c814ad449",
+    "A0-repair": "ff47849d6eb2af863850b5242c225c27c9c0019f04a3c089a0dd0405e1a52e68",
+    "A1-initial": "9ae6ef1a93845dcf2229e56686ccba3be231a58128b87c4bea33b17799470887",
+    "A1-repair": "51ed4c9820ba108e9dae5dba6854e4e82ac544b5b3177bdc029458397682866e",
+    "A2-initial": "efee478f6ba924101f8d1e89237e3259407bd59c87cf814ccae72b266be98c99"
+   }
+  },
+  {
+   "step": 22,
+   "pr": 3991,
+   "report": {
+    "path": "<SCRATCH>/agent8/run-fake/step-22.json",
+    "sha256": "e634dbaa31bdd68633af52366bf2311f0541a54f6c942ce30e8cf9a176e04208"
+   },
+   "selection": {
+    "path": "<SCRATCH>/agent8/run-fake/step-22/SELECTION.json",
+    "sha256": "3c1a3245cd47ac207d5b762964780de4bb2aeea365a2a6260900f3e4e55fc361",
+    "counts": {
+     "decisionPoint": {
+      "named": 0,
+      "heldOut": 0
+     },
+     "blockTable": {
+      "named": 0,
+      "heldOut": 0,
+      "unprotected": 0,
+      "coverageNull": 0,
+      "anonymous": 0,
+      "excluded": 0
+     },
+     "repoReuse": {
+      "named": 0,
+      "heldOut": 0,
+      "namedRecords": 0,
+      "heldOutRecords": 0
+     }
+    },
+    "decisionPointNamed": [],
+    "decisionPointHeldOut": []
+   },
+   "feedbackA2Repair": {
+    "path": "<SCRATCH>/agent8/run-fake/step-22/feedback-A2-repair.json",
+    "sha256": "da0cce840ac8d793a0bcb99eec8a3dbeb6216cce3e55c64f3b9ea9fddcb3f1c1",
+    "items": 0,
+    "counts": {}
+   },
+   "otherArmFiles": {
+    "A0-initial": "62c2139729967f12df4201f9dc2d886f47754ae44260b2fd52284fa352e14635",
+    "A0-repair": "450f1dd73580bcfc1bbdf0e28652dba4ff5f1aaf4f90c00dbbf3e9e2464e882c",
+    "A1-initial": "5a0c37a8424eafc4dbcd2224dd9041c932ac1cc382c3604b943db174d98ad415",
+    "A1-repair": "0c5479f5031ef1dcade91913fe147c32c161405cecd95f8415c775e4d9c8cb51",
+    "A2-initial": "095cca06540ad489ed07c7ca13a5a027c245cac49767f32ea6279515118248aa"
+   }
+  }
+ ],
+ "ambiguities": [
+  {
+   "id": "Q3",
+   "topic": "usage counting",
+   "text": "Usage share = function units of step-0 that call the name through a project-internal call / all 1087 function units. Calls in class property initializers sit outside any unit, so catchAsync never shows up in usage (and is never inside f or g either)."
+  },
+  {
+   "id": "Q4",
+   "topic": "logger",
+   "text": "At 5% only toEntity, warn, requireTeamId are generic. logger error (4.7%), info (3.5%), debug (1.5%) are not; debug and error appear in shared callees of step-15 matches. Calibrate in 7.1."
+  },
+  {
+   "id": "Q5",
+   "topic": "name-based match",
+   "text": "Callees still match by name (as RepoReuse). step 15 handleEvaluate vs runEvaluate shares project methods by name across files that moved this step."
+  },
+  {
+   "id": "Q6",
+   "topic": "one rule sentence",
+   "text": "Rule rows quote the FIRST sentence of the graph statement (statements have 2-3 sentences). Decision-point sentences are English renderings of the definition, not graph text."
+  },
+  {
+   "id": "Q8",
+   "topic": "conventions header",
+   "text": "Conventions and timer notices keep v6 format (4 columns, header \"separate from the rule checks above\"), not the new id/sentence/location format."
+  },
+  {
+   "id": "Q8",
+   "topic": "held-out balance",
+   "text": "Human chain: 1 of 6 decision points named. Expected about half over many points; small-n chance, not a bug (400-id sanity test: within 120..280)."
+  },
+  {
+   "id": "Q9",
+   "topic": "usage file regenerated",
+   "text": "units_v7.mjs changed again (g new only), so repo_reuse_usage_w1_step0.json was regenerated; names and shares identical to v2, only unitsV7Sha256 differs."
+  },
+  {
+   "id": "Q10",
+   "topic": "A2 on human code",
+   "text": "With repoReuse out of naming, the human chain gives A2 one item in 22 steps (step 7 convention). The A2 path for rules, decision points and block table is exercised only by fixtures until dev-set data or coverage files exist."
+  }
+ ],
+ "scratch": "<SCRATCH>/agent8"
+}

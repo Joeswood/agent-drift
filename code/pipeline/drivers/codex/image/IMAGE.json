@@ -1,0 +1,16 @@
+{
+  "tag": "chain7-subject:codex-0.156.1",
+  "image_id": "sha256:d9807d2853f5738212667ba7eed958820a62243861504ccbd7e0b997e5e65bf5",
+  "architecture": "arm64",
+  "base_image": "node@sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d",
+  "node": "v22.23.4",
+  "user_uid": 1000,
+  "codex_version": "codex-cli 0.156.1",
+  "codex_integrity": "sha512-nI1iVl/n2SO2lSvlwEsJx63zdSI4C4Me2gR7AG0OWMJiGSakz2tY2hx43E39Zq5aEoeB5bZjJXzp5Sqhog6vyA==",
+  "codex_native_integrity": "sha512-sTEHk31C12dqzJdjZ2u9KLFCXKL04KyCM+QheSjdQI8uzmVJS7aEF2/qAqFxXwk/jwMzC9u7IihfoIlAGR6YsA==",
+  "codex_binary_sha256": "876fe6bb5f7af7d1e4eda629be0d8ba042f6f24a7bb07475f6a995849f50c068",
+  "codex_binary_path": "/opt/codex-cli/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex",
+  "dockerfile_sha256": "4290616d74ec5d94daae4d9f77eac192bf1dd040ac962ada1783c58e01181bef",
+  "lockfile_sha256": "5febb1b4214e4903850e9997a628c0928fa9704f615a9291419db39b76f57afa",
+  "built_at": "2026-10-25T19:45:09.132434+00:00"
+}

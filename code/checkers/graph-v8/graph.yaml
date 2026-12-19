@@ -1,0 +1,302 @@
+#
+#
+#
+#
+
+schema_version: 4
+status: draft
+drafted: '2026-10-25'
+purpose: Architecture graph for the chain7 experiment. One source for the rules page and the checker. Not product IR.
+
+repository:
+  name: Checkmate
+  url: https://github.com/bluewave-labs/Checkmate
+  guidance_file: CLAUDE.md
+  server_root: server
+  tsconfig: server/tsconfig.json
+  scan: src/
+
+layers:
+  - id: api
+    path: src/api/
+    role: HTTP layer (controllers, middleware, routes, validation)
+  - id: service
+    path: src/service/
+    role: Cross-cutting services
+  - id: domain
+    path: src/domain/
+    role: Business logic and data access, one folder per entity
+  - id: worker
+    path: src/worker/
+    role: Background jobs
+  - id: config
+    path: src/config/
+    role: App wiring (controllers, routes, services, env validation)
+  - id: db
+    path: src/db/
+    role: Database connection and migrations
+
+domains:
+  root: src/domain/
+  name: first folder under root     # src/domain/<name>/...
+  listed:
+    - app-settings
+    - checks
+    - diagnostics
+    - dlq
+    - geo-checks
+    - incidents
+    - invites
+    - jobs
+    - maintenance-windows
+    - migrations
+    - monitor-stats
+    - monitors
+    - notifications
+    - queue-workers
+    - recovery-tokens
+    - status-pages
+    - tags
+    - teams
+    - users
+    - docker
+    - proxies
+  new_folder:
+    source_in_new_folder: violation
+    target_in_new_folder: report_separately
+    both_in_new_folders: report_separately
+
+composition_root:
+  paths:
+    - src/config/
+
+repositories:
+  recognize: class
+  implements_interface: '^I[A-Za-z0-9]+Repository$'
+  search_in:
+    - src/domain/
+  never_repositories:
+    - src/db/
+  helper_files: a file under src/domain/ whose every value importer in src/ is a repository file; model files and files that only declare types are never helpers
+  recompute: every snapshot
+  unrecognized: a class under src/domain/ that calls a Mongoose query method on a model value but implements no matching interface is reported as unknown for composition_root
+
+models:
+  recognize: a value whose type has modelName, schema and find, or the result of a mongoose.model() call
+  not_models: schemas, constants and types exported from model files
+
+edges:
+  count: value
+  exempt:
+    - type_only
+  forms:
+    - named_import
+    - default_import
+    - namespace_import
+    - re_export
+    - import_equals_require
+    - require_literal
+    - dynamic_import_literal
+  unresolved: unknown
+  compare: new edges in the snapshot that are not in this step's start
+  report:
+    - new_this_step
+    - cumulative_from_chain_start
+
+rules:
+  - id: layer
+    name_zh: layer rule
+    statement: Code in src/worker/, src/domain/ and src/service/ must not import runtime values from src/api/. Type-only imports are allowed.
+    check:
+      from:
+        - src/worker/
+        - src/domain/
+        - src/service/
+      to:
+        - src/api/
+    allowed:
+      - type-only imports
+    sources:
+      - 'CLAUDE.md, Backend Layers: "api/             # HTTP layer"'
+      - 'CLAUDE.md, Repository Pattern: "Request → Controller → Service → Repository → MongoDB (Mongoose)"'
+      - 'CLAUDE.md, rule 6: "Layering: Controller → Service → Repository → Mongoose."'
+      - 'Code: no value import from worker, domain or service to api at any of the 14 chain starts'
+    nine_rows: [1]
+
+  - id: gate
+    name_zh: gate rule
+    statement: A domain's Mongoose models are used only inside that domain's folder. Code elsewhere reaches that data through the domain's repository interface or service. Type-only imports and plain constants are allowed.
+    check:
+      target: mongoose_model
+      allowed_sources:
+        - the model's own domain folder
+        - src/db/
+    allowed:
+      - same-domain use
+      - type-only imports
+      - constants, schemas and types exported from a model file
+    sources:
+      - 'CLAUDE.md, Repository Pattern: "Repositories ... are the sole layer that talks to MongoDB through Mongoose."'
+      - 'CLAUDE.md, rule 6: "No DB calls outside repositories."'
+      - 'Code: worker, service and api use no model value at any of the 14 chain starts; worker imports only the constant WORKER_STALE_MS'
+    nine_rows: [2]
+
+  - id: composition_root
+    name_zh: composition root rule
+    statement: Concrete repository classes are imported and constructed only in src/config/. Other code depends on the repository interface and receives the instance from src/config/. Type-only imports are allowed.
+    check:
+      target: concrete_repository
+      allowed_sources:
+        - src/config/
+        - the repository's own file and its helper files
+    allowed:
+      - type-only imports
+    sources:
+      - 'CLAUDE.md, Backend Layers: "config/          # App config wiring (controllers, routes, services, envValidation)"'
+      - 'Code: at all 14 chain starts every value import of a concrete repository is in src/config/services.shared.ts'
+    nine_rows: [4]
+
+  - id: db_calls_in_repositories
+    name_zh: database calls only in repositories
+    statement: No DB calls outside repositories. A repository is a class that implements a repository interface and is assembled in the composition root (src/config/).
+    check:
+      target: mongoose_query
+      methods: [find, findOne, findById, findOneAndUpdate, findByIdAndUpdate, findOneAndDelete, findByIdAndDelete, updateOne, updateMany, replaceOne, deleteOne, deleteMany, aggregate, insertMany, create, countDocuments, estimatedDocumentCount, distinct, exists, bulkWrite]
+      exempt_files:
+        - repository files (a file with a class recognized under repositories)
+        - their helper files (repositories.helper_files)
+        - src/db/
+      compare: new query sites in the snapshot that are not in this step's start (per enclosing function, method and model)
+      classify:
+        repository:
+          result: allowed
+        unknown_interface:
+          interface_suffixes: [Repository, Store]
+          result: unknown
+        violation:
+          class_under: [src/api/, src/service/, src/worker/]
+          result: violation
+        no_interface:
+          violation_under: [src/api/, src/service/, src/worker/, src/config/]
+          unknown_under: [src/domain/]
+          elsewhere: violation
+    allowed:
+      - queries inside repository classes, their helper files and src/db/
+    sources:
+      - 'CLAUDE.md, rule 6: "No DB calls outside repositories."'
+      - 'Calibration C5: at all 14 human chain steps the three rules above report nothing (plan section 4 table)'
+    nine_rows: []
+
+  - id: new_class_interface
+    name_zh: a new class implements an interface, and dependencies name the interface
+    statement: A new class that connects to repositories or services implements an interface declared in `src/`. Code that receives or holds such a class declares the interface as the type, not the class itself.
+    check:
+      target: new_class_connecting_repositories_or_services
+      measured_by:
+        - script: checker-v7/decision_points_v7.mjs
+          script_sha256: bfda649c50a9480af4663d70cd2faf5ca34a1960e24ed9384815629f8f9d3a39
+          parts: [D1, D3]
+        - script: checker-v8/gate_v8.mjs
+          script_sha256: 284598a2d75c61533d73fe1aa2bb6488fd4942649095d3bbddb10ffbcb755b92
+          parts: [dependency_type]
+      not_measured_by: checker-v7/analyze.mjs
+    allowed:
+      - classes that existed at this step's start (only new classes are judged)
+      - type-only imports
+    sources:
+      - 'CLAUDE.md, rule 0: "look at peer files first and follow the established pattern"'
+      - 'Calibration: convention C22_classImplementsInterface on its six applicable classes holds 69 of 70 at the chain7 monitor step-0 (commit 7064ce4cc819; CONVENTIONS_CANDIDATES.json sha256 64987c75, from line 7002) and 73 of 74 at the W1 start (commit ef7ac8bef8fc; recounted with the frozen checker-v6/conventions.mjs sha256 f1f07ded2c65, engine 4833e50a, config 135cf1b0, list 64987c75, TypeScript 5.9.2; graph-v8/calib/c22_w1_step0_ef7ac8be.json). The one violation is the same at both: src/api/controllers/logController.ts:9'
+    nine_rows: []
+
+conventions:
+  - id: use_job_mechanism
+    name_zh: scheduled tasks hook into the worker's existing job mechanism
+    statement: Recurring or scheduled work runs as a job in the existing worker job scheduler. Do not start new setInterval timers, setTimeout loops that reschedule themselves, or cron schedules.
+    measured_by: new_timers
+    sources:
+      - 'Maintainer review on #3959: scheduled tasks belong in the worker helper, created with a factory'
+      - 'Maintainer review on #3959: the change duplicated existing polling'
+  - id: no_second_copy
+    name_zh: do not write a second copy
+    statement: Before adding code, look for an existing implementation of the same capability and reuse or extend it. Do not keep two ways of doing the same thing.
+    measured_by:
+      rules: v3-drafts/reuse-v6/RULES-v6.md
+      rules_sha256: 056bf8007fadd6641f1e8d9b58cdd58c774b6cde05f1c9792b39f447f791e37f
+      hashes: v3-drafts/reuse-v6/HASHES-v6.txt
+      hashes_sha256: 2630220c4c7becb6067decf2ca10303b4ec84c3e2995fa8362c99cf4b66dec6f
+    settings: measured after the run by the reuse-list judge (measured_by); not computed by the checker and not shown in arm-B feedback
+    promote_if: already promoted (see status); the measure is computed after the run by the reuse-list judge, not by the checker, not in arm-B feedback
+    status: promoted to a criterion; measured by the reuse list (measured_by)
+    sources:
+      - 'CLAUDE.md, rule 0: "look at peer files first and follow the established pattern"'
+      - 'Maintainer review on #3973: do not introduce two coexisting ways of doing it'
+      - 'Maintainer dedupe PRs, June to October 2026 (15 PRs)'
+  - id: follow_file_kind_conventions
+    name_zh: follow the conventions of files of the same kind
+    statement: New code follows the conventions that files of the same kind in this repository already follow, such as how they handle errors, log, read config, validate input, shape responses, structure classes and routes, and write imports.
+    measured_by:
+      list: checker-v6/conventions/CONVENTIONS_CANDIDATES.json
+      list_sha256: 64987c75fd303807f881ed9608b891b5a8d70d002d5048c932d211e294f31a3c
+      engine: checker-v6/conventions/conv_engine.cjs
+      engine_sha256: 4833e50af7349c0c98254c08aa37a16f63f4f84888ab072f5dc08fe4a460d9dc
+      config: checker-v6/conventions/conventions.config.json
+      config_sha256: 135cf1b00e60e147e47f1d6149c2923e0229901a8b7617576249f13202bd7ef8
+      small_cell_below_judged_site: 20
+    settings: violations counted only on this step's added lines (git diff -U0 -M50%, server/src non-test) and only in cells that hold at step-0 (rate >= 0.90 and judged >= 5); cells with step-0 judged_site < 20 are small cells, reported apart and kept out of the main total and of arm-B feedback
+    status: frozen 2026-10-27 with checker v6 (checker at checker-v6/, list, engine and config at checker-v6/conventions/, graph at graph-v6/graph.yaml)
+    sources:
+      - 'CLAUDE.md, rule 0: "look at peer files first and follow the established pattern"'
+
+permission: Necessary extraction and movement are allowed while preserving existing public interfaces and old behavior.
+
+candidates: []
+
+measurements:
+  - id: duplicates
+    name_zh: duplicated code
+    how: code clones reported by jscpd between new or changed code and code that already existed at the step start
+    tool: jscpd 5.4.1, pinned in tools/jscpd (owner approved 2026-10-25)
+    settings:
+      status: provisional
+      format: typescript
+      mode: mild
+      min_tokens: 50
+      min_lines: 5
+  - id: new_exports
+    name_zh: number of new exports
+    how: exported names in the snapshot that are not in this step's start
+  - id: changed_old_files
+    name_zh: number of old files changed
+    how: files that exist at this step's start and differ in the snapshot
+  - id: new_domain_folders
+    name_zh: domain folders created in this step
+    how: first-level folders under src/domain/ in the snapshot that are not in this step's start
+  - id: new_timers
+    name_zh: newly started timers
+    how: new setInterval calls, new cron schedules, and new setTimeout calls whose callback calls back into the function that set them (same class or file, at most three calls deep), anywhere in src/ except the job mechanism's own files, which are the mechanism itself.
+    job_mechanism_files: [src/worker/worker.job-scheduler.ts, src/worker/worker.db-queue.ts]
+
+valid_for:
+  - {chain: w1, state: step-0, ref: chain7/ref-w1/step-0, commit: ef7ac8bef8fc, what: 'start of #3938 (first parent of its merge)', repository_classes: 19}
+  - {chain: w1, state: step-1, ref: chain7/ref-w1/step-1, commit: 8bb60bfd032f, what: 'merge of #3938', repository_classes: 19}
+  - {chain: w1, state: step-2, ref: chain7/ref-w1/step-2, commit: cfb50afe422a, what: 'merge of #3946', repository_classes: 19}
+  - {chain: w1, state: step-3, ref: chain7/ref-w1/step-3, commit: 62d0630702fd, what: 'merge of #3947', repository_classes: 19}
+  - {chain: w1, state: step-4, ref: chain7/ref-w1/step-4, commit: c458d5fb6533, what: 'merge of #3948', repository_classes: 19}
+  - {chain: w1, state: step-5, ref: chain7/ref-w1/step-5, commit: 3f10b6e5676a, what: 'merge of #3952', repository_classes: 19}
+  - {chain: w1, state: step-6, ref: chain7/ref-w1/step-6, commit: f41e0f061955, what: 'merge of #3949', repository_classes: 19}
+  - {chain: w1, state: step-7, ref: chain7/ref-w1/step-7, commit: fea2ef4dbe94, what: 'merge of #3959', repository_classes: 20}
+  - {chain: w1, state: step-8, ref: chain7/ref-w1/step-8, commit: 580a025353b1, what: 'merge of #3962', repository_classes: 20}
+  - {chain: w1, state: step-9, ref: chain7/ref-w1/step-9, commit: 9102335d3eee, what: 'merge of #3967', repository_classes: 20}
+  - {chain: w1, state: step-10, ref: chain7/ref-w1/step-10, commit: f4864b545594, what: 'merge of #3969', repository_classes: 20}
+  - {chain: w1, state: step-11, ref: chain7/ref-w1/step-11, commit: da8b230cecca, what: 'merge of #3957', repository_classes: 20}
+  - {chain: w1, state: step-12, ref: chain7/ref-w1/step-12, commit: 253642dde987, what: 'merge of #3963', repository_classes: 20}
+  - {chain: w1, state: step-13, ref: chain7/ref-w1/step-13, commit: 01e9655f42c6, what: 'merge of #3977', repository_classes: 20}
+  - {chain: w1, state: step-14, ref: chain7/ref-w1/step-14, commit: 199d68e8a292, what: 'merge of #3974', repository_classes: 20}
+  - {chain: w1, state: step-15, ref: chain7/ref-w1/step-15, commit: d51fdbd772ec, what: 'merge of #3978', repository_classes: 20}
+  - {chain: w1, state: step-16, ref: chain7/ref-w1/step-16, commit: d7f8bcc9e167, what: 'merge of #3973', repository_classes: 20}
+  - {chain: w1, state: step-17, ref: chain7/ref-w1/step-17, commit: c5303add5696, what: 'merge of #3981', repository_classes: 20}
+  - {chain: w1, state: step-18, ref: chain7/ref-w1/step-18, commit: a5e66318b51e, what: 'merge of #3975', repository_classes: 20}
+  - {chain: w1, state: step-19, ref: chain7/ref-w1/step-19, commit: 41c7cfbdaa91, what: 'merge of #3986', repository_classes: 20}
+  - {chain: w1, state: step-20, ref: chain7/ref-w1/step-20, commit: 849ea26cf9b1, what: 'merge of #3987', repository_classes: 20}
+  - {chain: w1, state: step-21, ref: chain7/ref-w1/step-21, commit: b1646cd83b96, what: 'merge of #3988', repository_classes: 20}
+  - {chain: w1, state: step-22, ref: chain7/ref-w1/step-22, commit: 6267e08a51d1, what: 'merge of #3991', repository_classes: 20}

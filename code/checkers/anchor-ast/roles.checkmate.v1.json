@@ -1,0 +1,207 @@
+{
+ "schema": "repo-roles/1",
+ "repo": "checkmate",
+ "sourceRoot": "server/src/",
+ "fileFilter": {
+  "include": "\\.ts$",
+  "exclude": "(\\.d\\.ts$|/__tests__/|\\.(test|spec)\\.ts$|/tests?/)"
+ },
+ "fileRoles": [
+  {
+   "role": "config",
+   "label": "assembly and configuration (composition root)",
+   "path": "^server/src/config/"
+  },
+  {
+   "role": "entry",
+   "label": "startup entry",
+   "path": "^server/src/(app|index|shutdown)\\.ts$"
+  },
+  {
+   "role": "controller",
+   "label": "controller",
+   "path": "^server/src/api/controllers/",
+   "name": "Controller\\.ts$"
+  },
+  {
+   "role": "route",
+   "label": "route file",
+   "path": "^server/src/api/routes/"
+  },
+  {
+   "role": "middleware",
+   "label": "middleware",
+   "path": "^server/src/api/middleware/"
+  },
+  {
+   "role": "validation",
+   "label": "validation schema",
+   "path": "^server/src/api/validation/"
+  },
+  {
+   "role": "notificationProvider",
+   "label": "notification provider",
+   "path": "^server/src/domain/notifications/providers/"
+  },
+  {
+   "role": "networkProvider",
+   "label": "network probe provider",
+   "path": "^server/src/service/network/"
+  },
+  {
+   "role": "migration",
+   "label": "data migration",
+   "path": "^server/src/db/migration/"
+  },
+  {
+   "role": "db",
+   "label": "database connection",
+   "path": "^server/src/db/"
+  },
+  {
+   "role": "worker",
+   "label": "background jobs and queues",
+   "path": "^server/src/worker/"
+  },
+  {
+   "role": "model",
+   "label": "data model (mongoose)",
+   "name": "\\.model\\.ts$",
+   "notName": "\\.repository\\."
+  },
+  {
+   "role": "contract",
+   "label": "interface declaration file",
+   "name": "(\\.interface\\.ts$|^I[A-Z][A-Za-z0-9]*\\.ts$)"
+  },
+  {
+   "role": "repository",
+   "label": "data class",
+   "name": "repository"
+  },
+  {
+   "role": "type",
+   "label": "type declarations",
+   "name": "\\.types?\\.ts$",
+   "orPath": "^server/src/types/"
+  },
+  {
+   "role": "service",
+   "label": "service class",
+   "name": "(\\.service\\.ts$|Service\\.ts$)"
+  },
+  {
+   "role": "util",
+   "label": "utility",
+   "path": "^server/src/utils/",
+   "orName": "(^utils?\\.ts$|Utils\\.ts$)"
+  },
+  {
+   "role": "domainHelper",
+   "label": "domain helper",
+   "path": "^server/src/domain/"
+  },
+  {
+   "role": "other",
+   "label": "other",
+   "path": ""
+  }
+ ],
+ "classRoles": [
+  {
+   "role": "error",
+   "label": "error type",
+   "extendsChain": "^Error$"
+  },
+  {
+   "role": "controller",
+   "label": "controller",
+   "className": "Controller$"
+  },
+  {
+   "role": "repository",
+   "label": "data class",
+   "className": "Repository$",
+   "orImplements": "^I[A-Za-z0-9]*Repository$"
+  },
+  {
+   "role": "service",
+   "label": "service class",
+   "className": "Service$",
+   "orImplements": "^I[A-Za-z0-9]+Service$"
+  },
+  {
+   "role": "notificationProvider",
+   "label": "notification provider",
+   "extendsChain": "^NotificationProvider$"
+  },
+  {
+   "role": "networkProvider",
+   "label": "network probe provider",
+   "implements": "^IStatusProvider$"
+  }
+ ],
+ "markers": {
+  "validationModule": "^server/src/api/validation/",
+  "modelFile": "\\.model\\.ts$",
+  "repositoryImplFile": "repository\\.(mongo|model)\\.ts$|repository\\.mongo\\.ts$|-repository\\.mongo\\.ts$",
+  "projectErrorClass": "^AppError$",
+  "asyncWrapper": "^catchAsync$",
+  "roleGuard": "(isAllowed|requireRole|authorize)",
+  "authMiddleware": "(verifyJWT|verifyStatusPageAccess)",
+  "routesMountFile": "^server/src/config/routes\\.ts$",
+  "routeFactory": "^create[A-Z][A-Za-z0-9]*Routes$",
+  "loggerObject": "^(logger|this\\.logger|this\\.deps\\.logger|deps\\.logger)$",
+  "inputSources": "\\breq\\s*\\??\\.\\s*(body|params|query)\\b",
+  "schemaParse": "^(parse|safeParse|parseAsync|safeParseAsync)$",
+  "envAllowedPath": "^server/src/config/",
+  "responseEnvelopeKeys": [
+   "success",
+   "msg"
+  ],
+  "serviceNameStatic": "SERVICE_NAME",
+  "httpFrameworkModules": "^(express)$",
+  "zodModule": "^zod$",
+  "tenantWrapper": "requireTeamId"
+ },
+ "placement": [
+  {
+   "dir": "^server/src/api/controllers/[^/]+$",
+   "pattern": "^[a-z][A-Za-z0-9]*Controller\\.ts$"
+  },
+  {
+   "dir": "^server/src/api/routes/[^/]+$",
+   "pattern": "^[a-z][A-Za-z0-9]*Routes\\.ts$"
+  },
+  {
+   "dir": "^server/src/api/validation/[^/]+$",
+   "pattern": "^([a-z][A-Za-z0-9]*Validation|index|shared)\\.ts$"
+  },
+  {
+   "dir": "^server/src/api/middleware/[^/]+$",
+   "pattern": "^[a-z][A-Za-z0-9]*\\.ts$"
+  },
+  {
+   "dir": "^server/src/domain/[^/]+/[^/]+$",
+   "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(\\.[a-z0-9]+(-[a-z0-9]+)*)+\\.ts$"
+  },
+  {
+   "dir": "^server/src/worker/[^/]+(/[^/]+)?$",
+   "pattern": "^(worker|reactor)\\.[a-z0-9-]+\\.ts$"
+  }
+ ],
+ "classPlacement": [
+  {
+   "className": "Controller$",
+   "path": "^server/src/api/controllers/"
+  },
+  {
+   "className": "Repository$",
+   "path": "^server/src/domain/[^/]+/[^/]*repository[^/]*\\.ts$"
+  },
+  {
+   "className": "Service$",
+   "path": "(^server/src/domain/[^/]+/[^/]*\\.service\\.ts$|^server/src/service/[^/]+Service\\.ts$)"
+  }
+ ]
+}

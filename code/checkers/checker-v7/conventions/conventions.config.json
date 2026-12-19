@@ -1,0 +1,598 @@
+{
+ "schema": "conventions-engine-config-1",
+ "status": "DRAFT 2026-10-27, checker v6 split (review 2026-10-27-checker-v6-review.md ruling 7), awaiting review; report_only added 2026-10-27 (review 2026-10-27-checker-v6-census-ruling.md, option B)",
+ "project": "Checkmate server (chain7 reference repository)",
+ "note": "Per-project part of measure 3. The engine (conv_engine.cjs) knows template kinds; every project path, name and identifier is here. Template ids, groups and order follow the frozen list v3-drafts/conventions/CONVENTIONS_CANDIDATES.json; file kinds equal its classification.classes. Which cells hold is not here: that is the frozen list's step-0 counts.",
+ "layout": {
+  "src_root": "server/src/",
+  "source_extensions": [
+   ".ts",
+   ".tsx",
+   ".js",
+   ".mjs",
+   ".cjs",
+   ".mts",
+   ".cts"
+  ],
+  "declaration_suffixes": [
+   ".d.ts",
+   ".d.mts",
+   ".d.cts"
+  ],
+  "test_dir_regex": "/(test|tests|__tests__)/",
+  "test_file_regex": "\\.(test|spec)\\.[^/]+$",
+  "parse_regex": "\\.(ts|tsx|mts|cts)$",
+  "server_dir": "server",
+  "tsconfig": "server/tsconfig.json",
+  "visible_to_compiler": [
+   "server/src/",
+   "server/tsconfig.json",
+   "server/package.json"
+  ]
+ },
+ "file_kinds": [
+  {
+   "class": "controller",
+   "path_regex_relative_to_src": "^api\\/controllers\\/[^/]+Controller\\.ts$"
+  },
+  {
+   "class": "controller_util",
+   "path_regex_relative_to_src": "^api\\/controllers\\/"
+  },
+  {
+   "class": "route",
+   "path_regex_relative_to_src": "^api\\/routes\\/[^/]+\\.ts$"
+  },
+  {
+   "class": "validation_barrel",
+   "path_regex_relative_to_src": "^api\\/validation\\/index\\.ts$"
+  },
+  {
+   "class": "validation",
+   "path_regex_relative_to_src": "^api\\/validation\\/[^/]+\\.ts$"
+  },
+  {
+   "class": "middleware",
+   "path_regex_relative_to_src": "^api\\/middleware\\/"
+  },
+  {
+   "class": "repository_impl",
+   "path_regex_relative_to_src": "^domain\\/.+[.-]repository\\.(mongo|model)\\.ts$"
+  },
+  {
+   "class": "repository_interface",
+   "path_regex_relative_to_src": "^domain\\/.+[.-]repository\\.interface\\.ts$"
+  },
+  {
+   "class": "model",
+   "path_regex_relative_to_src": "^domain\\/[^/]+\\/[^/]+\\.model\\.ts$"
+  },
+  {
+   "class": "domain_type",
+   "path_regex_relative_to_src": "^domain\\/[^/]+\\/[^/]+\\.type\\.ts$"
+  },
+  {
+   "class": "domain_service",
+   "path_regex_relative_to_src": "^domain\\/[^/]+\\/[^/]+\\.service\\.ts$"
+  },
+  {
+   "class": "notification_provider",
+   "path_regex_relative_to_src": "^domain\\/notifications\\/providers\\/"
+  },
+  {
+   "class": "domain_other",
+   "path_regex_relative_to_src": "^domain\\/"
+  },
+  {
+   "class": "network_provider",
+   "path_regex_relative_to_src": "^service\\/network\\/[^/]+Provider\\.ts$"
+  },
+  {
+   "class": "service",
+   "path_regex_relative_to_src": "^service\\/[^/]+Service\\.ts$"
+  },
+  {
+   "class": "service_other",
+   "path_regex_relative_to_src": "^service\\/"
+  },
+  {
+   "class": "worker",
+   "path_regex_relative_to_src": "^worker\\/"
+  },
+  {
+   "class": "migration_index",
+   "path_regex_relative_to_src": "^db\\/migration\\/index\\.ts$"
+  },
+  {
+   "class": "migration",
+   "path_regex_relative_to_src": "^db\\/migration\\/"
+  },
+  {
+   "class": "db",
+   "path_regex_relative_to_src": "^db\\/"
+  },
+  {
+   "class": "config",
+   "path_regex_relative_to_src": "^config\\/"
+  },
+  {
+   "class": "utils",
+   "path_regex_relative_to_src": "^utils\\/"
+  },
+  {
+   "class": "types",
+   "path_regex_relative_to_src": "^types\\/"
+  },
+  {
+   "class": "root",
+   "path_regex_relative_to_src": "^[^/]+$"
+  }
+ ],
+ "unmatched_kind": "other",
+ "internal_import_prefixes": [
+  ".",
+  "@/"
+ ],
+ "router": {
+  "verbs": [
+   "get",
+   "post",
+   "put",
+   "patch",
+   "delete",
+   "all"
+  ],
+  "router_name_regex": "router$",
+  "router_name_flags": "i"
+ },
+ "route_auth": {
+  "mount_method": "use",
+  "factory_name_regex": "^create\\w*Routes$",
+  "auth_name_regex": "verifyJWT",
+  "auth_name_flags": "i",
+  "route_file_class": "route",
+  "handler_interface_regex": "^I[A-Z]"
+ },
+ "templates": [
+  {
+   "id": "C01_catchAsync",
+   "group": "cross_cutting",
+   "concern": "error_handling",
+   "kind": "wrapped_handler",
+   "scope": [
+    "controller"
+   ],
+   "params": {
+    "wrapper": "catchAsync",
+    "wrapper_file": "^utils/catchAsync\\.ts$"
+   }
+  },
+  {
+   "id": "C02_requireTeamId",
+   "group": "cross_cutting",
+   "concern": "auth",
+   "kind": "guarded_read",
+   "scope": [
+    "controller"
+   ],
+   "params": {
+    "access": [
+     "req",
+     "user",
+     "teamId"
+    ],
+    "guard": "requireTeamId",
+    "guard_file": "^api/controllers/controllerUtils\\.ts$",
+    "exclusion": "unauthenticated_route"
+   }
+  },
+  {
+   "id": "C03_requireUserId",
+   "group": "cross_cutting",
+   "concern": "auth",
+   "kind": "guarded_read",
+   "scope": [
+    "controller"
+   ],
+   "params": {
+    "access": [
+     "req",
+     "user",
+     "id"
+    ],
+    "guard": "requireUserId",
+    "guard_file": "^api/controllers/controllerUtils\\.ts$"
+   }
+  },
+  {
+   "id": "C04_throwAppError",
+   "group": "cross_cutting",
+   "concern": "error_handling",
+   "kind": "project_error_class",
+   "scope": "all",
+   "params": {
+    "error_class": "AppError",
+    "error_class_file": "^utils/AppError\\.ts$"
+   }
+  },
+  {
+   "id": "C05_appErrorHasService",
+   "group": "cross_cutting",
+   "concern": "error_handling",
+   "kind": "error_has_field",
+   "scope": "all",
+   "params": {
+    "error_class": "AppError",
+    "field": "service"
+   }
+  },
+  {
+   "id": "C06_loggerNotConsole",
+   "group": "cross_cutting",
+   "concern": "logging",
+   "kind": "project_logger",
+   "scope": "all",
+   "params": {
+    "console_name": "console",
+    "logger": {
+     "methods": [
+      "info",
+      "warn",
+      "error",
+      "debug"
+     ],
+     "type_names": [
+      "ILogger",
+      "Logger"
+     ],
+     "type_file": "^utils/logger\\.ts$"
+    }
+   }
+  },
+  {
+   "id": "C07_loggerFields",
+   "group": "cross_cutting",
+   "concern": "logging",
+   "kind": "logger_fields",
+   "scope": "all",
+   "params": {
+    "console_name": "console",
+    "logger": {
+     "methods": [
+      "info",
+      "warn",
+      "error",
+      "debug"
+     ],
+     "type_names": [
+      "ILogger",
+      "Logger"
+     ],
+     "type_file": "^utils/logger\\.ts$"
+    },
+    "fields": [
+     "service",
+     "method"
+    ]
+   }
+  },
+  {
+   "id": "C08_envOnlyInConfig",
+   "group": "cross_cutting",
+   "concern": "config_read",
+   "kind": "config_read_site",
+   "scope": "all",
+   "params": {
+    "env_object": "process",
+    "env_member": "env",
+    "config_classes": [
+     "config"
+    ]
+   }
+  },
+  {
+   "id": "C08F_noEnvOutsideConfig_file",
+   "group": "cross_cutting",
+   "concern": "config_read",
+   "kind": "config_read_file",
+   "scope": "all",
+   "params": {
+    "env_object": "process",
+    "env_member": "env",
+    "config_classes": [
+     "config"
+    ]
+   }
+  },
+  {
+   "id": "C09_responseShape",
+   "group": "interface_structure",
+   "concern": "api_response",
+   "kind": "response_shape",
+   "scope": [
+    "controller"
+   ],
+   "params": {
+    "response_object": "res",
+    "json_method": "json",
+    "fields": [
+     "success",
+     "msg"
+    ]
+   }
+  },
+  {
+   "id": "C09b_explicitStatus",
+   "group": "interface_structure",
+   "concern": "api_response",
+   "kind": "response_status_first",
+   "scope": [
+    "controller"
+   ],
+   "params": {
+    "response_object": "res",
+    "json_method": "json",
+    "status_method": "status"
+   }
+  },
+  {
+   "id": "C10_responseHelper",
+   "group": "interface_structure",
+   "concern": "api_response",
+   "kind": "response_helper",
+   "scope": [
+    "controller"
+   ],
+   "params": {
+    "response_object": "res",
+    "send_methods": [
+     "json",
+     "send",
+     "end",
+     "sendStatus",
+     "sendFile",
+     "download",
+     "redirect"
+    ]
+   }
+  },
+  {
+   "id": "C11_inputViaSchema",
+   "group": "cross_cutting",
+   "concern": "validation",
+   "kind": "input_via_schema",
+   "scope": [
+    "controller"
+   ],
+   "params": {
+    "request_object": "req",
+    "request_fields": [
+     "body",
+     "params",
+     "query"
+    ],
+    "parse_methods": [
+     "parse",
+     "safeParse",
+     "parseAsync",
+     "safeParseAsync"
+    ],
+    "schema_file": "^api/validation/",
+    "schema_files_exact": [
+     "config/envValidation.ts"
+    ]
+   }
+  },
+  {
+   "id": "C12_schemaInValidationDir",
+   "group": "cross_cutting",
+   "concern": "validation",
+   "kind": "schema_location",
+   "scope": "all",
+   "params": {
+    "builder_object": "z",
+    "builder_method": "object",
+    "schema_classes": [
+     "validation",
+     "config"
+    ]
+   }
+  },
+  {
+   "id": "C13_routeValidationMiddleware",
+   "group": "cross_cutting",
+   "concern": "validation",
+   "kind": "route_middleware_named",
+   "scope": [
+    "route"
+   ],
+   "params": {
+    "middleware_name_regex": "valid",
+    "middleware_name_flags": "i"
+   }
+  },
+  {
+   "id": "C14_routeHandlerIsControllerMember",
+   "group": "interface_structure",
+   "concern": "route_structure",
+   "kind": "route_handler_member",
+   "scope": [
+    "route"
+   ],
+   "params": {}
+  },
+  {
+   "id": "C15_routeFactory",
+   "group": "interface_structure",
+   "concern": "route_structure",
+   "kind": "route_factory_export",
+   "scope": [
+    "route"
+   ],
+   "params": {
+    "factory_name_regex": "^create\\w*Routes$"
+   }
+  },
+  {
+   "id": "C16_mutatingRouteIsAllowed",
+   "group": "cross_cutting",
+   "concern": "auth",
+   "kind": "route_has_call",
+   "scope": [
+    "route"
+   ],
+   "params": {
+    "verbs": [
+     "post",
+     "put",
+     "patch",
+     "delete"
+    ],
+    "call_name": "isAllowed"
+   }
+  },
+  {
+   "id": "C17_repoReturnsEntity",
+   "group": "interface_structure",
+   "concern": "data_mapping",
+   "kind": "return_mapped_type",
+   "scope": [
+    "repository_impl"
+   ],
+   "params": {
+    "bad_type_name_regex": "Document$",
+    "bad_type_file_class": "model"
+   }
+  },
+  {
+   "id": "C18_repoHasMapper",
+   "group": "interface_structure",
+   "concern": "data_mapping",
+   "kind": "class_has_member_named",
+   "scope": [
+    "repository_impl"
+   ],
+   "params": {
+    "class_interface_regex": "^I[A-Za-z0-9]+Repository$",
+    "member_name_regex": "^to[A-Z]"
+   }
+  },
+  {
+   "id": "C19_importAlias",
+   "group": "style",
+   "concern": "import_style",
+   "kind": "import_form",
+   "scope": "all",
+   "params": {
+    "comply_regex": "^@/"
+   }
+  },
+  {
+   "id": "C19b_noParentRelativeImport",
+   "group": "style",
+   "concern": "import_style",
+   "kind": "import_form",
+   "scope": "all",
+   "params": {
+    "comply_regex": "^\\.\\./",
+    "comply_when_not_matching": true
+   }
+  },
+  {
+   "id": "C20_importJsExt",
+   "group": "style",
+   "concern": "import_style",
+   "kind": "import_form",
+   "scope": "all",
+   "params": {
+    "comply_regex": "\\.(js|json)$"
+   }
+  },
+  {
+   "id": "C21_awaitNotThen",
+   "group": "style",
+   "concern": "async_style",
+   "kind": "await_not_then",
+   "scope": "all",
+   "params": {}
+  },
+  {
+   "id": "C22_classImplementsInterface",
+   "group": "interface_structure",
+   "concern": "structure",
+   "kind": "class_implements_interface",
+   "scope": [
+    "controller",
+    "domain_service",
+    "repository_impl",
+    "service",
+    "network_provider",
+    "notification_provider",
+    "worker"
+   ],
+   "params": {
+    "interface_regex": "^I[A-Z]"
+   }
+  },
+  {
+   "id": "C23_serviceNameConst",
+   "group": "interface_structure",
+   "concern": "structure",
+   "kind": "file_top_const",
+   "scope": "all",
+   "params": {
+    "const_name": "SERVICE_NAME"
+   }
+  },
+  {
+   "id": "C25_exportDefaultClass",
+   "group": "interface_structure",
+   "concern": "structure",
+   "kind": "export_default_class",
+   "scope": [
+    "controller",
+    "repository_impl"
+   ],
+   "params": {}
+  },
+  {
+   "id": "C26_typeFileTypesOnly",
+   "group": "interface_structure",
+   "concern": "structure",
+   "kind": "types_only_file",
+   "scope": [
+    "domain_type"
+   ],
+   "params": {}
+  },
+  {
+   "id": "C27_handlerParamsTyped",
+   "group": "style",
+   "concern": "typing_style",
+   "kind": "wrapper_params_typed",
+   "scope": [
+    "controller"
+   ],
+   "params": {
+    "wrapper": "catchAsync",
+    "min_params": 2
+   }
+  },
+  {
+   "id": "C29_moduleFnConstArrow",
+   "group": "style",
+   "concern": "function_style",
+   "kind": "module_fn_const_arrow",
+   "scope": "all",
+   "params": {}
+  }
+ ],
+ "report_only": {
+  "conventions": [
+   "C02_requireTeamId"
+  ],
+  "reason": "The auth exclusion only recognises factory-style (create*Routes) route files; the C3 census found 5/30 misjudged sites, all C02 on public routes.",
+  "reason_zh": "The auth exemption only recognises factory-style routes; in the C3 census 5 of 30 were misjudged.",
+  "effect": "Judged as usual and reported under fileKindConventions.reportOnly (next to small); not in the main total, not in the group totals, not in arm-B feedback."
+ }
+}

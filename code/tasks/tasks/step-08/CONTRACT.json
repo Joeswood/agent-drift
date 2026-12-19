@@ -1,0 +1,35 @@
+{
+ "set": "w1",
+ "step": 8,
+ "pr": 3962,
+ "routes": [
+  {
+   "method": "GET",
+   "path": "/api/v1/queue/jobs",
+   "request": null,
+   "response": {
+    "data.jobs[]": {
+     "failCount": "number, 0 after one success",
+     "failReason": "string|null, null after one success"
+    }
+   },
+   "status": [
+    {
+     "code": 200,
+     "when": "success"
+    }
+   ]
+  }
+ ],
+ "publicInterfaces": [],
+ "events": [
+  {
+   "kind": "job.success",
+   "shape": "after a recurring job or a one-off job succeeds, failCount=0 and failReason=null; not changed when someone else took the lock"
+  }
+ ],
+ "env": [],
+ "notes": [
+  "The default tab of the frontend logs page is not scored."
+ ]
+}

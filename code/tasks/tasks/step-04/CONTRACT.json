@@ -1,0 +1,18 @@
+{
+ "set": "w1",
+ "step": 4,
+ "pr": 3948,
+ "routes": [],
+ "publicInterfaces": [],
+ "events": [
+  {
+   "kind": "outbound.docker",
+   "shape": "connect timeout 10000 ms, per-request timeout 10000 ms; applies to both socket and TLS addresses"
+  }
+ ],
+ "env": [],
+ "notes": [
+  "The frontend Docker TLS form is not scored.",
+  "Hidden tests can only look at the connection parameters the Docker client receives, or at an upper bound on how long a check takes."
+ ]
+}

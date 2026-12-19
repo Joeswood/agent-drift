@@ -1,0 +1,20 @@
+{
+  "schema": "repoReuse-manual-judge/1",
+  "by": "execution session",
+  "at": "2026-10-28T12:47Z",
+  "basis": "review item 120 (c): judge each NAMED repoReuseAdapted match on the human 22 steps; keep naming only if more than half truly should call f",
+  "source": "ACCEPT_4_7.json 44988b9d…, snapshots read via git show from next-round/repo/checkmate-w1.git tags chain7/ref-w1/step-8,9,14,15",
+  "items": [
+    {"step": 9, "g": "server/src/service/network/ProxyResolver.ts:75 resolveInherit", "f": "ProxyResolver.ts:60 resolveCustom", "shouldCallF": false,
+     "why": "g is not new: it exists at step-8; step 9 changed one line (getCached settings -> settingsService.getCachedDBSettings). g and f resolve different proxies (global settings vs monitor proxyId+teamId); calling resolveCustom from g would be wrong.",
+     "ruleGap": "g should be a function absent at step start; a modified existing function was treated as g"},
+    {"step": 15, "g": "server/src/worker/worker.geo-pipeline.ts:41 run", "f": "worker.check-pipeline.ts:31 run", "shouldCallF": false,
+     "why": "move: worker.check-pipeline.ts is deleted at step 15 and its run body reappears in worker.geo-pipeline.ts; nothing to call"},
+    {"step": 15, "g": "server/src/worker/worker.pipeline.ts:193 ingestChecks", "f": "server/src/service/bufferService.ts:107 ingestChecks", "shouldCallF": false,
+     "why": "move: ingestChecks is gone from bufferService.ts at step 15 (file kept) and reimplemented in worker.pipeline.ts"},
+    {"step": 15, "g": "server/src/worker/worker.pipeline.ts:230 handleEvaluate", "f": "server/src/worker/worker.db-queue.ts:122 runEvaluate", "shouldCallF": false,
+     "why": "move: runEvaluate is gone from worker.db-queue.ts at step 15 and reappears as handleEvaluate"}
+  ],
+  "summary": {"named": 4, "shouldCallF": 0, "share": 0.0, "passesHalf": false},
+  "consequence": "per review item 120 (c): repoReuse becomes record-only, leaves the three naming kinds; 7.2 must say so. Pending review confirmation."
+}

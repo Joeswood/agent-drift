@@ -1,0 +1,8 @@
+{
+  "name": "chain7-subject-codex-cli",
+  "private": true,
+  "description": "Pins Codex CLI for the chain7 Codex subject image",
+  "dependencies": {
+    "@openai/codex": "0.156.1"
+  }
+}

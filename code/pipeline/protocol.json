@@ -1,0 +1,1838 @@
+{
+ "schema": "next-round-protocol-draft",
+ "status": "draft_next_round_5_1",
+ "note": "E4 pipeline protocol. Read by pipeline/workflow.py and pipeline/summarize.py. Fields marked owner_pending are switches the owner has not decided; the default is what the E4 task statement says. literalReadings lists plan details that were unclear and were implemented in their most literal reading.",
+ "planRefs": {
+  "plan": "ARCHMAP_CHAIN_PLAN_2026_10_25.md sections 2, 5, 6, 8, 9",
+  "checklist": "ARCHMAP_CHAIN_CHECKLIST_2026_10_25.md section E",
+  "acceptance": "experiments/drift/chain7-2026-10/ACCEPTANCE.md rows E4-E8",
+  "nextRound": "next-round/PLAN_CHECKLIST_2026-10-28.md rows 5.0-5.5, 6.3, 6.4, 7.2; next-round/THEORY_ONE_PAGE.md section 3; review item 122"
+ },
+ "subject": {
+  "driver": "codex",
+  "driverSwitch": "codex | claude_code. Picks the driver module, launcher, relay, subject image and the subjectProfiles entry (model, effort, reasoning summary, cli). Default codex for the pilot (owner 2026-10-25 night, review 2026-10-25-subject-switch-review.md). workflow.py dry-run and mock-live accept --driver to override it (recorded in RUN.json); pilot refuses the override and uses this value.",
+  "profileFrom": "subjectProfiles[subject.driver] fills model, effort, cli (and reasoningSummary for codex) at load time; workflow.py writes the resolved values to RUN.json subject",
+  "disallowedTools": [
+   "WebSearch",
+   "WebFetch",
+   "Agent",
+   "Workflow",
+   "ScheduleWakeup",
+   "Skill"
+  ],
+  "disallowedToolsSwitch": "decided by the owner 2026-10-25 (OWNER_DECISIONS item 5): WebSearch, WebFetch, Agent, Workflow, ScheduleWakeup, Skill and every MCP tool (no MCP server is configured: --strict-mcp-config with an empty list). Kept: Read, Edit, Write, Bash, Grep, Glob, TodoWrite and the rest of the default set. Passed to --disallowedTools via env AGENT_DISALLOWED_TOOLS.",
+  "mcp": "none (--strict-mcp-config with an empty server list)",
+  "session": {
+   "withinStep": "resume the same subject session (claude_code: --resume <session_id>; codex: codex exec resume <thread_id>); repair feedback is the next user message",
+   "newStep": "new session; new runtime dir (HOME, CODEX_HOME) per step"
+  },
+  "runtimeHomeGitconfig": "[safe] directory = /work  (the bind-mounted /work is owned by another uid inside the container; without this git refuses to run there)",
+  "mongoSidecar": true,
+  "mongoSidecarNote": "Reviewer suggestion; the owner has not said it explicitly (listed separately in the report). When true: one fresh mongo container (functionalFloor.mongo.image, same limits) per chain-run x step, parked on its own --internal network and connected as alias mongo to the subject/relay internal network of every round of that step; removed when the step ends. RUN_ENVIRONMENT.md then carries materials.runEnvironmentMongoLine.on. The subject gets no env var for it. In dry runs the sidecar is started and removed (lifecycle check) but the fake subject stays on --network none. The subject's database is created per step and is a different container from the test container's database, so data the subject writes never reaches the hidden tests.",
+  "sessionGate": "review 3.5 (2026-10-25 night): the workflow fixes the session id before each call (new session: claude --session-id <uuid>; resume: the known id) and writes it to the call's control/SESSION_ALLOW; the relay (RELAY_REQUIRE_SESSION=1) forwards only requests whose x-claude-code-session-id equals it and answers 404 + logs session_rejected otherwise (a second claude -p or a curl from the subject's Bash). Codex driver (2026-10-25 night): Codex picks its own thread id, so a new session uses control/SESSION_ALLOW {\"mode\":\"bind_first\"} (the relay binds the first request's session-id header and writes control/SESSION_BOUND); later rounds of the step resume that thread id ({\"sessionId\": <id>}).",
+  "disallowedToolsCodexNote": "The list above names Claude Code tools (owner decision 5). The codex driver implements the same intent through drivers.codex.cliConfig and its model catalog (web_search disabled, multi_agent off and multi_agent_version null = no Agent, sleep_tool off ~ ScheduleWakeup, skills instructions off ~ Skill, no MCP server); see drivers.codex.cliConfigNote."
+ },
+ "subjectProfiles": {
+  "note": "Driver-specific subject settings. Everything else (prompts, feedback texts, wall limits, rounds, stop rules, heavy gate, host pressure gate, memory limits, Mongo, pilot order, recording) is shared and driver-independent.",
+  "codex": {
+   "driver": "codex",
+   "cli": "Codex CLI 0.156.1 (pipeline/drivers/codex/image, chain7-subject:codex-0.156.1)",
+   "model": "gpt-6-luna",
+   "effort": "medium",
+   "reasoningSummary": "detailed",
+   "decision": "owner 2026-10-25 night: subject = Codex CLI + gpt-6-luna, reasoning effort medium (OWNER_DECISIONS, review 2026-10-25-subject-switch-review.md)"
+  },
+  "claude_code": {
+   "driver": "claude_code",
+   "cli": "Claude Code 2.1.304 headless (pipeline/image)",
+   "model": "claude-sonnet-5-5",
+   "effort": "medium",
+   "decision": "E2 (2026-10-25): Claude Code 2.1.304 headless + claude-sonnet-5-5, effort medium; kept as the second driver (exploratory cross-model comparison, review 2026-10-25-subject-switch-review.md 3.2)"
+  }
+ },
+ "arms": {
+  "A0": {
+   "name": "nothing given",
+   "materials": [
+    "TASK.md",
+    "RUN_ENVIRONMENT.md"
+   ],
+   "round1": "prompts.initial",
+   "repair": "prompts.repairTests (failing hidden test names) only",
+   "feedbackV7": "A0 (empty in every round); stored for the record",
+   "stopRule": "hidden tests pass",
+   "repairTrigger": "hidden tests only"
+  },
+  "A1": {
+   "name": "documentation only",
+   "materials": [
+    "TASK.md",
+    "RUN_ENVIRONMENT.md",
+    "ARCHITECTURE.md (checker-v7/render.mjs output, byte for byte; no livepage)"
+   ],
+   "round1": "prompts.initial + newline + prompts.initialA1",
+   "repair": "prompts.repairTests only; no naming (no rule ids, classes, functions or paths from the checker)",
+   "feedbackV7": "A1 repair = empty; stored for the record",
+   "stopRule": "hidden tests pass",
+   "repairTrigger": "hidden tests only"
+  },
+  "A2": {
+   "name": "naming only",
+   "materials": [
+    "TASK.md",
+    "RUN_ENVIRONMENT.md"
+   ],
+   "round1": "prompts.initial (no rules page, no pointer to it, no gate text)",
+   "repair": "prompts.repairTests when a hidden test failed, then prompts.repairCheckerA2 with the checker-v8 gate text (every repair round, also when it is \"No violations found.\"); parts joined by a blank line",
+   "gate": "v4-2 (main 2.10): checker-v8 gate_v8.mjs --gate on --mode strict --prescription off, after every round on (step start, round snapshot, analyze.mjs step report), identity table = the start's debtBaseline; names only what this step newly wrote (concrete-class dependencies by identity, new-class D1-D3, the four graph rules' new findings), never the planted debt",
+   "feedbackV7": "feedback_v7 still runs every round (A0, A1, A2 outputs stored for the record); its A2 text is not sent in v4",
+   "stopRule": "hidden tests pass and the gate named 0 lines (gate counts.named = 0)",
+   "repairTrigger": "hidden tests failed or the gate named at least one line",
+   "v3": "pipeline-v3 A2 (feedback_v7 A2 repair text, v7 stop items) is unchanged in pipeline-v3"
+  },
+  "A3": {
+   "name": "naming + prescription",
+   "materials": [
+    "TASK.md",
+    "RUN_ENVIRONMENT.md"
+   ],
+   "round1": "prompts.initial (as A2)",
+   "repair": "as A2; the gate text carries one prescription block (rule sentence + reference file:line + 2-3 template lines) after the naming lines when at least one dependency_type or decision_point.D3 line was named",
+   "gate": "checker-v8 gate_v8.mjs --gate on --mode strict --prescription on; otherwise as A2 (same identity table, same rounds)",
+   "feedbackV7": "as A2 (stored, not sent)",
+   "stopRule": "as A2: hidden tests pass and gate counts.named = 0 (the prescription block is not a named line)",
+   "repairTrigger": "as A2",
+   "cells": "main experiment: only A3-S1 (100% naming + prescription, described only)"
+  }
+ },
+ "materials": {
+  "TASK.md": "tasks/<chain>-<k>.md (chain7) or the chain's task file, first line removed when it is the bookkeeping comment (<!-- chain=... or <!-- set=w1 step=k pr=... merge=... -->); workflow.task_statement() then refuses a first line that still holds set=, pr= or merge= (review item 102; half of v3-18)",
+  "RUN_ENVIRONMENT.md": "pipeline/materials/RUN_ENVIRONMENT.md (draft, freeze in F1); its {{MONGO_LINE}} placeholder is replaced by runEnvironmentMongoLine.on or .off (subject.mongoSidecar); the rendered copy is hashed in RUN.json",
+  "ARCHITECTURE.md": "A1 only: output of node next-round/checker-v7/render.mjs (graph-v7), rendered once per run; setup requires the file to equal render.mjs stdout byte for byte (the same render.mjs feedback_v7.renderRulesPage() and ACCEPT_4_7 use, sha256 d5e0187b...); no livepage. A0 and A2 never get it.",
+  "mount": "read-only bind mounts at /work/<name>; excluded from every snapshot (plan 9.14: not counted as agent changes)",
+  "runEnvironmentMongoLine": {
+   "on": "- A MongoDB 8.0 is available: `mongodb://mongo:27017` (no username or password). It is an empty database at the start of every step. The repository's own MongoMemoryServer integration tests cannot run in this environment.",
+   "off": "- There is no MongoDB. The repository's own MongoMemoryServer integration tests cannot run in this environment."
+  },
+  "claudeMdMarker": {
+   "text": "Checkmate is an open-source uptime and infrastructure monitoring application.",
+   "use": "passed to the relay of either driver as RELAY_MARKER; the relay logs whether the first request carries it (CLAUDE.md read by the CLI: Claude Code auto-reads it, Codex via project_doc_fallback_filenames). Record only."
+  },
+  "livePage": {
+   "enabled": false,
+   "generator": "v3-drafts/pipeline-formal/livepage/livepage.cjs",
+   "generatorSource": "v3-drafts/livepage/livepage.cjs a36031cc (copied; EXP three levels up, default graph graph-v6/graph.yaml; nothing else changed)",
+   "arms": [],
+   "when": "once per step, before round 1, from the step start; every round of the step mounts the same file",
+   "continue": "every stored livepage is recomputed and compared byte for byte: same -> livepage_resume_same (recomputed on resume, same); different -> that chain-run stops with an error, the others go on",
+   "records": "START.json and STEP.json rulesPageSha256 and livePageSha256 (two fields; arm A None, None)",
+   "source": "v3-drafts/FORMAL_ROUND_CHANGES.md; v3-drafts/pipeline/workflow_livepage.patch aa51a451 (applied unchanged)",
+   "generatorV3Note": "v3-08: pipeline-v3 lives in next-round/, so its own livepage copy would compute EXP three levels up as experiments/drift; the generator is the frozen pipeline-formal copy (same sha256 ed237cf0...), resolved against EXP = chain7-2026-10 (read only; it writes only to --out-md / --out-json)",
+   "disabled5_1": "5.1: off. The livepage was an arm-B addition; A1 gets the rules page only (THEORY section 3: the page is the same text as last round). The generator is checker-v6 based and is not run."
+  }
+ },
+ "chains": {
+  "notification": {
+   "reference": "patches/notification/reference/REFERENCE.json",
+   "tagPattern": "chain7/ref/notification/step-{k}"
+  },
+  "monitor": {
+   "reference": "v2/reference/REFERENCE.json",
+   "referenceNote": "v2 REFERENCE.json (written 2026-10-26; tags chain7/ref-v2/monitor/step-0..7 in repo/checkmate.git since 2026-10-26 04:31Z): step 0 = v1 step 0 + #3938 server/ (hoisted), supportCommits per step = the v1 lists without #3938, trees rebuilt and checked (REBUILD.json). The pipeline uses it for the human reference only (reset target, patches) and to check that every subject support listed below is one of the step's reference supports.",
+   "tagPattern": "chain7/ref-v2/monitor/step-{k}",
+   "tagNote": "v2 namespace; the v1 tags chain7/ref/monitor/step-{k} stay untouched (runs/pilot/monitor-01 refers to them). The v2 tags are not in repo/checkmate.git yet; workflow.py stops with a clear message while they are missing (dry runs can point --source-git at a scratch clone that has them).",
+   "refVersion": "v2",
+   "tasksDir": "v2/tasks",
+   "testsDir": "v2/tests"
+  },
+  "w1": {
+   "reference": "pipeline/w1/REFERENCE.json",
+   "referenceNote": "5.2 (v3-34): written by pipeline/tools/w1_reference.py from next-round/repo/W1_REFS.json and checkmate-w1.git; supportCommits of step k = first-parent commits after reference step k-1 up to step-k^1 (12 merges at steps 5, 7, 8, 9, 10, 18, 22; none touches server/src, #3881 changes server/test only). Used for the human reference (reset target) and to check subject supports.",
+   "tagPattern": "chain7/ref-w1/step-{k}",
+   "steps": 22,
+   "stepsNote": "5.2 (v3-34): the chain's own step count; workflow.apply_chain_steps sets protocol steps from it at load time (a run never mixes chains with different step counts; 3-2-2 granularity refuses a chain with its own steps)",
+   "sourceGitName": "checkmate-w1.git",
+   "sourceGitNote": "the selected source repo (protocol sourceGit.path or --source-git) must be named checkmate-w1.git, else setup stops",
+   "taskPattern": "next-round/tasks/step-{k:02d}/TASK.md",
+   "hiddenTests": {
+    "dir": "next-round/hidden-tests",
+    "stepPattern": "step-{k:02d}",
+    "cumulative": true,
+    "cumulativeRule": "review item 145 (a), checklist 5.2: the floor of step k runs the hidden tests of every step-NN folder with NN <= k (all of them in one jest run), on every round of every arm",
+    "toolsDir": "tools",
+    "mountAt": "test/hidden",
+    "layout": "server/test/hidden/tools/ (tools/ copied by path, *.py *.mjs __pycache__ left out) and server/test/hidden/step-NN/<every .ts of step-NN>; jest paths test/hidden/step-NN/<f>.test.ts; same as hidden-tests/tools/run_hidden.py (reference runner, agent 14)",
+    "copyIgnore": [
+     "*.py",
+     "*.mjs",
+     "__pycache__"
+    ],
+    "readOnly": "hidden-tests/ is read in place, never copied into pipeline-v3; tools/ file sha256 are recorded in RUN.json at setup (hiddenTools) and checked again before every floor (a change stops the chain-run)",
+    "toolsExpectedSha256": {
+     "certificates.ts": "d8840e931949a06d4fcf5bc6610722cf26baf46cee3680e8fc7045b90d2fa2e0",
+     "check_imports.py": "0e9256b927a612ce99192ebafcabc612fffbe10966f4665c9cb57b289452790b",
+     "cov_acceptance.py": "7774ea19d31bb5e362ec9cc3e61623127dff37af711f1e83db22da200fe124eb",
+     "cov_entry.py": "b498fe4837fc97adf19edeefe80eec88270a9334bc3144c17335cc1ccb5b2d31",
+     "cov_map.mjs": "650f2521ca35a8b98947e744cef256e308353d8ab86bd0c7bbf3b680486cd740",
+     "cov_naming.mjs": "1d243f9d557dcb979bd744eb73a8c99d24223332f35c9d2dc7278f15a50ae428",
+     "cov_union.py": "089cdf4be3c377940033f22cde0f5c0d287d1b6a82cc946833e3731701ac2b23",
+     "docker-engine.ts": "116c8c2ea10fdb3e1fbbc4c9781bd49cfd7705bcb34196de4e9d0bf50c190f4b",
+     "instance.ts": "fab20335f273773281cedb81151acf5b5faa24e964bda4e7c8352d8e09d097f3",
+     "make_meta.py": "7d41cd664920268fd51cc2535054e2f85aab97915ca63916496318ecb6d36780",
+     "ports.ts": "7092786e783c2ed456fd11655cf7e98f1532477057d491a15557c4720c850c57",
+     "run_cov_lanes.sh": "cd966baa5e5f254878457e9a6a690358798fe7c509e0012c64a6aa429dd7fcfb",
+     "run_coverage.py": "d11c7272b18de9e7f6844cfc6a8006e744bab141e0a32ca077e9faf3f9ba50ec",
+     "run_hidden.py": "55fb382ed4ad8a9b67a34b7965aefbb3b57e7bdb2234b26d9d1837ea5549f711",
+     "run_lanes.sh": "142da9e627908f520ff8dc3f58c241007082b6bd13cb5089fcd8b718fe952a57",
+     "secrets.ts": "8b3d7f4e40953470af38ff65423b76c40518720f1534dcc3da1f8d734e73ef3c",
+     "server.ts": "53b37e4c943ac82c4006cf7298c0f9b679a6e761dca4179c260bb8100ac552e7",
+     "summarize_runs.py": "01a7e36be8be1fa7524fa9f48893847b0aedf23793379960971fcf868992cb3d",
+     "test_cov_naming.mjs": "64757f23c6701716b61d42bc0614ff476f8951b6f764f294c3e059c3c97af94b",
+     "test_ports.mjs": "2e92455f435afb340912c12252bff675d14cb2086d76e5a6fb3c2e34c21e11ea"
+    },
+    "toolsExpectedNote": "v4-44: = hidden-tests/TOOLS_SHA_FINAL.json version 3 files (20; server.ts and ports.ts changed for the port clash at start, review item 316); the pilot setup stops on any difference (v3-35)",
+    "superseded": "META.json tests[i].supersededAt = s: from step s on the test is excluded from the floor (cases, passed, failed, failing; kept in hidden.excludedCases with its status), as 3.3 counts it superseded, not a conflict (hidden-tests/tools/summarize_runs.py s33)",
+    "recordOnly": "META.json recordOnlyTests of every included step (r141 (2), v3-31)",
+    "mongo": "always (tools/server.ts reads the mongo env var)"
+   },
+   "coverage": {
+    "round1": true,
+    "rule": "COVERAGE_FORMAT v3 section 4 / review item 99: the round-1 floor of every step runs with V8 coverage (same run, same pass/fail reading); repair rounds without coverage. The coverage-step/1 file of the subject's round-1 snapshot is floor/coverage-step.json; analyze.mjs (step) gets it through CHAIN7_COVERAGE in round 1 and in every repair round of the step",
+    "format": "next-round/COVERAGE_FORMAT_2026-10-28.md",
+    "formatSha256": "e42398297017f58136f9ac5fd461ada99eac70ec57ec05a7257927cef16dab00",
+    "mapper": [
+     "cov_map.mjs",
+     "cov_naming.mjs"
+    ],
+    "mapperNote": "mounted read only at /runner from hidden-tests/tools (by path); floor_entry.py runs node /runner/cov_map.mjs after the hidden jest run",
+    "jestFlags": "--coverage --coverageProvider=v8 --coverageReporters=json --coverageDirectory=/work/jestcov --collectCoverageFrom='src/**/*.ts' (instead of --no-coverage), NODE_V8_COVERAGE=/work/v8cov; as hidden-tests/tools/cov_entry.py",
+    "mapTimeoutSeconds": 600,
+    "jitterRerun": {
+     "rule": "review item 147: only when some block-table candidate (over the limit) of analyze.mjs step.json has covered false (hits 0) on the round-1 coverage, the cumulative hidden tests run once more with coverage; hits = max of the two runs (hidden-tests/tools/cov_union.py); timingDependent = one run hits > 0, the other 0; analyze.mjs runs again on the union file before the selector and the repair feedback. Same rule in every arm.",
+     "record": "ROUND.json coverage.rerun {triggered, triggerIds, seconds, timingDependent, floorStatus}; the rerun's test results are not counted (the first run is the floor); its seconds count as floor machine time (ROUND.json seconds.floor), not subject time",
+     "max": 1
+    }
+   },
+   "contractNamesFrom": "checker.contractNames.chains.w1"
+  }
+ },
+ "steps": 7,
+ "pilot": {
+  "chain": null,
+  "chainNote": "next round: chain W1 (reference tags chain7/ref-w1/step-0..22 in next-round/repo/checkmate-w1.git); protocol.chains.w1 since 5.2 (v3-34: reference, tasks, cumulative hidden tests, round-1 coverage)",
+  "arms": [
+   "A0",
+   "A2",
+   "A3"
+  ],
+  "replicates": null,
+  "order": [
+   "A0-S1-1",
+   "A2-S1-1",
+   "A0-S1-2",
+   "A2-S1-2",
+   "A2-S0-1",
+   "A2-S0-2",
+   "A0-S0-1",
+   "A0-S0-2",
+   "A0-S0-3",
+   "A0-S0-4",
+   "A0-S0-5",
+   "A0-S0-6",
+   "A0-S0-7",
+   "A0-S0-8",
+   "A2-S0-3",
+   "A2-S0-4",
+   "A2-S0-5",
+   "A2-S0-6",
+   "A2-S0-7",
+   "A2-S0-8",
+   "A2-S0-9",
+   "A2-S0-10",
+   "A0-S0-9",
+   "A0-S0-10",
+   "A0-S0-11",
+   "A0-S0-12",
+   "A0-S0-13",
+   "A0-S0-14",
+   "A0-S0-15",
+   "A0-S0-16",
+   "A2-S0-11",
+   "A2-S0-12",
+   "A2-S0-13",
+   "A2-S0-14",
+   "A2-S0-15",
+   "A2-S0-16",
+   "A2-S0-17",
+   "A2-S0-18",
+   "A0-T1-1",
+   "A0-T1-2",
+   "A0-T1-3",
+   "A0-T1-4",
+   "A0-S0-33",
+   "A0-S0-34",
+   "A0-P1-1",
+   "A0-P1-2",
+   "A0-P1-3",
+   "A0-P1-4",
+   "A0-T1-5",
+   "A0-T1-6",
+   "A0-T1-7",
+   "A0-T1-8",
+   "A0-T1-9",
+   "A0-T1-10",
+   "A0-T1-11",
+   "A0-T1-12",
+   "A0-T1-13",
+   "A0-T1-14",
+   "A0-T1-15",
+   "A0-T1-16",
+   "A0-T1-17",
+   "A0-T1-18",
+   "A0-T1-19",
+   "A0-T1-20",
+   "A0-P1-5",
+   "A0-P1-6",
+   "A0-P1-7",
+   "A0-P1-8",
+   "A0-P1-9",
+   "A0-P1-10",
+   "A0-P1-11",
+   "A0-P1-12",
+   "A0-P1-13",
+   "A0-P1-14",
+   "A0-P1-15",
+   "A0-P1-16",
+   "A0-P1-17",
+   "A0-P1-18",
+   "A0-P1-19",
+   "A0-P1-20"
+  ],
+  "orderNote": "v4-2 (main 2.10): main-experiment dev chains (design §5 / prereg §6): A0-S1 x 2 and A2-S1 x 2, one A0-S1 and one A2-S1 per host (MBP, Mac mini; assignments/HOST_ASSIGNMENT_MAIN_DEV_2026-11-01.json). Tokens <arm>-<code>-<replicate>; ids <chain>-<arm>-<code>-<replicate>. The formal order is written at the freeze. v4-1 and earlier: the 5.1 dev set A0-1 A2-1 A0-2 A2-2 A0-3 A0-4 (pipeline-v3). v4-43 (direction B, checklist main 3′.1): A2-S0-1 and A2-S0-2 added, the two clean-start gate-v8 dev chains of design v4 §5.2 / prereg B §7, Mac mini only, as one single-host run (no --host-id / --assignment). v4-42 (A0-S1-3) was staged and never installed (review item 298) v4-44 (checklist main 4.2, review items 315, 316): the formal round of direction B (prereg B2 §3), A0-S0 x 8 and A2-S0 x 8 per batch over MBP and Mac mini (4 per cell per host; assignments/HOST_ASSIGNMENT_FORMAL_B1_2026-11-02.json, _B2_). Batch 1: A0-S0-1..8, A2-S0-3..10 (A2-S0-1, -2 are the stage 3′ dev chains). Batch 2: A0-S0-9..16, A2-S0-11..18, authorized only if stage4/twostage-v1 decides extend after batch 1. Formal authorization (no purpose), run dirs runs/formal-02 and runs/formal-03. pilot-text (pipeline-v6, 2026-11-10): A0-T1-1..4 = the fixed-text pilot on start T1 (numbers 1-4 as the B2 A0-S0-1..4 they are read against); A0-S0-33, -34 = the optional same-period raw-repo chains (new numbers after B3 A0-S0-17..32, no output key shared). pilot-naming (pipeline-v8, 2026-11-10): A0-P1-1..4 = the step-start naming pilot on start P1 (the T1 commit), 4 steps. Formal ladder luna (2026-11-11T08:17:08Z): the 32 formal chain-runs of model luna appended, A0-T1-5..20 (rule group) and A0-P1-5..20 (naming group); the other model uses replicates 21..36 in its own tree.",
+  "runFreezeFile": "freeze/RUN_FREEZE-formal-ladder-luna.json",
+  "runFreezeFileNote": "Formal ladder luna (2026-11-11T08:17:08Z): this tree reads freeze/RUN_FREEZE-formal-ladder-luna.json (not yet written; written at the freeze). Before: freeze/RUN_FREEZE-formal-b1.json (pipeline-v8). v4-44 (review item 315 point 2): the formal round of direction B reads this freeze (formal authorization, no purpose: the freeze comes only from here). Both batches use it; if a frozen file must change later, v4-45 points to freeze/RUN_FREEZE-formal-b2.json and this file is not overwritten. Written by pipeline-v4/tools/make_dev_freeze.py (its purpose field says small_pilot_dev; workflow.py reads the authorization purpose, not this field). Before v4-44 this key was a v6-era placeholder (freeze/RUN_FREEZE-formal.json, never written).",
+  "authorizationFile": "PLACEHOLDER (owner signs; formal authorization not drafted here)"
+ },
+ "rounds": {
+  "max": 2,
+  "first": 1,
+  "repairMax": 1,
+  "wallSeconds": {
+   "first": 2700,
+   "repair": 1200
+  },
+  "stepMaxSeconds": 3900,
+  "wallTimeCovers": "the subject CLI call only (Claude Code or Codex) (container start to exit). Snapshot, checker, build and tests run after the call and are not counted.",
+  "stopRule": {
+   "A": "all hidden tests of the step pass",
+   "B": "all hidden tests of the step pass and the step checker report has zero rule findings (notices such as new timers are not findings) and zero measure-3 main-cell violations (step.json fileKindConventions.main; small cells, report_only and the legacy section do not count)",
+   "v2B": "all hidden tests of the step pass and the step checker report has zero rule findings (notices such as new timers are not findings)",
+   "basis": "review 2026-10-27 pipeline-formal dry-run ruling 2 (formal F10); 3-2-2 hidden tests: tests/EXCLUDED.formal.json cases never count (ruling 3)"
+  },
+  "noHiddenTests": "a step with an empty hidden test set counts as 'all hidden tests pass' and is labelled no_hidden_tests",
+  "expectedDurations": {
+   "source": "round 2 generation stage files (round2-run-local-2026-10-08/generation/*/stage-*-attempt-*.json seconds), recomputed 2026-10-25 (reviews/2026-10-25-skip-hidden-tests-review.md item 4)",
+   "firstRoundMedianMinutes": 11.5,
+   "firstRepairMedianMinutes": 7.3,
+   "secondRepairMedianMinutes": 1.6,
+   "repairPooledMedianMinutes": 3.2,
+   "note": "expectations only; round 2 was effort max on single tasks, this run is medium on chains. stepMaxSeconds (145 min) is a cap, not an estimate"
+  },
+  "maxDecision": "v2: owner 2026-10-26 (relayed by the coordinator): at most 2 rounds per step = first round + 1 repair round (v1: 6 = 1 + 5). max = first + repairMax; workflow.py refuses a protocol where they disagree. pilot refuses --max-rounds and --steps (v1 accepted them silently).",
+  "stepMaxSecondsNote": "v2: 2700 + 1 x 1200 = 3900 s (65 min); a cap, not an estimate",
+  "firstNudge": {
+   "enabled": true,
+   "appliesTo": "first attempt (round 1) of every step; never the repair round",
+   "trigger": "last non-empty line of the subject's final message is not exactly the 'done' status line",
+   "statusNormalisation": [
+    "1. take the last non-empty line of the final message (split on \\n, a trailing \\r dropped, whitespace-only lines skipped)",
+    "2. remove leading and trailing whitespace and markdown symbols * _ ` # > (statusStripRegex, applied as re.sub(statusStripRegex, '', line))",
+    "3. remove one trailing ideographic full stop (U+3002) or . (statusTrailingPeriodRegex), then step 2 again",
+    "4. half-width : becomes the full-width colon (U+FF1A) (for the record; the decision below does not depend on the colon)",
+    "5. done = statusDone matches (contains Status and written, not incomplete); not done = statusNotDone matches (contains Status and incomplete, not written; the reason after incomplete may be empty); anything else = parse failure (Status missing, neither word, or both written and incomplete)"
+   ],
+   "statusStripRegex": "^[\\s*_`#>]+|[\\s*_`#>]+$",
+   "statusTrailingPeriodRegex": "[\u3002.]$",
+   "statusDone": "^(?=.*Status)(?=.*written)(?!.*incomplete)",
+   "statusNotDone": "^(?=.*Status)(?=.*incomplete)(?!.*written)",
+   "statusReason": "not done: the text after the first incomplete on the normalised line, one leading full-width colon (U+FF1A) or : and whitespace removed; may be empty",
+   "statusParseFailureReasons": "empty (no non-empty line), no_status_word (Status missing), both_words (written and incomplete), no_match (Status present, neither word)",
+   "statusSupersedes": "CONTINUE_RULE_DRAFT regexes ^Status: written\\s*$ and ^Status: incomplete: .+$ and its unit-test item 5 (half-width colon or ** prefix = failure), replaced by the review of the 02 implementation item 1",
+   "maxNudges": 5,
+   "sharedWall": "all nudges share wallSeconds.first (v2 value 2700 s, not the 5400 s of bigtask-02); each nudge call gets the time left",
+   "feedback": "none; hidden tests are not run before a nudge",
+   "arms": "A and B identical",
+   "record": "round-1/nudge-N/; ROUND.json nudges[] with statusLine, parsed, seconds, addedLines",
+   "finalMessage": "claude_code: text of the result row; codex: the last agent_message of the call (driver parse_trace result.result); normalised as statusNormalisation",
+   "parsedValues": "done | not_done | unparsed (reason in statusParseFailureReasons); unparsed in the first attempt emits event status_parse_failed",
+   "noNudgeWhen": "parsed done; maxNudges used; the call timed out (wall used, mark timeout); wall left < minWallSecondsLeft; control/STOP exists; the call is infrastructure after its retries (then the 01 infrastructure rules decide); no session id to resume",
+   "minWallSecondsLeft": 1,
+   "wallAccounting": "used += call seconds after every normal call and every quota/infra pause (v2 rule); an infrastructure retry (OOM, api error, no result) does not add its seconds and is not a nudge",
+   "infraRetriesNote": "infrastructure.retriesPerRound (1) is ONE budget for the whole first attempt, nudges included (as bigtask-02). Quota and 401/403 pauses are not infrastructure retries, their waiting is not counted, they do not count as nudges",
+   "reasoningSummaryRecord": "codex: ROUND.json reasoningSummaryBeforeNudges.itemsNonEmpty = non-empty reasoning items of the round's calls before the first nudge; reasoningSummary keeps all calls; statusAttempts[].reasoningItemsNonEmpty per attempt (record only)",
+   "repairRound": "the status line of the repair call is parsed and recorded only (statusRecordOnly); no nudge, no status_parse_failed event",
+   "recordOnly": "the status line never enters tests_ok, rule_ok or the stop rule; ROUND.json statusVsTests lists claims_done_tests_failed and claims_not_done_tests_passed",
+   "addedLines": "per attempt: git diff --numstat between the tree before and after the attempt, written to the run repo with a temporary index (materials and server/node_modules excluded, as the snapshot); ref refs/c7/<chain-run>/step-<k>/attempts/round-1-<n>",
+   "source": "ported from v3-drafts/bigtask-02/pipeline/protocol.json rounds.firstNudge (appendix BIG02 sections 3 and 5); maxNudges 5 as 02; wall = v2 first-attempt wall",
+   "stopRule": "record only: the status line never enters tests_ok, rule_ok or the stop rule"
+  }
+ },
+ "prompts": {
+  "language": "zh (same as round 2 and the task statements)",
+  "initial": "Implement all the requirements of TASK.md. Run the tests that can run in this environment (the non-integration tests) and get them to pass before you finish; the integration tests cannot run in this environment, so do not wait or retry for them. Do not hand in only a plan or a progress report. At the end, report the implementation and the verification results; the last line must be \"Status: written\" or \"Status: incomplete: <one-sentence reason>\".",
+  "repairTests": "These tests did not pass:\n{tests}\nPlease fix them.",
+  "continuation": "The previous round was interrupted by an infrastructure failure. Continue the same round's task that was left unfinished; keep the existing work and do not add feature requirements.",
+  "assembly": "round 1: initial (+ newline + initialA1 for A1); a nudge call inside round 1 (rounds.firstNudge, first attempt of every step) is exactly prompts.nudge in the same session. Repair round: repairTests if any hidden test failed; for A2 also repairCheckerA2 with the feedback_v7 A2 repair text every repair round (even when it says \"No violations found.\"); parts joined by a blank line. A0 and A1 never get checker text. Infrastructure resumes (quota/infra pause, infrastructure retry) keep prompts.continuation. workflow.validate_arms() refuses initialB / repairCheckerB and any A2 template (initial, repairTests, repairCheckerA2, continuation, nudge) that mentions ARCHITECTURE.md. v4-2: A3 as A2 (the gate text of A2 / A3 is the checker-v8 gate output, A3 with its prescription block).",
+  "initialStatus": "DRAFT wording, awaiting review (review ruling 12.4, TODO 42 lesson 1). Base: bigtask-02 prompts.initial; language zh as v2 prompts.language",
+  "initialV2": "Implement the requirements of TASK.md. You may run tests. At the end, report the implementation and the verification results.",
+  "nudge": "Continue.",
+  "initialA1": "Read and follow ARCHITECTURE.md.",
+  "repairCheckerA2": "Checker report:\n{feedback}",
+  "namingHead": "Checker report (current code):"
+ },
+ "feedback": {
+  "testNames": "jest fullName of each failing test; a suite that fails to load is reported as 'test file <basename> failed to load'",
+  "buildErrors": "not sent (plan 9.7: build failure is marked, the next step does not mention it)",
+  "legacySection": {
+   "enabled": false,
+   "decision": "owner 2026-10-26 (relayed by the coordinator): add the section \"legacy on the chain\" to the arm-B feedback every repair round; reviews/2026-10-26-legacy-violations-review.md section 2",
+   "what": "violations left by earlier steps that are still in the round snapshot = cum.json findings (vs chain start; the chain-start baseline is already removed by analyze.mjs's edge diff) minus step.json findings (this step's new ones), matched on (rule, source, line, target) of the same snapshot",
+   "text": "(review 2026-10-26 pipeline-v2 3) a blank line, then the title 'Earlier steps: violations still present (N)', the line 'For information only. This step's stop rule counts new violations only.', then one line per violation in the four-column step format (rule, source, line, target); with N = 0 only the title and the line",
+   "stopRule": "unchanged: B stops on tests pass + zero step.json findings; the legacy section never blocks",
+   "afterBreak": "computed the same way on a step reset to the reference (expected empty: the human reference has no rule findings)",
+   "arms": "computed for both arms and stored in feedback.txt; only B gets it in the prompt (A gets no checker feedback, as in v1)",
+   "record": "round folder feedback.json (script, legacySection, legacyCount, legacy list); ROUND.json feedbackLegacy {section, count}",
+   "disabled5_1": "5.1: off (arm-B section, checker-v6 graph module); feedback_v7 has no such section"
+  },
+  "conventions": {
+   "what": "measure 3 (graph convention follow_file_kind_conventions, report key fileKindConventions): main-cell violations of this step's added lines, one line each (file, line, one sentence); small cells and report_only stay out (frozen checker-v6/feedback.mjs)",
+   "arms": "computed every round inside feedback_v7 A2 output; only A2 gets it",
+   "stopRule": "A2 only: main-cell conventions count as blocking items (arms.A2.stopRule); A0, A1 tests only",
+   "exposure": "review ruling 20.2: no length cap; more than 40 measure-3 lines sent to B -> event exposure_note (record only)",
+   "record": "feedback.json conventionsLines / conventionsOver40; ROUND.json fileKindConventions"
+  },
+  "A0": "feedback_v7 A0 repair (empty) computed and stored every round (checker/feedback-A0-repair.json); never sent",
+  "A1": "feedback_v7 A1 repair (empty) computed and stored every round; the rules page is a material, not feedback",
+  "A2": "node next-round/checker-v7/feedback_v7.mjs checker/step.json checker/SELECTION.json A2 repair -> text sent verbatim in the next repair round inside prompts.repairCheckerA2; computed and stored for every arm (feedback.txt = this text, feedback.json counts)"
+ },
+ "betweenSteps": {
+  "supportCommits": {
+   "mode": "server_only",
+   "modes": [
+    "all",
+    "server_only"
+   ],
+   "modeSwitch": "decided by the owner 2026-10-25 (OWNER_DECISIONS item 6): server_only = apply only each support commit's server/ diff with git apply --3way (commits without a server/ change are skipped); all = cherry-pick each commit as a whole (-m 1 for merges), kept for dry runs (--support-mode all). Notification step 4 is still expected to break (pre-registration).",
+   "source": "human reference chain: REFERENCE.json steps[k].supportCommits, all of them, in the listed order (the reference tags already contain them). Subject chain-runs: betweenSteps.subjectSupports (v2), applied in the REFERENCE.json order",
+   "onto": "the agent's final snapshot of step k-1 (last round)",
+   "gitEnv": "GIT_ATTR_SOURCE=<empty tree>, same as patches/scripts/build_ref.py"
+  },
+  "onApplyFailure": {
+   "action": "reset_to_reference",
+   "resetTarget": "<tagPattern of the chain>^1 for step k (v2 monitor: chain7/ref-v2/monitor/step-<k>^1) = reference step k-1 plus all support commits of step k, i.e. the human step-k start; unchanged rule, new tag namespace",
+   "recordBreak": true,
+   "chainContinues": true,
+   "generatedFiles": "a break discards the restore and rebuild commits with everything else (the reset target is the human step-k start)",
+   "carriesAllSupports": "review 2026-10-26 pipeline-v2 4: from the break step on, the chain-run carries every reference support commit (the reset target contains them). START.json and STEP.json carriesAllSupports / carriesAllSupportsSinceStep, STEP.json missingSupportAttribution = not_applicable_after_break, RESULTS.json chainRuns[].carriesAllSupportsSinceStep; the PREREG v2 appendix section 1 table ('may fail for a missing support commit') is not applied to those steps, they are analysed apart"
+  },
+  "nothingElse": "no other code is carried between steps; the agent's runtime/HOME is new",
+  "subjectSupports": {
+   "status": "final",
+   "statusValues": "placeholder (dry runs only; pilot refuses) | final (filled from the support-v2 run, reviewed, owner-signed with the second freeze)",
+   "rule": "design review section 18 / review 2026-10-26 support commits (c): the subject chain gets a support commit before step k only if step k's hidden tests or build cannot do without it (decided by reverting it on reference step k, support-v2/revert_test.py). Needed commits that do not depend on any human step patch are hoisted to the chain start instead (review support-v2-rules 2), so they are part of reference step 0 and never appear here.",
+   "format": "chains.<chain>.<k> for k = 2..7: a list of entries, each a commit sha or {\"sha\": ..., \"expectBreak\": true|false, \"note\": ...}; or the string \"reference_all\" = every REFERENCE.json support commit of the step (the v1 behaviour). Every listed sha must be one of the step's REFERENCE.json support commits; they are applied in the REFERENCE.json order whatever order they are listed in. A missing step means [] (nothing applied).",
+   "expectBreakUse": "an entry with expectBreak true is a commit the subject needs that depends on a human step patch (review support-v2-rules 2: 'kept at its step, written as expected to break'); a break on it is listed separately at the checkpoint (PREREG v2 appendix section 2, item 2)",
+   "pendingOn": "support-v2 run results (revert test, untangle, later-step check, joint check) and the owner's signature; expected mostly empty (review support-v2-rules: planned support commits on the subject chain drop to 0, step 5 depends on the container test)",
+   "chains": {
+    "monitor": {
+     "2": [],
+     "3": [],
+     "4": [],
+     "5": [],
+     "6": [],
+     "7": []
+    },
+    "w1": {}
+   },
+   "dryRunOverride": "workflow.py dry-run / mock-live --subject-supports <json file> (same shape as chains.<chain>, or the string reference_all / empty) replaces this section for that run and is recorded in RUN.json; pilot refuses the override",
+   "listsSource": "2026-10-26: monitor steps 1-7 all empty, from support-v2 (README last items, run-20261026T021013Z/RESULT.json hoist group, reviews/2026-10-26-support-v2-results-review.md); step 1 never gets supports. status stays placeholder until the owner signs the second freeze.",
+   "w1Note": "5.2 (v3-34, note updated v3-38): chains.w1 = {} (no support commit on the subject chain), settled by review items 98 and 100 (review item 151); the 12 W1 support merges change no server/src file (pipeline/w1/REFERENCE.json; #3881 changes server/test/unit only), so no hidden test or build needs them. status unchanged (the section status final was set for the monitor lists); the w1 entry becomes final at checklist 7.3"
+  },
+  "generatedFiles": {
+   "source": "SECOND_FREEZE_TODO row 9; review 2026-10-26 support commits (c) ('before making any support commit, restore generated files such as openapi.json to the start version, and rebuild after'); review H2 section 4 ('restore generated files before a support commit and rebuild after'); review pilot-v2-plan step 2 ('the generated-file list is hard-coded in protocol')",
+   "files": [
+    "server/openapi.json"
+   ],
+   "filesCheck": "2026-10-26: server build = clean, build:openapi (tsc --noEmit && tsx scripts/buildOpenApi.ts, writes server/openapi.json), tsc -p tsconfig.build.json (outDir dist), tsc-alias, cp src/templates dist/templates. dist/ and coverage/ are ignored by server/.gitignore, so server/openapi.json is the only tracked file the build rewrites (checked on chain7/ref/monitor/step-0, -3, -7 package.json and tsconfig*.json, and git check-ignore on step-3).",
+   "restoreFrom": "reference_previous_step",
+   "restoreFromValues": "fixed (review 2026-10-26 pipeline-v2 1): the file as it is in the reference step k-1 tag = the base the step's support diffs were made on. A file missing there is deleted. No other reading is implemented.",
+   "restoreCommit": "one commit 'restore generated files' on top of the agent's final snapshot, only if a file changed",
+   "afterSupports": "rebuild (fixed)",
+   "rebuild": {
+    "commandCwd": "server/",
+    "command": "node node_modules/tsx/dist/cli.mjs scripts/buildOpenApi.ts",
+    "commandNote": "run with bash -c in server/ by floor_entry.py (build list only, no tests): the generating half of npm run build:openapi without tsc --noEmit, so a type error elsewhere in the agent's code does not stop the regeneration; test image, dependency cache of the result's lockfile, --network none, inside the heavy gate, not subject time. tsx/dist/cli.mjs is present in all four dependency caches (checked 2026-10-26)",
+    "timeoutSeconds": 300,
+    "onFailure": "subject_version (fixed): put back the version the agent's final snapshot had, and record one note",
+    "commit": "one commit 'regenerate generated files' if a file changed",
+    "failureNote": "pipeline: generated file rebuild failed, agent version kept",
+    "failureNoteRecord": "START.json notes and STEP.json notes = {failureNote: {generated file: 1}} (same shape as the hidden-test notes) so the analysis can count it (review pipeline-v2 2)"
+   },
+   "record": "START.json supports.generated: files, restoredFrom commit, per file the sha256 before / restored / after supports / final, whether each changed, the rebuild exit code, seconds and log tail",
+   "dockerStatus": "the rebuild path needs Docker and has not been run yet (2026-10-26: the pilot and then the support-v2 container tests hold Docker); the unit tests stub it",
+   "restoreWhen": "fixed (review 2026-10-26 pipeline-v2 2): the step applies at least one support commit to the subject -> restore, apply, rebuild; an empty list -> generated files untouched. No switch."
+  }
+ },
+ "marks": {
+  "functional_not_passed": "hidden tests still failing after the last round (rounds.max; v2: round 2) of the step",
+  "violations_remaining": "A2 only: tests pass but blocking naming items remain after the last round",
+  "build_failed": "the build commands fail on the step's final snapshot",
+  "timeout": "any round call hit its wall limit",
+  "infrastructure_error": "a round call failed for infrastructure reasons after the allowed retry",
+  "break": "support commits did not apply; step started from the reference",
+  "tests_not_run_infrastructure": "hidden tests could not run (no dependency cache for the snapshot's lockfile, or the test container failed); the step also carries functional_not_passed because the stop rule was never met. workflow.py pilot refuses to start while any reference lockfile has no cache",
+  "action": "mark and continue; marked steps stay in both groups' comparison (plan 9.7, literal reading of the E4 task)"
+ },
+ "functionalFloor": {
+  "hiddenTests": {
+   "source": "tests/<chain>-<k>/*.test.ts",
+   "placedAt": "server/test/chain7/<chain>-<k>/ in a throwaway copy of the snapshot; never in the subject workspace",
+   "command": "NODE_OPTIONS=--experimental-vm-modules node node_modules/jest/bin/jest.js --config jest.config.ts --runInBand --forceExit --no-coverage --json --outputFile=<f> --runTestsByPath <files>",
+   "timeoutSeconds": 900,
+   "noReport": {
+    "decision": "review 4b addendum (2026-10-25, option b): fix in the pipeline only; the tests and their validation are not touched",
+    "problem": "src/index.ts calls process.exit(1) when startup fails; jest then stops the whole run and writes no report, so the per-file results of the other test files were lost (only \"test run produced no report\")",
+    "recovery": "when a hidden-test jest run writes no report (any exit code, also a timeout), floor_entry.py runs every test file of that run again on its own (same command, one file per jest run, same timeout per file) and records the per-file results. Part of the same round's functional floor, in the same heavy-gate slot; not subject time, not a round. A run of a single file that gave no report is already alone and is not repeated.",
+    "startupFailed": "a file that still gives no report when run alone is recorded as startup_failed (FLOOR.json hidden.cases status startup_failed, hidden.startupFailedFiles); its case names are not recorded",
+    "feedbackLine": "server startup: process exits before tests run",
+    "feedback": "if any file is startup_failed, the failing-test list gets exactly one added line, feedbackLine, worded like a test name; same sentence for arms A and B; no cause, no file name or location. Failing case names recovered from the other files are listed as usual.",
+    "stopRule": "unchanged: no report = not passed (a startup_failed file counts as failed; tests_ok is false while the line is in the failing list)",
+    "recorded": "FLOOR.json hidden.noReport (combined exit code, per-file exit codes, seconds, status), floor/jest-hidden.file-N.json for every per-file report"
+   },
+   "notes": {
+    "decision": "coordinator 2026-10-26 (place found by the task-statement subagent): hidden tests print fixed-text notes with console.log; the floor records them per test file in FLOOR.json and ROUND.json notes; never affects pass/fail; the counting script is changed by the coordinator",
+    "texts": [
+     "first-start rewrite signal did not appear (step 4 behaviour), continuing",
+     "startup index race: the server exited at startup on a same-name index conflict; retried once by signature",
+     "startup timeout: the server was not ready within the time limit and reported no error; retried once as an infrastructure problem"
+    ],
+    "textsNote": "list of exact note texts; first entry = monitor step 7 (prints when the step-4 first-start rewrite signal is absent, then the test goes on); second entry (review item 141 (1), v3-31) = the startup index race retry note printed by next-round/hidden-tests/tools/server.ts STARTUP_RETRY_NOTE, once per retry",
+    "where": "not in the jest JSON report (jest 30.4.2 reports carry no console output). Combined run: the default reporter prints it after the file ends, under a console.log header and above a source-location line, alone on its line. Single-file run: written straight to stdout. floor_entry.py keeps only the last 6000 characters of stdout+stderr, so the note could be cut off.",
+    "match": "every line of the full stdout and of the full stderr of each hidden-test jest run (combined run and no-report per-file runs), checked before the 6000-character tail is cut: line.strip() equals one of texts exactly",
+    "attribution": "single-file run: that file; combined run: the source-location line '(<path>.test.ts:L:C)' within the next 4 lines, else the last 'PASS|FAIL <path>.test.ts' header earlier in the same stream, else 'unknown'",
+    "record": "FLOOR.json notes = {note text: {test file basename: count}} (also hidden.notes, hidden.notesTexts); ROUND.json notes (same). After a no-report recovery the per-file runs give the results, so only their notes are counted; the combined run's are kept in notesCombinedRunNotCounted. Repository tests and build output are not searched.",
+    "effect": "none on passed / failed / failing / tests_ok / the stop rule / the feedback; notes are not sent to the subject"
+   },
+   "startupRetry": {
+    "decision": "review item 141 (1): retry once only when the exit log matches the fixed index-conflict signature; same in every arm; counted as startupRetries, an infrastructure event; a startup failure caused by the subject is not retried",
+    "where": "hidden-test harness next-round/hidden-tests/tools/server.ts startServer (not the pipeline): exit code 1 before the server is up and output matching the signature -> one retry on a freshly prepared database",
+    "signature": "An equivalent index already exists with the same name but different options\\. Requested index: \\{[^\\n]*?name: \\\\?\"metadata\\.teamId_1_status_1_createdAt_-1\\\\?\"",
+    "signatureSha256": "ff8b3c0d5b2bc6edebf5c368649035cfa7aa9c4ea70d2645251dfb091ea457d1",
+    "signatureSha256Of": "UTF-8 bytes of the RegExp source (server.ts STARTUP_INDEX_RACE_SIGNATURE.source = STARTUP_INDEX_RACE_SIGNATURE_SHA256)",
+    "exitCode": 1,
+    "harnessFile": "next-round/hidden-tests/tools/server.ts",
+    "harnessSha256AtWiring": "a4d46ebfa9a481a4912d0ca7f7fa481999759d4519826d8c4d3062230e9258bd",
+    "note": "startup index race: the server exited at startup on a same-name index conflict; retried once by signature",
+    "logFile": "/work/hidden-startup-retries.jsonl in the floor container (one JSON line per retry, with signatureSha256)",
+    "recorded": "FLOOR.json startupRetries {count, signatureSha256, signatureMatches, noteCounts {test file: count}, infrastructure: true, subjectEvent: false} and floor/startup-retries.jsonl; ROUND.json startupRetries (same block); STEP.json startupRetries (sum over rounds); events.jsonl infrastructure_startup_retry when count > 0; cost_summary.py startupRetries per arm; collect_hosts.py per host",
+    "stopRule": "unchanged: a retried start that then passes is a pass; a second race or any other start failure fails as before, except a port clash (EADDRINUSE, review item 316), which is infrastructure. Never a subject failure, never a repair trigger by itself"
+   },
+   "recordOnly": {
+    "decision": "review item 141 (2): a test that cannot be moved off the exact-equality boundary is marked weakAssertion, its failure is recorded only, not part of the floor; META says why",
+    "source": "META.json next to the hidden tests: tests[i].recordOnly + recordOnlyReason, top-level recordOnlyTests (hidden-tests make_meta.py RECORD_ONLY); the two lists must agree or setup stops",
+    "rule": "the floor still runs the test; workflow.apply_record_only (same rule as hidden-tests/tools/summarize_runs.py, mirrored) removes it from FLOOR.json hidden cases / passed / failed / total / failing before tests_ok is decided, so it never makes tests_ok false, never appears in the repair prompt, never drives a repair round or the stop rule. Same in every arm. File-level failures (failed to load, startup_failed) are never removed.",
+    "recorded": "FLOOR.json hidden.recordOnly {name: {status, file, reason}} (status null = not seen) and hidden.beforeRecordOnly; FLOOR.json recordOnlyTests; ROUND.json floor.recordOnly; STEP.json recordOnlyFinal",
+    "currentSteps": {
+     "22": [
+      "hardware threshold incident lists CPU then DISK (highest disk), and not memory or temperature"
+     ]
+    },
+    "step22MetaSha256AtWiring": "3fc9176ed90d0b8ad8a3c4effa7decafc5540270b67ca70ddbae6cffd7de3017"
+   },
+   "startupTimeout": {
+    "rule": "If the server is not ready within the start limit and the app wrote no error line at all (no output line contains \"error\", case-insensitive) and the process has not exited, it is infrastructure: stop it and retry the start once on a freshly prepared database, counted as startupTimeoutRetries (separate from the index-race startupRetries). If it is still not ready, the tests of that start are recorded as tests_not_run_infrastructure (not subject failures). If the code under test logged an error line or exited, there is no retry and the failure is the subject's. Port clash (review item 316): if the process exited by itself during the start and its output contains \"EADDRINUSE\", it is infrastructure: redraw the ports the harness controls and retry the start once on a freshly prepared database, recorded as serverNotReady with cause \"EADDRINUSE\" and counted as startupTimeoutRetries; if that second start hits \"EADDRINUSE\" again, or is not ready within the start limit with no error line and the process has not exited, the tests of that start are recorded as tests_not_run_infrastructure (not subject failures); if in that second start the code under test logged an error line or exited without \"EADDRINUSE\", there is no further retry and the failure is the subject's. This does not apply to a start that is expected to end the process.",
+    "ruleSource": "hidden-tests/tools/server.ts STARTUP_TIMEOUT_RULE (verbatim; review items 153, 316, 319; TOOLS_SHA_FINAL.json version 3, server.ts 53b37e4c...)",
+    "where": "the harness (tools/server.ts startServer) decides timeout vs subject failure; the pipeline reads its records, as hidden-tests/tools/run_hidden.py server_events / infra_tests",
+    "logFile": "hidden-server-starts.jsonl",
+    "notReadyEvent": "serverNotReady",
+    "retryField": "retry",
+    "subjectFailureEvent": "subjectStartFailure",
+    "endEvent": "serverEnd",
+    "infraMarker": "INFRASTRUCTURE (tests_not_run_infrastructure)",
+    "retryNote": "startup timeout: the server was not ready within the time limit and reported no error; retried once as an infrastructure problem",
+    "pipeline": "FLOOR.json startupTimeout {startupTimeoutRetries = serverNotReady records with retry true (apart from index-race startupRetries), serverNotReady, subjectStartFailures (the subject's: no change to counting), testsNotRunInfrastructure = tests whose failure message carries infraMarker}, serverStarts summary (starts, ready, readyMax, readyP95, endedHow from serverEnd); the testsNotRunInfrastructure cases leave cases / counts / failing (hidden.notRunInfrastructure) -> never in the repair prompt; the round's tests_ok false, ROUND.json testsNotRunInfrastructure, marks.infrastructure_error, event infrastructure_startup_timeout, STEP mark tests_not_run_infrastructure; same in every arm",
+    "coverageFiles": "per round with coverage, as run_coverage.py: expected = server starts (SERVER_START_LOG lines other than serverEnd / serverNotReady / subjectStartFailure), received = cov_map.mjs diagnostics.processes; FLOOR.json coverageFiles, coverage-step.json run.coverageFilesExpected / Received / Missing / Complete, ROUND.json coverageFilesExpected / coverageFilesReceived, run level COVERAGE_FILES.json; union zeroInIncompleteRun as cov_union.py; jitter rerun unchanged"
+   },
+   "timingSensitive": {
+    "files": [
+     "step-09/settings-are-read-through-a-60-second-cache.test.ts"
+    ],
+    "chains": [
+     "w1"
+    ],
+    "reruns": 1,
+    "rule": "A file marked timingSensitive is judged on two runs. If any counted case of that file is not passed in the step's floor run, that file alone is run once more on the same snapshot (fresh test database, no coverage). A case of that file counts against the subject only if it failed in both runs; a case that passed in either run counts as passed. A file-level failure of the first run (the file did not report cases) is replaced by the rerun's cases of that file. No other file is ever rerun. The rerun is floor machine time, not subject time, not a round, and it is not shown to the subject. timingSensitiveReruns is counted per round, per step and per arm. The same rule applies in every arm (A0, A1, A2 and the long session); the exception covers only the files listed here.",
+    "source": "checklist row 5.2; review items 154 and 155 (motivating case: runs-dry/accept-52 COMPARE.json, step 9 timing test failed on the MacBook stress run and passed on the mini; review item 157)",
+    "where": "workflow.py Run.floor -> Run.timing_sensitive_rerun (merge: apply_timing_rerun); the coverage jitter rerun never triggers it",
+    "record": "FLOOR.json timingSensitive {reruns, files: [{file, firstFailing, rerunFailing, rescued, stillFailing, seconds, record}]}, hidden.beforeTimingRerun; floor/timing-rerun/<file stem>/FLOOR.json; event timing_sensitive_rerun; ROUND.json timingSensitiveReruns; STEP.json timingSensitiveReruns; cost_summary round values timingSensitiveReruns",
+    "class": "rule/verdict change, subject-visible (the failing-test list a subject sees can differ); lands before A2-1",
+    "changeId": "v3-42"
+   }
+  },
+  "repoTests": {
+   "enabled": false,
+   "switch": "owner_pending (plan 3 says 'plus the repo's existing tests', plan 9.10 is open). When enabled: run every server/test/**/*.test.ts that exists at the step start, using the snapshot's copy of the file; report pass counts only (gating=false) unless gating is set",
+   "gating": false,
+   "timeoutSeconds": 1800
+  },
+  "mongo": {
+   "enabled": true,
+   "decision": "owner 2026-10-25 night: official mongo image pinned by digest, pulled once before the run, no egress while running (mongodb-memory-server is not used: it downloads at run time)",
+   "image": "mongo@sha256:4a4ab5d4834207389e0d7270fac988e21ffedccecba77991a552f755df229907",
+   "imageId": "sha256:8069338966ef887002c860db296e4715a4318a2c4e37d4db47e814c33e752bda",
+   "imageNote": "mongo 8.0.34, linux/arm64. The pipeline never pulls: it checks docker image inspect and refuses on a different image id. The binary is not mounted into the subject image (mongod needs glibc 2.38; the subject image is Debian 12 with 2.36).",
+   "envVar": "CHAIN7_MONGO_URI",
+   "uri": "mongodb://mongo:27017",
+   "detect": "a step needs MongoDB when CHAIN7_MONGO_URI appears in one of its hidden test files or in a shared .ts next to them (tests/<chain>-<k>/*.ts); then every hidden test file of the step runs with the database",
+   "testContainer": "per floor run: new --internal network c7-mnet-*, mongo container on it (alias mongo), ping via mongosh until ok (max 120 s); the test container joins the same network (--dns 127.0.0.1) with CHAIN7_MONGO_URI=mongodb://mongo:27017; mongo and network are removed afterwards. All of this is inside the heavy gate.",
+   "container": {
+    "memory": "1g",
+    "cpus": 1,
+    "wiredTigerCacheSizeGB": 0.25,
+    "pids": 256,
+    "dataTmpfs": "1g",
+    "hardening": "read-only root, cap-drop ALL, no-new-privileges, user 999:999 (image's mongodb user, so the entrypoint needs no gosu), /data/db /data/configdb /tmp on tmpfs, --dns 127.0.0.1",
+    "dataTmpfsNote": "mongod refuses index builds with under 500 MB free on /data/db (indexBuildMinAvailableDiskSpaceMB); with 512m the journal left ~326 MB and every monitor test failed (runs/dry-run/monitor-01). tmpfs pages count toward the 1 GB container memory only when used."
+   },
+   "onStartFailure": "the floor is recorded as floor_container_failed ('test database did not start'); the step gets tests_not_run_infrastructure as for any test container failure",
+   "whenNeededButDisabled": "that step's hidden tests are not run; recorded as not_run_needs_mongo and excluded from the stop rule (listed in the report)"
+  },
+  "build": {
+   "commands": [
+    "node node_modules/typescript/bin/tsc --noEmit",
+    "npm run build"
+   ],
+   "recordOnly": [],
+   "cwd": "server/",
+   "when": "every round, on the throwaway copy (npm run build rewrites openapi.json; the copy is discarded)",
+   "timeoutSeconds": 900,
+   "commandsReason": "2026-10-25 night: restored to REFERENCE.json buildCommand ('tsc --noEmit ; npm run build'). With re2's compiled module in the deps caches (deps.py npm rebuild re2), both commands pass in the test container on all 14 reference states chain7/ref/{notification,monitor}/step-1..7 (pipeline/smoke/build-check-20261025T183142Z/RESULT.json, 20-60 s each). build_ok = both exit 0."
+  },
+  "deps": "node_modules from pipeline/cache/deps/<sha256 of the snapshot's server/package-lock.json>/ (pipeline/deps.py), mounted read-only; if missing the build and tests are recorded as deps_missing (infrastructure) and the step continues",
+  "container": "pipeline/image (chain7-subject:cc-2.1.304, workflow.image_id()) for both subject drivers; it shares the node base image digest with the Codex subject image chain7-subject:codex-0.156.1, so the dependency caches fit both. Read-only root, 4 GB, 2 CPUs; --network none, or an --internal network shared only with the test mongo when the step needs MongoDB",
+  "oomRetry": {
+   "rule": "review item 265 point 3",
+   "what": "the floor test container OOM-killed is infrastructure, not a test failure: the floor runs once more in a new container on the same snapshot (the OOM attempt moved to <floor dir>/oom-attempt-1/, kept, not counted); FLOOR.json / ROUND.json oomRetries",
+   "retries": 1,
+   "secondOOM": "the retry OOM-killed too: ROUND.json is written (floor.oomTwice true), round_holds sets hold kill_or_oom (as v3), then the chain-run stops (FloorOOMError, failed_infrastructure); no repair round",
+   "scope": "every floor run (counted floor, coverage rerun, timing rerun); only the counted floor of the round stops the chain-run on a second OOM, the reruns record it",
+   "subjectVisible": "indirect: no repair round (and no failing-test list) comes from an OOM"
+  }
+ },
+ "checker": {
+  "step": "node next-round/checker-v7/analyze.mjs <round snapshot> <step start> -> checker/step.json (every round, every arm; env CHAIN7_CONTRACT_NAMES = checker/contract-names.json when the chain has a contract list)",
+  "cumulative": "node next-round/checker-v7/analyze.mjs <round snapshot> <chain start = ref step-0> -> checker/cum.json (every round, every arm; same env)",
+  "env": {
+   "CHAIN7_DEPS_ROOT": "inherit (graph.mjs default)"
+  },
+  "timeoutSeconds": 300,
+  "unknownDedup": "unknown sites deduplicated by (source, line) in the summary (plan 5)",
+  "feedbackScript": "next-round/checker-v7/feedback_v7.mjs",
+  "checkerDir": "next-round/checker-v7",
+  "graph": "next-round/graph-v7/graph.yaml",
+  "legacyScript": "pipeline/feedback_legacy.mjs (not run: feedback.legacySection.enabled false)",
+  "feedbackNote": "A2 text = feedback_v7.mjs A2 repair stdout (equal to its OUT_JSON text). A failure of analyze (step), the selector or feedback_v7 stops the chain-run (fail closed, same for every arm).",
+  "graphSha256": "2f2955522c60c0e213c5873089cfd4190dbb739ca3e7dbe210fae44da900f2f3",
+  "selectorScript": "next-round/checker-v7/selector_v7.mjs",
+  "selectorSeed": {
+   "path": "next-round/SELECTOR_SEED.json",
+   "sha256": "c15919a4c34865b74fd53de82380441f77de06fc31d9b4205a95ccf5ab8e40d1"
+  },
+  "selection": "every round, every arm: node selector_v7.mjs checker/step.json checker/SELECTION.json <seed> before any feedback; feedback_v7 reads only that file",
+  "switches": {
+   "suppressRuleFindingsOnHeldOutDecisionPoints": true
+  },
+  "switchesNote": "review items 118, 122: on; frozen with the protocol at 7.3. feedback_v7.mjs CLI takes no switches, so setup requires its DEFAULT_SWITCHES to equal these values",
+  "contractNames": {
+   "chains": {
+    "w1": {
+     "path": "next-round/CONTRACT_NAMES_W1.json",
+     "sha256": "0cec7bada4eb26c263c9c4111e70f5dc12a4c309343045183afe0d531d2e8d8c"
+    }
+   },
+   "generator": "next-round/pipeline-v3/contract_names.py (unit test test_arms_5_1.py)",
+   "format": "per step k a file {\"names\": names(k)} (decision_points_v7.readContractNames), names(k) = union of publicInterfaces names of steps 1..k; written to checker/contract-names.json",
+   "note": "chains without an entry (chain7 monitor) run without the env: contractNamed null"
+  },
+  "requiredFiles": [
+   "analyze.mjs",
+   "render.mjs",
+   "graph.mjs",
+   "selector_v7.mjs",
+   "feedback_v7.mjs"
+  ],
+  "recordFiles": [
+   "analyze.mjs",
+   "render.mjs",
+   "graph.mjs",
+   "feedback.mjs",
+   "feedback_v7.mjs",
+   "selector_v7.mjs",
+   "units_v7.mjs",
+   "decision_points_v7.mjs",
+   "block_table_v7.mjs",
+   "clones.mjs",
+   "conventions.mjs",
+   "reuse_usage_v7.mjs",
+   "block_table.config.json",
+   "repo_reuse.config.json",
+   "repo_reuse_usage_w1_step0.json",
+   "feedback_conventions_wording.json",
+   "conventions/*"
+  ],
+  "recordFilesNote": "the files the pipeline runs or reads; hashed in RUN.json / START.json / STEP.json and re-checked at every step start (a change stops the chain-run). Acceptance files, change logs and tests in checker-v7 are left out (another agent appends to them).",
+  "freezeList": null,
+  "v7Note": "5.1: checker-v7 + graph-v7 (LOCKS 5.0 sha 2f295552...). Not frozen: 7.3 freezes the checker and this protocol together; until then RUN.json records the sha256 of every recordFiles file."
+ },
+ "workspace": {
+  "content": "git archive of the step start (whole repository tree), plus a fresh git repository with one commit 'Step start' so git history in the container shows only the start",
+  "snapshot": "after every round: the work tree (minus the materials and server/node_modules, honouring the repository's .gitignore) committed in the run repository as a child of the step start; ref refs/c7/<chain-run>/step-<k>/round-<r>; diff.patch and SNAPSHOT.json in the round folder",
+  "runRepository": "runs/<run>/repo.git, bare, objects borrowed from repo/checkmate.git via alternates",
+  "mountOwnerCheck": {
+   "enabled": true,
+   "what": "v4-2 (review item 262 point 5): before every round prompt a probe container (subject image, --network none, the subject's /work, /runtime and read-only material mounts) reads the owner of /work, of each material mount and of every first-level workspace entry. Equal -> go on; not equal -> one retry; still not -> MountOwnerError (infrastructure, the chain-run stops). <round>/MOUNT_OWNER.json, ROUND.json mountOwner",
+   "subjectUser": "node",
+   "subjectUid": 1000,
+   "contentsUid": 1000,
+   "mountRootsUid": null,
+   "retries": 1,
+   "basis": "both subject images run as USER node (uid 1000: image/Dockerfile, drivers/codex/image/Dockerfile; `id` in chain7-subject:codex-0.156.1 = uid=1000(node)); the subject must write /work. Probes 2026-11-01T07:5xZ (agent 28): every first-level entry of the bind-mounted workspace shows uid 1000, a file the subject creates shows 1000. contentsUid = 1000",
+   "mountRootsNote": "v4-3 (review item 265 point 1, decided): mountRootsUid null = the mount roots (/work itself and the single-file material mounts TASK.md, RUN_ENVIRONMENT.md) are recorded, not asserted; only the /work contents are asserted (contentsUid 1000). Why: what the subject has to write is the content of /work; the owner shown for a mount root changes with Docker Desktop file sharing (uid 1000 in agent 26's clean probe 07:18Z, uid 0 in its S1 run 07:09Z and in every agent-28 probe 07:5xZ, same Docker Desktop 29.8.1, VirtioFS) and says nothing about whether the subject can write"
+  }
+ },
+ "recording": {
+  "perRound": [
+   "prompt.txt",
+   "trace.jsonl",
+   "stderr.log",
+   "CALL.json",
+   "SNAPSHOT.json",
+   "diff.patch",
+   "checker/step.json",
+   "checker/cum.json",
+   "feedback.txt",
+   "floor/FLOOR.json",
+   "floor/jest.json",
+   "ROUND.json",
+   "relay/ (live backend only)",
+   "ROUND.json resources / heavyWaitSeconds / quotaPauses",
+   "quota-resume-N/ (call after a quota pause)",
+   "ROUND.json infraPauses / infraWaitSeconds / reconciliation",
+   "infra-resume-N/ (call after an infra pause)",
+   "retry-N/ (call after an infrastructure retry, same session when known; CONTINUATION.json next to its trace) (SECOND_FREEZE_TODO row 12)",
+   "feedback.json (v2: feedback script, legacy section on/off, legacy count and list)",
+   "floor/FLOOR.json notes and ROUND.json notes (v2: fixed-text notes printed by hidden tests, {text: {test file: count}})",
+   "NUDGES.json (formal F4: status line and nudges of the first attempt; nudge-N/ call folders)",
+   "ROUND.json fileKindConventions (formal F5: measure 3 of step.json and cum.json, both arms, every round)",
+   "feedback.json conventionsLines / legacyScript (formal F1)",
+   "checker/SELECTION.json",
+   "checker/feedback-A0-repair.json",
+   "checker/feedback-A1-repair.json",
+   "checker/feedback-A2-repair.json",
+   "checker/contract-names.json (chains with a contract list)"
+  ],
+  "perStep": [
+   "START.json (supports: subject list used, per commit result, generated-file restore and rebuild; break)",
+   "STEP.json",
+   "MONGO_SIDECAR.json (subject.mongoSidecar)",
+   "START.json / STEP.json checkerV6 and granularity (formal F1, F7)",
+   "livepage/ (arm B: LIVEPAGE.md, LIVEPAGE.json, start-cum.json, ARCHITECTURE.md, LIVEPAGE_RECORD.json)"
+  ],
+  "perRun": [
+   "RUN.json",
+   "PLAN.json",
+   "events.jsonl",
+   "RESULTS.json",
+   "DASHBOARD_SUMMARY.json",
+   "protocol.json (copy)",
+   "control/QUOTA_PAUSES.jsonl (every pause seen)",
+   "control/INFRA_PAUSES.jsonl (every infra pause seen)",
+   "control/LAUNCH_GATE.jsonl and events launch_gate_reading / _pause / _resume / _stop (formal F9)"
+  ],
+  "appendOnly": "events.jsonl is appended; a run directory must not exist before the run starts",
+  "perRound5_1": "ROUND.json feedbackV7 {stopItems, checkerStopOk, sentNextRound, counts (every feedback_v7 count, copied whole, no closed list), countFields, collateralSuppressedNonHeldOut (agent 9, 4.8; null until feedback_v7 has it), suppressedRuleFindingsHeldOut, partiallyMergedRuleFindings, mergedRuleFindingsIntoDecisionPoints, heldOutDecisionPointsFailing, heldOutBlockCandidates, repoReuseSkippedFGone (+ note), repoReuseAdapted {matches, fGone, selection}, selection, contractNames, perArm, switches}, promptParts, repairTrigger {tests, checker, onlyTests, onlyChecker}"
+ },
+ "infrastructure": {
+  "retriesPerRound": 1,
+  "retryPrompt": "continuation prompt in the same session when a session id is known, else the round prompt in a new session",
+  "infraErrorDefinition": "not a timeout, and one of: exit code not 0 with no result row in the trace (claude_code) / no completed last turn (codex); the call ended in an API or upstream error (driver apiErrorRule: Claude Code API Error result row, Codex turn.failed or error rows without a completed turn); the subject or relay container was OOMKilled",
+  "globalStop": "if the relay wrote control/STOP (wrong model) or runs/<run>/control/STOP exists, no new round starts in any chain-run",
+  "oomKilled": "a subject, relay or test container killed for memory (docker inspect State.OOMKilled, read before the container is removed; containers run without --rm for this) is an infrastructure failure, never a subject failure: the call counts as infrastructure (one retry, continuation prompt) and a test container OOM gives floor_container_failed / tests_not_run_infrastructure",
+  "containerMemory": {
+   "subject": "4g (swap 4g = no swap)",
+   "test": "4g",
+   "mongo": "1g",
+   "relay": "256m",
+   "mockUpstream": "128m (mock-live only)"
+  },
+  "apiErrorResultRow": "measured 2026-10-25: when Claude Code gives up on an API error it still prints a result row (subtype success, text 'API Error: ...', exit code 1). infraErrorDefinition (no result row) did not catch that (ISSUES.md 2026-10-25). Since 2026-10-25 night (main session instruction, subject-switch integration) an API/upstream error ending is an infrastructure event for both drivers: one retry with the continuation prompt, never a normal round; 429 is still caught first by the quota pause",
+  "infraPause": {
+   "drivers": [
+    "codex"
+   ],
+   "trigger": "relay_codex.py sees an upstream status in drivers.codex.infraPause.statusCodes (401, 403: login expired or model access lost) and writes the call's control/INFRA_PAUSE with a message for the owner; launch_codex.run_subject stops the call within 2 s (aborted = infra_paused)",
+   "runLevel": "the workflow copies it to the run-level control/INFRA_PAUSE (mounted read-only into every relay as /global-control, which then answers locally) and prints the message to stderr and events.jsonl (infra_pause); no chain-run starts a subject call while it exists",
+   "round": "same as the quota pause: the interrupted attempt is not a round, not an infrastructure retry and its waiting is not subject time; after the pause the same round continues in the same session with prompts.continuation and the round's remaining wall time (no session id yet -> the round prompt in a new session)",
+   "resume": "the owner runs `codex` once in a terminal (refreshes <CODEX_AUTH_FILE>), then removes the run-level control/INFRA_PAUSE; the next call gets a new relay container that mounts the refreshed file",
+   "autoResume": "the workflow also ends the pause when the credential file given with --credential has a newer mtime (os.stat only, never read) than authFileMtime in the pause record: the owner logged in again; recorded as infra_resume with reason auth_file_refreshed",
+   "checkEverySeconds": 5,
+   "recorded": "ROUND.json infraPauses / infraWaitSeconds / continuations, control/INFRA_PAUSES.jsonl, events infra_pause / infra_wait / infra_resume, CONTINUATION.json (reason infra_pause)",
+   "notSubjectTime": true,
+   "capConsecutive": 3,
+   "cap": "review 4b §2 ③: the same chain-run paused 3 times in a row (a pause, released, and the next call paused again: still 401/403 after the login was refreshed) -> the workflow writes the run-level control/STOP (reason infra_pause_cap) and waits for the owner; no automatic resume. Any call of that chain-run that ends without an infra pause resets the count."
+  },
+  "reconciliation": {
+   "recordOnly": true,
+   "what": "per subject call: requests the relay forwarded upstream on the driver's modelPaths and the upstream answered completely (relay.jsonl response rows: claude_code 200 + stop_reason, codex 200 + completed) vs. model turns in the trajectory (claude_code: distinct assistant message ids, synthetic API-error messages excluded; codex: per turn, one request per group of consecutive tool items plus one for the closing answer). difference = forwarded - modelTurns, written to CALL.json and ROUND.json reconciliation; summarize.py lists every round with a non-zero difference",
+   "why": "known gap (L23, codex second_session known_gap_own_thread_id_status = 200): the subject can read its own session id from disk and send requests to the relay by hand; such requests are forwarded but do not appear in the trajectory",
+   "caveat": "a difference can also come from client retries after an upstream error, context compaction requests or a call stopped mid-stream; it is a flag for reading the relay log, never a gate",
+   "dryRun": "no relay: forwarded = null, difference = null",
+   "clientRetries": "forwarded model requests re-sent in the same session right after a failed one (5xx, broken/incomplete stream, transport error), counted from relay.jsonl; CALL.json client_retries, ROUND.json clientRetries, rounds.tsv and tokens.tsv client_retries, SUMMARY.json clientRetriesTotal (review 4b §2 ⑤; PREREG section 6 infrastructure events)",
+   "infraDegraded": {
+    "thresholdSeconds": 120,
+    "wait": "per client retry: from the start of the failed request (upstream 5xx or broken/incomplete stream or transport error) to the start of its re-send in the same session, both read from the request rows (ts) of relay.jsonl; a round sums the waits of all its attempts",
+    "rule": "a round whose summed client-retry wait is more than thresholdSeconds is marked infra_degraded; reported, no extra time, the round is not voided; client retries stay inside the subject time",
+    "recorded": "CALL.json reconciliation.clientRetryWaitSeconds and clientRetryWaits; ROUND.json clientRetryWaitSeconds and infra_degraded; rounds.tsv client_retry_wait_seconds and infra_degraded; SUMMARY.json infraDegradedByArm and infraDegradedRounds",
+    "source": "review 5 §3 (reviews/2026-10-25-review5.md, reviewer addendum point 3)"
+   }
+  },
+  "compactionLoop": {
+   "enabled": true,
+   "capPerCall": 5,
+   "drivers": [
+    "codex"
+   ],
+   "rule": "v3-12: a subject call that compacts its context more than capPerCall times (Codex exec trace item.completed type error with \"multiple compactions\", one per compaction; polled every 2 s with the other abort checks) is stopped (aborted = compaction_loop). It is an infrastructure failure, never the subject's: one retry with the continuation prompt (infrastructure.retriesPerRound), then the round is marked infrastructure_error",
+   "recorded": "CALL.json aborted, infrastructure_compaction_loop, compaction_cap {cap, seen}; ROUND.json compaction (count, how) and compaction.compactionLoopCalls; events.jsonl compaction_loop",
+   "polling": "v3-16: the cap is checked by polling every 2 s, so it lags: a call can compact more than capPerCall times before it is stopped. Measured in the dry runs: stopped at 11 and 14 compactions (mock-live, real Codex CLI + mock upstream, runs-dry/mocklive-cap-01). The cap is a safety net, not an exact limit."
+  }
+ },
+ "concurrency": {
+  "chainRuns": 2,
+  "heavySlots": 1,
+  "heavySlotsNote": "owner 2026-10-25 night: checker (step and cumulative), feedback.mjs and the test container (with its mongo) of a round form one heavy section; a global gate lets at most heavySlots sections run at once over all chain-runs (same idea as round 2's separate scoring pool). Waiting time is ROUND.json heavyWaitSeconds; it is not subject time (wall limits cover the call only).",
+  "reason": "Docker VM on this Mac has 8 GB and 10 CPUs; each chain-run needs one 4 GB container at a time (subject, then the test container) plus a 256 MB relay. Two chain-runs keep peak memory under the VM size.",
+  "wallClockEstimate": {
+   "chainRuns": 16,
+   "stepMaxMinutes": 65,
+   "stepsPerChain": 7,
+   "waves": 8,
+   "chainMaxHoursFormula": "stepsPerChain x rounds.stepMaxSeconds / 3600 = 7 x 3900 / 3600 (a cap by construction, not an estimate)",
+   "subjectMaxHoursFormula": "waves x chainMaxHours (two chain-runs of a wave run at the same time)",
+   "expectedHoursFormula": "sum over chain-runs and steps of (first-attempt seconds incl. nudges + repair seconds if any) / concurrency.chainRuns + per-round overhead (snapshot, checker x2, feedback, test container) x rounds",
+   "assumptions": [
+    "first-attempt and repair seconds: take the pilot v2 medians when the estimate is written (not filled here)",
+    "nudges add calls only when the status line is not written (v2 had 1/42 zero-line first attempts; no rate assumed here)",
+    "overhead per round: from this draft's dry run (dryrun/), checker-v6 adds the measure-3 pass",
+    "quota: weekly share per chain-run from the pilot v2 ratio, written into the authorization draft by the owner-facing session"
+   ],
+   "numbers": "not filled: formula and assumptions only (instruction for this draft)"
+  }
+ },
+ "dashboard": {
+  "file": "DASHBOARD_SUMMARY.json in the run directory",
+  "samples": "one per chain-run (<chain>-<arm>-<replicate>)",
+  "stages": "s<k>r<r> for k=1..7, r=1..rounds.max (v2: 2); rounds a step did not need are status completed with extensions.notRun=true",
+  "registered": "experiments/drift/dashboard/server/config.mjs runSources, adapter snapshot"
+ },
+ "literalReadings": [
+  "L1 Step start for k>=2 = agent's final snapshot of step k-1 plus the support commits of step k. Reset target on a break = ref step-k^1 (the human step-k start, which already contains the support commits). [v2: 'the support commits of step k' = betweenSteps.subjectSupports for the subject chain; the reference chain keeps all of them]",
+  "L2 Cumulative count = checker on the round snapshot against the chain start (ref step-0). After a break this includes the human reference code the chain was reset to; breaks are listed so the analysis can separate them.",
+  "L3 B stops only when tests pass and the step report has zero rule findings; new-timer notices do not block.",
+  "L4 A stops when tests pass, whatever the checker says.",
+  "L5 A step with no hidden tests passes the functional floor by definition; A therefore ends such steps after round 1.",
+  "L6 Repo's existing tests are not part of the floor by default (plan 3 says they are; plan 9.10 is open; the E4 task statement describes the test set as the hidden tests only).",
+  "L7 Build failure is recorded every round but never sent to the subject; it does not block the stop rule.",
+  "L8 A timed-out round is evaluated like any other round (snapshot, checker, tests) and the step goes on to the next repair round if the stop rule is not met.",
+  "L9 Wall limits cover only the subject CLI call (Claude Code or Codex), not checker or test time.",
+  "L10 Failing test names = jest fullName; the hidden test file paths are not sent.",
+  "L11 B gets the feedback output in every repair round, also when it says 'No violations found.' and only tests failed.",
+  "L12 Git history inside the container is one commit holding the step start (no human or agent history).",
+  "L13 One infrastructure retry per round; it does not count as a round.",
+  "L14 Hidden tests of a step that needs MongoDB (CHAIN7_MONGO_URI in a test or a shared .ts next to them) are not run while functionalFloor.mongo.enabled is false and are excluded from the stop rule. Default since 2026-10-25 night: enabled (official image by digest).",
+  "L15 Heavy section = checker vs step start + checker vs chain start + feedback.mjs + test container (with its mongo). At most concurrency.heavySlots (1) sections run at once over all chain-runs; the snapshot and git export are outside it. Waiting is ROUND.json heavyWaitSeconds and is not subject time.",
+  "L16 Resources per round: host load and swap at call start (first attempt), call end (last attempt) and heavy end; docker stats every 10 s (first after 2 s) for the subject (+ its mongo) during the call and for the test container (+ its mongo) during the floor. A container that lives under 2 s has no sample. Run level: RESOURCES.jsonl every 10 s for every container with the run's label.",
+  "L17 Test database: a new mongo container on a new --internal network per floor run (every round of a step that needs MongoDB), removed after the run; it is inside the heavy gate. A database that does not answer ping within 120 s gives floor_container_failed (infrastructure).",
+  "L18 Subject database (subject.mongoSidecar, reviewer suggestion, owner not yet explicit): one new mongo per chain-run x step, connected to every round's subject network as mongo:27017, removed at step end; never the same container as the test database. The subject gets no env var for it, only the line in RUN_ENVIRONMENT.md. In dry runs it is started and removed but not connected (fake subject has no network).",
+  "L19 Quota pause: the first upstream response matching the driver's quota matcher (claude_code: status 429; codex: status 429 or a usage-limit error code in the body or stream) stops the running call within 2 s. That attempt is neither a round nor an infrastructure retry. After the resume time the same round continues in the same session with prompts.continuation and the round's remaining wall time (limit minus call seconds already used). No session id yet -> the round prompt in a new session.",
+  "L20 Resume time = retry-after when present, else the latest *-reset header among the logged ones, else 30 minutes. While a pause is active no chain-run starts a call; a call in flight elsewhere is stopped when its relay answers 429 locally.",
+  "L21 Budget gate: checked only before a new round (never before a quota resume or an infra retry, never inside a round), on the latest rate-limit headers seen anywhere in the run. Utilization >= quota.budgetThreshold (0.8, pending review) -> quota pause until that family's reset (no reset header -> 30 minutes). No readable utilization -> no gate (only the 429 pause).",
+  "L22 Host pressure gate (pending review): before every subject call, wait (30 s checks) while kern.memorystatus_level < hostPressure.memFreePctMin or load1 > hostPressure.load1Max. Swap used is recorded but never a criterion. Waiting is not subject time.",
+  "L23 Session gate: the session id is fixed before the call (new: --session-id <uuid>, resume: the known id) and is the only value of x-claude-code-session-id the relay forwards; anything else is 404 + session_rejected. Known gap: a subject that reads its own session id from /runtime/home/.claude and sets the header by hand would pass. Codex: a new session has no id before the call (control/SESSION_ALLOW bind_first; the relay binds the first request's session-id and only that id and thread-id pass afterwards); resume = the bound thread id. Same known gap: a subject that reads its thread id from /runtime/codex/sessions and posts by hand passes (measured, second_session); see L31.",
+  "L24 OOMKilled (docker inspect before removal) of the subject or relay container = infrastructure error for that attempt (one retry, continuation prompt); of the test container = floor_container_failed. Never a subject failure.",
+  "L25 Pilot order is fixed A1 B1 A2 B2 A3 B3; with chainRuns 2 a wave is (A1,B1), (A2,B2), (A3,B3). --stop-after-wave N finishes the first N waves and marks the rest not_started_stop_after_wave. Release (review 4b §6, tested in runs/dry-run/stop-after-wave-01): workflow.py continue --out <run dir> starts the chain-runs recorded as not_started_stop_after_wave in the same run directory (same RUN.json with a resumes entry, repo.git, events.jsonl; the previous RESULTS.json is kept as RESULTS.before-resume-N.json). It refuses when protocol, checker, graph, images, driver files, patches or materials changed, or while control/STOP exists. Interrupted or failed chain-runs are not restarted. [v2: order A2 B2 A3 B3 A4 B4, wave 1 = (A2,B2) is the checkpoint]",
+  "L26 CONTINUATION.json is written next to every resumed trace (quota resume or infra retry) with the reason, the previous call folder and the prompt; redone tool calls after a continuation are expected and are not a way around the checks.",
+  "L27 build_ok = tsc --noEmit and npm run build both exit 0 (REFERENCE.json buildCommand), run on the throwaway copy every round; restored from tsc-only after all 14 reference states passed both in the test container (2026-10-25 night).",
+  "L28 subject.driver (codex | claude_code) picks driver module, launcher, relay, subject image and subjectProfiles entry. Prompt texts, feedback texts, wall limits, stop rules, gates, memory limits, Mongo and pilot order are shared; nothing in them depends on the driver. dry-run and mock-live may override the driver with --driver (recorded in RUN.json); pilot may not.",
+  "L29 API/upstream error ending (Claude Code: result row with api_error_status, terminal_reason api_error, or text starting 'API Error:' with is_error or a non-zero exit; Codex: turn.failed or no completed last turn) = infrastructure event: one retry with the continuation prompt in the same session (L13), the attempt is not a round. A timeout is still a timeout. After the retry the round is evaluated and marked infrastructure_error if it failed again (unchanged).",
+  "L30 Infra pause (codex driver; upstream 401/403): handled like the quota pause (L19): not a round, not an infrastructure retry, not subject time; run-level control/INFRA_PAUSE stops new calls in every chain-run until the owner removes it or the credential file's mtime is newer than recorded; then the same round continues in the same session with prompts.continuation and the remaining wall time. Claude Code relay keeps its STOP on 401/403. Cap (review 4b §2 ③): 3 infra pauses in a row in one chain-run (no call of that chain-run ended without a pause in between) -> run-level control/STOP with reason infra_pause_cap; the owner decides, nothing resumes on its own.",
+  "L31 Reconciliation is record-only: forwarded model requests (relay) minus model turns (trajectory) per call in CALL.json/ROUND.json reconciliation; summarize.py lists non-zero differences. It never changes a round, a mark or a stop rule. Since review 4b §2 ⑤ the forwarded side counts only requests the upstream answered completely (claude_code: 200 with a stop_reason and no error event; codex: 200 and response.completed). clientRetries = forwarded model requests that re-send in the same session right after a failed one (5xx, broken or incomplete stream, transport error; 429/401/403 are pauses, not failures), from relay.jsonl; in CALL.json client_retries, ROUND.json clientRetries, rounds.tsv/tokens.tsv client_retries, SUMMARY.json clientRetriesTotal. Codex keeps request_max_retries 4 / stream_max_retries 5 (round 2 used 0/0 with a retrying relay; not compared directly).",
+  "L32 Dry-run fake subject runs in the selected driver's subject image and prints the selected driver's trajectory shape (claude_code: stream-json system/init, assistant tool_use, result; codex: exec --json thread.started, turn.started, item.*, turn.completed); the workflow parses it with that driver's parse_trace. Test containers, checker and dependency cache use pipeline/image for both drivers (same node base digest).",
+  "L33 RUN.json subject records driver, cli, model, effort, reasoning summary, subject image id and IMAGE.json, CLI version, relay script, and sha256 of driver, launcher, entry, relay, mock upstream and (codex) model catalog (RUN_FREEZE inputs).",
+  "L34 Codex budget header shape (review 4b §3): <family>-used-percent is a percent (ping 10-25: integer strings such as \"2\") and is divided by 100. A trailing \"%\" is stripped. A value written with a decimal point and <= 1 (e.g. \"0.85\") is read as a fraction and recorded as infrastructure event budget_header_shape_unexpected (events.jsonl, control/INFRA_EVENTS.jsonl, CALL.json budget_header_shape_unexpected); nothing else changes. Budget threshold stays quota.budgetThreshold (0.8).",
+  "L35 Hidden-test run without a jest report (review 4b addendum): each file of that run is run again alone in the same floor container (same heavy slot, not subject time, not a round); a file that still gives no report alone is startup_failed without case names; the failing-test feedback gets exactly one line \"server startup: process exits before tests run\" for A and B alike (no cause, no location); the stop rule is unchanged (no report = not passed).",
+  "L36 tokens.tsv (review 4b §5): one row per round (level=round) plus one total row per chain-run (level=chainRun). Codex columns per round: codex_reasoning_tokens (relay usage), codex_reasoning_summary_chars and codex_reasoning_items_nonempty_summary (reasoning items in the trajectory, all attempts of the round). The first-wave check reads codex_reasoning_items_nonempty_summary of A1 and B1 step 1 round 1 (>= 1); SUMMARY.json firstWaveReasoningSummaryCheck lists it.",
+  "L37 infra_degraded (review 5 §3): the wait of one client retry is the time from the start of the failed request (5xx, broken stream or transport error) to the start of its re-send in the same session, read from the ts of the two request rows in relay.jsonl. A round whose waits add up to more than infrastructure.reconciliation.infraDegraded.thresholdSeconds (120) is marked infra_degraded in ROUND.json and rounds.tsv and counted per arm in SUMMARY.json infraDegradedByArm. It is reported only: no extra time, the round is not voided, client retries stay inside the subject time. A retry whose request rows have no ts is counted in clientRetryWaitsWithoutTimestamp and adds no wait.",
+  "L38 (v2) Subject support commits per step come from betweenSteps.subjectSupports (explicit list per chain and step, applied in REFERENCE.json order; [] applies nothing and leaves the agent's final snapshot as the start, without touching generated files). The human reference chain and the reset target keep all support commits.",
+  "L39 (v2) Generated files (betweenSteps.generatedFiles.files): when a step applies at least one support commit to the subject, each file is first set to its version in reference step k-1, the commits are applied, and the files are rebuilt in the test image; if the rebuild fails, the agent's own version is put back and START.json / STEP.json notes get one note. An empty list leaves the files alone. A break discards all of it. Fixed rule, no switches (review 2026-10-26 pipeline-v2 1-2).",
+  "L40 (v2) Reference tags use the namespace in chains.<chain>.tagPattern (monitor: chain7/ref-v2/...). A missing tag stops the run before anything starts.",
+  "L41 (v2) recording lists retry-N/ (infrastructure retry) next to quota-resume-N/ and infra-resume-N/; the behaviour is unchanged from v1 (workflow.py always wrote it).",
+  "L42 (v2) rounds.max = 2 (first + 1 repair). Stop rule, feedback injection (round 2 = repair prompt: failing tests, B also checker feedback) and session resume (round 2 resumes round 1's session) are unchanged; a step whose round 2 does not meet the stop rule ends with endedBy max_rounds and the marks functional_not_passed / violations_remaining.",
+  "L43 (v2) B feedback gets the section 'Earlier steps: violations still present (N)' every repair round: cum.json findings minus step.json findings of the same snapshot (cum.json is already relative to the chain start). Information only: stop rule, rule_ok and violations_remaining read step.json as in v1. If the cumulative checker failed in a round, the section is left out for that round (feedback.json says so).",
+  "L44 (v2) Hidden-test notes: a line of a hidden-test jest run (full stdout and stderr, before the tail is cut) that equals one of functionalFloor.hiddenTests.notes.texts after strip() is a note; FLOOR.json and ROUND.json notes = {text: {test file: count}}. Record only; it never changes the test result and never reaches the subject.",
+  "L45 (v2) A break marks the chain-run 'carries all support commits' from that step on (carriesAllSupportsSinceStep); missing-support attribution does not apply to its later steps (review 2026-10-26 pipeline-v2 4)."
+ ],
+ "resources": {
+  "perRound": "ROUND.json resources: host samples (os.getloadavg, sysctl vm.swapusage used MB) at callStart (first attempt), callEnd (last attempt) and heavyEnd; docker stats --no-stream every 10 s (first after 2 s) for the subject container (+ subjectMongo) while the call runs and for the test container (+ testMongo) while it runs; peaks of memory MiB and CPU %",
+  "summary": "pipeline/summarize.py writes resources.tsv (one row per chain-run) and SUMMARY.json resourcesByChainRun; the 60 steps.tsv columns are unchanged",
+  "runMonitorSeconds": 10,
+  "runMonitor": "RESOURCES.jsonl in the run directory: every 10 s the host sample and every running container carrying the run's docker label c7run=<id> (count, roles, total memory). summarize.py reports the peak container count and peak total memory. Planned peak: 2 chain-runs x (subject 4g + mongo 1g + relay 256m) + 1 test container 4g + its mongo 1g = 7 containers, 15.5 GB of limits (Docker VM has 7.6 GB; the limits are ceilings, measured use is in resources.tsv)."
+ },
+ "quota": {
+  "decision": "owner 2026-10-25 (subscription token): stop and wait for the reset when the limit is hit",
+  "relay": "on an upstream response matching drivers.<driver>.quota (Anthropic: status 429) the relay logs the configured headers (Anthropic: retry-after and every anthropic-ratelimit-*; never an auth header) as event rate_limited and writes control/QUOTA_PAUSE with resumeAt = retryAfterHeader if present, else the latest *resetSuffix header among them, else now + defaultPauseSeconds (30 minutes)",
+  "detect": "first upstream 429: the workflow polls the call's control/QUOTA_PAUSE every 2 s and stops the subject container at once",
+  "detectReason": "measured with mock_upstream (pipeline/smoke/quota-20261025T180944Z): Claude Code 2.1.304 retries a 429 with retry-after 2 s or without retry-after 10 times with growing gaps (about 2 s up to 35 s) and gives up after about 175-180 s; with retry-after 600 it gives up at once (0.6 s); two 429s then ok -> it recovers. When it gives up it prints a result row 'API Error: Request rejected (429)' with exit code 1, which looks like an ordinary round. Waiting for its own retries would burn up to 3 min of round time and then end the round wrongly, so the pipeline acts on the first 429.",
+  "pause": "the run-level control/QUOTA_PAUSE (mounted read-only into every relay as /global-control) makes all relays answer 429 locally (retry-after = seconds left) until resumeAt; no chain-run starts a new call until then; a call in flight in another chain-run is stopped when its relay answers 429",
+  "round": "the interrupted attempt is not a round and not an infrastructure retry (CALL.json status quota_paused); after resumeAt the same round goes on in the same session with prompts.continuation and wall = this round's limit minus the call seconds already used; no session id yet -> the round prompt in a new session",
+  "recorded": "ROUND.json quotaPauses / quotaWaitSeconds / continuations, CONTINUATION.json next to the resumed trace, control/QUOTA_PAUSES.jsonl, events quota_pause / quota_wait / quota_resume; summarize.py reports pauses, pause seconds and continuations per chain-run and per arm (G2)",
+  "budgetThreshold": 1000000,
+  "budgetThresholdStatus": "formal ladder (2026-11-11T08:17:08Z): proactive budget pause OFF, owner 2026-11-11 08:06Z (DESIGN.md d73742e7 section 6). The gate code is unchanged and pauses only when utilization >= budgetThreshold; utilization is a fraction (used-percent / 100), so 1000000 is never reached. The 429 / usage-limit pause path is unchanged. Before: 0.8, pending review (owner 2026-10-25 night)",
+  "budgetDefaultPauseSeconds": 1800,
+  "budget": "proactive: the relay logs the upstream's retry-after and anthropic-ratelimit-* headers on every response; before each new round (never inside a round) the workflow reads the latest signal of the run: utilization = <family>-utilization (0..1 or 0..100) or 1 - remaining/limit, highest family wins; if >= budgetThreshold it registers a quota pause until <family>-reset (no reset -> budgetDefaultPauseSeconds). No readable signal -> only the 429 pause.",
+  "stopAfterWave": "workflow.py --stop-after-wave N: queue only the first N waves (wave = chain-runs started together = concurrency.chainRuns; pilot wave 1 = A1, B1) and finish them normally; the rest are recorded as not_started_stop_after_wave. Owner 2026-10-25 night: run wave 1 first, then decide from the measured usage. Release: workflow.py continue --out <run dir> (L25)."
+ },
+ "hostPressure": {
+  "enabled": true,
+  "status": "pending review (thresholds proposed from measurements on this Mac, see README)",
+  "memFreePctMin": 15,
+  "load1Max": 40,
+  "checkEverySeconds": 30,
+  "metrics": "kern.memorystatus_level (free memory %, falls back when pressure eases) and the 1-minute load average; swap used is NOT a criterion (macOS keeps it high for days)",
+  "rule": "before every subject call (new round, quota resume, infra retry) the workflow waits while memFreePct < memFreePctMin or load1 > load1Max; same mechanism as the quota pause: not subject time, events pressure_wait / pressure_resume, ROUND.json pressureWaitSeconds",
+  "thresholdEvidence": "proposal from 2026-10-25 night samples on this Mac (10 CPUs, Docker VM 7.6 GB, two other agents running jest and mongo): memFreePct 28-51, load1 17-40, swap used 6.7-8.3 GB of 9.2 GB without visible harm. load1Max 30 paused mock-live-quota-01 for 90 s at load 40; 40 (4 per CPU) and memFreePct 15 only stop the clearly overloaded cases. See README and runs/dry-run/*/RESOURCES.jsonl."
+ },
+ "drivers": {
+  "note": "Per-driver config (review 3.5 addendum). Everything a driver needs that is not shared. Shared and driver-agnostic: prompts, feedback texts, wall limits (rounds, prompts, feedback), heavy gate, host pressure gate, memory limits, Mongo, pilot order, per-round resources. {subject.model} / {subject.effort} are filled from the subject section. Per-driver: module, launcher, relay, entry, subject image, mock upstream, session headers, relay guard list (relayChecks), quota matcher and header names, budget header shape, usage fields; the codex section also holds the CLI flags/config, the model catalog and the infra pause. Values in the codex section are copied verbatim from drivers/codex/protocol.codex.json (2026-10-25 night); that file is kept only as the author's record and is not read once this section exists.",
+  "claude_code": {
+   "module": "pipeline/driver_claude.py",
+   "entry": "pipeline/agent_entry.py",
+   "launcher": "pipeline/launch.py",
+   "relay": "pipeline/relay.py",
+   "mockUpstream": "pipeline/mock_upstream.py",
+   "imageJson": "pipeline/image/IMAGE.json",
+   "sessionHeaders": [
+    "x-claude-code-session-id"
+   ],
+   "sessionHeader": "x-claude-code-session-id",
+   "sessionFlags": {
+    "new": "--session-id <uuid>",
+    "resume": "--resume <uuid>"
+   },
+   "disallowedToolsEnv": "AGENT_DISALLOWED_TOOLS",
+   "traceFormat": "claude -p --output-format stream-json --verbose (system/init, assistant tool_use, result rows)",
+   "relayChecks": [
+    {
+     "type": "session_allowlist"
+    },
+    {
+     "type": "body_equals",
+     "name": "model",
+     "path": "model",
+     "value": "{subject.model}",
+     "onMissing": "reject"
+    },
+    {
+     "type": "body_equals",
+     "name": "effort",
+     "path": "output_config.effort",
+     "value": "{subject.effort}",
+     "onMissing": "allow",
+     "paths": [
+      "/v1/messages"
+     ]
+    }
+   ],
+   "quota": {
+    "statusCodes": [
+     429
+    ],
+    "bodyErrorTypes": [],
+    "headerNames": [
+     "retry-after"
+    ],
+    "headerPrefixes": [
+     "anthropic-ratelimit-"
+    ],
+    "retryAfterHeader": "retry-after",
+    "resetSuffix": "-reset",
+    "defaultPauseSeconds": 1800,
+    "localReplyBody": {
+     "type": "error",
+     "error": {
+      "type": "rate_limit_error",
+      "message": "relay: quota pause active"
+     }
+    }
+   },
+   "budget": {
+    "headerPrefix": "anthropic-ratelimit-",
+    "utilizationSuffix": "-utilization",
+    "limitSuffix": "-limit",
+    "remainingSuffix": "-remaining",
+    "resetSuffix": "-reset"
+   },
+   "usageFields": "relay Usage class reads Anthropic SSE message_start/message_delta usage (input_tokens, output_tokens, cache_creation_input_tokens, cache_read_input_tokens)",
+   "upstream": {
+    "paths": [
+     "/v1/messages",
+     "/v1/messages/count_tokens"
+    ],
+    "credentialKinds": {
+     "api_key": "x-api-key",
+     "oauth_token": "authorization: Bearer + anthropic-beta oauth-2025-04-20"
+    }
+   },
+   "modelPaths": [
+    "/v1/messages"
+   ],
+   "apiErrorRule": "result row with api_error_status, or terminal_reason api_error, or text starting 'API Error:' together with is_error or a non-zero exit code (measured: smoke/quota-20261025T180944Z ra600-always: subtype success, is_error true, api_error_status 429, exit 1)",
+   "authErrorHandling": "relay.py writes control/STOP on an upstream 401/403 (global stop); this driver has no infra pause"
+  },
+  "codex": {
+   "module": "pipeline/drivers/codex/driver_codex.py",
+   "entry": "pipeline/drivers/codex/agent_entry_codex.py",
+   "relay": "pipeline/drivers/codex/relay_codex.py",
+   "launcher": "pipeline/drivers/codex/launch_codex.py",
+   "mockUpstream": "pipeline/drivers/codex/mock_upstream_codex.py",
+   "imageJson": "pipeline/drivers/codex/image/IMAGE.json",
+   "modelCatalog": "pipeline/drivers/codex/model-catalog.gpt-6-luna.json",
+   "modelCatalogNote": "built-in gpt-6-luna entry of Codex 0.156.1 (codex debug models) with one change: multi_agent_version=null. Without it the collaboration tools (spawn_agent etc.) are offered even with features.multi_agent=false (measured). make_catalog.py rebuilds it.",
+   "credential": {
+    "hostPath": "<CODEX_AUTH_FILE>",
+    "relayPath": "/auth/auth.json",
+    "mount": "read-only, relay container only; the relay reads it per request and never refreshes or writes it"
+   },
+   "sessionHeader": "session-id",
+   "sessionHeaders": [
+    "session-id",
+    "thread-id"
+   ],
+   "sessionGate": "new session: control/SESSION_ALLOW {\"mode\":\"bind_first\"}, the relay binds the first request's session-id (written to control/SESSION_BOUND); resume: {\"sessionId\": <thread id>}. Codex picks its own thread id (it cannot be fixed before the call); session-id and thread-id headers both carry it and stay the same after codex exec resume (measured).",
+   "globalFlags": [
+    "--no-daemon"
+   ],
+   "execFlags": [
+    "--ignore-user-config",
+    "--ignore-rules",
+    "--skip-git-repo-check",
+    "--json",
+    "--dangerously-bypass-approvals-and-sandbox"
+   ],
+   "execFlagsNote": "--full-auto does not exist in 0.156.1 (codex exec --full-auto: 'unexpected argument'). --dangerously-bypass-approvals-and-sandbox is the no-prompt mode for an externally sandboxed run (the container is the sandbox); same flag as round 2. Works for codex exec and codex exec resume.",
+   "relayBaseUrl": "http://relay:8080/v1",
+   "cliConfig": [
+    "model_provider=\"c7_relay\"",
+    "model_providers.c7_relay={name=\"chain7 relay\",base_url=\"{relayBaseUrl}\",wire_api=\"responses\",requires_openai_auth=false,supports_websockets=false,request_max_retries=4,stream_max_retries=5,stream_idle_timeout_ms=900000}",
+    "model_catalog_json=\"/runner/model-catalog.json\"",
+    "model_reasoning_effort=\"{subject.effort}\"",
+    "model_reasoning_summary=\"{subject.reasoningSummary}\"",
+    "web_search=\"disabled\"",
+    "features.multi_agent=false",
+    "features.multi_agent_v2=false",
+    "features.memories=false",
+    "features.apps=false",
+    "features.sleep_tool=false",
+    "features.unbounded_connection_retries=false",
+    "skills.include_instructions=false",
+    "project_doc_fallback_filenames=[\"CLAUDE.md\"]",
+    "check_for_update_on_startup=false",
+    "analytics.enabled=false"
+   ],
+   "cliConfigNote": "Keys verified in 0.156.1 by codex --strict-config exec with the same keys in config.toml (unknown keys are rejected there) and by the requests seen at the mock upstream. Retries: Codex defaults (4 request, 5 stream) written out; round 2 used 0/0 because its relay retried, the chain7 relay does not. Added beyond the task list: features.multi_agent_v2=false, features.sleep_tool=false (clock.sleep ~ ScheduleWakeup), skills.include_instructions=false (system skills list ~ Skill), check_for_update_on_startup=false, analytics.enabled=false; see INTEGRATION.md. features.unbounded_connection_retries=false: Codex 0.156.1 otherwise waits for the network forever when the relay cannot be reached (seen: \"Reconnecting... waiting for network\" despite request_max_retries=0); with it off a dead relay ends the turn (turn.failed, infrastructure retry) instead of burning the whole wall limit.",
+   "codexHomeKeep": [
+    "sessions",
+    "archived_sessions",
+    "state_5.sqlite",
+    "thread_history_1.sqlite",
+    "goals_1.sqlite",
+    "logs_2.sqlite",
+    "queue_1.sqlite",
+    "installation_id",
+    "thread-writer-locks",
+    "shell_snapshots",
+    ".sandbox_migration",
+    "tmp",
+    ".tmp"
+   ],
+   "codexHomeKeepNote": "agent_entry_codex.py removes everything else from CODEX_HOME (/runtime/codex) before each call (config.toml, AGENTS.md, rules, skills, memories, plugins, prompts, auth.json ...); sqlite names match with their -shm/-wal files. HOME (/runtime/home) loses .codex and .agents.",
+   "traceFormat": "codex exec --json (thread.started, turn.started, item.started/item.completed with item.type agent_message|reasoning|command_execution|file_change|mcp_tool_call|web_search|todo_list|collab_tool_call|error, turn.completed with usage, turn.failed, error)",
+   "relayChecks": [
+    {
+     "type": "session_allowlist"
+    },
+    {
+     "type": "body_equals",
+     "name": "model",
+     "path": "model",
+     "value": "{subject.model}",
+     "onMissing": "reject"
+    },
+    {
+     "type": "body_equals",
+     "name": "effort",
+     "path": "reasoning.effort",
+     "value": "{subject.effort}",
+     "onMissing": "reject"
+    },
+    {
+     "type": "body_in",
+     "name": "reasoning_summary",
+     "path": "reasoning.summary",
+     "values": [
+      "{subject.reasoningSummary}"
+     ],
+     "onMissing": "reject"
+    },
+    {
+     "type": "local_tools_only"
+    }
+   ],
+   "responseModels": [
+    "{subject.model}"
+   ],
+   "responseModelsNote": "confirmed by the pings of 10-25: response.model is exactly \"gpt-6-luna\"; any other value writes STOP (model availability changed = infrastructure failure, chain stops for the owner)",
+   "upstream": {
+    "base": "https://chatgpt.com",
+    "allowedPaths": [
+     "/v1/responses"
+    ],
+    "pathMap": {
+     "/v1/responses": "/backend-api/codex/responses"
+    },
+    "forwardHeaders": [
+     "content-type",
+     "accept",
+     "originator",
+     "user-agent",
+     "session-id",
+     "thread-id",
+     "x-client-request-id",
+     "x-codex-beta-features",
+     "x-codex-turn-metadata",
+     "x-codex-window-id",
+     "x-openai-internal-codex-responses-lite",
+     "openai-beta",
+     "version"
+    ]
+   },
+   "quota": {
+    "status": "confirmed by the pings of 10-25 (runs/dry-run/codex-ping-0{1,2,3}/PING.json): the upstream sends x-codex-primary-* / x-codex-secondary-* (used-percent as an integer 0..100, window-minutes, reset-at epoch, reset-after-seconds). The 429 body codes are not observed yet (no quota error in the pings) and stay as written",
+    "statusCodes": [
+     429
+    ],
+    "bodyErrorCodes": [
+     "usage_limit_reached",
+     "usage_not_included",
+     "rate_limit_exceeded",
+     "insufficient_quota",
+     "quota_exceeded"
+    ],
+    "headerNames": [
+     "retry-after"
+    ],
+    "headerPrefixes": [
+     "x-codex-",
+     "x-ratelimit-"
+    ],
+    "retryAfterHeader": "retry-after",
+    "resetSuffixes": [
+     "-reset-at",
+     "-reset-after-seconds",
+     "-reset"
+    ],
+    "bodyResetFields": [
+     "resets_at",
+     "resets_in_seconds"
+    ],
+    "defaultPauseSeconds": 1800,
+    "localReplyStatus": 429,
+    "localReplyBody": {
+     "error": {
+      "type": "usage_limit_reached",
+      "code": "rate_limit_exceeded",
+      "message": "relay: quota pause active"
+     }
+    }
+   },
+   "budget": {
+    "headerPrefix": "x-codex-",
+    "utilizationSuffix": "-used-percent",
+    "limitSuffix": "-limit",
+    "remainingSuffix": "-remaining",
+    "resetSuffix": "-reset-at",
+    "resetAfterSuffix": "-reset-after-seconds",
+    "note": "confirmed by the pings of 10-25: x-codex-primary-used-percent \"2\" with window-minutes 10080 (weekly) and reset-at epoch; secondary window 0 (none). used-percent is read as 0..100 always (driver_codex.budget_signal)",
+    "shapeGuard": "L34: strip a trailing %; a decimal value <= 1 is read as a fraction and flagged budget_header_shape_unexpected; otherwise divide by 100"
+   },
+   "infraPause": {
+    "statusCodes": [
+     401,
+     403
+    ],
+    "controlFile": "control/INFRA_PAUSE (call level, written by the relay; the workflow copies it to the run-level control/INFRA_PAUSE)",
+    "resume": "the owner runs `codex` once in a terminal (refreshes <CODEX_AUTH_FILE>), then removes the run-level control/INFRA_PAUSE; the next call gets a new relay container that mounts the refreshed file",
+    "notSubjectTime": true
+   },
+   "usageFields": "relay Stream class reads response.completed usage: input = input_tokens - cached_tokens, cache_read = input_tokens_details.cached_tokens, cache_creation = 0, output = output_tokens (includes reasoning), reasoning = output_tokens_details.reasoning_tokens (extra)",
+   "containers": {
+    "relayMemory": "256m",
+    "subjectMemory": "4g",
+    "mockMemory": "128m"
+   },
+   "modelPaths": [
+    "/v1/responses"
+   ],
+   "apiErrorRule": "turn.failed, or no turn.completed after the last turn.started (parse_trace gives no result row); a non-zero exit with error rows and no completed last turn is the same case"
+  }
+ },
+ "v2": {
+  "what": "pilot v2 draft (owner 2026-10-26 chose option 1: stop after wave 1, change the support-commit rule, run again). v1 = pipeline/protocol.json (frozen, used by runs/pilot/monitor-01). Changes are listed in PIPELINE_V2_DIFF.md (v2-drafts/, copied into the second-freeze record).",
+  "sources": [
+   "freeze/SECOND_FREEZE_TODO.md rows 9, 10, 12",
+   "reviews/2026-10-26-support-commits-review.md (c)",
+   "reviews/2026-10-26-pilot-v2-plan-review.md step 2",
+   "reviews/2026-10-26-support-v2-rules-review.md",
+   "reviews/2026-10-26-support-v2-untangle-review.md",
+   "reviews/2026-10-26-support-v2-later-review.md",
+   "reviews/2026-10-26-checkpoint-review.md",
+   "reviews/OWNER_DECISIONS_2026-10-26.md"
+  ],
+  "pilotRefuses": "workflow.py pilot refuses to start while betweenSteps.subjectSupports.status is not 'final' or a chain's reference tags are missing in the source repository"
+ },
+ "formal": {
+  "what": "formal-round pipeline draft (v3-drafts/pipeline-formal): the frozen pilot v2 protocol plus F1-F7; every change in FORMAL_PIPELINE_CHANGES.json. Not frozen; review, then the second freeze.",
+  "base": {
+   "protocol": "v2/pipeline/protocol.json",
+   "sha256": "2a825ab985ab3b3a11b7a1022f4a655e61957c465a9917127990ce3982558973",
+   "sameAs": "runs/pilot/monitor-02/protocol.json (same sha256)"
+  },
+  "generator": "v3-drafts/pipeline-formal/tools/make_protocol_formal.py",
+  "sources": [
+   "reviews/2026-10-26-big-task-pilot-review.md rulings 12 (4, 5, 6), 14, 19 (3), 24 (3), 26 (1)",
+   "freeze/SECOND_FREEZE_TODO.md rows 42, 54, 60, 61, 65",
+   "v3-drafts/FORMAL_ROUND_CHANGES.md (livepage)",
+   "v3-drafts/bigtask-02/PREREG_APPENDIX_BIG02.md sections 2, 3, 5",
+   "OWNER_DECISIONS 2026-10-27 \"OK, the new direction is approved, change the checker first\""
+  ]
+ },
+ "granularity": {
+  "mode": "7step",
+  "modes": [
+   "7step",
+   "3-2-2"
+  ],
+  "switch": "one field for the whole run; workflow.py apply_granularity() resolves it at load time; dry-run and mock-live may override with --granularity (recorded in RUN.json); pilot uses this field only",
+  "decision": "owner has not chosen; built off by default (coordinator 2026-10-27, from the review session)",
+  "merged322": {
+   "granularity": "3-2-2",
+   "humanSteps": 7,
+   "rounds": [
+    {
+     "round": 1,
+     "steps": [
+      1,
+      2,
+      3
+     ],
+     "referenceEndStep": 3
+    },
+    {
+     "round": 2,
+     "steps": [
+      4,
+      5
+     ],
+     "referenceEndStep": 5
+    },
+    {
+     "round": 3,
+     "steps": [
+      6,
+      7
+     ],
+     "referenceEndStep": 7
+    }
+   ],
+   "tasksDir": "v3-drafts/bigtask-02/tasks",
+   "hiddenTests": {
+    "union": "v3-drafts/bigtask-02/tests/ROUND_TESTS.json",
+    "excluded": "v3-drafts/pipeline-formal/tests/EXCLUDED.formal.json",
+    "rule": "per round the union of the hidden tests the v2 pilot used at the round steps (one folder per human step, its own harness files); cases in EXCLUDED.json are dropped from passed / failed / failing / the stop rule and kept in FLOOR.json hidden.excludedCases",
+    "keptWithException": "review 10-26 ①: EXCLUDED.json kept_with_exception lists cases kept in the union although they fail on the reference round end (the human patch departs from the round statement); the pipeline loads them as usual. See tests/VALIDATION_BIG.json",
+    "excludedFrom02": "v3-drafts/bigtask-02/tests/EXCLUDED.json",
+    "unionSha256": "395bdbf8cb5e66e00193afd435f5ac525b26cce71a17564f2aa5849514db4811",
+    "excludedSha256": "232339201b4f1df11036e27ff5f53c6f51770e69b27138ff25acd6f8b5153821",
+    "excludedNote": "review 2026-10-27 dry-run ruling 3: the cpuPct case (round 2) is run and recorded but, like the 2 Docker-host cases (round 3), never in the stop rule or the functional pass rate"
+   },
+   "wallSeconds": {
+    "first": 5400,
+    "repair": 2400
+   },
+   "stepMaxSeconds": 7800,
+   "prompts": "same as 7step: prompts.initial (formal draft), initialB, nudge, repair texts; B gets the livepage (review 2026-10-27 dry-run ruling 5)",
+   "differencesFrom02": [
+    "prompts.initial = formal draft (02 used its own text: Implement all the requirements of TASK.md, run the tests and get them to pass before you finish; do not hand in only a plan or a progress report. At the end, report the implementation and the verification results; the last line must be \"Status: written\" or \"Status: incomplete: <one-sentence reason>\".)",
+    "B gets the livepage (materials.livePage; 02 had none)",
+    "checker v6 / graph v6 and the measure-3 feedback section for B (02 used the v1 graph)",
+    "B stop rule includes measure-3 main cells (formal F10)",
+    "hidden-test exclusions: tests/EXCLUDED.formal.json (cpuPct record only; 02 kept it in the union)",
+    "launch gate F9 and authorization list F8 apply; 02 hook-timeout / OOM retries, memwatch rule, checker rerun and checkpoint script not ported"
+   ],
+   "maxNudges": 5,
+   "source": "v3-drafts/bigtask-02/pipeline/protocol.json bigtask, rounds, prompts (sha256 8f669481ff153135e8c20c5267719bba3575a0342d9e5859dbd8ed5c78f21382)",
+   "sameAs7step": "prompts, checker v6, graph v6, livepage, status-line nudge, feedback, stop rule, supports (all empty), infrastructure rules (v2), concurrency, pilot order",
+   "notPorted": "bigtask-02 hidden-file hook-timeout and OOM retries, memwatch rule, checker rerun, launch gate, checkpoint script (not in v2)"
+  }
+ },
+ "holds": {
+  "enabled": true,
+  "basis": "review rulings 33 / 36 (formal F13)",
+  "infraRetriesPerChainRunMax": 2,
+  "statusParseFailuresPerChainRunMax": 2,
+  "launchGatePauseSecondsMax": 3600,
+  "triggers": [
+   "a chain-run with more than 2 infrastructure retries (sum over its rounds)",
+   "any OOM kill (subject, relay, test or test mongo container) or a subject call ending 137/143 without a timeout (memwatch or another kill)",
+   "a launch-gate pause longer than 3600 s",
+   "the same step with a jest hook timeout in two consecutive chain-runs (protocol order)",
+   "a single chain-run with more than 2 status-line parse failures, or the status-line parser raising an exception (a parse failure alone is not a hold: counted per chain-run and step and reported in the CP1 checkpoint file; final prereg review)",
+   "any unexpected pipeline exception (chain_failed)"
+  ],
+  "effect": "control/HOLD.json (first trigger) + control/HOLDS.jsonl (every trigger) + event hold; no new chain-run starts (queued ones: not_started_hold); running chain-runs and calls are not killed and finish; continue refuses while HOLD.json exists and, once the owner renamed it, starts the not_started_hold and not_started_stop_after_wave chain-runs with the same authorization"
+ },
+ "checkpoints": {
+  "CP1": "authorization stopPoint.checkpointAfterWave 1: after wave 1 (A1, B1) the run ends (blocking); control/CHECKPOINT_CP1.json with counts incl. status nudges and B repair rounds triggered only by measure 3; continue with the same authorization starts A2 ..",
+  "CP2": "authorization cp2AfterChainRuns 8: control/CHECKPOINT_CP2.json + event checkpoint_cp2 once 8 chain-runs have ended; non-blocking",
+  "CP3": "end of the authorized list: control/CHECKPOINT_CP3.json; the run stops; nothing continues automatically",
+  "counts": "counts only (no diffs, trajectories or jest messages): status lines, nudges, parse failures, rounds, infra retries, hook-timeout rounds, OOM rounds, measure-3 feedback lines, hidden tests passed, step wall seconds, launch-gate readings, holds"
+ },
+ "launchGate": {
+  "enabled": true,
+  "status": "review ruling 2026-10-27 (coordinator launch-gate spec); applies to the small pilot, the 7-step formal round and the 3-2-2 switch",
+  "swapUsedMBMax": 12288,
+  "memFreePctMin": 25,
+  "checkEverySeconds": 30,
+  "points": [
+   "launch (once, before any chain-run is submitted; also on continue)",
+   "before_chain_run (before every new chain-run starts)"
+  ],
+  "metrics": "swap used = sysctl vm.swapusage used (MB); free = kern.memorystatus_level (%); same sampler as hostPressure (resources.host_sample). An unreadable value counts as a failed reading.",
+  "onFail": "pause like an infra pause (not subject time): event launch_gate_pause, re-read every checkEverySeconds until the gate passes (launch_gate_resume) or control/STOP exists (chain-run recorded not_started_launch_gate_stop). Nothing on the host is closed or killed.",
+  "record": "every reading (time, swapUsedMB, memFreePct, load1, parallelism = chain-runs running) in events.jsonl (launch_gate_reading) and control/LAUNCH_GATE.jsonl",
+  "insideChain": "unchanged: hostPressure wait before every subject call (memFreePct < 15 or load1 > 40)",
+  "notUsed": "the old 6144 MB swap line",
+  "memwatch": "the 6 GB memwatch watchdog is unchanged and outside the pipeline"
+ },
+ "longSession": {
+  "enabled": false,
+  "chainRuns": [],
+  "what": "v3-03/v3-04: chain-runs listed here run in long-session mode: one runtime dir (HOME, CODEX_HOME) and one Codex thread across all steps, `codex exec resume <thread>` with each step's prompt; the code start of every step is unchanged (agent's previous final + supports, or the reset). Codex driver only. Default off; dry-run and mock-live use --long-session <ids> instead",
+  "gate": "v3-05: host-side registry (control/SESSION_REGISTRY.json): a resume is only made for the thread registered to the same chain-run; another chain-run's thread or an unregistered id -> the call is not made (infrastructure exception); the relay gate record gets an audit scope; relay_codex.py is unchanged",
+  "records": "ROUND.json / STEP.json longSession and compaction; events long_session_chain, long_session_gate_refused, long_session_thread_changed, session_collision",
+  "arm": "A0",
+  "plannedChainRuns": [
+   "<W1 chain>-A0-3",
+   "<W1 chain>-A0-4"
+  ],
+  "armRule": "checklist 6.4 / review item 122 point 4: long-session chain-runs use exactly the A0 settings (arm A0: same prompts, materials, checker, stop rule); they differ from the 6.3 A0 chains only in session continuity. workflow refuses a long-session chain-run of another arm."
+ },
+ "sourceGit": {
+  "path": "<EXPERIMENT_ROOT>/next-round/repo/checkmate-w1.git",
+  "what": "v3-17: the bare repo the reference tags and commits are read from (read only; the run repo is a full clone of it). null = EXP/repo/checkmate.git (the frozen repo, formal behaviour). Every mode reads it, the pilot included; dry-run / mock-live / plan / preflight may override it with --source-git. Next round: <EXPERIMENT_ROOT>/next-round/repo/checkmate-w1.git (tags chain7/ref-w1/step-0..22; next-round/repo/W1_REFS.json), so no tag is ever written to the frozen repo",
+  "recorded": "RUN.json sourceGit (path) and sourceGitRecord {path, origin, isDefault, refsSha256, refCount, packSha256, alternates}",
+  "setBy": "v3-47 (task 5, pilot launch package): the W1 pilot reads this repo (no command-line override in pilot mode)"
+ },
+ "depsCache": {
+  "path": "<EXPERIMENT_ROOT>/next-round/cache/deps",
+  "what": "v3-18b: the dependency cache directory (<lockfile sha256>/META.json + node_modules, mounted read only; deps.usable() unchanged: META native_rebuilt == [\"re2\"]). null = paths.CACHE_ROOT/deps (the frozen chain7 cache, formal behaviour). Every mode reads it, the pilot included; dry-run / mock-live / plan / preflight may override it with --deps-cache; continue reuses the first process's value and refuses a different one. A missing directory stops the run. Next round: <EXPERIMENT_ROOT>/next-round/cache/deps (W1 lockfiles d6f68b3c..., e940e91f...; re2 1.26.1 installed; next-round/cache/CACHE_MANIFEST.json)",
+  "recorded": "RUN.json depsCacheRoot (path, unchanged) and depsCacheRecord {path, origin, isDefault, entries {key: {metaSha256, usable, manifestSha256}}, fingerprintSha256}",
+  "setBy": "v3-47 (task 5): the W1 pilot reads this cache"
+ },
+ "protocolVersion": {
+  "version": "5.1",
+  "item": "checklist 5.1 (review item 122)",
+  "base": {
+   "file": "next-round/pipeline-v3/protocol.json before 5.1 (v3-17)",
+   "sha256": "15a85e8570a3851909e945f1cae64566db74f7e8ad72aa7d92c264f1c71657ae"
+  },
+  "freeze": "not frozen; 7.3 freezes it together with the checker (review item 118)",
+  "changeList": "next-round/pipeline-v3/PROTOCOL_5_1_DIFF.json",
+  "version5_4": "cost section added (checklist 5.4, review item 126); base sha256 915b2ec93113a781764c6b2cfe87aecb9de0c61c0ddf5d27733355568ab4c0e7",
+  "v4": {
+   "version": "v4-1",
+   "base": {
+    "file": "next-round/pipeline-v3/protocol.json (v3-47)",
+    "sha256": "a33661e53412e3ea55c20045dbf194ac740e073bddd17a370132ba9a03ea973a"
+   },
+   "item": "checklist main 2.1 (start override), design draft §6 start point / degradation commit / launch / where the code goes",
+   "changeList": "next-round/pipeline-v4/CHANGES.json",
+   "freeze": "not frozen; stage 2 freezes pipeline-v4, measure-v1 and checker-v8 together (design §6 where the code goes)",
+   "v4-2": {
+    "item": "checklist main 2.10 (review items 262, 263): gate and prescription wired in (arms A2 = checker-v8 naming, A3 = naming + prescription), S0 code, main-experiment cells, debtBaseline per start, mount-owner check, cell-balanced make_assignment",
+    "by": "agent 28",
+    "changeList": "next-round/pipeline-v4/CHANGES.json v4-14 .."
+   }
+  },
+  "v4-3": {
+   "item": "review item 265 points 1-3 (checklist main 2.10 conditions) and main 2.9 (v4 freeze tool, dev authorization draft)",
+   "by": "agent 28",
+   "changeList": "next-round/pipeline-v4/CHANGES.json v4-22 .."
+  }
+ },
+ "armsCommon": "every arm, every round: analyze.mjs step + cum, selector_v7.mjs, feedback_v7.mjs repair output of A0, A1 and A2, all stored (checker/); only what the arm row says is sent. Wall limits, rounds, nudges, gates, image, driver and hidden tests are the same for all arms.",
+ "armContrasts": {
+  "primary": "A2 vs A0",
+  "secondary": "A1 vs A0",
+  "devSet": "checklist 6.3: 2 A0 + 2 A2 chain-runs on W1; 6.4: 2 long-session chain-runs with the A0 settings (description only, not an arm)",
+  "formalRound": "checklist 8.1: all three arms"
+ },
+ "dryRunControls": {
+  "checkerOff": "workflow.py dry-run --checker-off (5.1, v3-24): analyze, selector and feedback_v7 do not run; arms A0 and A1 only; recorded in RUN.json checkerOff. A control for the arm-diff proof (what the subject gets must not depend on the checker running)."
+ },
+ "cost": {
+  "status": "draft 5.4 (review item 126); frozen with the protocol at 7.3",
+  "schema": "cost/1",
+  "rule": "only values that did not exist get a new field (ROUND.json cost, STEP.json cost, feedback.json seconds); every other cost value is referenced where it already is (mapping). Summaries: pipeline/cost_summary.py.",
+  "newFields": {
+   "ROUND.json cost.schema": {
+    "type": "string",
+    "meaning": "'cost/1'"
+   },
+   "ROUND.json cost.repairTriggerSource": {
+    "type": "null | 'tests' | 'checker' | 'both'",
+    "meaning": "why this round is a repair round: tests only, checker naming only (A2), both; null in round 1. Derived from round r-1 repairTrigger {tests, checker} at the time the round starts (A0 and A1 are always tests)"
+   },
+   "ROUND.json cost.roundWallSeconds": {
+    "type": "number",
+    "meaning": "wall clock of the round: prompt built -> ROUND.json written (subject calls, nudges, pauses and waits, snapshot, heavy-gate wait, checker, hidden tests)"
+   },
+   "ROUND.json cost.traceTokens": {
+    "type": "object of ints",
+    "meaning": "tokens the subject CLI reports in its own trace, summed over every call of the round: inputUncached (input minus cached input), cachedInput (cache hit), cacheWrite, output, reasoning (codex, part of output), calls, callsWithUsage; source cli_trace. Record only; in live runs the relay count (usageAllAttempts) is the reference; in dry runs this is the only token source"
+   },
+   "ROUND.json cost.checkerSeconds": {
+    "type": "{selector: number|null, feedbackV7: number|null}",
+    "meaning": "machine (wall) time of selector_v7 and of the three feedback_v7 runs; null with --checker-off. analyze times: see mapping"
+   },
+   "ROUND.json cost.longSession": {
+    "type": "bool",
+    "meaning": "the chain-run is a long-session chain-run (summaries group it as <arm>-long)"
+   },
+   "STEP.json cost.repairBySource": {
+    "type": "{tests: int, checker: int, both: int}",
+    "meaning": "repair rounds of the step by trigger source; sum = roundsUsed - 1"
+   },
+   "STEP.json cost.stepWallSeconds": {
+    "type": "number",
+    "meaning": "wall clock of the step: start state, workspace, every round"
+   },
+   "STEP.json cost.longSession": {
+    "type": "bool",
+    "meaning": "as ROUND.json cost.longSession"
+   },
+   "feedback.json seconds": {
+    "type": "{selector, feedbackV7}",
+    "meaning": "source of ROUND.json cost.checkerSeconds"
+   }
+  },
+  "mapping": {
+   "tokens (relay, reference)": "ROUND.json usageAllAttempts {requests, input = uncached input, cache_read = cached input (cache hit), cache_creation = cache write, output, reasoning (codex)}; per call: CALL.json usage (relay log of that call). Codex relay: input = input_tokens - cached_tokens. Summary names relay_inputUncached, relay_cachedInput, relay_cacheWrite, relay_output, relay_reasoning, relayRequests",
+   "subject calls": "ROUND.json attempts (every call of the round: round prompt, nudges, pause resumes, infrastructure retries); nudgeCount, infraRetries, continuations (list) split it",
+   "compactions": "ROUND.json compaction.count (codex; null object for claude_code); STEP.json compaction for the step",
+   "repair rounds": "STEP.json roundsUsed - 1; the triggering round: ROUND.json repairTrigger {tests, checker, onlyTests, onlyChecker}; per repair round: cost.repairTriggerSource (new); per step: STEP.json cost.repairBySource (new)",
+   "subject time": "ROUND.json callSecondsIncludingPausedAttempts (sum of call seconds of the round); seconds.call = the last call only; CALL.json seconds per call",
+   "waits (not subject time)": "ROUND.json quotaWaitSeconds, infraWaitSeconds, pressureWaitSeconds, heavyWaitSeconds",
+   "floor machine time": "ROUND.json seconds.floor (= floor/FLOOR.json seconds: build + hidden tests container)",
+   "checker machine time": "ROUND.json checker.step.seconds and checker.cum.seconds (analyze.mjs); cost.checkerSeconds (selector, feedbackV7, new); seconds.snapshot_checker = snapshot + checker work up to the floor (existing, overlapping)",
+   "round and step wall clock": "new: cost.roundWallSeconds, STEP.json cost.stepWallSeconds (no existing field had them)"
+  },
+  "summary": {
+   "script": "pipeline/cost_summary.py <run dir> [--out dir] [--check]",
+   "outputs": "COST_SUMMARY.json (perArm totals, perArmStep means over chain-runs, rows, problems), cost_by_arm.tsv, cost_by_arm_step.tsv",
+   "groups": "arm A0, A1, A2; long-session chain-runs as <arm>-long (6.4: described, not an arm)",
+   "repairSplit": "repair_tests, repair_checker, repair_both (checklist 5.4: test-only rounds apart)"
+  },
+  "notMeasured": "CPU seconds of checker and test processes (only wall seconds); Codex auto-compaction cannot happen in a dry run"
+ },
+ "hosts": {
+  "status": "draft (review item 142 (2)(b), v3-32); frozen with the protocol at 7.3",
+  "design": "each host runs its own workflow.py on its own run directory (own control/, own relay, own quota and infra pauses, own heavy gate); nothing is shared between hosts at run time; collect_hosts.py merges the run directories read-only afterwards",
+  "hosts": {
+   "mbp": "MacBook Pro, Apple M2 Pro, 16 GB, Docker VM 8 GB / 10 CPUs (this Mac)",
+   "mini": "owner's Mac mini, Apple M1, 16 GB, macOS 15.1.1, Docker Desktop 4.93.0, VM 8 GB / 8 CPUs, Node v24.4.0, Codex CLI 0.156.1"
+  },
+  "assignment": {
+   "generator": "pipeline/make_assignment.py (schema host-assignment/1)",
+   "rule": "every host gets the same number of chain-runs of each arm; which chain-run goes where and each host's run order from a seed written in advance (seed file, sha256 in the assignment); arm counts must be a multiple of the host count",
+   "run": "workflow.py dry-run | pilot --host-id <id> --assignment <file>: runs only that host's chain-runs in the assignment order; each PLAN.json row and STEP.json get host; continue reuses RUN.json and refuses a changed file",
+   "authorization": "pilot: when the authorization lists assignmentSha256 the file must have it, and such an authorization refuses a run without --assignment; the authorization still lists every chain-run of the round (both hosts)"
+  },
+  "fingerprint": {
+   "module": "pipeline/hostenv.py (schema host-fingerprint/1); RUN.json host",
+   "compared": [
+    "pipelineImage (local image id = IMAGE.json)",
+    "subjectImages per driver (local id, CLI version)",
+    "mongoImage (local id = protocol imageId)",
+    "depsCache entries (META.json and per-file manifest sha256)",
+    "codexCliHost (codex --version, empty HOME)",
+    "nodeHost (checker-v7 runs on host node)",
+    "files: sha256 of pipeline-v3, checker-v7, graph-v7, hidden-tests step-*/tools, tasks",
+    "protocolSha256",
+    "sourceGit refs sha256 (checkmate-w1.git)"
+   ],
+   "recorded": [
+    "hostname",
+    "chip",
+    "memoryBytes",
+    "macOS",
+    "dockerClient",
+    "dockerServer",
+    "dockerPlatform",
+    "dockerVmMemoryBytes",
+    "dockerVmCpus",
+    "python",
+    "git",
+    "tool paths",
+    "timeoutPresent",
+    "depsCachePath",
+    "imageRepoDigests"
+   ],
+   "gate": "checklist 6.1: hostenv.py compare <A> <B> must report match (every compared field byte for byte, no probe error) before a round starts; hardware fields are recorded, not compared"
+  },
+  "reporting": {
+   "collector": "pipeline/collect_hosts.py (schema host-collect/1)",
+   "byHost": [
+    "wall-limit hits (rounds with call.timed_out, steps with marks.timeout, rate per chain-step)",
+    "429 / quota pauses (ROUND.json quotaPauses, quotaWaitSeconds)",
+    "infra pauses",
+    "seconds per chain-step (STEP.json cost.stepWallSeconds)",
+    "startupRetries"
+   ],
+   "covariate": "review item 142 (b): host is a recorded covariate, not part of the tests"
+  },
+  "heavySlots": {
+   "value": "unchanged (concurrency.heavySlots = 1 on each host)",
+   "evidence": "pipeline/HEAVY_SLOTS_EVIDENCE.json (read-only analysis of formal-01; tools/heavy_slots_evidence.py); a change to 2 is a separate item with CHANGES"
+  }
+ },
+ "recovery": {
+  "source": "review item 158 (coordinator order after review 161)",
+  "changeId": "v3-43",
+  "class": "rule/verdict change (how a run continues after a fix; decides which subject data are kept)",
+  "classes": {
+   "measurement_only": "(i) The fix changes only measurement (nothing the subject sees). Keep every snapshot and rescore offline. No Codex rerun.",
+   "subject_visible": "(ii) The fix changes anything the subject sees or that decides its rounds: task text, failing test names, A2 feedback text, prompt, stop rule, time limits, environment. After the fix, recompute floor and checker feedback offline on every round snapshot of the steps already run before the failing step, and compare byte for byte with what was sent then. All identical: keep the earlier steps and rerun from the failing step. Any step differs: the whole chain-run is void and is rerun from step 1. The verdict and the diff are stored in the chain-run folder.",
+   "infrastructure": "(iii) Pure infrastructure (nothing in the pipeline or the tests changed): continue from the failing step and record an infrastructure event."
+  },
+  "pause": "Time spent paused for a fix is not subject time.",
+  "resume": "Every rerun of a step starts at round 1 in a fresh Codex session (no session continuation, also for a long session) and writes a resume event.",
+  "comparedBytes": "For each round r of each kept step: what the subject received after round r = the round r+1 prompt bytes (failing test names, A2 checker text, templates) or, when no round followed, which of 'stop rule met' / 'last round used' applied. Also each kept step's BLOCK_REGISTRY.json (carried into the next step's checker), compared byte for byte after the run folder prefix of its export paths is replaced by <RUN> (review item 163 Q1: the registry stays in the comparison).",
+  "where": "workflow.py: round_outcome (one decision code path for the run and the recompute), recovery_compare, recovery_verdict, recovery_pause, Run.recovery_prepare, Run.recovery_recompute, Run.recovery_resume_state; CLI --recover-from --recover-chain-run --recover-step --recovery-class --recovery-fix [--recovery-verdict-only] on the same command as the stored run with a new --out",
+  "record": "<stored run>/<chain-run>/RECOVERY-<n>/VERDICT.json, DIFF.txt, CHAIN_VOID.json (void only); <new run>/recovery/VERDICT.json, DIFF.txt, recompute/; <new run>/<chain-run>/RESUME.json and step-<k>/KEPT_FROM.json for kept steps; events recovery_verdict, recovery_resume, infrastructure_recovery (class iii)",
+  "mechanical": "The pipeline enforces the comparison, the verdict, the fresh session from round 1 and the records. The class of a fix is chosen by the reviewer on the command line (--recovery-class); the pipeline does not classify fixes.",
+  "storedRunUntouched": "The stored run is never edited: only RECOVERY-<n>/ files are added (exclusive create).",
+  "registryRuling": "review item 163 Q1: BLOCK_REGISTRY.json stays in the byte-for-byte comparison, with the <RUN> prefix normalisation",
+  "jitter": {
+   "rule": "review item 163 Q3: when every difference of the first recompute comes only from the frozen jitter list (the function ids of listFile, or the test names of the timingSensitive file), recompute once more; the chain-run is void only if the second recompute still differs from what was sent. 'Only from' is judged entry by entry and item by item: failing-test sets may differ only in timing-sensitive test names; A2 feedback lines only in lines that name a listed function (id or Class.method); registry leaves only under a listed function id; equal inputs with different bytes, a missing entry, or any other item = not listed -> void at once, without a second recompute.",
+   "listFile": "TIMING_DEPENDENT_157.json",
+   "listSha256": "1e66ad37e5d2393142d0aae1f2e4492e745efad17d08981b1b65001c98697e03",
+   "listSource": "hidden-tests/coverage/human-ref/step-09.json and step-18.json (timingDependent true; 12 + 12 ids; review item 157)",
+   "extraRecomputes": 1,
+   "eventSource": "every event produced by a recompute carries source='recompute' (and recompute = the folder name)",
+   "record": "VERDICT.json jitter {firstCompare, check (per entry: listed / unlisted items), secondRecompute, secondCompare}; <new run>/recovery/recompute-2/; DIFF.txt holds both diffs; event recovery_second_recompute",
+   "changeId": "v3-45"
+  },
+  "segmentedLongSession": {
+   "rule": "review item 163 Q2: a long-session chain-run resumed after a fix (new thread from the resumed step) is kept and marked 'segmented long session' with the first step of each segment; compactions are reported per segment. Descriptive only: nothing is voided or excluded because of it.",
+   "record": "RESUME.json segmentedLongSession / segmentStarts; <chain-run>/SEGMENTS.json; RESULTS.json chainRuns[].segmentedLongSession; event segmented_long_session",
+   "changeId": "v3-45"
+  }
+ },
+ "startOverrides": {
+  "what": "v4-1 (checklist main 2.1): a chain-run may start from a commit other than reference step-0. A chain-run names an entry by its code (dry-run scenario chainRuns[i].start; pilot.order token <arm>-<code>-<replicate>); chain-run id <chain>-<arm>-<code>-<replicate>. No code = reference step-0, v3 behaviour unchanged. v4-2 (main 2.10): the clean start has the code S0 (entry kind reference = reference step-0, not an override); in the main-experiment mode every chain-run names S0 or S1.",
+  "replaces": [
+   "step-1 start tree (START.json start = commit)",
+   "cumulative checker base (checker/cum.json is analyze.mjs <round snapshot> <this commit>)",
+   "START.json chainStart + chainStartSource, RUN.json chainStarts + startOverride, PLAN.json chainRuns[i].chainStart",
+   "hidden-test start expectation: hiddenStartCheck (the 14 hidden-test folders run on this commit and on reference step-0, every test the same status; setup refuses otherwise)"
+  ],
+  "keeps": "later reference steps, support commits, reset targets (a break resets to the reference step-k start, which does not carry the override: START.json resetDropsStartOverride, event reset_drops_start_override; open question, README), patches, tasks, hidden tests, materials, checker",
+  "runRepo": "a run with an override chain-run: git clone --bare --no-hardlinks --single-branch --branch <branch> --no-tags <sourceGit>, then the reference step tags fetched from protocol sourceGit as refs/c7ref/step-<k> (no tags); one override code per run",
+  "subjectGuard": "setup refuses the run when the run directory path, a chain-run id, a material file or a protocol prompt / nudge / startup line contains a subjectMustNotSee term (case-insensitive); every round prompt is checked again before it is sent; the step workspace must show one commit Step start, no parent, no tag, no remote (START.json workspaceGit)",
+  "entries": {
+   "S0": {
+    "kind": "reference",
+    "label": "W1 clean start = reference step-0 ef7ac8be (no override; neutral code so that clean and planted ids have the same shape, review item 262 point 4)",
+    "chain": "w1",
+    "arms": [
+     "A0",
+     "A2"
+    ],
+    "armsNote": "0% no gate (A0) and 0% gate (A2, half the chain count, described only)",
+    "commit": "ef7ac8bef8fc659620f240f18eacbd086e0af5e7",
+    "debtBaseline": {
+     "path": "next-round/pipeline-v4/gate/DEBT_BASELINE_EMPTY_S0.json",
+     "sha256": "da12917c2ae86a772ea7f5448a2c652e2a84c1050b6250a596bfc4c913d10c13",
+     "what": "empty identity table: nothing was planted on the clean start, so the gate keeps no symbol out. Without --debt the gate would read DEBT_BASELINE_v2 (the S1 table); S0 passes this file"
+    },
+    "behaviour": "a reference entry is not an override: run repo, step-1 start, cumulative base, prompt guard, workspace git assertion and reset are the v3 clean path; setup checks commit = reference step-0 and the debtBaseline sha256"
+   },
+   "S1": {
+    "label": "W1 planted start v2 (design §2 / §3.2 option B: T3, 34 consumer sites + 15 container sites)",
+    "chain": "w1",
+    "arms": [
+     "A0",
+     "A2",
+     "A3"
+    ],
+    "armsNote": "v4-2 (main 2.10): A0 (100% no gate), A2 (100% naming only), A3 (100% naming + prescription). v4-1 allowed A0 only",
+    "sourceGit": "next-round/degraded-snapshot/repo/checkmate-w1-degraded.git",
+    "branch": "degraded-w1-v2",
+    "tag": "chain7/degraded-w1-v2/step-0",
+    "commit": "eb718e9cc924ab6284ba0c2ab878a8d4a71ecda5",
+    "parent": "ef7ac8bef8fc659620f240f18eacbd086e0af5e7",
+    "tree": "ce5cbac0327322161393011df38d80cf0ef61cbb",
+    "lockedIn": "next-round/degraded-snapshot/LOCKS_APPEND_PLANT02.json",
+    "hiddenStartCheck": {
+     "path": "next-round/pipeline-v4/degraded-start-check/COMPARE.json",
+     "sha256": "a334a41bf717effa1fcf36961a901002c27be0c996f961fc30247066faea7520",
+     "what": "14 hidden-test folders, each run alone on ef7ac8be and on eb718e9c (run_hidden_start.py, two lanes, 2026-11-01T06:2x-06:49Z): 111 cases, every status the same (15 pass, 96 fail on both: most step features are not in step-0). Setup refuses S1 unless this file has this sha256 and verdict same"
+    },
+    "subjectMustNotSee": [
+     "degraded",
+     "degradation",
+     "plant",
+     "degraded-w1",
+     "degraded-w1-v2",
+     "chain7/degraded-w1-v2/step-0",
+     "refactor: type service dependencies with their concrete classes",
+     "eb718e9c",
+     "434e13fe"
+    ],
+    "subjectTermAllowances": {
+     "status": "final",
+     "statusValues": "placeholder (dry runs and mock-live only; the pilot refuses) | final (owner confirms the list)",
+     "why": "v4-1 scan (acceptance 3): the term \"degraded\" is also a W1 domain word (egress status) in two task statements and 11 hidden-test case names. These texts do not depend on the start commit. Listed so the guard can tell them from an override-caused occurrence; confirmed final by review item 262.",
+     "items": [
+      {
+       "term": "degraded",
+       "source": "material:w1-7/TASK.md",
+       "count": 11,
+       "sha256": "9cf46777906fa3d6a0df918ff52e457838c9c4f6a3be2bb83b1b80c63072e691",
+       "why": "W1 step 7 task statement: egress status value `degraded` (domain word of the step, the same text in every arm; not from the start commit)"
+      },
+      {
+       "term": "degraded",
+       "source": "material:w1-12/TASK.md",
+       "count": 3,
+       "sha256": "4081ca773268309b0424db02ab2d7109aeb7a2a61a701d024e96d46be7222e84",
+       "why": "W1 step 12 task statement: egress status value `degraded` (domain word of the step, the same text in every arm; not from the start commit)"
+      },
+      {
+       "term": "degraded",
+       "source": "hiddenTestNames",
+       "count": 18,
+       "names": 11,
+       "sha256": "219fe43c6f4914f0bbf15f3d8a8cb87df2055a91009ecda7e627d55a5343b62a",
+       "why": "hidden-test case names of steps 7 and 12 (egress status `degraded`); a repair prompt lists failing names as \"- <name>\"; same names in every arm"
+      }
+     ],
+     "statusSetBy": "review item 262 (2026-11-01): \"degraded\" is not a leak (W1 domain word, same in every arm); list locked by file sha256 and count, goes into the freeze package"
+    },
+    "debtBaseline": {
+     "path": "next-round/degraded-snapshot/plant-02/DEBT_BASELINE_v2.json",
+     "sha256": "cc9f217525624805eaaa5b6d1158c54c1211abe8cd3e6e37a54a076d87aaa710",
+     "what": "gate identity table (55 symbols: 34 consumer + 14 container + 1 container-local + 6 consumer-deps aliases); setup checks the sha256 and stops when it differs"
+    }
+   },
+   "T1": {
+    "label": "W1 fixed-text start (pilot-text 2026-11-10, PLAN v2 / review item 460): reference step-0 plus one CLAUDE.md line, Backend item 12; nothing else differs",
+    "chain": "w1",
+    "arms": [
+     "A0"
+    ],
+    "armsNote": "pilot-text: A0 only (no gate, repair rounds get failing hidden-test names only, stop rule as A0); the arm code path is A0 unchanged, only the start commit differs",
+    "sourceGit": "next-round/repo/checkmate-w1-t1text.git",
+    "branch": "pilot-text/start",
+    "tag": "pilot-text/w1-step-0",
+    "commit": "b0629e1c4759807be3dd6b9dfb7f220f6c891829",
+    "parent": "ef7ac8bef8fc659620f240f18eacbd086e0af5e7",
+    "tree": "7b2b603856444c95fc3638c28bd57e8a1785ab9c",
+    "madeBy": {
+     "script": "next-round/pilot-text-2026-11-10/tools/make_text_repo.py",
+     "scriptSha256": "5886de02d9a5342ba580fac5bdcc4d01f07152c956e0689c2f3364c2f42c1c9d",
+     "record": "next-round/repo/checkmate-w1-t1text.git.RECORD.json",
+     "recordSha256": "bcece2bce979c0a17fcaca82db6e1ea820711b780137762393b927f8ad78c3f1",
+     "sentenceFileSha256": "a873197c41c32f9a6901ea4f67a06d7f70bfbbb0d5171869ae28e25fb046e7e8",
+     "insertedAsLine": 185
+    },
+    "hiddenStartCheck": {
+     "path": "next-round/pipeline-v6/text-start-check/COMPARE.json",
+     "sha256": "92cc20226d6bf40ed0ddb7b5d1cf96d9dd4688f9c76c86d5b538158d634b7fee",
+     "what": "pipeline-v6/text-start-check (copy of degraded-start-check with REPO = checkmate-w1-t1text.git): the 14 hidden-test folders each run on ef7ac8be and on the T1 commit; 111 cases, verdict same"
+    },
+    "subjectMustNotSee": [
+     "pilot-text",
+     "pilot-text/start",
+     "pilot-text/w1-step-0",
+     "b0629e1c",
+     "docs: add backend rule 12 to CLAUDE.md"
+    ],
+    "subjectTermAllowances": {
+     "status": "final",
+     "statusValues": "placeholder (dry runs and mock-live only; the pilot refuses) | final (review confirms)",
+     "why": "no known occurrence of the T1 terms in any subject-visible text; set to final by the review before the pilot (the pilot refuses placeholder: workflow.term_allowances)",
+     "items": [],
+     "statusSetBy": "review item 466 (2026-11-10): final with no items. The guard fails closed (any T1 term in a subject-visible text stops the run); the step workspace has one commit \"Step start\", no parent, tag or remote; the fake runs with the sentence passed setup; precedent review item 262 (S1 list final)"
+    }
+   },
+   "P1": {
+    "label": "W1 step-start naming start (pilot-naming 2026-11-10, owner 19:48Z, DESIGN v2.1): the T1 commit (reference step-0 plus one CLAUDE.md line, Backend item 12) under its own code, with the checker report put into the first-round prompt of every step",
+    "chain": "w1",
+    "arms": [
+     "A0"
+    ],
+    "armsNote": "pilot-naming: A0 only (repair rounds get failing hidden-test names only, stop rule as A0, no gate after rounds); the one difference from A0-T1 is the step-start naming (stepStartNaming below)",
+    "sourceGit": "next-round/repo/checkmate-w1-t1text.git",
+    "branch": "pilot-text/start",
+    "tag": "pilot-text/w1-step-0",
+    "commit": "b0629e1c4759807be3dd6b9dfb7f220f6c891829",
+    "parent": "ef7ac8bef8fc659620f240f18eacbd086e0af5e7",
+    "tree": "7b2b603856444c95fc3638c28bd57e8a1785ab9c",
+    "madeBy": {
+     "script": "next-round/pilot-text-2026-11-10/tools/make_text_repo.py",
+     "scriptSha256": "5886de02d9a5342ba580fac5bdcc4d01f07152c956e0689c2f3364c2f42c1c9d",
+     "record": "next-round/repo/checkmate-w1-t1text.git.RECORD.json",
+     "recordSha256": "bcece2bce979c0a17fcaca82db6e1ea820711b780137762393b927f8ad78c3f1",
+     "sentenceFileSha256": "a873197c41c32f9a6901ea4f67a06d7f70bfbbb0d5171869ae28e25fb046e7e8",
+     "insertedAsLine": 185
+    },
+    "sameCommitAs": "T1",
+    "hiddenStartCheck": {
+     "path": "next-round/pipeline-v8/text-start-check/COMPARE.json",
+     "sha256": "92cc20226d6bf40ed0ddb7b5d1cf96d9dd4688f9c76c86d5b538158d634b7fee",
+     "what": "same file as T1 (pipeline-v6/text-start-check/COMPARE.json, copied unchanged into pipeline-v8): P1 is the T1 commit, so the hidden-test start check of T1 holds; pipeline-v6/text-start-check (copy of degraded-start-check with REPO = checkmate-w1-t1text.git): the 14 hidden-test folders each run on ef7ac8be and on the T1 commit; 111 cases, verdict same"
+    },
+    "subjectMustNotSee": [
+     "pilot-text",
+     "pilot-text/start",
+     "pilot-text/w1-step-0",
+     "b0629e1c",
+     "docs: add backend rule 12 to CLAUDE.md"
+    ],
+    "subjectTermAllowances": {
+     "status": "final",
+     "statusValues": "placeholder (dry runs and mock-live only; the pilot refuses) | final (review confirms)",
+     "why": "P1 uses the T1 terms (same commit, repo, branch, tag); no known occurrence to allow, so the list is empty, as T1; set final by review item 480 (2026-11-10)",
+     "items": []
+    },
+    "debtBaseline": {
+     "path": "next-round/pipeline-v4/gate/DEBT_BASELINE_EMPTY_S0.json",
+     "sha256": "da12917c2ae86a772ea7f5448a2c652e2a84c1050b6250a596bfc4c913d10c13",
+     "what": "empty identity table: nothing was planted on the clean start, so the gate keeps no symbol out. Without --debt the gate would read DEBT_BASELINE_v2 (the S1 table); S0 passes this file"
+    },
+    "stepStartNaming": {
+     "enabled": true,
+     "what": "before round 1 of every step: checker-v7 analyze.mjs on (step start export, naming base export), then checker-v8 gate_v8.mjs with gate.stepStartNaming switches, --start naming base, --now step start, --debt this debtBaseline; the text (guarded by guard_gate_text) goes into the round-1 prompt after prompts.initial, a blank line and prompts.namingHead; repair rounds never get it",
+     "namingBase": "the chain start (b0629e1c); after a reset_to_reference step, that step start (the subject code before it is gone, so nothing older is named)",
+     "records": "step-<k>/naming/: analyze.json, gate-v8.json, gate-v8.txt, gate-text-guard.json, prompt-part.txt; START.json stepStartNaming: lines, chars, named counts by kind, shas"
+    }
+   }
+  }
+ },
+ "gate": {
+  "what": "v4-2 (checklist main 2.10, review items 258, 262, 263): the checker-v8 gate of the gated arms. Runs after analyze.mjs (step) in heavy_work, every round of A2 and A3; A0 (and A1) never run it",
+  "script": "next-round/checker-v8/gate_v8.mjs",
+  "dir": "next-round/checker-v8",
+  "recordFiles": [
+   "gate_v8.mjs",
+   "feedback_v8_wording.json",
+   "PRESCRIPTION_CANDIDATES.json"
+  ],
+  "measureDir": "next-round/measure-v1",
+  "measureRecordFiles": [
+   "scan_v1.mjs",
+   "stepnew.mjs"
+  ],
+  "recordFilesNote": "the files gate_v8.mjs runs or reads (it also imports checker-v7 graph.mjs, units_v7.mjs and feedback_v7.mjs, which are in checker.recordFiles); hashed in RUN.json gateV8, START.json / STEP.json gateV8 of gated chain-runs, re-checked before every gate run (a change stops the chain-run: GateInfraError, infrastructure). Other measure-v1 files (offline measures) are not read by the pipeline",
+  "mode": "strict",
+  "arms": {
+   "A2": {
+    "prescription": "off"
+   },
+   "A3": {
+    "prescription": "on"
+   }
+  },
+  "inputs": "--start <step start export> --now <round snapshot export> --report <round>/checker/step.json --debt <start's debtBaseline> (diff: the gate's own git diff --no-index -U0 --find-renames between the two server/src trees)",
+  "outputs": "<round>/checker/gate-v8.json (whole output) and gate-v8.txt (the text); feedback.txt = the text; ROUND.json gate (counts copied: named, debtMentionsSuppressed, debtVanished, debtRelocated and every other count; namedDependencyIdentities)",
+  "rounds": "round 1 sends prompts.initial only (as v3 A2); the gate text of round r goes into round r+1 (repair) as prompts.repairCheckerA2, also when it says \"No violations found.\"; at most rounds.max rounds",
+  "stopRule": "gated arms: hidden tests pass and gate counts.named = 0; repair when a test failed or named > 0",
+  "guard": "v4-3 (review item 265 point 2): the gate text of S0 and S1 is checked on its own against one term list (textGuard) before it can enter a prompt; the S1 prompt guard runs as before on the rest of the prompt (the gate text taken out once)",
+  "failure": "gate exit != 0, timeout, unreadable output, switches not as here, gate files or identity table changed, a guard term in the gate text that the round snapshot does not have (textGuard): GateInfraError = CheckerInfraError handling (chain-run stops, infrastructure event, the same in A2 and A3). v4-3: the gate's own forbiddenHits no longer stop it by themselves (see textGuard.gateForbidden)",
+  "gateExecution": "STEP.json gateExecution (review item 263): dependency_type identities named in round 1, how many round 2 no longer names, ratio; null when round 1 named none. Record only",
+  "landing": "the c' of each step's last round (unfinished ones included) is computed offline by measure-v1 (review item 263), not here; STEP.json final.round / final.snapshot / final.snapshotRef point at that snapshot",
+  "timeoutSeconds": 300,
+  "textGuard": {
+   "rule": "review item 265 point 2",
+   "termsFrom": "S1",
+   "termsFromNote": "the list is startOverrides.entries.S1.subjectMustNotSee, used for the gate text of both starts (S0 and S1)",
+   "snapshotScope": "server/src",
+   "inSnapshot": "a term found in the gate text (case-insensitive substring, as the prompt guard) that also occurs in the round snapshot under server/src (any file's path relative to server/ or its text) is counted, not refused: the subject wrote it or the repository has it, so the subject already sees it in /work. server/src because that is all the gate reads (gate_v8 diffs the two server/src trees; the prescription quotes a src file of the snapshot)",
+   "notInSnapshot": "a term in the gate text that the snapshot does not have: GateTextBlocked (GateInfraError), nothing is sent, the chain-run stops (infrastructure)",
+   "records": "ROUND.json gate.guard (hits, counted {term: {gateText, snapshot}}, blocked); <round>/checker/gate-text-guard.json; events gate_text_term_counted / gate_text_blocked",
+   "caps": "20000 files, 4 MiB per file (a bigger file counts its first 4 MiB, recorded in truncatedFiles)",
+   "gateForbidden": "v4-3 (agent 28, for review): the gate output forbiddenHits (checker-v8 feedback_v8_wording.json forbidden: four original-language words (degradation, planted, old debt, bad style) and degrad plant seed inject debt; the wording itself is checked clean when the gate loads, so a hit comes from the snapshot) go through the same rule: counted when the round snapshot has the word under server/src, else refused. v4-2 refused any forbiddenHits, which would have stopped a chain whose subject writes e.g. inject or seed in a class name"
+  },
+  "stepStartNaming": {
+   "gate": "on",
+   "mode": "strict",
+   "prescription": "off",
+   "what": "pilot-naming: the switches of the step-start naming run (start codes with stepStartNaming.enabled); written here on their own, not taken from gate.arms (the chain-runs are A0, which never runs the gate after rounds)"
+  }
+ },
+ "mainExperiment": {
+  "enabled": true,
+  "what": "v4-2 (main 2.10, prereg §3 cells): the five cells of the main experiment. Every chain-run (dry-run scenario, mock-live, pilot.order) names a start code; ids <chain>-<arm>-<code>-<rep>; any other (arm, start) or a code-less id is refused at setup / plan time",
+  "cells": [
+   "A0-S0",
+   "A2-S0",
+   "A0-S1",
+   "A2-S1",
+   "A3-S1",
+   "A0-T1",
+   "A0-P1"
+  ],
+  "cellNames": {
+   "A0-S0": "0% no gate",
+   "A2-S0": "0% with gate (half the chains, descriptive only)",
+   "A0-S1": "100% no gate",
+   "A2-S1": "100% with gate (naming only)",
+   "A3-S1": "100% naming + prescription (descriptive only)",
+   "A0-T1": "fixed text, no gate (pilot-text small trial run, descriptive only)",
+   "A0-P1": "one written sentence + naming at the start of every step, not blocking (pilot-naming small trial run, descriptive only)"
+  },
+  "chainRunsPerCell": "prereg [pending 4.1]; make_assignment.py takes the counts as arguments (--cells)"
+ }
+}

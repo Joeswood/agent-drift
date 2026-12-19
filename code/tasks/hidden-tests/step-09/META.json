@@ -1,0 +1,88 @@
+{
+ "checklist": "3.1b",
+ "set": "w1",
+ "step": 9,
+ "pr": 3967,
+ "title": "fix: cache DB settings",
+ "base": "c66872c7f495",
+ "merge": "9102335d3eee",
+ "prevStepIsBase": false,
+ "contract": "tasks/step-09/CONTRACT.json",
+ "contractSha256": "61ce1996e58f77f0f3685bf09b30fea2a2704b0424bae61bb436d17dfa6ba010",
+ "whyChosen": "decision-point step: settings cache (TTL, invalidation by settings update and by notification delete); access null by review 136, so black-box through proxy resolution",
+ "files": {
+  "settings-are-read-through-a-60-second-cache.test.ts": "1e010746e7f3d35e2f8c38914a6adf336f3bf605b563d5547f6844b1bd917b71"
+ },
+ "harness": {
+  "certificates.ts": "d8840e931949a06d4fcf5bc6610722cf26baf46cee3680e8fc7045b90d2fa2e0",
+  "docker-engine.ts": "116c8c2ea10fdb3e1fbbc4c9781bd49cfd7705bcb34196de4e9d0bf50c190f4b",
+  "instance.ts": "fab20335f273773281cedb81151acf5b5faa24e964bda4e7c8352d8e09d097f3",
+  "ports.ts": "eae0b812502a2a4855d7752a0022a06c8e33c31c39cc82bae3125b736373e840",
+  "secrets.ts": "8b3d7f4e40953470af38ff65423b76c40518720f1534dcc3da1f8d734e73ef3c",
+  "server.ts": "d331118d3deccee25e00a19e54e25165279c8b9945686867a48cf58f4f112714"
+ },
+ "counts": {
+  "tests": 1,
+  "blackbox": 1,
+  "fallback": 0
+ },
+ "selfCheck": {
+  "endRun": {
+   "commit": "9102335d3eee",
+   "stepsRun": [
+    9
+   ],
+   "seconds": 48.1,
+   "passed": 1,
+   "failed": 0,
+   "total": 1,
+   "failing": []
+  },
+  "startRun": {
+   "commit": "c66872c7f495",
+   "stepsRun": [
+    9
+   ],
+   "seconds": 51.7,
+   "passed": 0,
+   "failed": 1,
+   "total": 1,
+   "failing": [
+    "system settings read through a 60 second cache (proxy resolution) keeps using the cached settings for direct database changes, and drops them on a settings update or a notification channel delete"
+   ]
+  },
+  "allPassOnEnd": true,
+  "startAsExpected": true
+ },
+ "weakAssertions": [
+  {
+   "where": "settings-are-read-through-a-60-second-cache.test.ts",
+   "weak": "only proxy resolution is observed; egress assessment, recovery and PageSpeed reads are not; the 60 s expiry itself, sharing of concurrent reads and not caching failures are not asserted",
+   "gap": "access null (review 136); expiry would need a > 60 s test; sharing and failure caching have no outside effect"
+  },
+  {
+   "where": "settings-are-read-through-a-60-second-cache.test.ts",
+   "weak": "the global proxy is switched by writing globalProxyEnabled / globalProxyId into the existing appsettings document; the proxy and the notification channel are written into their existing collections",
+   "gap": "step-9 CONTRACT names no route for proxies or channels"
+  }
+ ],
+ "tests": [
+  {
+   "file": "settings-are-read-through-a-60-second-cache.test.ts",
+   "name": "system settings read through a 60 second cache (proxy resolution) keeps using the cached settings for direct database changes, and drops them on a settings update or a notification channel delete",
+   "contractEntries": [
+    "SettingsService.getCachedDBSettings",
+    "events[cache]",
+    "notes[users: proxy resolution]",
+    "PATCH /api/v1/settings",
+    "DELETE /api/v1/notifications/:id"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  }
+ ]
+}

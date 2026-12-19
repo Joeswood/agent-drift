@@ -1,0 +1,111 @@
+{
+ "set": "w1",
+ "step": 3,
+ "pr": 3947,
+ "routes": [
+  {
+   "method": "POST",
+   "path": "/api/v1/monitors",
+   "request": {
+    "body": "existing fields type, url, ignoreTlsErrors, dockerTlsCa, dockerTlsCert, dockerTlsKey"
+   },
+   "response": {
+    "data+": {
+     "dockerTlsKeySet": "boolean"
+    }
+   },
+   "status": [
+    {
+     "code": 200,
+     "when": "success; response envelope unchanged {success, msg, data: monitor}"
+    },
+    {
+     "code": "existing-reject",
+     "when": "a TLS field is missing or cannot be parsed; issue.path is the field name, message: see TASK items 2 and 3"
+    },
+    {
+     "code": 422,
+     "when": "ENCRYPTION_KEY is not set and a private key has to be encrypted; msg = Docker TLS credentials require ENCRYPTION_KEY to be set on the server. Generate one with \"openssl rand -base64 32\", set the same value for both the API and worker, and restart."
+    }
+   ]
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/v1/monitors/:monitorId",
+   "request": {
+    "body": "same as create; dockerTlsKey omitted or empty string means keep using the stored private key"
+   },
+   "response": {
+    "data+": {
+     "dockerTlsKeySet": "boolean"
+    }
+   },
+   "status": [
+    {
+     "code": 200,
+     "when": "success; response envelope unchanged {success, msg, data: monitor}"
+    },
+    {
+     "code": "existing-reject",
+     "when": "a TLS field is missing or cannot be parsed; issue.path is the field name, message: see TASK items 2 and 3"
+    },
+    {
+     "code": 422,
+     "when": "ENCRYPTION_KEY is not set and a private key has to be encrypted; msg = Docker TLS credentials require ENCRYPTION_KEY to be set on the server. Generate one with \"openssl rand -base64 32\", set the same value for both the API and worker, and restart."
+    },
+    {
+     "code": 422,
+     "when": "docker + TLS address, no new private key given, none stored before; msg = Key is required for a TLS Docker host"
+    }
+   ]
+  }
+ ],
+ "publicInterfaces": [
+  {
+   "name": "MonitorService",
+   "existing": true,
+   "methods": [
+    {
+     "name": "createMonitor",
+     "params": [
+      {
+       "name": "teamId",
+       "type": "string"
+      },
+      {
+       "name": "userId",
+       "type": "string"
+      },
+      {
+       "name": "body",
+       "type": "monitor request body"
+      }
+     ],
+     "returns": "Promise<monitor>"
+    },
+    {
+     "name": "editMonitor",
+     "params": [
+      {
+       "name": "args",
+       "type": "{ teamId: string; monitorId: string; body: monitor request body }"
+      }
+     ],
+     "returns": "Promise<monitor>"
+    }
+   ],
+   "access": {
+    "build": "buildApi",
+    "key": "monitorService",
+    "fallbackOnly": true
+   }
+  }
+ ],
+ "events": [],
+ "env": [],
+ "notes": [
+  "Verification messages verbatim: TLS certificate is required for a TLS Docker host | TLS key is required for a TLS Docker host | CA certificate is required unless TLS errors are ignored | No certificate found; expected one or more PEM CERTIFICATE blocks | Certificate is not valid PEM | Encrypted private keys are not supported; remove the passphrase first | Private key is not valid PEM | Key does not match certificate",
+  "Where status says existing-reject: keep using what the start state returns when request verification fails. Tests only assert a non-2xx status and the msg content, not the exact status code.",
+  "The access entry of publicInterfaces is only a fallback: tests go black-box first (HTTP, database state, logs); only when black-box cannot reach it do they take the instance by access.key from the instance set returned by the existing assembly function named in access.build."
+ ]
+}

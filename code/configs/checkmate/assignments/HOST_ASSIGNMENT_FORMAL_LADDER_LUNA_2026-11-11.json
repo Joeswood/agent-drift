@@ -1,0 +1,322 @@
+{
+ "schema": "host-assignment/2",
+ "round": "formal-ladder-luna",
+ "hosts": [
+  "luna-b1-mini1",
+  "luna-b1-mini2",
+  "luna-b1-mini3",
+  "luna-b1-mbp",
+  "luna-b2-mini1",
+  "luna-b2-mini2",
+  "luna-b2-mini3",
+  "luna-b2-mbp"
+ ],
+ "arms": [
+  "A0",
+  "A1",
+  "A2"
+ ],
+ "cells": [
+  "A0-P1",
+  "A0-T1"
+ ],
+ "seed": 2026111106,
+ "seedFile": "<EXPERIMENT_ROOT>/next-round/formal-ladder-2026-11-11/assignments/SEED_formal_ladder_luna_2026-11-11.json",
+ "seedFileSha256": "5811376aa074a20434da2bb7fb7ab51b6659052c27868e5fb9acdef5c9b9ab51",
+ "chainRunsSource": "<EXPERIMENT_ROOT>/next-round/formal-ladder-2026-11-11/assignments/CHAIN_RUNS_FORMAL_LADDER_LUNA_2026-11-11.json",
+ "chainRunsSourceSha256": "cded0fe4fc16270ca35a698270e9ab66e576078a4f0bc5d7404efc61bd356b38",
+ "chainRuns": [
+  {
+   "id": "w1-A0-P1-10",
+   "arm": "A0",
+   "start": "P1"
+  },
+  {
+   "id": "w1-A0-P1-11",
+   "arm": "A0",
+   "start": "P1"
+  },
+  {
+   "id": "w1-A0-P1-12",
+   "arm": "A0",
+   "start": "P1"
+  },
+  {
+   "id": "w1-A0-P1-13",
+   "arm": "A0",
+   "start": "P1"
+  },
+  {
+   "id": "w1-A0-P1-14",
+   "arm": "A0",
+   "start": "P1"
+  },
+  {
+   "id": "w1-A0-P1-15",
+   "arm": "A0",
+   "start": "P1"
+  },
+  {
+   "id": "w1-A0-P1-16",
+   "arm": "A0",
+   "start": "P1"
+  },
+  {
+   "id": "w1-A0-P1-17",
+   "arm": "A0",
+   "start": "P1"
+  },
+  {
+   "id": "w1-A0-P1-18",
+   "arm": "A0",
+   "start": "P1"
+  },
+  {
+   "id": "w1-A0-P1-19",
+   "arm": "A0",
+   "start": "P1"
+  },
+  {
+   "id": "w1-A0-P1-20",
+   "arm": "A0",
+   "start": "P1"
+  },
+  {
+   "id": "w1-A0-P1-5",
+   "arm": "A0",
+   "start": "P1"
+  },
+  {
+   "id": "w1-A0-P1-6",
+   "arm": "A0",
+   "start": "P1"
+  },
+  {
+   "id": "w1-A0-P1-7",
+   "arm": "A0",
+   "start": "P1"
+  },
+  {
+   "id": "w1-A0-P1-8",
+   "arm": "A0",
+   "start": "P1"
+  },
+  {
+   "id": "w1-A0-P1-9",
+   "arm": "A0",
+   "start": "P1"
+  },
+  {
+   "id": "w1-A0-T1-10",
+   "arm": "A0",
+   "start": "T1"
+  },
+  {
+   "id": "w1-A0-T1-11",
+   "arm": "A0",
+   "start": "T1"
+  },
+  {
+   "id": "w1-A0-T1-12",
+   "arm": "A0",
+   "start": "T1"
+  },
+  {
+   "id": "w1-A0-T1-13",
+   "arm": "A0",
+   "start": "T1"
+  },
+  {
+   "id": "w1-A0-T1-14",
+   "arm": "A0",
+   "start": "T1"
+  },
+  {
+   "id": "w1-A0-T1-15",
+   "arm": "A0",
+   "start": "T1"
+  },
+  {
+   "id": "w1-A0-T1-16",
+   "arm": "A0",
+   "start": "T1"
+  },
+  {
+   "id": "w1-A0-T1-17",
+   "arm": "A0",
+   "start": "T1"
+  },
+  {
+   "id": "w1-A0-T1-18",
+   "arm": "A0",
+   "start": "T1"
+  },
+  {
+   "id": "w1-A0-T1-19",
+   "arm": "A0",
+   "start": "T1"
+  },
+  {
+   "id": "w1-A0-T1-20",
+   "arm": "A0",
+   "start": "T1"
+  },
+  {
+   "id": "w1-A0-T1-5",
+   "arm": "A0",
+   "start": "T1"
+  },
+  {
+   "id": "w1-A0-T1-6",
+   "arm": "A0",
+   "start": "T1"
+  },
+  {
+   "id": "w1-A0-T1-7",
+   "arm": "A0",
+   "start": "T1"
+  },
+  {
+   "id": "w1-A0-T1-8",
+   "arm": "A0",
+   "start": "T1"
+  },
+  {
+   "id": "w1-A0-T1-9",
+   "arm": "A0",
+   "start": "T1"
+  }
+ ],
+ "perHost": {
+  "luna-b1-mini1": [
+   "w1-A0-P1-13",
+   "w1-A0-T1-9",
+   "w1-A0-T1-15",
+   "w1-A0-P1-16"
+  ],
+  "luna-b1-mini2": [
+   "w1-A0-P1-9",
+   "w1-A0-P1-11",
+   "w1-A0-T1-18",
+   "w1-A0-T1-14"
+  ],
+  "luna-b1-mini3": [
+   "w1-A0-T1-7",
+   "w1-A0-P1-17",
+   "w1-A0-T1-12",
+   "w1-A0-P1-20"
+  ],
+  "luna-b1-mbp": [
+   "w1-A0-T1-6",
+   "w1-A0-T1-16",
+   "w1-A0-P1-7",
+   "w1-A0-P1-14"
+  ],
+  "luna-b2-mini1": [
+   "w1-A0-T1-10",
+   "w1-A0-P1-18",
+   "w1-A0-P1-5",
+   "w1-A0-T1-11"
+  ],
+  "luna-b2-mini2": [
+   "w1-A0-T1-13",
+   "w1-A0-T1-8",
+   "w1-A0-P1-10",
+   "w1-A0-P1-12"
+  ],
+  "luna-b2-mini3": [
+   "w1-A0-P1-19",
+   "w1-A0-P1-15",
+   "w1-A0-T1-19",
+   "w1-A0-T1-17"
+  ],
+  "luna-b2-mbp": [
+   "w1-A0-T1-5",
+   "w1-A0-T1-20",
+   "w1-A0-P1-6",
+   "w1-A0-P1-8"
+  ]
+ },
+ "byHostArm": {
+  "luna-b1-mini1": {
+   "A0": 4,
+   "A1": 0,
+   "A2": 0
+  },
+  "luna-b1-mini2": {
+   "A0": 4,
+   "A1": 0,
+   "A2": 0
+  },
+  "luna-b1-mini3": {
+   "A0": 4,
+   "A1": 0,
+   "A2": 0
+  },
+  "luna-b1-mbp": {
+   "A0": 4,
+   "A1": 0,
+   "A2": 0
+  },
+  "luna-b2-mini1": {
+   "A0": 4,
+   "A1": 0,
+   "A2": 0
+  },
+  "luna-b2-mini2": {
+   "A0": 4,
+   "A1": 0,
+   "A2": 0
+  },
+  "luna-b2-mini3": {
+   "A0": 4,
+   "A1": 0,
+   "A2": 0
+  },
+  "luna-b2-mbp": {
+   "A0": 4,
+   "A1": 0,
+   "A2": 0
+  }
+ },
+ "byHostCell": {
+  "luna-b1-mini1": {
+   "A0-P1": 2,
+   "A0-T1": 2
+  },
+  "luna-b1-mini2": {
+   "A0-P1": 2,
+   "A0-T1": 2
+  },
+  "luna-b1-mini3": {
+   "A0-P1": 2,
+   "A0-T1": 2
+  },
+  "luna-b1-mbp": {
+   "A0-P1": 2,
+   "A0-T1": 2
+  },
+  "luna-b2-mini1": {
+   "A0-P1": 2,
+   "A0-T1": 2
+  },
+  "luna-b2-mini2": {
+   "A0-P1": 2,
+   "A0-T1": 2
+  },
+  "luna-b2-mini3": {
+   "A0-P1": 2,
+   "A0-T1": 2
+  },
+  "luna-b2-mbp": {
+   "A0-P1": 2,
+   "A0-T1": 2
+  }
+ },
+ "algorithm": "assignment/2 (see make_assignment.py docstring)",
+ "generator": "<EXPERIMENT_ROOT>/next-round/pipeline-v10-luna/make_assignment.py",
+ "generatorSha256": "6f1382a3efe84282d8db118022d1f46c3ec84c5288ca4784b0fb6d1032d0a324",
+ "python": "3.14.6",
+ "createdAt": "2026-11-11T19:48:20.132450+00:00",
+ "mainMode": false
+}

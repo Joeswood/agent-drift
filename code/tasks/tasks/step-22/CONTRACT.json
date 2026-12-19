@@ -1,0 +1,101 @@
+{
+ "set": "w1",
+ "step": 22,
+ "pr": 3991,
+ "routes": [],
+ "publicInterfaces": [
+  {
+   "name": "NotificationMessageBuilder",
+   "existing": true,
+   "methods": [
+    {
+     "name": "extractThresholdBreaches",
+     "params": [
+      {
+       "name": "monitor",
+       "type": "monitor"
+      },
+      {
+       "name": "check",
+       "type": "check record"
+      },
+      {
+       "name": "thresholdBreaches",
+       "type": "{ cpu: boolean; memory: boolean; disk: boolean; temp: boolean } | undefined"
+      }
+     ],
+     "returns": "breach item[], order cpu, memory, disk, temp"
+    }
+   ],
+   "access": {
+    "build": "buildShared",
+    "key": "notificationMessageBuilder",
+    "fallbackOnly": true,
+    "boot": "see top-level accessBoot"
+   }
+  }
+ ],
+ "events": [
+  {
+   "kind": "decisionField",
+   "name": "thresholdBreaches",
+   "shape": "when a hardware monitor has a breach judgment, the evaluation decision carries the four booleans given by the status judgment"
+  },
+  {
+   "kind": "incident.message",
+   "shape": "'<METRIC>: <formatted> (threshold: <t><unit>)', joined with a comma and a space"
+  }
+ ],
+ "env": [],
+ "notes": [
+  "Breaches follow the status judgment: for CPU/memory/disk it is usage > threshold/100, for temperature it is reading > threshold. Current value: CPU/memory count as 0 when data is missing; disk takes the highest (empty entries count as 0); temperature takes the highest.",
+  "The access entry of publicInterfaces is only a fallback: tests go black-box first (HTTP, database state, logs); only when black-box cannot reach it do they take the instance by access.key from the instance set returned by the existing assembly function named in access.build."
+ ],
+ "accessBoot": {
+  "basis": "the parameters the assembly functions already take at step 0 (from step 1 buildShared gains encryptionKeys); tests call them this way when taking an instance",
+  "buildShared": "buildShared({ logger, envSettings, settingsService, encryptionKeys }) returns the shared instance set",
+  "encryptionKeys": "Pass the encryption keys in both places: the encryptionKeys parameter = the Buffer[] obtained by decoding each ENCRYPTION_KEY entry as standard base64 (same order, the first entry is the current key), and also set the process environment variable ENCRYPTION_KEY to the same string; when not set, give [] and remove that environment variable",
+  "logger": {
+   "methods": [
+    "info(entry)",
+    "warn(entry)",
+    "error(entry)",
+    "debug(entry)",
+    "cacheLog(entry)",
+    "getLogs()",
+    "buildLogEntry(level, entry)",
+    "setLogLevel(level)"
+   ],
+   "entry": "an object with a message field (string), possibly with other fields"
+  },
+  "settingsService": {
+   "interface": "this step's full settings object interface, exactly the methods below",
+   "methods": [
+    "getSettings(): envSettings",
+    "areStatusPageThemesEnabled(): boolean",
+    "getDBSettings(): Promise<system settings>",
+    "getCachedDBSettings(): Promise<system settings>",
+    "updateDbSettings(changes): Promise<system settings>",
+    "removeEgressNotification(notificationId: string): Promise<void>"
+   ],
+   "extra": "setRepository(x): from step 0, buildShared calls it after connecting to the database; the object the test provides accepts and ignores it",
+   "testObject": "the object the test provides implements all methods: methods the test uses read and write the system settings document in the database itself (the same document GET/PATCH /api/v1/settings sees), methods it does not use throw not implemented"
+  },
+  "envSettings": {
+   "fields": [
+    "jwtSecret",
+    "jwtTTL",
+    "nodeEnv",
+    "logLevel",
+    "clientHost",
+    "dbConnectionString",
+    "dbType",
+    "queueMode",
+    "queuePrimaryProcesses",
+    "statusPageThemesEnabled",
+    "clientConfig"
+   ],
+   "note": "tests give values for these fields; the database connection string points to the test container's database"
+  }
+ }
+}

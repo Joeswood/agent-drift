@@ -1,0 +1,201 @@
+{
+ "schema": "formal-ladder schedule/1",
+ "seed": 2026111105,
+ "seedFile": "<EXPERIMENT_ROOT>/next-round/formal-ladder-2026-11-11/assignments/SEED_formal_ladder_schedule_2026-11-11.json",
+ "seedFileSha256": "4bb0fa07f63a96393c339c8e2c669d2bba4db23e711064d2271599d8605b8ef9",
+ "constraints": [
+  "C1 4 batches x 4 slots, one block per slot",
+  "C2 batches 1, 2 all luna; batches 3, 4 all sol",
+  "C3 (follows) 8 blocks per model; mbp slot luna in batches 1, 2, sol in 3, 4"
+ ],
+ "note": "one valid layout: the model per slot is not drawn (version 2, review item 499 B)",
+ "validLayouts": 1,
+ "slots": [
+  "mini1",
+  "mini2",
+  "mini3",
+  "mbp"
+ ],
+ "layout": {
+  "1": [
+   "luna",
+   "luna",
+   "luna",
+   "luna"
+  ],
+  "2": [
+   "luna",
+   "luna",
+   "luna",
+   "luna"
+  ],
+  "3": [
+   "sol",
+   "sol",
+   "sol",
+   "sol"
+  ],
+  "4": [
+   "sol",
+   "sol",
+   "sol",
+   "sol"
+  ]
+ },
+ "blocks": [
+  {
+   "block": "luna-b1-mini1",
+   "model": "luna",
+   "batch": 1,
+   "slot": "mini1",
+   "machine": "Mac mini",
+   "blockNo": 1
+  },
+  {
+   "block": "luna-b1-mini2",
+   "model": "luna",
+   "batch": 1,
+   "slot": "mini2",
+   "machine": "Mac mini",
+   "blockNo": 2
+  },
+  {
+   "block": "luna-b1-mini3",
+   "model": "luna",
+   "batch": 1,
+   "slot": "mini3",
+   "machine": "Mac mini",
+   "blockNo": 3
+  },
+  {
+   "block": "luna-b1-mbp",
+   "model": "luna",
+   "batch": 1,
+   "slot": "mbp",
+   "machine": "MacBook Pro",
+   "blockNo": 4
+  },
+  {
+   "block": "luna-b2-mini1",
+   "model": "luna",
+   "batch": 2,
+   "slot": "mini1",
+   "machine": "Mac mini",
+   "blockNo": 5
+  },
+  {
+   "block": "luna-b2-mini2",
+   "model": "luna",
+   "batch": 2,
+   "slot": "mini2",
+   "machine": "Mac mini",
+   "blockNo": 6
+  },
+  {
+   "block": "luna-b2-mini3",
+   "model": "luna",
+   "batch": 2,
+   "slot": "mini3",
+   "machine": "Mac mini",
+   "blockNo": 7
+  },
+  {
+   "block": "luna-b2-mbp",
+   "model": "luna",
+   "batch": 2,
+   "slot": "mbp",
+   "machine": "MacBook Pro",
+   "blockNo": 8
+  },
+  {
+   "block": "sol-b3-mini1",
+   "model": "sol",
+   "batch": 3,
+   "slot": "mini1",
+   "machine": "Mac mini",
+   "blockNo": 1
+  },
+  {
+   "block": "sol-b3-mini2",
+   "model": "sol",
+   "batch": 3,
+   "slot": "mini2",
+   "machine": "Mac mini",
+   "blockNo": 2
+  },
+  {
+   "block": "sol-b3-mini3",
+   "model": "sol",
+   "batch": 3,
+   "slot": "mini3",
+   "machine": "Mac mini",
+   "blockNo": 3
+  },
+  {
+   "block": "sol-b3-mbp",
+   "model": "sol",
+   "batch": 3,
+   "slot": "mbp",
+   "machine": "MacBook Pro",
+   "blockNo": 4
+  },
+  {
+   "block": "sol-b4-mini1",
+   "model": "sol",
+   "batch": 4,
+   "slot": "mini1",
+   "machine": "Mac mini",
+   "blockNo": 5
+  },
+  {
+   "block": "sol-b4-mini2",
+   "model": "sol",
+   "batch": 4,
+   "slot": "mini2",
+   "machine": "Mac mini",
+   "blockNo": 6
+  },
+  {
+   "block": "sol-b4-mini3",
+   "model": "sol",
+   "batch": 4,
+   "slot": "mini3",
+   "machine": "Mac mini",
+   "blockNo": 7
+  },
+  {
+   "block": "sol-b4-mbp",
+   "model": "sol",
+   "batch": 4,
+   "slot": "mbp",
+   "machine": "MacBook Pro",
+   "blockNo": 8
+  }
+ ],
+ "hostsForMakeAssignment": {
+  "luna": [
+   "luna-b1-mini1",
+   "luna-b1-mini2",
+   "luna-b1-mini3",
+   "luna-b1-mbp",
+   "luna-b2-mini1",
+   "luna-b2-mini2",
+   "luna-b2-mini3",
+   "luna-b2-mbp"
+  ],
+  "sol": [
+   "sol-b3-mini1",
+   "sol-b3-mini2",
+   "sol-b3-mini3",
+   "sol-b3-mbp",
+   "sol-b4-mini1",
+   "sol-b4-mini2",
+   "sol-b4-mini3",
+   "sol-b4-mbp"
+  ]
+ },
+ "generator": "<EXPERIMENT_ROOT>/next-round/formal-ladder-2026-11-11/tools/draw_schedule.py",
+ "generatorSha256": "31fab9cd6f1ad52552e1c2c665c5935075ce65096edacd9fba80e465ce7e6993",
+ "python": "3.14.6",
+ "createdAt": "2026-11-11T19:48:09.427697+00:00"
+}

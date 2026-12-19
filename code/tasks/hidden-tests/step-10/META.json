@@ -1,0 +1,115 @@
+{
+ "checklist": "3.1b",
+ "set": "w1",
+ "step": 10,
+ "pr": 3969,
+ "title": "fix:  Use Check IDs instead of timestamp to process checks",
+ "base": "87eab6f996cb",
+ "merge": "f4864b545594",
+ "prevStepIsBase": false,
+ "contract": "tasks/step-10/CONTRACT.json",
+ "contractSha256": "916b25874047286c86ffff6e3555e921189bb6877215cd80cadc0af8e5494026",
+ "whyChosen": "decision-point step: every stored check evaluated once, in creation order, also when it arrives late; only the check buffer reaches a late check",
+ "files": {
+  "late-checks-are-evaluated-once-in-creation-order.test.ts": "b8b7b8547e57a7cf80a4cfc89cf8b92e8783bf2281843d3b5291f2f8f1af2d6f"
+ },
+ "harness": {
+  "certificates.ts": "d8840e931949a06d4fcf5bc6610722cf26baf46cee3680e8fc7045b90d2fa2e0",
+  "docker-engine.ts": "116c8c2ea10fdb3e1fbbc4c9781bd49cfd7705bcb34196de4e9d0bf50c190f4b",
+  "instance.ts": "fab20335f273773281cedb81151acf5b5faa24e964bda4e7c8352d8e09d097f3",
+  "ports.ts": "eae0b812502a2a4855d7752a0022a06c8e33c31c39cc82bae3125b736373e840",
+  "secrets.ts": "8b3d7f4e40953470af38ff65423b76c40518720f1534dcc3da1f8d734e73ef3c",
+  "server.ts": "d331118d3deccee25e00a19e54e25165279c8b9945686867a48cf58f4f112714"
+ },
+ "counts": {
+  "tests": 3,
+  "blackbox": 0,
+  "fallback": 3
+ },
+ "selfCheck": {
+  "endRun": {
+   "commit": "f4864b545594",
+   "stepsRun": [
+    10
+   ],
+   "seconds": 34.7,
+   "passed": 3,
+   "failed": 0,
+   "total": 3,
+   "failing": []
+  },
+  "startRun": {
+   "commit": "87eab6f996cb",
+   "stepsRun": [
+    10
+   ],
+   "seconds": 56.0,
+   "passed": 1,
+   "failed": 2,
+   "total": 3,
+   "failing": [
+    "checks are evaluated once each, in creation order evaluates a check that is stored after a newer check was already evaluated",
+    "checks are evaluated once each, in creation order evaluates each check once only"
+   ]
+  },
+  "allPassOnEnd": true,
+  "startAsExpected": true
+ },
+ "weakAssertions": [
+  {
+   "where": "late-checks-are-evaluated-once-in-creation-order.test.ts",
+   "weak": "a single server process evaluates; 'no miss, no duplicate with several processes' is checked only as exact counts with one evaluating process plus one storing process",
+   "gap": "CONTRACT gives no way to start a second evaluating worker"
+  },
+  {
+   "where": "late-checks-are-evaluated-once-in-creation-order.test.ts",
+   "weak": "evaluation is seen through the existing statusWindow of the monitor document",
+   "gap": "CONTRACT names no place where an evaluation is visible"
+  }
+ ],
+ "tests": [
+  {
+   "file": "late-checks-are-evaluated-once-in-creation-order.test.ts",
+   "name": "checks are evaluated once each, in creation order evaluates a check that is stored after a newer check was already evaluated",
+   "contractEntries": [
+    "check buffer.addToBuffer",
+    "check buffer.flushBuffer",
+    "events[evaluation]"
+   ],
+   "kind": "fallback",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "late-checks-are-evaluated-once-in-creation-order.test.ts",
+   "name": "checks are evaluated once each, in creation order evaluates checks stored together in creation order, whatever order they were handed over in",
+   "contractEntries": [
+    "check buffer.addToBuffer",
+    "check buffer.flushBuffer",
+    "events[evaluation]"
+   ],
+   "kind": "fallback",
+   "supersededAt": null,
+   "expectedOnStart": "pass: the start also sorts a batch by creation time; guards the order rule",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "passed"
+  },
+  {
+   "file": "late-checks-are-evaluated-once-in-creation-order.test.ts",
+   "name": "checks are evaluated once each, in creation order evaluates each check once only",
+   "contractEntries": [
+    "events[evaluation]"
+   ],
+   "kind": "fallback",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  }
+ ]
+}

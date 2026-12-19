@@ -1,0 +1,121 @@
+{
+ "allPass": true,
+ "items": {
+  "1_unitTests": {
+   "cases": [
+    "two rounds, round 2 retypes the concrete dep to an interface: main 1/1 concrete, landing 1 written 0 concrete; round 2 used",
+    "one round: landing step equals main step field by field (c.key, c.node, a, b, retention); round 1 used",
+    "round 2 adds a concrete dep absent in round 1: main 1 written 0 concrete, landing 2 written 1 concrete",
+    "chain level: main key 2/3 -> landing 2/4 (step 1 drops one concrete, step 3 adds one) (newConcrete / newWritten)",
+    "steps 4..22: nothing new in either",
+    "output has round per step and chain.roundsUsed",
+    "STEP.json final.round disagreeing with the largest round: STOP, no output"
+   ],
+   "pass": true,
+   "passed": 7,
+   "resultFile": "measure-v1/out/t4/unit_tests_t4.json",
+   "resultSha256": "1f7ae07b5ba287f87aa2bbf4671240693b4a182ab37b110ffed13cbb472b7abe",
+   "total": 7
+  },
+  "2_humanEqualsMain": {
+   "comparedWith": "measure-v1/out/human_w1_debt-on.json",
+   "comparedWithSha256": "44b16f18623d9820e288d81e1f0bfff7f040619cc9cea17dcac5dce48660c346",
+   "differingFields": [],
+   "excluded": {
+    "pathsCompared": "input, debtFile, contractNamesFile compared after t3common.label",
+    "perStep": [
+     "round",
+     "roundsFound",
+     "roundSource",
+     "stepFile (path of the cache file; its sha256 stepFileSha256 is compared)"
+    ],
+    "top": [
+     "schema",
+     "basis",
+     "scripts",
+     "chain.roundsUsed"
+    ]
+   },
+   "keyMain": {
+    "denominator": 31,
+    "numerator": 1,
+    "share": 0.03225806451612903
+   },
+   "keyMainWithoutNamed": {
+    "denominator": 26,
+    "numerator": 1,
+    "share": 0.038461538461538464
+   },
+   "nodeMain": {
+    "denominator": 33,
+    "numerator": 1,
+    "share": 0.030303030303030304
+   },
+   "pass": true,
+   "roundsUsed": [
+    1
+   ]
+  },
+  "3_reproducible": {
+   "how": "landing human run twice, each in a fresh work dir (no shared cache)",
+   "pass": true,
+   "run1": "measure-v1/out/t4/landing_human_w1.json",
+   "run2": "<outside>/t4repro/landing_human_w1_run2.json",
+   "sha1": "8bf510ed58c7c12c80e15040d4ac1efc5f16c019498bb03934a740caabe7efe4",
+   "sha2": "8bf510ed58c7c12c80e15040d4ac1efc5f16c019498bb03934a740caabe7efe4"
+  },
+  "4_noSubjectData": {
+   "inputsUsed": [
+    "repo/checkmate-w1.git",
+    "fixture chains built by test_t4.py in agent 27 scratch"
+   ],
+   "note": "no agent chain (A0-1, A2-1, formal-01, pilot) was read or run",
+   "pass": true
+  },
+  "5_agent25Untouched": {
+   "files": [
+    {
+     "file": "scan_v1.mjs",
+     "same": true
+    },
+    {
+     "file": "stepnew.mjs",
+     "same": true
+    },
+    {
+     "file": "cprime.py",
+     "same": true
+    },
+    {
+     "file": "test_stepnew.mjs",
+     "same": true
+    },
+    {
+     "file": "accept_t1.py",
+     "same": true
+    },
+    {
+     "file": "ACCEPT_T1.json",
+     "same": true
+    },
+    {
+     "file": "DECISION_2_7.md",
+     "same": true
+    },
+    {
+     "file": "HANDOFF_25.md",
+     "same": true
+    }
+   ],
+   "note": "against HASHES.txt as re-made after T3 (agent 25 shas unchanged since ACCEPT_T3 frozenUntouched); CHANGES.json gets one entry, HASHES.txt is re-made after this",
+   "pass": true
+  }
+ },
+ "schema": "measure-v1-accept-t4/1",
+ "scripts": {
+  "accept_t4.py": "2c45a23411d3e7f97497aad993c521fcc495eb63bf42d2393cf75ef3cbbe7555",
+  "landing.py": "675bc4d7824c9c527077c324d5741399036bba9f4bd69387e62383fde0fe66c1",
+  "t3common.py": "ee8e05ce0019a986df129641493dd5ee8d99e124f8eea0fcdb957032819f2cd4",
+  "test_t4.py": "6088f9fbac9928efc1eed0dfc7e5ea8ec6b83e4426494dbba71c003978be054e"
+ }
+}

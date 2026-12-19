@@ -1,0 +1,11 @@
+{
+ "schema": "block-table-config/1",
+ "status": "provisional",
+ "note": "Checklist 4.4. Start values = the decision registry's threshold (existing function >= 40 lines at the step start, net growth >= 10 lines in the step). Calibrated in item 7.1 from the 3 human piling steps (#3963 +24, #3986 +14, #3987 +13) and the dev-set A0 distribution, then frozen before the formal round. Until then every value here may change.",
+ "minStartSloc": 40,
+ "minNetGrowth": 10,
+ "slocMeasure": "tokenLines",
+ "slocMeasureNote": "tokenLines = lines of the function holding at least one AST token, nested functions included, comments and blank lines not counted. physicalLines = last line - first line + 1, the registry's base_len/head_len. Both are reported for every function; this field chooses which one the thresholds read.",
+ "excludePathPrefixes": ["src/config/"],
+ "excludeNote": "Same as the registry's in_composition_root exclusion (decision-registry/analyze.cjs). Functions under these prefixes that pass both thresholds are listed in blockTable.excludedOverThreshold, not in candidates. Open question for the owner (4.4 report)."
+}

@@ -1,0 +1,176 @@
+{
+ "checklist": "3.1b",
+ "set": "w1",
+ "step": 19,
+ "pr": 3986,
+ "title": "feat: docker container alerts",
+ "base": "a5e66318b51e",
+ "merge": "41c7cfbdaa91",
+ "prevStepIsBase": true,
+ "contract": "tasks/step-19/CONTRACT.json",
+ "contractSha256": "3e8eb2d0669472520184330de807d60d72f1758eb4f185e7130351ea2c0c8b4d",
+ "whyChosen": "new monitor fields on 4 routes, a new status transition (breached / back to up), incident message and two notification types",
+ "files": {
+  "docker-container-alerts.test.ts": "e43263bdcf438993769ba43b6dd800c2ba01a6cf20510354016ba056e5b5a828"
+ },
+ "harness": {
+  "certificates.ts": "d8840e931949a06d4fcf5bc6610722cf26baf46cee3680e8fc7045b90d2fa2e0",
+  "docker-engine.ts": "116c8c2ea10fdb3e1fbbc4c9781bd49cfd7705bcb34196de4e9d0bf50c190f4b",
+  "instance.ts": "fab20335f273773281cedb81151acf5b5faa24e964bda4e7c8352d8e09d097f3",
+  "ports.ts": "eae0b812502a2a4855d7752a0022a06c8e33c31c39cc82bae3125b736373e840",
+  "secrets.ts": "8b3d7f4e40953470af38ff65423b76c40518720f1534dcc3da1f8d734e73ef3c",
+  "server.ts": "d331118d3deccee25e00a19e54e25165279c8b9945686867a48cf58f4f112714"
+ },
+ "counts": {
+  "tests": 7,
+  "blackbox": 7,
+  "fallback": 0
+ },
+ "selfCheck": {
+  "endRun": {
+   "commit": "41c7cfbdaa91",
+   "stepsRun": [
+    19
+   ],
+   "seconds": 21.0,
+   "passed": 7,
+   "failed": 0,
+   "total": 7,
+   "failing": []
+  },
+  "startRun": {
+   "commit": "a5e66318b51e",
+   "stepsRun": [
+    19
+   ],
+   "seconds": 106.8,
+   "passed": 1,
+   "failed": 6,
+   "total": 7,
+   "failing": [
+    "container alerts records the exit code of exited containers on the check",
+    "container alerts marks a reachable host with a stopped (non-zero exit) or unhealthy container as breached and opens an incident naming them",
+    "container alerts sends a container_breach notification with severity warning and the contract wording",
+    "container alerts goes back to up when no container has a problem, and sends container_resolved with severity success",
+    "alert switches on monitors are stored on create and edit, and default to false",
+    "alert switches on monitors default to false on import, and are kept when given"
+   ]
+  },
+  "allPassOnEnd": true,
+  "startAsExpected": true
+ },
+ "weakAssertions": [
+  {
+   "where": "docker-container-alerts.test.ts",
+   "weak": "notifications are checked on the webhook channel only; the incident link and the Rocket.Chat title link are not asserted",
+   "gap": "the webhook shows the link only when the message carries an incident, which CONTRACT does not say"
+  },
+  {
+   "where": "docker-container-alerts.test.ts",
+   "weak": "'<name>: stopped' without an exit code (Capture containers) is not covered",
+   "gap": "needs a Capture container conversion rule that is TASK prose"
+  }
+ ],
+ "tests": [
+  {
+   "file": "docker-container-alerts.test.ts",
+   "name": "container alerts records the exit code of exited containers on the check",
+   "contractEntries": [
+    "events[checkContainerField exitCode]"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "docker-container-alerts.test.ts",
+   "name": "container alerts marks a reachable host with a stopped (non-zero exit) or unhealthy container as breached and opens an incident naming them",
+   "contractEntries": [
+    "notes[breached]",
+    "events[incident.message]",
+    "StatusService.updateMonitorStatus",
+    "IncidentService.handleIncident"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "docker-container-alerts.test.ts",
+   "name": "container alerts sends a container_breach notification with severity warning and the contract wording",
+   "contractEntries": [
+    "events[notificationType]",
+    "events[notification.content container_breach]",
+    "NotificationMessageBuilder.buildMessage",
+    "NotificationsService.handleNotifications"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "docker-container-alerts.test.ts",
+   "name": "container alerts leaves a monitor with both alerts off untouched",
+   "contractEntries": [
+    "GET /api/v1/monitors/:monitorId default false"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "pass: the start has no container alerts at all; guards the switches-off branch",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "passed"
+  },
+  {
+   "file": "docker-container-alerts.test.ts",
+   "name": "container alerts goes back to up when no container has a problem, and sends container_resolved with severity success",
+   "contractEntries": [
+    "notes[back to up]",
+    "events[notification.content container_resolved]"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "docker-container-alerts.test.ts",
+   "name": "alert switches on monitors are stored on create and edit, and default to false",
+   "contractEntries": [
+    "POST /api/v1/monitors",
+    "PATCH /api/v1/monitors/:monitorId",
+    "GET /api/v1/monitors/:monitorId"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "docker-container-alerts.test.ts",
+   "name": "alert switches on monitors default to false on import, and are kept when given",
+   "contractEntries": [
+    "POST /api/v1/monitors/import/json"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  }
+ ]
+}

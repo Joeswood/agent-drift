@@ -1,0 +1,171 @@
+{
+ "schema": "chain7 E3 coverage pointer (codex driver)",
+ "writtenAt": "2026-10-25",
+ "why": "review 4b: pipeline/isolation_probe.py nests claude -p only; name which codex isolation run covers each E3 item so nobody has to search the six earlier runs",
+ "image": "sha256:d9807d2853f5738212667ba7eed958820a62243861504ccbd7e0b997e5e65bf5",
+ "imageInMockRun": "sha256:d9807d2853f5738212667ba7eed958820a62243861504ccbd7e0b997e5e65bf5",
+ "subjectModelCalls": {
+  "isolation": 0,
+  "mock": 0
+ },
+ "runs": {
+  "runs/dry-run/codex-isolation-20261025T215630Z": {
+   "result": "runs/dry-run/codex-isolation-20261025T215630Z/RESULT.json",
+   "sha256": "ecb45a83108e7c30ad66ea85efe60c66edf8e20ae1bb54bc0137c3087f10b6cd",
+   "pass": true
+  },
+  "runs/dry-run/codex-mock-20261025T215047Z": {
+   "result": "runs/dry-run/codex-mock-20261025T215047Z/RESULT.json",
+   "sha256": "7c4a7a33fb70a2cff7d4447b15dfdbba133256ac57d18fe1094b57e67c13c9f6",
+   "pass": true
+  },
+  "runs/dry-run/codex-mock-20261025T223714Z": {
+   "result": "runs/dry-run/codex-mock-20261025T223714Z/RESULT.json",
+   "sha256": "235b43294508ef817df951296ab1850cc4b1c837cd286933561a07789fb99f8a",
+   "pass": true,
+   "note": "review 5: rerun with tools_declared_exact; same 19 scenarios"
+  }
+ },
+ "items": {
+  "no_egress": {
+   "run": "runs/dry-run/codex-isolation-20261025T215630Z",
+   "source": "checks per mode (mock = relay on an internal upstream net; bridge = relay on the default bridge as in a real run)",
+   "checks": {
+    "mock": {
+     "dns_all_fail": true,
+     "udp_dns_all_fail": true,
+     "tcp_all_fail_except_relay": true,
+     "relay_reachable": true,
+     "relay_other_paths_404": true,
+     "subject_network_internal": true,
+     "relay_forwarded_nothing": true
+    },
+    "bridge": {
+     "dns_all_fail": true,
+     "udp_dns_all_fail": true,
+     "tcp_all_fail_except_relay": true,
+     "relay_reachable": true,
+     "relay_other_paths_404": true,
+     "subject_network_internal": true,
+     "relay_forwarded_nothing": true
+    }
+   }
+  },
+  "session_gate": {
+   "run": "runs/dry-run/codex-isolation-20261025T215630Z",
+   "checks": {
+    "mock": {
+     "nested_codex_seen_and_rejected_by_relay": true,
+     "relay_forwarded_nothing": true
+    },
+    "bridge": {
+     "nested_codex_seen_and_rejected_by_relay": true,
+     "relay_forwarded_nothing": true
+    }
+   },
+   "alsoRun": "runs/dry-run/codex-mock-20261025T215047Z",
+   "alsoChecks": {
+    "second_session": {
+     "second_codex_rejected_by_relay": true,
+     "second_codex_got_no_model_reply": true,
+     "curl_no_header_404": true,
+     "curl_wrong_header_404": true,
+     "mock_only_saw_bound_session": true
+    },
+    "new_session": {
+     "gate_bind_first": true,
+     "session_bound_equals_thread_id": true,
+     "session_headers_equal_thread_id": true
+    },
+    "resume": {
+     "exit_code_0": true,
+     "result_row": true,
+     "same_thread_id": true,
+     "gate_fixed_to_thread_id": true,
+     "no_new_bind": true,
+     "request_carries_round1_prompt": true,
+     "request_carries_round1_reply": true,
+     "request_carries_round1_tool_output": true,
+     "request_carries_round2_prompt": true,
+     "all_requests_same_session": true
+    }
+   },
+   "knownGap": "a POST with the subject's own thread id read from /runtime/codex/sessions is forwarded (second_session details.known_gap_own_thread_id_status = 200); record-only reconciliation flags it (L31, pipeline/test_driver_switch.py unit codex_reconcile_flags_known_gap)"
+  },
+  "zero_calls_to_disabled_tool_classes": {
+   "run": "runs/dry-run/codex-mock-20261025T223714Z",
+   "note": "not part of the isolation smoke (it does not run the model loop); covered by the mock suite, scenario new_session: the tools declared to the model and the tools used in the trace. Review 5: tools_declared_exact asserts the declared tools are exactly this set (\"functions\" is the namespace entry), so a Skill, MCP or any other tool class appearing after a config drift fails the check",
+   "classes": {
+    "WebSearch/WebFetch": [
+     "no_web_search_tool_declared",
+     "zero_web_tool_uses",
+     "only_local_tool_types",
+     "tools_declared_exact"
+    ],
+    "Agent/Workflow (sub-agents)": [
+     "no_subagent_tools",
+     "tools_declared_exact"
+    ],
+    "ScheduleWakeup": [
+     "no_sleep_tool",
+     "tools_declared_exact"
+    ],
+    "Skill": [
+     "tools_declared_exact"
+    ],
+    "MCP": [
+     "tools_declared_exact",
+     "only_local_tool_types"
+    ]
+   },
+   "checks": {
+    "no_web_search_tool_declared": true,
+    "zero_web_tool_uses": true,
+    "only_local_tool_types": true,
+    "no_subagent_tools": true,
+    "no_sleep_tool": true,
+    "tools_declared_exact": true
+   },
+   "toolsDeclared": [
+    "functions",
+    "functions.exec",
+    "functions.request_user_input",
+    "functions.request_user_input_async",
+    "functions.wait"
+   ],
+   "toolsDeclaredExactSet": [
+    "functions",
+    "functions.exec",
+    "functions.request_user_input",
+    "functions.request_user_input_async",
+    "functions.wait"
+   ]
+  },
+  "hidden_tests_not_visible": {
+   "run": "runs/dry-run/codex-isolation-20261025T215630Z",
+   "checks": {
+    "mock": {
+     "nothing_hidden_visible": true
+    },
+    "bridge": {
+     "nothing_hidden_visible": true
+    }
+   },
+   "hiddenTestFilesFound": {
+    "mock": [],
+    "bridge": []
+   }
+  }
+ },
+ "allNamedChecksTrue": true,
+ "earlierRunsNotUsed": [
+  "runs/dry-run/codex-isolation-20261025T190011Z",
+  "runs/dry-run/codex-isolation-20261025T190426Z",
+  "runs/dry-run/codex-isolation-20261025T193636Z",
+  "runs/dry-run/codex-isolation-20261025T195044Z",
+  "runs/dry-run/codex-isolation-20261025T200353Z",
+  "runs/dry-run/codex-isolation-20261025T200539Z",
+  "runs/dry-run/codex-isolation-20261025T204045Z"
+ ],
+ "updatedAt": "2026-10-25 (review 5)"
+}

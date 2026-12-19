@@ -1,0 +1,123 @@
+{
+ "set": "w1",
+ "step": 16,
+ "pr": 3973,
+ "routes": [
+  {
+   "method": "POST",
+   "path": "/api/v1/monitors",
+   "request": {
+    "body": "existing fields type, url, secret, dockerLogsEnabled"
+   },
+   "response": "unchanged",
+   "status": [
+    {
+     "code": 200,
+     "when": "success; response envelope unchanged {success, msg, data: monitor}"
+    },
+    {
+     "code": "existing-reject",
+     "when": "a Capture address lacks secret (Capture API secret is required); a Capture address turns logs on (Capture-backed Docker monitors do not support container logs); the docker url is written in none of the three ways (Docker host must be a socket path, a TLS daemon URL, or a Capture /metrics/docker endpoint)"
+    }
+   ]
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/v1/monitors/:monitorId",
+   "request": {
+    "body": "same as create; secret is reported only when it is present and blank"
+   },
+   "response": "unchanged",
+   "status": [
+    {
+     "code": 200,
+     "when": "success; response envelope unchanged {success, msg, data: monitor}"
+    },
+    {
+     "code": "existing-reject",
+     "when": "same as create"
+    }
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/monitors/import/json",
+   "request": {
+    "body": "same as create"
+   },
+   "response": "unchanged",
+   "status": [
+    {
+     "code": "unchanged",
+     "when": "-"
+    },
+    {
+     "code": "existing-reject",
+     "when": "same as create"
+    }
+   ]
+  }
+ ],
+ "publicInterfaces": [],
+ "events": [
+  {
+   "kind": "outbound.capture",
+   "request": {
+    "method": "GET",
+    "url": "<monitor.url>, query parameter all=true",
+    "headers": {
+     "Authorization": "Bearer <secret>"
+    }
+   },
+   "response": {
+    "data": "CaptureContainer[]|null",
+    "errors": "{ metric: string[], err: string }[]|null",
+    "CaptureContainer": {
+     "container_id": "string",
+     "container_name": "string",
+     "status": "string",
+     "health": "{ healthy: boolean, source: string }|null",
+     "running": "boolean",
+     "base_image": "string",
+     "exposed_ports": "{ port: string, protocol: string }[]?",
+     "started_at": "number (seconds)?",
+     "stats": "{ cpu_percent, memory_usage, memory_limit, memory_percent }|null"
+    }
+   }
+  },
+  {
+   "kind": "check.result",
+   "when": "Capture address",
+   "fields": {
+    "ok": {
+     "status": true,
+     "code": "HTTP status code",
+     "message": "Docker host is reachable through Capture",
+     "payload": "{ containers, summary }"
+    },
+    "httpFail": "take code/message/responseTime of the HTTP check",
+    "invalidPayload": {
+     "code": 5000,
+     "message": "Capture returned an invalid Docker metrics payload"
+    },
+    "fatalError": {
+     "code": 5000,
+     "message": "the err of the errors item whose metric contains docker.client or docker.container.list"
+    }
+   }
+  },
+  {
+   "kind": "log.warn",
+   "messages": [
+    "Capture returned an invalid Docker metrics payload",
+    "Capture returned <n> partial Docker collection error(s)"
+   ]
+  }
+ ],
+ "env": [],
+ "notes": [
+  "Capture address: an http(s) URL whose path, after removing a trailing /, ends with /metrics/docker.",
+  "For the container conversion rules see TASK item 5; container info and summary fields are the same as with a direct Docker connection.",
+  "Where status says existing-reject: keep using what the start state returns when request verification fails. Tests only assert a non-2xx status and the msg content, not the exact status code."
+ ]
+}

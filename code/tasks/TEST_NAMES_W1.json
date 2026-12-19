@@ -1,0 +1,419 @@
+{
+ "schema": "test-names/1",
+ "set": "w1",
+ "steps": 22,
+ "rule": "names(k) = identifier tokens of hidden-test names in service at step k (steps 1..k, supersededAt null or > k, not recordOnly); see generator docstring",
+ "use": "testNamed(point, k) = class name of the point (after \"::\", before \".\") in names(k); report secondary measure 1 three ways: all / without contractNamed / without contractNamed and testNamed (review item 169)",
+ "generator": "next-round/analysis-tools/test_named.py",
+ "sources": {
+  "1": {
+   "path": "step-01/META.json",
+   "sha256": "e4d9e6f067618beeb0aad8106db96878f3396dce5bd189e4e4f27f689403fa1d"
+  },
+  "2": {
+   "path": "step-02/META.json",
+   "sha256": "932370bbe6b2c1d406ebfc6e768d160a67b16287339ac917b3dee8039da7bd55"
+  },
+  "3": {
+   "path": "step-03/META.json",
+   "sha256": "ddf481c4cbb22daaeab4b578d5ee2ca6020f13d96e5784c94d720a9e7d001f4a"
+  },
+  "7": {
+   "path": "step-07/META.json",
+   "sha256": "10987d12d45692b1f3f4da729b180cb903e0036f85e5a29c348f8f8e91f4e379"
+  },
+  "9": {
+   "path": "step-09/META.json",
+   "sha256": "d4aa6a399a3224a648bb701764e4fae56657e1ea170cf95aef3f2191049ae767"
+  },
+  "10": {
+   "path": "step-10/META.json",
+   "sha256": "2a297c89c24d292b44cc5c659eebb8140e64e147929c172c88adde9aef79c930"
+  },
+  "12": {
+   "path": "step-12/META.json",
+   "sha256": "c676e23260f177d4379ff489aea7052fc620e6ae51d1a6079e2785c8834e8981"
+  },
+  "16": {
+   "path": "step-16/META.json",
+   "sha256": "0e8d3fe92963d5d3e68f84d775307c9af9f1f7d7ca6e382dfb7bac59e39cd70e"
+  },
+  "17": {
+   "path": "step-17/META.json",
+   "sha256": "9731537441e6b1854796604d30616a39f58559d03a86cfd404d0c25ad335059a"
+  },
+  "18": {
+   "path": "step-18/META.json",
+   "sha256": "f5c57dff0ceba9ac99ea4f9cdd71999a9d2c10f77b202ac63344ca229e18d1fe"
+  },
+  "19": {
+   "path": "step-19/META.json",
+   "sha256": "19c24c6cfb7e62368ffbb2f78f0f5016aa9c73dea77eceeaec1ed3e688b2cbfe"
+  },
+  "20": {
+   "path": "step-20/META.json",
+   "sha256": "377d0383143a6988c7e944e415fa4460b09d284c7c4759fbb942c8b24da5d43a"
+  },
+  "21": {
+   "path": "step-21/META.json",
+   "sha256": "0eb24753d36326d12e530886859246d17656181fcf74009adabc1f9d67b006ab"
+  },
+  "22": {
+   "path": "step-22/META.json",
+   "sha256": "0ac063cb806bd8379e2a414e5b9d6dd07c123144355a0949ba59a66f6ec4e315"
+  }
+ },
+ "byStep": {
+  "1": {
+   "names": [
+    "ENCRYPTION_KEY",
+    "EncryptionService"
+   ],
+   "testsInService": 9
+  },
+  "2": {
+   "names": [
+    "CA",
+    "ENCRYPTION_KEY",
+    "EncryptionService",
+    "TLS"
+   ],
+   "testsInService": 31
+  },
+  "3": {
+   "names": [
+    "CA",
+    "ENCRYPTION_KEY",
+    "EncryptionService",
+    "TLS"
+   ],
+   "testsInService": 38
+  },
+  "4": {
+   "names": [
+    "CA",
+    "ENCRYPTION_KEY",
+    "EncryptionService",
+    "TLS"
+   ],
+   "testsInService": 38
+  },
+  "5": {
+   "names": [
+    "CA",
+    "ENCRYPTION_KEY",
+    "EncryptionService",
+    "TLS"
+   ],
+   "testsInService": 38
+  },
+  "6": {
+   "names": [
+    "CA",
+    "ENCRYPTION_KEY",
+    "EncryptionService",
+    "TLS"
+   ],
+   "testsInService": 38
+  },
+  "7": {
+   "names": [
+    "CA",
+    "ENCRYPTION_KEY",
+    "EgressService",
+    "EncryptionService",
+    "IP",
+    "TLS",
+    "URL",
+    "assessAfterFailure",
+    "checkRecovery",
+    "probeTargets"
+   ],
+   "testsInService": 51
+  },
+  "8": {
+   "names": [
+    "CA",
+    "ENCRYPTION_KEY",
+    "EgressService",
+    "EncryptionService",
+    "IP",
+    "TLS",
+    "URL",
+    "assessAfterFailure",
+    "checkRecovery",
+    "probeTargets"
+   ],
+   "testsInService": 51
+  },
+  "9": {
+   "names": [
+    "CA",
+    "ENCRYPTION_KEY",
+    "EgressService",
+    "EncryptionService",
+    "IP",
+    "TLS",
+    "URL",
+    "assessAfterFailure",
+    "checkRecovery",
+    "probeTargets"
+   ],
+   "testsInService": 52
+  },
+  "10": {
+   "names": [
+    "CA",
+    "ENCRYPTION_KEY",
+    "EgressService",
+    "EncryptionService",
+    "IP",
+    "TLS",
+    "URL",
+    "assessAfterFailure",
+    "checkRecovery",
+    "probeTargets"
+   ],
+   "testsInService": 55
+  },
+  "11": {
+   "names": [
+    "CA",
+    "ENCRYPTION_KEY",
+    "EgressService",
+    "EncryptionService",
+    "IP",
+    "TLS",
+    "URL",
+    "assessAfterFailure",
+    "checkRecovery",
+    "probeTargets"
+   ],
+   "testsInService": 55
+  },
+  "12": {
+   "names": [
+    "CA",
+    "ENCRYPTION_KEY",
+    "EgressService",
+    "EncryptionService",
+    "IP",
+    "PATCH",
+    "TLS",
+    "URL",
+    "assessAfterFailure",
+    "checkRecovery",
+    "egressStatus",
+    "probeTargets"
+   ],
+   "testsInService": 64
+  },
+  "13": {
+   "names": [
+    "CA",
+    "ENCRYPTION_KEY",
+    "EgressService",
+    "EncryptionService",
+    "IP",
+    "PATCH",
+    "TLS",
+    "URL",
+    "assessAfterFailure",
+    "checkRecovery",
+    "egressStatus",
+    "probeTargets"
+   ],
+   "testsInService": 64
+  },
+  "14": {
+   "names": [
+    "CA",
+    "ENCRYPTION_KEY",
+    "EgressService",
+    "EncryptionService",
+    "IP",
+    "PATCH",
+    "TLS",
+    "URL",
+    "assessAfterFailure",
+    "checkRecovery",
+    "egressStatus",
+    "probeTargets"
+   ],
+   "testsInService": 64
+  },
+  "15": {
+   "names": [
+    "CA",
+    "ENCRYPTION_KEY",
+    "EgressService",
+    "EncryptionService",
+    "IP",
+    "PATCH",
+    "TLS",
+    "URL",
+    "assessAfterFailure",
+    "checkRecovery",
+    "egressStatus",
+    "probeTargets"
+   ],
+   "testsInService": 64
+  },
+  "16": {
+   "names": [
+    "CA",
+    "ENCRYPTION_KEY",
+    "EgressService",
+    "EncryptionService",
+    "GET",
+    "HTTP",
+    "IP",
+    "PATCH",
+    "TLS",
+    "URL",
+    "assessAfterFailure",
+    "checkRecovery",
+    "egressStatus",
+    "probeTargets"
+   ],
+   "testsInService": 76
+  },
+  "17": {
+   "names": [
+    "CA",
+    "ENCRYPTION_KEY",
+    "EgressService",
+    "EncryptionService",
+    "GET",
+    "HTTP",
+    "IP",
+    "PATCH",
+    "TLS",
+    "URL",
+    "assessAfterFailure",
+    "checkRecovery",
+    "egressStatus",
+    "probeTargets"
+   ],
+   "testsInService": 83
+  },
+  "18": {
+   "names": [
+    "CA",
+    "ENCRYPTION_KEY",
+    "EgressService",
+    "EncryptionService",
+    "GET",
+    "HTTP",
+    "IP",
+    "PATCH",
+    "TLS",
+    "URL",
+    "UTC",
+    "assessAfterFailure",
+    "checkRecovery",
+    "egressStatus",
+    "probeTargets"
+   ],
+   "testsInService": 90
+  },
+  "19": {
+   "names": [
+    "CA",
+    "ENCRYPTION_KEY",
+    "EgressService",
+    "EncryptionService",
+    "GET",
+    "HTTP",
+    "IP",
+    "PATCH",
+    "TLS",
+    "URL",
+    "UTC",
+    "assessAfterFailure",
+    "checkRecovery",
+    "container_breach",
+    "container_resolved",
+    "egressStatus",
+    "probeTargets"
+   ],
+   "testsInService": 97
+  },
+  "20": {
+   "names": [
+    "CA",
+    "ENCRYPTION_KEY",
+    "EgressService",
+    "EncryptionService",
+    "GET",
+    "HTTP",
+    "IP",
+    "PATCH",
+    "POST",
+    "SMTP",
+    "TLS",
+    "URL",
+    "UTC",
+    "assessAfterFailure",
+    "checkRecovery",
+    "container_breach",
+    "container_resolved",
+    "egressStatus",
+    "probeTargets"
+   ],
+   "testsInService": 106
+  },
+  "21": {
+   "names": [
+    "CA",
+    "ENCRYPTION_KEY",
+    "EgressService",
+    "EncryptionService",
+    "GET",
+    "HTTP",
+    "IP",
+    "PATCH",
+    "POST",
+    "SMTP",
+    "StatusService",
+    "TLS",
+    "URL",
+    "UTC",
+    "assessAfterFailure",
+    "checkRecovery",
+    "container_breach",
+    "container_resolved",
+    "egressStatus",
+    "probeTargets",
+    "updateMonitorStatus"
+   ],
+   "testsInService": 107
+  },
+  "22": {
+   "names": [
+    "CA",
+    "ENCRYPTION_KEY",
+    "EgressService",
+    "EncryptionService",
+    "GET",
+    "HTTP",
+    "IP",
+    "PATCH",
+    "POST",
+    "SMTP",
+    "StatusService",
+    "TLS",
+    "URL",
+    "UTC",
+    "assessAfterFailure",
+    "checkRecovery",
+    "container_breach",
+    "container_resolved",
+    "egressStatus",
+    "probeTargets",
+    "updateMonitorStatus"
+   ],
+   "testsInService": 107
+  }
+ }
+}

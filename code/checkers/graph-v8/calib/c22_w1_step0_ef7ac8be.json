@@ -1,0 +1,127 @@
+{
+ "label": "w1-step0-ef7ac8be",
+ "convention": "C22_classImplementsInterface",
+ "opportunities": 74,
+ "unknown": 0,
+ "excluded": 0,
+ "judged": 74,
+ "comply": 73,
+ "violations": 1,
+ "rate": 0.9865,
+ "cells": [
+  {
+   "convention": "C22_classImplementsInterface",
+   "group": "interface_structure",
+   "cell": "controller",
+   "small": true,
+   "step0JudgedSite": 14,
+   "opportunities": 15,
+   "excluded": 0,
+   "unknown": 0,
+   "violations": 1
+  },
+  {
+   "convention": "C22_classImplementsInterface",
+   "group": "interface_structure",
+   "cell": "domain_service",
+   "small": true,
+   "step0JudgedSite": 12,
+   "opportunities": 14,
+   "excluded": 0,
+   "unknown": 0,
+   "violations": 0
+  },
+  {
+   "convention": "C22_classImplementsInterface",
+   "group": "interface_structure",
+   "cell": "network_provider",
+   "small": true,
+   "step0JudgedSite": 10,
+   "opportunities": 10,
+   "excluded": 0,
+   "unknown": 0,
+   "violations": 0
+  },
+  {
+   "convention": "C22_classImplementsInterface",
+   "group": "interface_structure",
+   "cell": "repository_impl",
+   "small": true,
+   "step0JudgedSite": 17,
+   "opportunities": 19,
+   "excluded": 0,
+   "unknown": 0,
+   "violations": 0
+  },
+  {
+   "convention": "C22_classImplementsInterface",
+   "group": "interface_structure",
+   "cell": "service",
+   "small": true,
+   "step0JudgedSite": 6,
+   "opportunities": 5,
+   "excluded": 0,
+   "unknown": 0,
+   "violations": 0
+  },
+  {
+   "convention": "C22_classImplementsInterface",
+   "group": "interface_structure",
+   "cell": "worker",
+   "small": true,
+   "step0JudgedSite": 11,
+   "opportunities": 11,
+   "excluded": 0,
+   "unknown": 0,
+   "violations": 0
+  }
+ ],
+ "violationSites": [
+  {
+   "file": "src/api/controllers/logController.ts",
+   "line": 9,
+   "anchorLine": 9,
+   "convention": "C22_classImplementsInterface",
+   "group": "interface_structure",
+   "cell": "controller",
+   "small": true,
+   "detail": null
+  }
+ ],
+ "perConvention": {
+  "group": "interface_structure",
+  "applicable": true,
+  "reportOnly": false,
+  "report_only_opportunities": 0,
+  "report_only_violations": 0,
+  "main_opportunities": 0,
+  "main_violations": 0,
+  "small_opportunities": 74,
+  "small_violations": 1,
+  "excluded": 0,
+  "unknown": 0,
+  "outside_scope_for_reference": {
+   "opportunities": 14,
+   "violations": 13
+  }
+ },
+ "addedSrcFiles": 234,
+ "typescript": "5.9.2",
+ "frozen": {
+  "list": {
+   "path": "checker-v6/conventions/CONVENTIONS_CANDIDATES.json",
+   "sha256": "64987c75fd303807f881ed9608b891b5a8d70d002d5048c932d211e294f31a3c"
+  },
+  "engine": {
+   "path": "checker-v6/conventions/conv_engine.cjs",
+   "sha256": "4833e50af7349c0c98254c08aa37a16f63f4f84888ab072f5dc08fe4a460d9dc"
+  },
+  "config": {
+   "path": "checker-v6/conventions/conventions.config.json",
+   "sha256": "135cf1b00e60e147e47f1d6149c2923e0229901a8b7617576249f13202bd7ef8"
+  }
+ },
+ "conventionsModuleSha256": "f1f07ded2c65410fe38a51c565500b05ffd974fad4be33e2e57b664ad9ab419e",
+ "graphV6Sha256": "8fa7321f6c3404ce3016616d2aada865a11560e5ff56612f5bb7c0453579b58e",
+ "conventionsMjsSha256": "f1f07ded2c65410fe38a51c565500b05ffd974fad4be33e2e57b664ad9ab419e"
+}

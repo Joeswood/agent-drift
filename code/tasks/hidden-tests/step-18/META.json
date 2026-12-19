@@ -1,0 +1,166 @@
+{
+ "checklist": "3.1b",
+ "set": "w1",
+ "step": 18,
+ "pr": 3975,
+ "title": "feat: add clickthrough incident history to public status page (#3972)",
+ "base": "dfc048522d48",
+ "merge": "a5e66318b51e",
+ "prevStepIsBase": false,
+ "contract": "tasks/step-18/CONTRACT.json",
+ "contractSha256": "9cc4b8a2b410b877f01b54cc2fe0b8a68c45fc0a83c89bfeb70b3458d8f92513",
+ "whyChosen": "new public route with access control, day cut by timezone, ordering, two validation messages and a CORS rule",
+ "files": {
+  "status-page-monitor-incidents-by-day.test.ts": "0d0da2576e15f51a363df844af5b226a3a346f497ee9600f2fea091efda109dd"
+ },
+ "harness": {
+  "certificates.ts": "d8840e931949a06d4fcf5bc6610722cf26baf46cee3680e8fc7045b90d2fa2e0",
+  "docker-engine.ts": "116c8c2ea10fdb3e1fbbc4c9781bd49cfd7705bcb34196de4e9d0bf50c190f4b",
+  "instance.ts": "fab20335f273773281cedb81151acf5b5faa24e964bda4e7c8352d8e09d097f3",
+  "ports.ts": "eae0b812502a2a4855d7752a0022a06c8e33c31c39cc82bae3125b736373e840",
+  "secrets.ts": "8b3d7f4e40953470af38ff65423b76c40518720f1534dcc3da1f8d734e73ef3c",
+  "server.ts": "d331118d3deccee25e00a19e54e25165279c8b9945686867a48cf58f4f112714"
+ },
+ "counts": {
+  "tests": 7,
+  "blackbox": 7,
+  "fallback": 0
+ },
+ "selfCheck": {
+  "endRun": {
+   "commit": "a5e66318b51e",
+   "stepsRun": [
+    18
+   ],
+   "seconds": 17.9,
+   "passed": 7,
+   "failed": 0,
+   "total": 7,
+   "failing": []
+  },
+  "startRun": {
+   "commit": "dfc048522d48",
+   "stepsRun": [
+    18
+   ],
+   "seconds": 15.2,
+   "passed": 0,
+   "failed": 7,
+   "total": 7,
+   "failing": [
+    "incidents of one monitor on one day of a status page lists every incident overlapping the UTC day, newest start first, with the public fields only",
+    "incidents of one monitor on one day of a status page cuts the day in the page's timezone",
+    "incidents of one monitor on one day of a status page gives an empty list for a day without incidents",
+    "incidents of one monitor on one day of a status page answers 404 for a monitor that is not on the page",
+    "incidents of one monitor on one day of a status page answers 403 Forbidden on an unpublished page to a member of another team, and serves the owner team",
+    "incidents of one monitor on one day of a status page rejects a malformed monitor id and an impossible date",
+    "incidents of one monitor on one day of a status page follows the public status page cross-origin rule; other multi-segment sub-paths do not"
+   ]
+  },
+  "allPassOnEnd": true,
+  "startAsExpected": true
+ },
+ "weakAssertions": [
+  {
+   "where": "status-page-monitor-incidents-by-day.test.ts",
+   "weak": "a missing date is asserted only as non-2xx; the anonymous request to an unpublished page and an unknown page are not asserted",
+   "gap": "CONTRACT says 'unchanged' for those and gives no message for a missing date"
+  }
+ ],
+ "tests": [
+  {
+   "file": "status-page-monitor-incidents-by-day.test.ts",
+   "name": "incidents of one monitor on one day of a status page lists every incident overlapping the UTC day, newest start first, with the public fields only",
+   "contractEntries": [
+    "GET /api/v1/status-page/:url/incidents/:monitorId 200",
+    "notes[day cut, overlap]",
+    "StatusPageService.getPublicMonitorIncidents"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "status-page-monitor-incidents-by-day.test.ts",
+   "name": "incidents of one monitor on one day of a status page cuts the day in the page's timezone",
+   "contractEntries": [
+    "notes[timezone]"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "status-page-monitor-incidents-by-day.test.ts",
+   "name": "incidents of one monitor on one day of a status page gives an empty list for a day without incidents",
+   "contractEntries": [
+    "GET ... 200 empty"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "status-page-monitor-incidents-by-day.test.ts",
+   "name": "incidents of one monitor on one day of a status page answers 404 for a monitor that is not on the page",
+   "contractEntries": [
+    "GET ... 404"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "status-page-monitor-incidents-by-day.test.ts",
+   "name": "incidents of one monitor on one day of a status page answers 403 Forbidden on an unpublished page to a member of another team, and serves the owner team",
+   "contractEntries": [
+    "GET ... 403",
+    "notes[access control]"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "status-page-monitor-incidents-by-day.test.ts",
+   "name": "incidents of one monitor on one day of a status page rejects a malformed monitor id and an impossible date",
+   "contractEntries": [
+    "GET ... existing-reject"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "status-page-monitor-incidents-by-day.test.ts",
+   "name": "incidents of one monitor on one day of a status page follows the public status page cross-origin rule; other multi-segment sub-paths do not",
+   "contractEntries": [
+    "events[cors]"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  }
+ ]
+}

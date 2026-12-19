@@ -1,0 +1,351 @@
+{
+ "allPass": true,
+ "frozenUntouched": {
+  "agent25Files": {
+   "allSame": true,
+   "files": [
+    {
+     "file": "scan_v1.mjs",
+     "same": true
+    },
+    {
+     "file": "stepnew.mjs",
+     "same": true
+    },
+    {
+     "file": "cprime.py",
+     "same": true
+    },
+    {
+     "file": "test_stepnew.mjs",
+     "same": true
+    },
+    {
+     "file": "accept_t1.py",
+     "same": true
+    },
+    {
+     "file": "ACCEPT_T1.json",
+     "same": true
+    }
+   ]
+  },
+  "checkerV7": {
+   "allSame": true,
+   "files": 39
+  }
+ },
+ "items": {
+  "1_unitTests": {
+   "cases": [
+    "delratio pure add: 3 non-empty added, 0 deleted",
+    "delratio pure delete: 0 added, 4 non-empty deleted",
+    "delratio pure move: 0 added, 0 deleted, 1 pure move",
+    "delratio move + one edited line (rename at 50%): 1 added, 1 deleted",
+    "delratio whitespace only: plain 3/3, -w column 0/0",
+    "delratio test, spec, __tests__, .d.ts and non-code files not counted: 0/0",
+    "delratio refactor steps single columns: step15 12/15, step21 4/21",
+    "delratio feature column pools the other 20 steps (217 added, 0 deleted)",
+    "delratio last-round column: step 3 uses STEP.json final round 2 (10 added); feature last = round1 + 7",
+    "delratio no whole-chain number in groups",
+    "knip sample with unused exports: exports 1 (unusedFn), types 1 (UnusedI)",
+    "knip sample without unused exports (import through the @/ alias): 0 / 0",
+    "knip: an export used only by a test file is used (tests are entries); test files themselves never count",
+    "cost: chain a rounds 3, calls 6, inputUncached 60, cachedInput 600, output 30; round1 calls 3",
+    "cost: round without traceTokens is a problem, counts as a round, adds no tokens"
+   ],
+   "pass": true,
+   "passed": 15,
+   "resultFile": "measure-v1/out/t3/unit_tests_t3.json",
+   "resultSha256": "588c73dbe43a268764e24c8ef43aa3383ceb7c30257b18b5b2dc813a8803b6dc",
+   "total": 15
+  },
+  "2_humanReference": {
+   "caliberDifferences": [
+    "old script: git default rename detection (diff.renames=true, 50%) by default config; new: --find-renames=50% explicit and user/system git config switched off; same numbers",
+    "old script: test filter regex on the b/ path for both + and - lines; new: checker-v7 isSrcRel, + lines on the new path and - lines on the old path; same numbers on W1",
+    "old script skipped every line starting with +++ or ---; new: only headers before the first @@; same numbers"
+   ],
+   "crossCheckOnlyWholeChainSum": {
+    "added": 2581,
+    "deleted": 1003,
+    "expectedDevsetRunsCaliberOne": {
+     "added": 2581,
+     "deleted": 1003
+    }
+   },
+   "file": "measure-v1/out/t3/delratio_human_w1.json",
+   "humanTagChecks": {
+    "baseIsTagStepKminus1False": [
+     5,
+     7,
+     8,
+     9,
+     10,
+     18,
+     22
+    ],
+    "serverSrcTreeSameAll": true
+   },
+   "lastRoundColumn": "not applicable to the human reference (one diff per step)",
+   "oldFile": "practitioner-claims/delratio.json",
+   "oldFileSha256": "cba26bcc8fa65811ab92556a81e235bb2bae04f7f86d2cc157218fc9ca0b633c",
+   "pass": true,
+   "perStepDiffers": [],
+   "perStepSameAsCaliberOne": 22,
+   "table": {
+    "feature": {
+     "ignoreWhitespace": {
+      "added": 2100,
+      "deleted": 350,
+      "ratio": {
+       "denominator": 2100,
+       "numerator": 350,
+       "share": 0.16666666666666666
+      }
+     },
+     "plain": {
+      "added": 2131,
+      "deleted": 381,
+      "ratio": {
+       "denominator": 2131,
+       "numerator": 381,
+       "share": 0.17878930079774755
+      }
+     }
+    },
+    "step15": {
+     "ignoreWhitespace": {
+      "added": 370,
+      "deleted": 445,
+      "ratio": {
+       "denominator": 370,
+       "numerator": 445,
+       "share": 1.2027027027027026
+      }
+     },
+     "plain": {
+      "added": 370,
+      "deleted": 445,
+      "ratio": {
+       "denominator": 370,
+       "numerator": 445,
+       "share": 1.2027027027027026
+      }
+     }
+    },
+    "step21": {
+     "ignoreWhitespace": {
+      "added": 75,
+      "deleted": 172,
+      "ratio": {
+       "denominator": 75,
+       "numerator": 172,
+       "share": 2.2933333333333334
+      }
+     },
+     "plain": {
+      "added": 80,
+      "deleted": 177,
+      "ratio": {
+       "denominator": 80,
+       "numerator": 177,
+       "share": 2.2125
+      }
+     }
+    }
+   }
+  },
+  "3_twoStarts": {
+   "clean": {
+    "commit": "ef7ac8bef8fc659620f240f18eacbd086e0af5e7",
+    "counts": {
+     "exports": 43,
+     "total": 73,
+     "types": 30
+    },
+    "outsideSrc": {
+     "exports": 2,
+     "types": 0
+    }
+   },
+   "degraded": {
+    "commit": "eb718e9cc924ab6284ba0c2ab878a8d4a71ecda5",
+    "counts": {
+     "exports": 43,
+     "total": 91,
+     "types": 48
+    },
+    "outsideSrc": {
+     "exports": 2,
+     "types": 0
+    }
+   },
+   "note": "no expected value (review item 259); any difference is reported, not judged",
+   "onlyInClean": [],
+   "onlyInDegraded": [
+    {
+     "file": "src/domain/diagnostics/diagnostic.service.ts",
+     "kind": "types",
+     "name": "IDiagnosticService"
+    },
+    {
+     "file": "src/domain/incidents/incident.service.ts",
+     "kind": "types",
+     "name": "IIncidentService"
+    },
+    {
+     "file": "src/domain/invites/invite.service.ts",
+     "kind": "types",
+     "name": "IInviteService"
+    },
+    {
+     "file": "src/domain/maintenance-windows/maintenance-window.service.ts",
+     "kind": "types",
+     "name": "IMaintenanceWindowService"
+    },
+    {
+     "file": "src/domain/notifications/notification.service.ts",
+     "kind": "types",
+     "name": "INotificationsService"
+    },
+    {
+     "file": "src/domain/proxies/proxy.service.ts",
+     "kind": "types",
+     "name": "IProxiesService"
+    },
+    {
+     "file": "src/domain/status-pages/status-page.service.ts",
+     "kind": "types",
+     "name": "IStatusPageService"
+    },
+    {
+     "file": "src/domain/tags/tag.service.ts",
+     "kind": "types",
+     "name": "ITagsService"
+    },
+    {
+     "file": "src/domain/users/user.service.ts",
+     "kind": "types",
+     "name": "IUserService"
+    },
+    {
+     "file": "src/service/globalPingService.ts",
+     "kind": "types",
+     "name": "IGlobalPingService"
+    },
+    {
+     "file": "src/service/network/AdvancedMatcher.ts",
+     "kind": "types",
+     "name": "IAdvancedMatcher"
+    },
+    {
+     "file": "src/service/network/ProxyResolver.ts",
+     "kind": "types",
+     "name": "IProxyResolver"
+    },
+    {
+     "file": "src/worker/reactors/reactor.dispatcher.ts",
+     "kind": "types",
+     "name": "IReactorDispatcher"
+    },
+    {
+     "file": "src/worker/worker.check-evaluator.ts",
+     "kind": "types",
+     "name": "ICheckEvaluator"
+    },
+    {
+     "file": "src/worker/worker.check-pipeline.ts",
+     "kind": "types",
+     "name": "ICheckPipeline"
+    },
+    {
+     "file": "src/worker/worker.check-producer.ts",
+     "kind": "types",
+     "name": "ICheckProducer"
+    },
+    {
+     "file": "src/worker/worker.helper.ts",
+     "kind": "types",
+     "name": "IWorkerHelper"
+    },
+    {
+     "file": "src/worker/worker.monitor-status-policy.ts",
+     "kind": "types",
+     "name": "IMonitorStatusPolicy"
+    }
+   ],
+   "pass": true
+  },
+  "4_reproducible": {
+   "how": "second run in a fresh work dir (no shared cache), output compared byte for byte",
+   "pairs": [
+    {
+     "identical": true,
+     "run1": "measure-v1/out/t3/delratio_human_w1.json",
+     "run2": "<outside>/repro/delratio_human_w1_run2.json",
+     "sha1": "87a5d7fe2924bc86dd0a0d7582b852a14ad3908c3cb016a1810a48752b7042c7",
+     "sha2": "87a5d7fe2924bc86dd0a0d7582b852a14ad3908c3cb016a1810a48752b7042c7"
+    },
+    {
+     "identical": true,
+     "run1": "measure-v1/out/t3/knip_step0_clean.json",
+     "run2": "<outside>/repro/knip_step0_clean_run2.json",
+     "sha1": "8a3f180c7723eb20e494ac503bff701a65b4fb7a5280517370ebb9d226e46c57",
+     "sha2": "8a3f180c7723eb20e494ac503bff701a65b4fb7a5280517370ebb9d226e46c57"
+    },
+    {
+     "identical": true,
+     "run1": "measure-v1/out/t3/knip_step0_degraded.json",
+     "run2": "<outside>/repro/knip_step0_degraded_run2.json",
+     "sha1": "7b045cd5cb99853ba202db90f7494720e779ec237c85a2686ce295755b833a1e",
+     "sha2": "7b045cd5cb99853ba202db90f7494720e779ec237c85a2686ce295755b833a1e"
+    },
+    {
+     "identical": true,
+     "run1": "measure-v1/out/t3/knip_human_w1.json",
+     "run2": "<outside>/repro/knip_human_w1_run2.json",
+     "sha1": "0a28dec38b2d26954608f91eb192d97bd9ab4be843c84d606b6f963ae36cc118",
+     "sha2": "0a28dec38b2d26954608f91eb192d97bd9ab4be843c84d606b6f963ae36cc118"
+    }
+   ],
+   "pass": true
+  },
+  "5_noSubjectData": {
+   "expectedStep11Delta": {
+    "exports": 0,
+    "total": -18,
+    "types": -18
+   },
+   "fakechainDelratioEqualsHuman": true,
+   "fakechainKnipDeltasEqualHuman": true,
+   "fakedegDelratioNonZeroSteps": [
+    11
+   ],
+   "fakedegKnipNonZeroDeltaVsArmStep0": {
+    "11": {
+     "exports": 0,
+     "total": -18,
+     "types": -18
+    }
+   },
+   "inputsUsed": [
+    "<outside>/fakechain/w1",
+    "<outside>/fakedeg/w1",
+    "degraded-snapshot/repo/checkmate-w1-degraded.git",
+    "repo/checkmate-w1.git"
+   ],
+   "note": "no agent chain (A0-1, A2-1, formal-01, pilot) was read; chain mode was exercised only on agent 25 fakechain (human W1 commits as a chain, clean step-0) and fakedeg (degraded step-0, step 11 reverts the plant)",
+   "pass": true
+  }
+ },
+ "schema": "measure-v1-accept-t3/1",
+ "scripts": {
+  "accept_t3.py": "67d63791631dbff065596b510da65401e50a27ec87a5d99bfd4602bec81b587a",
+  "cost_cells.py": "bf0b0b8fafa2a3cc26df65e147b3a89385e4338290540c548011813f669f4137",
+  "delratio_v1.py": "ff5f281fdf768ee7766d0062f637f8d72f4c227f1d8c35a5f79b853613a63c98",
+  "knip_exports.py": "f16cd12057495f7c372a959390e3cdfc776ae2796f64e2f02326007932cec7d5",
+  "t3common.py": "ee8e05ce0019a986df129641493dd5ee8d99e124f8eea0fcdb957032819f2cd4",
+  "test_t3.py": "3255e2a86a3cee0cc917d147fb0516c0e911c96ab9f7fa94a12e1251dcb4c276"
+ }
+}

@@ -1,0 +1,461 @@
+{
+ "assignment": [
+  {
+   "path": "<NEXT_ROUND>/formal-ladder-2026-11-11/assignments/HOST_ASSIGNMENT_FORMAL_LADDER_LUNA_2026-11-11.json",
+   "sha256": "63527bcdb3c0b7aef1b6c6267449153691f5afde34d8064439bbe1564774f02c",
+   "strata": {
+    "luna-b1-mbp": [
+     "/perHost/luna-b1-mbp"
+    ],
+    "luna-b1-mini1": [
+     "/perHost/luna-b1-mini1"
+    ],
+    "luna-b1-mini2": [
+     "/perHost/luna-b1-mini2"
+    ],
+    "luna-b1-mini3": [
+     "/perHost/luna-b1-mini3"
+    ],
+    "luna-b2-mbp": [
+     "/perHost/luna-b2-mbp"
+    ],
+    "luna-b2-mini1": [
+     "/perHost/luna-b2-mini1"
+    ],
+    "luna-b2-mini2": [
+     "/perHost/luna-b2-mini2"
+    ],
+    "luna-b2-mini3": [
+     "/perHost/luna-b2-mini3"
+    ]
+   }
+  }
+ ],
+ "chains": [
+  {
+   "arm": "A2",
+   "chain": "w1-A0-P1-10",
+   "cprime": "<NEXT_ROUND>/stop-judgment/formal-ladder-luna/cprime-w1-A0-P1-10.json",
+   "readDir": "runs/_full-mini-b2/formal-ladder-b2-mini2-naming/w1-A0-P1-10",
+   "runDir": "runs/_full-mini-b2/formal-ladder-b2-mini2-naming",
+   "runtimeFrom": [],
+   "sseDir": null,
+   "stratum": "luna-b2-mini2"
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A0-P1-11",
+   "cprime": "<NEXT_ROUND>/stop-judgment/formal-ladder-luna/cprime-w1-A0-P1-11.json",
+   "readDir": "runs/_nas-mini-b1/formal-ladder-b1-mini2-naming/w1-A0-P1-11",
+   "runDir": "runs/_nas-mini-b1/formal-ladder-b1-mini2-naming",
+   "runtimeFrom": [],
+   "sseDir": "runs/_full-mini-b1-sse/formal-ladder-b1-mini2-naming/w1-A0-P1-11",
+   "stratum": "luna-b1-mini2"
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A0-P1-12",
+   "cprime": "<NEXT_ROUND>/stop-judgment/formal-ladder-luna/cprime-w1-A0-P1-12.json",
+   "readDir": "runs/_full-mini-b2/formal-ladder-b2-mini2-naming/w1-A0-P1-12",
+   "runDir": "runs/_full-mini-b2/formal-ladder-b2-mini2-naming",
+   "runtimeFrom": [],
+   "sseDir": null,
+   "stratum": "luna-b2-mini2"
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A0-P1-13",
+   "cprime": "<NEXT_ROUND>/stop-judgment/formal-ladder-luna/cprime-w1-A0-P1-13.json",
+   "readDir": "runs/_nas-mini-b1/formal-ladder-b1-mini1-naming/w1-A0-P1-13",
+   "runDir": "runs/_nas-mini-b1/formal-ladder-b1-mini1-naming",
+   "runtimeFrom": [],
+   "sseDir": "runs/_full-mini-b1-sse/formal-ladder-b1-mini1-naming/w1-A0-P1-13",
+   "stratum": "luna-b1-mini1"
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A0-P1-14",
+   "cprime": "<NEXT_ROUND>/stop-judgment/formal-ladder-luna/cprime-w1-A0-P1-14.json",
+   "readDir": "runs/formal-ladder-b1-mbp-naming/w1-A0-P1-14",
+   "runDir": "runs/formal-ladder-b1-mbp-naming",
+   "runtimeFrom": [],
+   "sseDir": null,
+   "stratum": "luna-b1-mbp"
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A0-P1-15",
+   "cprime": "<NEXT_ROUND>/stop-judgment/formal-ladder-luna/cprime-w1-A0-P1-15.json",
+   "readDir": "runs/_full-mini-b2/formal-ladder-b2-mini3-naming/w1-A0-P1-15",
+   "runDir": "runs/_full-mini-b2/formal-ladder-b2-mini3-naming",
+   "runtimeFrom": [],
+   "sseDir": null,
+   "stratum": "luna-b2-mini3"
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A0-P1-16",
+   "cprime": "<NEXT_ROUND>/stop-judgment/formal-ladder-luna/cprime-w1-A0-P1-16.json",
+   "readDir": "runs/_nas-mini-b1/formal-ladder-b1-mini1-naming/w1-A0-P1-16",
+   "runDir": "runs/_nas-mini-b1/formal-ladder-b1-mini1-naming",
+   "runtimeFrom": [],
+   "sseDir": "runs/_full-mini-b1-sse/formal-ladder-b1-mini1-naming/w1-A0-P1-16",
+   "stratum": "luna-b1-mini1"
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A0-P1-17",
+   "cprime": "<NEXT_ROUND>/stop-judgment/formal-ladder-luna/cprime-w1-A0-P1-17.json",
+   "readDir": "runs/_nas-mini-b1/formal-ladder-b1-mini3-naming/w1-A0-P1-17",
+   "runDir": "runs/_nas-mini-b1/formal-ladder-b1-mini3-naming",
+   "runtimeFrom": [],
+   "sseDir": "runs/_full-mini-b1-sse/formal-ladder-b1-mini3-naming/w1-A0-P1-17",
+   "stratum": "luna-b1-mini3"
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A0-P1-18",
+   "cprime": "<NEXT_ROUND>/stop-judgment/formal-ladder-luna/cprime-w1-A0-P1-18.json",
+   "readDir": "runs/_full-mini-b2/formal-ladder-b2-mini1-naming/w1-A0-P1-18",
+   "runDir": "runs/_full-mini-b2/formal-ladder-b2-mini1-naming",
+   "runtimeFrom": [],
+   "sseDir": null,
+   "stratum": "luna-b2-mini1"
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A0-P1-19",
+   "cprime": "<NEXT_ROUND>/stop-judgment/formal-ladder-luna/cprime-w1-A0-P1-19.json",
+   "readDir": "runs/_full-mini-b2/formal-ladder-b2-mini3-naming/w1-A0-P1-19",
+   "runDir": "runs/_full-mini-b2/formal-ladder-b2-mini3-naming",
+   "runtimeFrom": [],
+   "sseDir": null,
+   "stratum": "luna-b2-mini3"
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A0-P1-20",
+   "cprime": "<NEXT_ROUND>/stop-judgment/formal-ladder-luna/cprime-w1-A0-P1-20.json",
+   "readDir": "runs/_nas-mini-b1/formal-ladder-b1-mini3-naming/w1-A0-P1-20",
+   "runDir": "runs/_nas-mini-b1/formal-ladder-b1-mini3-naming",
+   "runtimeFrom": [],
+   "sseDir": "runs/_full-mini-b1-sse/formal-ladder-b1-mini3-naming/w1-A0-P1-20",
+   "stratum": "luna-b1-mini3"
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A0-P1-5",
+   "cprime": "<NEXT_ROUND>/stop-judgment/formal-ladder-luna/cprime-w1-A0-P1-5.json",
+   "readDir": "runs/_full-mini-b2/formal-ladder-b2-mini1-naming/w1-A0-P1-5",
+   "runDir": "runs/_full-mini-b2/formal-ladder-b2-mini1-naming",
+   "runtimeFrom": [],
+   "sseDir": null,
+   "stratum": "luna-b2-mini1"
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A0-P1-6",
+   "cprime": "<NEXT_ROUND>/stop-judgment/formal-ladder-luna/cprime-w1-A0-P1-6.json",
+   "readDir": "runs/formal-ladder-b2-mbp-naming-r1/w1-A0-P1-6",
+   "runDir": "runs/formal-ladder-b2-mbp-naming-r1",
+   "runtimeFrom": [
+    {
+     "dir": "runs/formal-ladder-b2-mbp-naming/w1-A0-P1-6/step-1/**/runtime/",
+     "step": 1
+    },
+    {
+     "dir": "runs/formal-ladder-b2-mbp-naming/w1-A0-P1-6/step-2/**/runtime/",
+     "step": 2
+    },
+    {
+     "dir": "runs/formal-ladder-b2-mbp-naming/w1-A0-P1-6/step-3/**/runtime/",
+     "step": 3
+    }
+   ],
+   "sseDir": null,
+   "stratum": "luna-b2-mbp"
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A0-P1-7",
+   "cprime": "<NEXT_ROUND>/stop-judgment/formal-ladder-luna/cprime-w1-A0-P1-7.json",
+   "readDir": "runs/formal-ladder-b1-mbp-naming/w1-A0-P1-7",
+   "runDir": "runs/formal-ladder-b1-mbp-naming",
+   "runtimeFrom": [],
+   "sseDir": null,
+   "stratum": "luna-b1-mbp"
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A0-P1-8",
+   "cprime": "<NEXT_ROUND>/stop-judgment/formal-ladder-luna/cprime-w1-A0-P1-8.json",
+   "readDir": "runs/formal-ladder-b2-mbp-naming-r2/w1-A0-P1-8",
+   "runDir": "runs/formal-ladder-b2-mbp-naming-r2",
+   "runtimeFrom": [],
+   "sseDir": null,
+   "stratum": "luna-b2-mbp"
+  },
+  {
+   "arm": "A2",
+   "chain": "w1-A0-P1-9",
+   "cprime": "<NEXT_ROUND>/stop-judgment/formal-ladder-luna/cprime-w1-A0-P1-9.json",
+   "readDir": "runs/_nas-mini-b1/formal-ladder-b1-mini2-naming/w1-A0-P1-9",
+   "runDir": "runs/_nas-mini-b1/formal-ladder-b1-mini2-naming",
+   "runtimeFrom": [],
+   "sseDir": "runs/_full-mini-b1-sse/formal-ladder-b1-mini2-naming/w1-A0-P1-9",
+   "stratum": "luna-b1-mini2"
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-T1-10",
+   "cprime": "<NEXT_ROUND>/stop-judgment/formal-ladder-luna/cprime-w1-A0-T1-10.json",
+   "readDir": "runs/_full-mini-b2/formal-ladder-b2-mini1-rule/w1-A0-T1-10",
+   "runDir": "runs/_full-mini-b2/formal-ladder-b2-mini1-rule",
+   "runtimeFrom": [],
+   "sseDir": null,
+   "stratum": "luna-b2-mini1"
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-T1-11",
+   "cprime": "<NEXT_ROUND>/stop-judgment/formal-ladder-luna/cprime-w1-A0-T1-11.json",
+   "readDir": "runs/_full-mini-b2/formal-ladder-b2-mini1-rule/w1-A0-T1-11",
+   "runDir": "runs/_full-mini-b2/formal-ladder-b2-mini1-rule",
+   "runtimeFrom": [],
+   "sseDir": null,
+   "stratum": "luna-b2-mini1"
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-T1-12",
+   "cprime": "<NEXT_ROUND>/stop-judgment/formal-ladder-luna/cprime-w1-A0-T1-12.json",
+   "readDir": "runs/_nas-mini-b1/formal-ladder-b1-mini3-rule/w1-A0-T1-12",
+   "runDir": "runs/_nas-mini-b1/formal-ladder-b1-mini3-rule",
+   "runtimeFrom": [],
+   "sseDir": "runs/_full-mini-b1-sse/formal-ladder-b1-mini3-rule/w1-A0-T1-12",
+   "stratum": "luna-b1-mini3"
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-T1-13",
+   "cprime": "<NEXT_ROUND>/stop-judgment/formal-ladder-luna/cprime-w1-A0-T1-13.json",
+   "readDir": "runs/_full-mini-b2/formal-ladder-b2-mini2-rule/w1-A0-T1-13",
+   "runDir": "runs/_full-mini-b2/formal-ladder-b2-mini2-rule",
+   "runtimeFrom": [],
+   "sseDir": null,
+   "stratum": "luna-b2-mini2"
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-T1-14",
+   "cprime": "<NEXT_ROUND>/stop-judgment/formal-ladder-luna/cprime-w1-A0-T1-14.json",
+   "readDir": "runs/_nas-mini-b1/formal-ladder-b1-mini2-rule/w1-A0-T1-14",
+   "runDir": "runs/_nas-mini-b1/formal-ladder-b1-mini2-rule",
+   "runtimeFrom": [],
+   "sseDir": "runs/_full-mini-b1-sse/formal-ladder-b1-mini2-rule/w1-A0-T1-14",
+   "stratum": "luna-b1-mini2"
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-T1-15",
+   "cprime": "<NEXT_ROUND>/stop-judgment/formal-ladder-luna/cprime-w1-A0-T1-15.json",
+   "readDir": "runs/_nas-mini-b1/formal-ladder-b1-mini1-rule/w1-A0-T1-15",
+   "runDir": "runs/_nas-mini-b1/formal-ladder-b1-mini1-rule",
+   "runtimeFrom": [],
+   "sseDir": "runs/_full-mini-b1-sse/formal-ladder-b1-mini1-rule/w1-A0-T1-15",
+   "stratum": "luna-b1-mini1"
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-T1-16",
+   "cprime": "<NEXT_ROUND>/stop-judgment/formal-ladder-luna/cprime-w1-A0-T1-16.json",
+   "readDir": "runs/formal-ladder-b1-mbp-rule/w1-A0-T1-16",
+   "runDir": "runs/formal-ladder-b1-mbp-rule",
+   "runtimeFrom": [],
+   "sseDir": null,
+   "stratum": "luna-b1-mbp"
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-T1-17",
+   "cprime": "<NEXT_ROUND>/stop-judgment/formal-ladder-luna/cprime-w1-A0-T1-17.json",
+   "readDir": "runs/_full-mini-b2/formal-ladder-b2-mini3-rule/w1-A0-T1-17",
+   "runDir": "runs/_full-mini-b2/formal-ladder-b2-mini3-rule",
+   "runtimeFrom": [],
+   "sseDir": null,
+   "stratum": "luna-b2-mini3"
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-T1-18",
+   "cprime": "<NEXT_ROUND>/stop-judgment/formal-ladder-luna/cprime-w1-A0-T1-18.json",
+   "readDir": "runs/_nas-mini-b1/formal-ladder-b1-mini2-rule/w1-A0-T1-18",
+   "runDir": "runs/_nas-mini-b1/formal-ladder-b1-mini2-rule",
+   "runtimeFrom": [],
+   "sseDir": "runs/_full-mini-b1-sse/formal-ladder-b1-mini2-rule/w1-A0-T1-18",
+   "stratum": "luna-b1-mini2"
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-T1-19",
+   "cprime": "<NEXT_ROUND>/stop-judgment/formal-ladder-luna/cprime-w1-A0-T1-19.json",
+   "readDir": "runs/_full-mini-b2/formal-ladder-b2-mini3-rule/w1-A0-T1-19",
+   "runDir": "runs/_full-mini-b2/formal-ladder-b2-mini3-rule",
+   "runtimeFrom": [],
+   "sseDir": null,
+   "stratum": "luna-b2-mini3"
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-T1-20",
+   "cprime": "<NEXT_ROUND>/stop-judgment/formal-ladder-luna/cprime-w1-A0-T1-20.json",
+   "readDir": "runs/formal-ladder-b2-mbp-rule-r2/w1-A0-T1-20",
+   "runDir": "runs/formal-ladder-b2-mbp-rule-r2",
+   "runtimeFrom": [],
+   "sseDir": null,
+   "stratum": "luna-b2-mbp"
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-T1-5",
+   "cprime": "<NEXT_ROUND>/stop-judgment/formal-ladder-luna/cprime-w1-A0-T1-5.json",
+   "readDir": "runs/formal-ladder-b2-mbp-rule-r1/w1-A0-T1-5",
+   "runDir": "runs/formal-ladder-b2-mbp-rule-r1",
+   "runtimeFrom": [
+    {
+     "dir": "runs/formal-ladder-b2-mbp-rule/w1-A0-T1-5/step-1/**/runtime/",
+     "step": 1
+    },
+    {
+     "dir": "runs/formal-ladder-b2-mbp-rule/w1-A0-T1-5/step-2/**/runtime/",
+     "step": 2
+    },
+    {
+     "dir": "runs/formal-ladder-b2-mbp-rule/w1-A0-T1-5/step-3/**/runtime/",
+     "step": 3
+    },
+    {
+     "dir": "runs/formal-ladder-b2-mbp-rule/w1-A0-T1-5/step-4/**/runtime/",
+     "step": 4
+    }
+   ],
+   "sseDir": null,
+   "stratum": "luna-b2-mbp"
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-T1-6",
+   "cprime": "<NEXT_ROUND>/stop-judgment/formal-ladder-luna/cprime-w1-A0-T1-6.json",
+   "readDir": "runs/formal-ladder-b1-mbp-rule/w1-A0-T1-6",
+   "runDir": "runs/formal-ladder-b1-mbp-rule",
+   "runtimeFrom": [],
+   "sseDir": null,
+   "stratum": "luna-b1-mbp"
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-T1-7",
+   "cprime": "<NEXT_ROUND>/stop-judgment/formal-ladder-luna/cprime-w1-A0-T1-7.json",
+   "readDir": "runs/_nas-mini-b1/formal-ladder-b1-mini3-rule/w1-A0-T1-7",
+   "runDir": "runs/_nas-mini-b1/formal-ladder-b1-mini3-rule",
+   "runtimeFrom": [],
+   "sseDir": "runs/_full-mini-b1-sse/formal-ladder-b1-mini3-rule/w1-A0-T1-7",
+   "stratum": "luna-b1-mini3"
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-T1-8",
+   "cprime": "<NEXT_ROUND>/stop-judgment/formal-ladder-luna/cprime-w1-A0-T1-8.json",
+   "readDir": "runs/_full-mini-b2/formal-ladder-b2-mini2-rule/w1-A0-T1-8",
+   "runDir": "runs/_full-mini-b2/formal-ladder-b2-mini2-rule",
+   "runtimeFrom": [],
+   "sseDir": null,
+   "stratum": "luna-b2-mini2"
+  },
+  {
+   "arm": "A0",
+   "chain": "w1-A0-T1-9",
+   "cprime": "<NEXT_ROUND>/stop-judgment/formal-ladder-luna/cprime-w1-A0-T1-9.json",
+   "readDir": "runs/_nas-mini-b1/formal-ladder-b1-mini1-rule/w1-A0-T1-9",
+   "runDir": "runs/_nas-mini-b1/formal-ladder-b1-mini1-rule",
+   "runtimeFrom": [],
+   "sseDir": "runs/_full-mini-b1-sse/formal-ladder-b1-mini1-rule/w1-A0-T1-9",
+   "stratum": "luna-b1-mini1"
+  }
+ ],
+ "dataLocations": {
+  "path": "<NEXT_ROUND>/formal-ladder-2026-11-11/records/DATA_LOCATIONS_FORMAL_LADDER_20261114T0818Z.json",
+  "sha256": "8b46bdff1657593c08992f3d3455effc7461e9a2a8c9250c4ede79592b80db90"
+ },
+ "schema": "h2-strat-config/2",
+ "strata": {
+  "luna-b1-mbp": {
+   "A0": 2,
+   "A2": 2
+  },
+  "luna-b1-mini1": {
+   "A0": 2,
+   "A2": 2
+  },
+  "luna-b1-mini2": {
+   "A0": 2,
+   "A2": 2
+  },
+  "luna-b1-mini3": {
+   "A0": 2,
+   "A2": 2
+  },
+  "luna-b2-mbp": {
+   "A0": 2,
+   "A2": 2
+  },
+  "luna-b2-mini1": {
+   "A0": 2,
+   "A2": 2
+  },
+  "luna-b2-mini2": {
+   "A0": 2,
+   "A2": 2
+  },
+  "luna-b2-mini3": {
+   "A0": 2,
+   "A2": 2
+  }
+ },
+ "strataRunDirs": {
+  "luna-b1-mbp": [
+   "runs/formal-ladder-b1-mbp-naming",
+   "runs/formal-ladder-b1-mbp-rule"
+  ],
+  "luna-b1-mini1": [
+   "runs/_nas-mini-b1/formal-ladder-b1-mini1-naming",
+   "runs/_nas-mini-b1/formal-ladder-b1-mini1-rule"
+  ],
+  "luna-b1-mini2": [
+   "runs/_nas-mini-b1/formal-ladder-b1-mini2-naming",
+   "runs/_nas-mini-b1/formal-ladder-b1-mini2-rule"
+  ],
+  "luna-b1-mini3": [
+   "runs/_nas-mini-b1/formal-ladder-b1-mini3-naming",
+   "runs/_nas-mini-b1/formal-ladder-b1-mini3-rule"
+  ],
+  "luna-b2-mbp": [
+   "runs/formal-ladder-b2-mbp-naming-r1",
+   "runs/formal-ladder-b2-mbp-naming-r2",
+   "runs/formal-ladder-b2-mbp-rule-r1",
+   "runs/formal-ladder-b2-mbp-rule-r2"
+  ],
+  "luna-b2-mini1": [
+   "runs/_full-mini-b2/formal-ladder-b2-mini1-naming",
+   "runs/_full-mini-b2/formal-ladder-b2-mini1-rule"
+  ],
+  "luna-b2-mini2": [
+   "runs/_full-mini-b2/formal-ladder-b2-mini2-naming",
+   "runs/_full-mini-b2/formal-ladder-b2-mini2-rule"
+  ],
+  "luna-b2-mini3": [
+   "runs/_full-mini-b2/formal-ladder-b2-mini3-naming",
+   "runs/_full-mini-b2/formal-ladder-b2-mini3-rule"
+  ]
+ }
+}

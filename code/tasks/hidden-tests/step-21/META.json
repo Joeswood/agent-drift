@@ -1,0 +1,80 @@
+{
+ "checklist": "3.1b",
+ "set": "w1",
+ "step": 21,
+ "pr": 3988,
+ "title": "chore: refactor out rebuilding of status response",
+ "base": "849ea26cf9b1",
+ "merge": "b1646cd83b96",
+ "prevStepIsBase": true,
+ "contract": "tasks/step-21/CONTRACT.json",
+ "contractSha256": "cd203a7389b0fbded5ad76737142da9ed5ea75dcf22f1cdfb2b55198fd1794ea",
+ "whyChosen": "one decision (empty disk entries dropped on evaluation and save); not reachable from outside because the existing read-back of a stored check already replaces empty entries, so fallback on StatusService with the new parameter order",
+ "files": {
+  "empty-disk-entries-are-dropped.test.ts": "6b8fe7a3b795604a99816e22c4a88648608f4bfb25b4a9f6106593ae2487929d"
+ },
+ "harness": {
+  "certificates.ts": "d8840e931949a06d4fcf5bc6610722cf26baf46cee3680e8fc7045b90d2fa2e0",
+  "docker-engine.ts": "116c8c2ea10fdb3e1fbbc4c9781bd49cfd7705bcb34196de4e9d0bf50c190f4b",
+  "instance.ts": "fab20335f273773281cedb81151acf5b5faa24e964bda4e7c8352d8e09d097f3",
+  "ports.ts": "eae0b812502a2a4855d7752a0022a06c8e33c31c39cc82bae3125b736373e840",
+  "secrets.ts": "8b3d7f4e40953470af38ff65423b76c40518720f1534dcc3da1f8d734e73ef3c",
+  "server.ts": "d331118d3deccee25e00a19e54e25165279c8b9945686867a48cf58f4f112714"
+ },
+ "counts": {
+  "tests": 1,
+  "blackbox": 0,
+  "fallback": 1
+ },
+ "selfCheck": {
+  "endRun": {
+   "commit": "b1646cd83b96",
+   "stepsRun": [
+    21
+   ],
+   "seconds": 29.5,
+   "passed": 1,
+   "failed": 0,
+   "total": 1,
+   "failing": []
+  },
+  "startRun": {
+   "commit": "849ea26cf9b1",
+   "stepsRun": [
+    21
+   ],
+   "seconds": 29.5,
+   "passed": 0,
+   "failed": 1,
+   "total": 1,
+   "failing": [
+    "StatusService.updateMonitorStatus with empty disk entries evaluates the check and saves it on the monitor without the empty entries"
+   ]
+  },
+  "allPassOnEnd": true,
+  "startAsExpected": true
+ },
+ "weakAssertions": [
+  {
+   "where": "empty-disk-entries-are-dropped.test.ts",
+   "weak": "fallback with a monitor object taken from GET /api/v1/monitors/:monitorId; the other changed signatures (updateRunningStats, handleIncident, buildMessage, extractThresholdBreaches, handleNotifications) are not called",
+   "gap": "they are internal to evaluation; through the server an empty disk entry is already replaced by a default entry when the stored check is read back"
+  }
+ ],
+ "tests": [
+  {
+   "file": "empty-disk-entries-are-dropped.test.ts",
+   "name": "StatusService.updateMonitorStatus with empty disk entries evaluates the check and saves it on the monitor without the empty entries",
+   "contractEntries": [
+    "events[checkHardwareDisk]",
+    "StatusService.updateMonitorStatus(check, monitor)"
+   ],
+   "kind": "fallback",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  }
+ ]
+}

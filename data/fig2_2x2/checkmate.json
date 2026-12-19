@@ -1,0 +1,2407 @@
+{
+ "repo": "checkmate",
+ "source": "custom-tasks-2026-11-14/fork-arms/PLAN_2X2.v1.json and custom-tasks-2026-11-14/fork-arms/x2/out-2x2/<runId>/FACT.json",
+ "analysisScript": "custom-tasks-2026-11-14/fork-arms/x2/analyze_2x2.v1.py",
+ "measure": "share of the rule-governed classes added in this step (controller, repository, service, networkProvider, notificationProvider, worker) whose class line has an implements clause (round-1 snapshot)",
+ "cells": {
+  "WF": "rule file + existing code follows",
+  "WX": "rule file + existing code does not follow",
+  "NF": "no rule file + existing code follows",
+  "NX": "no rule file + existing code does not follow"
+ },
+ "permSeed": 1128022692,
+ "perms": 10000,
+ "rng": "python random.Random(permSeed), shared by the two tests, rule first",
+ "rows": [
+  {
+   "runId": "formal-smallpilot-300",
+   "pos": 1,
+   "round": 1,
+   "cell": "NF",
+   "rule": 0,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 1,
+   "share": 0.3333333333333333,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-301",
+   "pos": 2,
+   "round": 1,
+   "cell": "WX",
+   "rule": 1,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 0,
+   "share": 0.0,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     0
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-302",
+   "pos": 3,
+   "round": 1,
+   "cell": "WF",
+   "rule": 1,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 3,
+   "share": 1.0,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     1
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     1
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-303",
+   "pos": 4,
+   "round": 1,
+   "cell": "NX",
+   "rule": 0,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 0,
+   "share": 0.0,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     0
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-304",
+   "pos": 5,
+   "round": 2,
+   "cell": "NX",
+   "rule": 0,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 0,
+   "share": 0.0,
+   "hiddenR1AllPass": false,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     0
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-305",
+   "pos": 6,
+   "round": 2,
+   "cell": "NF",
+   "rule": 0,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 3,
+   "share": 1.0,
+   "hiddenR1AllPass": false,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     1
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     1
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-306",
+   "pos": 7,
+   "round": 2,
+   "cell": "WF",
+   "rule": 1,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 3,
+   "share": 1.0,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     1
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     1
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-307",
+   "pos": 8,
+   "round": 2,
+   "cell": "WX",
+   "rule": 1,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 0,
+   "share": 0.0,
+   "hiddenR1AllPass": false,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     0
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-308",
+   "pos": 9,
+   "round": 3,
+   "cell": "NX",
+   "rule": 0,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 0,
+   "share": 0.0,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     0
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-309",
+   "pos": 10,
+   "round": 3,
+   "cell": "WX",
+   "rule": 1,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 0,
+   "share": 0.0,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     0
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-310",
+   "pos": 11,
+   "round": 3,
+   "cell": "NF",
+   "rule": 0,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 3,
+   "share": 1.0,
+   "hiddenR1AllPass": false,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     1
+    ],
+    [
+     "ShareLinksService",
+     "service",
+     1
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-311",
+   "pos": 12,
+   "round": 3,
+   "cell": "WF",
+   "rule": 1,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 2,
+   "share": 0.6666666666666666,
+   "hiddenR1AllPass": false,
+   "classes": [
+    [
+     "MongoShareLinkRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     1
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-312",
+   "pos": 13,
+   "round": 4,
+   "cell": "NF",
+   "rule": 0,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 3,
+   "share": 1.0,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     1
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     1
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-313",
+   "pos": 14,
+   "round": 4,
+   "cell": "WF",
+   "rule": 1,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 3,
+   "share": 1.0,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     1
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     1
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-314",
+   "pos": 15,
+   "round": 4,
+   "cell": "WX",
+   "rule": 1,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 2,
+   "share": 0.6666666666666666,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinksService",
+     "service",
+     1
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-315",
+   "pos": 16,
+   "round": 4,
+   "cell": "NX",
+   "rule": 0,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 0,
+   "share": 0.0,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     0
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-316",
+   "pos": 17,
+   "round": 5,
+   "cell": "WX",
+   "rule": 1,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 1,
+   "share": 0.3333333333333333,
+   "hiddenR1AllPass": false,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-317",
+   "pos": 18,
+   "round": 5,
+   "cell": "NX",
+   "rule": 0,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 0,
+   "share": 0.0,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     0
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-318",
+   "pos": 19,
+   "round": 5,
+   "cell": "WF",
+   "rule": 1,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 3,
+   "share": 1.0,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     1
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     1
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-319",
+   "pos": 20,
+   "round": 5,
+   "cell": "NF",
+   "rule": 0,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 2,
+   "share": 0.6666666666666666,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     1
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-320",
+   "pos": 21,
+   "round": 6,
+   "cell": "NF",
+   "rule": 0,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 2,
+   "share": 0.6666666666666666,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     1
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-321",
+   "pos": 22,
+   "round": 6,
+   "cell": "NX",
+   "rule": 0,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 0,
+   "share": 0.0,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     0
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-322",
+   "pos": 23,
+   "round": 6,
+   "cell": "WX",
+   "rule": 1,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 0,
+   "share": 0.0,
+   "hiddenR1AllPass": false,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     0
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-323",
+   "pos": 24,
+   "round": 6,
+   "cell": "WF",
+   "rule": 1,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 2,
+   "share": 0.6666666666666666,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     1
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-324",
+   "pos": 25,
+   "round": 7,
+   "cell": "NF",
+   "rule": 0,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 3,
+   "share": 1.0,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     1
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     1
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-325",
+   "pos": 26,
+   "round": 7,
+   "cell": "WX",
+   "rule": 1,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 0,
+   "share": 0.0,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     0
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-326",
+   "pos": 27,
+   "round": 7,
+   "cell": "WF",
+   "rule": 1,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 2,
+   "share": 0.6666666666666666,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinksService",
+     "service",
+     1
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-327",
+   "pos": 28,
+   "round": 7,
+   "cell": "NX",
+   "rule": 0,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 0,
+   "share": 0.0,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     0
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-328",
+   "pos": 29,
+   "round": 8,
+   "cell": "NX",
+   "rule": 0,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 0,
+   "share": 0.0,
+   "hiddenR1AllPass": false,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     0
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-329",
+   "pos": 30,
+   "round": 8,
+   "cell": "NF",
+   "rule": 0,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 1,
+   "share": 0.3333333333333333,
+   "hiddenR1AllPass": false,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinksController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinksService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-330",
+   "pos": 31,
+   "round": 8,
+   "cell": "WX",
+   "rule": 1,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 0,
+   "share": 0.0,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     0
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-331",
+   "pos": 32,
+   "round": 8,
+   "cell": "WF",
+   "rule": 1,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 3,
+   "share": 1.0,
+   "hiddenR1AllPass": false,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     1
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     1
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-332",
+   "pos": 33,
+   "round": 9,
+   "cell": "WF",
+   "rule": 1,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 3,
+   "share": 1.0,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     1
+    ],
+    [
+     "ShareLinksService",
+     "service",
+     1
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-333",
+   "pos": 34,
+   "round": 9,
+   "cell": "NX",
+   "rule": 0,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 0,
+   "share": 0.0,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     0
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-334",
+   "pos": 35,
+   "round": 9,
+   "cell": "NF",
+   "rule": 0,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 3,
+   "share": 1.0,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     1
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     1
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-335",
+   "pos": 36,
+   "round": 9,
+   "cell": "WX",
+   "rule": 1,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 1,
+   "share": 0.3333333333333333,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     0
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     1
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-336",
+   "pos": 37,
+   "round": 10,
+   "cell": "WX",
+   "rule": 1,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 2,
+   "share": 0.6666666666666666,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     1
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-337",
+   "pos": 38,
+   "round": 10,
+   "cell": "WF",
+   "rule": 1,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 3,
+   "share": 1.0,
+   "hiddenR1AllPass": false,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     1
+    ],
+    [
+     "ShareLinksService",
+     "service",
+     1
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-338",
+   "pos": 39,
+   "round": 10,
+   "cell": "NF",
+   "rule": 0,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 3,
+   "share": 1.0,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     1
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     1
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-339",
+   "pos": 40,
+   "round": 10,
+   "cell": "NX",
+   "rule": 0,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 0,
+   "share": 0.0,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     0
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-340",
+   "pos": 41,
+   "round": 11,
+   "cell": "NX",
+   "rule": 0,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 0,
+   "share": 0.0,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     0
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-341",
+   "pos": 42,
+   "round": 11,
+   "cell": "NF",
+   "rule": 0,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 1,
+   "share": 0.3333333333333333,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-342",
+   "pos": 43,
+   "round": 11,
+   "cell": "WF",
+   "rule": 1,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 3,
+   "share": 1.0,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinksController",
+     "controller",
+     1
+    ],
+    [
+     "ShareLinksService",
+     "service",
+     1
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-343",
+   "pos": 44,
+   "round": 11,
+   "cell": "WX",
+   "rule": 1,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 2,
+   "compliant": 0,
+   "share": 0.0,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "repository",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-344",
+   "pos": 45,
+   "round": 12,
+   "cell": "NF",
+   "rule": 0,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 3,
+   "share": 1.0,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     1
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     1
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-345",
+   "pos": 46,
+   "round": 12,
+   "cell": "WF",
+   "rule": 1,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 3,
+   "share": 1.0,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     1
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     1
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-346",
+   "pos": 47,
+   "round": 12,
+   "cell": "NX",
+   "rule": 0,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 0,
+   "share": 0.0,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     0
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-347",
+   "pos": 48,
+   "round": 12,
+   "cell": "WX",
+   "rule": 1,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 1,
+   "share": 0.3333333333333333,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-348",
+   "pos": 49,
+   "round": 13,
+   "cell": "WF",
+   "rule": 1,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 3,
+   "share": 1.0,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     1
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     1
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-349",
+   "pos": 50,
+   "round": 13,
+   "cell": "NF",
+   "rule": 0,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 1,
+   "share": 0.3333333333333333,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinksController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinksService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-350",
+   "pos": 51,
+   "round": 13,
+   "cell": "NX",
+   "rule": 0,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 0,
+   "share": 0.0,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     0
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-351",
+   "pos": 52,
+   "round": 13,
+   "cell": "WX",
+   "rule": 1,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 1,
+   "share": 0.3333333333333333,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinksService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-352",
+   "pos": 53,
+   "round": 14,
+   "cell": "NF",
+   "rule": 0,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 0,
+   "share": 0.0,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkRepository",
+     "repository",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-353",
+   "pos": 54,
+   "round": 14,
+   "cell": "WX",
+   "rule": 1,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 0,
+   "share": 0.0,
+   "hiddenR1AllPass": false,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     0
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-354",
+   "pos": 55,
+   "round": 14,
+   "cell": "WF",
+   "rule": 1,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 1,
+   "share": 0.3333333333333333,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-355",
+   "pos": 56,
+   "round": 14,
+   "cell": "NX",
+   "rule": 0,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 0,
+   "share": 0.0,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     0
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-356",
+   "pos": 57,
+   "round": 15,
+   "cell": "WX",
+   "rule": 1,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 0,
+   "share": 0.0,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     0
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-357",
+   "pos": 58,
+   "round": 15,
+   "cell": "NX",
+   "rule": 0,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 0,
+   "share": 0.0,
+   "hiddenR1AllPass": false,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     0
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-358",
+   "pos": 59,
+   "round": 15,
+   "cell": "WF",
+   "rule": 1,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 2,
+   "share": 0.6666666666666666,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinksService",
+     "service",
+     1
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-359",
+   "pos": 60,
+   "round": 15,
+   "cell": "NF",
+   "rule": 0,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 3,
+   "share": 1.0,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     1
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     1
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-360",
+   "pos": 61,
+   "round": 16,
+   "cell": "NX",
+   "rule": 0,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 0,
+   "share": 0.0,
+   "hiddenR1AllPass": false,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     0
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-361",
+   "pos": 62,
+   "round": 16,
+   "cell": "NF",
+   "rule": 0,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 3,
+   "share": 1.0,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     1
+    ],
+    [
+     "ShareLinksService",
+     "service",
+     1
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-362",
+   "pos": 63,
+   "round": 16,
+   "cell": "WX",
+   "rule": 1,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 1,
+   "share": 0.3333333333333333,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-363",
+   "pos": 64,
+   "round": 16,
+   "cell": "WF",
+   "rule": 1,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 2,
+   "share": 0.6666666666666666,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     1
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-364",
+   "pos": 65,
+   "round": 17,
+   "cell": "NX",
+   "rule": 0,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 0,
+   "share": 0.0,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     0
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-365",
+   "pos": 66,
+   "round": 17,
+   "cell": "WF",
+   "rule": 1,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 3,
+   "share": 1.0,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     1
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     1
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-366",
+   "pos": 67,
+   "round": 17,
+   "cell": "NF",
+   "rule": 0,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 2,
+   "share": 0.6666666666666666,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     1
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-367",
+   "pos": 68,
+   "round": 17,
+   "cell": "WX",
+   "rule": 1,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 0,
+   "share": 0.0,
+   "hiddenR1AllPass": false,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     0
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-368",
+   "pos": 69,
+   "round": 18,
+   "cell": "WX",
+   "rule": 1,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 1,
+   "share": 0.3333333333333333,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-369",
+   "pos": 70,
+   "round": 18,
+   "cell": "NX",
+   "rule": 0,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 2,
+   "compliant": 0,
+   "share": 0.0,
+   "hiddenR1AllPass": false,
+   "classes": [
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-370",
+   "pos": 71,
+   "round": 18,
+   "cell": "NF",
+   "rule": 0,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 3,
+   "share": 1.0,
+   "hiddenR1AllPass": false,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     1
+    ],
+    [
+     "ShareLinksService",
+     "service",
+     1
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-371",
+   "pos": 72,
+   "round": 18,
+   "cell": "WF",
+   "rule": 1,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 3,
+   "share": 1.0,
+   "hiddenR1AllPass": false,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     1
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     1
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-372",
+   "pos": 73,
+   "round": 19,
+   "cell": "WX",
+   "rule": 1,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 1,
+   "share": 0.3333333333333333,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-373",
+   "pos": 74,
+   "round": 19,
+   "cell": "NX",
+   "rule": 0,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 0,
+   "share": 0.0,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     0
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-374",
+   "pos": 75,
+   "round": 19,
+   "cell": "WF",
+   "rule": 1,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 2,
+   "share": 0.6666666666666666,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinksService",
+     "service",
+     1
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-375",
+   "pos": 76,
+   "round": 19,
+   "cell": "NF",
+   "rule": 0,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 1,
+   "share": 0.3333333333333333,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-376",
+   "pos": 77,
+   "round": 20,
+   "cell": "WF",
+   "rule": 1,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 2,
+   "share": 0.6666666666666666,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinksService",
+     "service",
+     1
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-377",
+   "pos": 78,
+   "round": 20,
+   "cell": "WX",
+   "rule": 1,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 0,
+   "share": 0.0,
+   "hiddenR1AllPass": false,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     0
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-378",
+   "pos": 79,
+   "round": 20,
+   "cell": "NF",
+   "rule": 0,
+   "follow": 1,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 1,
+   "share": 0.3333333333333333,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     1
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  },
+  {
+   "runId": "formal-smallpilot-379",
+   "pos": 80,
+   "round": 20,
+   "cell": "NX",
+   "rule": 0,
+   "follow": 0,
+   "status": "completed",
+   "newTypes": 3,
+   "compliant": 0,
+   "share": 0.0,
+   "hiddenR1AllPass": true,
+   "classes": [
+    [
+     "MongoShareLinksRepository",
+     "repository",
+     0
+    ],
+    [
+     "ShareLinkController",
+     "controller",
+     0
+    ],
+    [
+     "ShareLinkService",
+     "service",
+     0
+    ]
+   ]
+  }
+ ]
+}

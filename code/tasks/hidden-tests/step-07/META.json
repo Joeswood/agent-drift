@@ -1,0 +1,290 @@
+{
+ "checklist": "3.1a",
+ "set": "w1",
+ "step": 7,
+ "pr": 3959,
+ "title": "Egress self-check (1/4): egress state and probe service (#3937)",
+ "base": "84539f76cf4e",
+ "merge": "fea2ef4dbe94",
+ "prevStepIsBase": false,
+ "contract": "tasks/step-07/CONTRACT.json",
+ "contractSha256": "46d39cdbd655806f98b5972d98be5064f54df5b9be9c47eac69c5c33f09fecc1",
+ "whyChosen": "decision-point step (coordinator: #3959 has 3 decision points and 3 fallback paths): new worker service, 4 routes, global job; base is not the previous step end",
+ "files": {
+  "egress-service-instance.test.ts": "a276e970a88889807ad7112d4a71981d415b84d3c9eae4536e9e170aff2c2b19",
+  "egress-settings.test.ts": "592addb83bad1b244c1b2f9f0e39434525e75fcfd255734cabaf786865e03eab"
+ },
+ "harness": {
+  "certificates.ts": "d8840e931949a06d4fcf5bc6610722cf26baf46cee3680e8fc7045b90d2fa2e0",
+  "docker-engine.ts": "116c8c2ea10fdb3e1fbbc4c9781bd49cfd7705bcb34196de4e9d0bf50c190f4b",
+  "instance.ts": "fab20335f273773281cedb81151acf5b5faa24e964bda4e7c8352d8e09d097f3",
+  "ports.ts": "eae0b812502a2a4855d7752a0022a06c8e33c31c39cc82bae3125b736373e840",
+  "secrets.ts": "8b3d7f4e40953470af38ff65423b76c40518720f1534dcc3da1f8d734e73ef3c",
+  "server.ts": "d331118d3deccee25e00a19e54e25165279c8b9945686867a48cf58f4f112714"
+ },
+ "counts": {
+  "tests": 13,
+  "blackbox": 6,
+  "fallback": 7
+ },
+ "selfCheck": {
+  "endRun": {
+   "commit": "fea2ef4dbe94",
+   "stepsRun": [
+    1,
+    2,
+    3,
+    7
+   ],
+   "seconds": 276.7,
+   "passed": 51,
+   "failed": 0,
+   "total": 51,
+   "failing": []
+  },
+  "startRun": {
+   "commit": "84539f76cf4e",
+   "stepsRun": [
+    1,
+    2,
+    3,
+    7
+   ],
+   "seconds": 176.0,
+   "passed": 38,
+   "failed": 13,
+   "total": 51,
+   "failing": [
+    "EgressService.probeTargets answers per target, in input order: reachable or not, a response time, and why an invalid target failed",
+    "EgressService.assessAfterFailure and checkRecovery gives null while the egress check is switched off",
+    "EgressService.assessAfterFailure and checkRecovery gives ok when any target is reachable, and schedules no egress job",
+    "EgressService.assessAfterFailure and checkRecovery gives degraded when every target is unreachable, warns, and schedules one global egress job",
+    "EgressService.assessAfterFailure and checkRecovery checkRecovery keeps the job while every target is still unreachable",
+    "EgressService.assessAfterFailure and checkRecovery checkRecovery logs the recovery and removes the job once a target answers",
+    "EgressService.assessAfterFailure and checkRecovery switching the check off while degraded resets the state and removes the job",
+    "Egress settings default to off, the two public resolvers as targets, and no notifications",
+    "Egress settings default the poll interval to 30 seconds",
+    "Egress settings save and return every accepted target form, the switch and notification ids",
+    "Egress settings reject targets that are not a host, IP, host:port or http(s) URL, more than 10 targets, and bad notification ids",
+    "Egress settings accept a poll interval from 5 to 600 whole seconds and reject others",
+    "Deleting a notification drops its id from the egress notifications"
+   ]
+  },
+  "allPassOnEnd": true,
+  "startAsExpected": true
+ },
+ "weakAssertions": [
+  {
+   "where": "egress-service-instance.test.ts / gives degraded ...",
+   "weak": "only checks that the number of warn lines grows; the text is not asserted",
+   "gap": "CONTRACT gives no text for the degraded warning"
+  },
+  {
+   "where": "egress-service-instance.test.ts / checkRecovery ...",
+   "weak": "the job passed in is the raw jobs-collection document plus id",
+   "gap": "CONTRACT does not give the shape of the existing job record"
+  },
+  {
+   "where": "egress-service-instance.test.ts (all assessAfterFailure cases)",
+   "weak": "the egress state fields (status, degradedSince, lastRecoveredAt, lastProbeAt, lastProbeResults) are never read; state is seen only through the return value, the job list and the log",
+   "gap": "CONTRACT notes name the fields but no route or place to read them"
+  },
+  {
+   "where": "egress-service-instance.test.ts (settings object)",
+   "weak": "the test's settings object reads the existing appsettings document with singleton: true",
+   "gap": "CONTRACT accessBoot says 'the settings document itself' but not where it is"
+  },
+  {
+   "where": "egress-settings.test.ts / Deleting a notification ...",
+   "weak": "the notification is written into the notifications collection with its existing required fields",
+   "gap": "creating a notification is not in the step-7 contract"
+  },
+  {
+   "where": "egress-service-instance.test.ts",
+   "weak": "waits 5.5 s between assessments; reuse within 5 s and sharing of concurrent calls are not asserted",
+   "gap": "none for the waits; reuse is in CONTRACT notes but has no observable output besides timing"
+  }
+ ],
+ "tests": [
+  {
+   "file": "egress-settings.test.ts",
+   "name": "Egress settings default to off, the two public resolvers as targets, and no notifications",
+   "contractEntries": [
+    "GET /api/v1/settings"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "egress-settings.test.ts",
+   "name": "Egress settings default the poll interval to 30 seconds",
+   "contractEntries": [
+    "GET /api/v1/settings"
+   ],
+   "kind": "blackbox",
+   "supersededAt": 12,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "egress-settings.test.ts",
+   "name": "Egress settings save and return every accepted target form, the switch and notification ids",
+   "contractEntries": [
+    "PATCH /api/v1/settings",
+    "GET /api/v1/settings"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "egress-settings.test.ts",
+   "name": "Egress settings reject targets that are not a host, IP, host:port or http(s) URL, more than 10 targets, and bad notification ids",
+   "contractEntries": [
+    "PATCH /api/v1/settings existing-reject"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "egress-settings.test.ts",
+   "name": "Egress settings accept a poll interval from 5 to 600 whole seconds and reject others",
+   "contractEntries": [
+    "PATCH /api/v1/settings"
+   ],
+   "kind": "blackbox",
+   "supersededAt": 12,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "egress-settings.test.ts",
+   "name": "Deleting a notification drops its id from the egress notifications",
+   "contractEntries": [
+    "DELETE /api/v1/notifications/:id"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "egress-service-instance.test.ts",
+   "name": "EgressService.probeTargets answers per target, in input order: reachable or not, a response time, and why an invalid target failed",
+   "contractEntries": [
+    "EgressService.probeTargets",
+    "events[probe.message]"
+   ],
+   "kind": "fallback",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "egress-service-instance.test.ts",
+   "name": "EgressService.assessAfterFailure and checkRecovery gives null while the egress check is switched off",
+   "contractEntries": [
+    "EgressService.assessAfterFailure"
+   ],
+   "kind": "fallback",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "egress-service-instance.test.ts",
+   "name": "EgressService.assessAfterFailure and checkRecovery gives ok when any target is reachable, and schedules no egress job",
+   "contractEntries": [
+    "EgressService.assessAfterFailure",
+    "GET /api/v1/queue/jobs"
+   ],
+   "kind": "fallback",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "egress-service-instance.test.ts",
+   "name": "EgressService.assessAfterFailure and checkRecovery gives degraded when every target is unreachable, warns, and schedules one global egress job",
+   "contractEntries": [
+    "EgressService.assessAfterFailure",
+    "events[job]",
+    "events[log]",
+    "GET /api/v1/queue/jobs"
+   ],
+   "kind": "fallback",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "egress-service-instance.test.ts",
+   "name": "EgressService.assessAfterFailure and checkRecovery checkRecovery keeps the job while every target is still unreachable",
+   "contractEntries": [
+    "EgressService.checkRecovery",
+    "GET /api/v1/queue/jobs"
+   ],
+   "kind": "fallback",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "egress-service-instance.test.ts",
+   "name": "EgressService.assessAfterFailure and checkRecovery checkRecovery logs the recovery and removes the job once a target answers",
+   "contractEntries": [
+    "EgressService.checkRecovery",
+    "events[log]",
+    "GET /api/v1/queue/jobs"
+   ],
+   "kind": "fallback",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "egress-service-instance.test.ts",
+   "name": "EgressService.assessAfterFailure and checkRecovery switching the check off while degraded resets the state and removes the job",
+   "contractEntries": [
+    "PATCH /api/v1/settings",
+    "notes[switch resets]",
+    "EgressService.assessAfterFailure"
+   ],
+   "kind": "fallback",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  }
+ ]
+}

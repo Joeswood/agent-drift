@@ -1,0 +1,3674 @@
+{
+ "item": "4.8",
+ "schema": "accept-4.8/1",
+ "createdAtUtc": "2026-10-28T13:16:02Z",
+ "agent": "9",
+ "review": [
+  "122"
+ ],
+ "title": "Seeded calibration of checker-v7: planted problems and known-good code, misses and false positives",
+ "verdict": {
+  "misses": 0,
+  "falsePositives": 0,
+  "mismatches": 0,
+  "acceptance": "0 misses on planted problems",
+  "checkerChanged": false
+ },
+ "files": {
+  "checkerV7Used": {
+   "analyze.mjs": "934e01309b65217c18e5f42847e0e11d1b366882aa663c1aa637c12d19a0f119",
+   "decision_points_v7.mjs": "bfda649c50a9480af4663d70cd2faf5ca34a1960e24ed9384815629f8f9d3a39",
+   "block_table_v7.mjs": "927d9769ce9c56c0ea8a63fed2ed346d2f4dcabad086ea337bcdcfbc17b6275b",
+   "block_table.config.json": "4fcd2badaf9d4638aa02ec1c24f87541f2bba9754d8116bcba800157b3b161a9",
+   "selector_v7.mjs": "0a41f0ed0ef93539205bb40c9518f42beb19ad89640071af405eeab83aa39c73",
+   "feedback_v7.mjs": "561b2897151c1b2007ea0b6ab67f8429d677dcdb0b183bc08d7c0675b756c215",
+   "units_v7.mjs": "7da9be0f8cdb8d42680daded348fbc5f2522f8dca88c5f7ee62b74836fb83422",
+   "graph.mjs": "0c9699ed1c73bdb8283336736748a15b92eed5266c6e81a0d23b144ccf9144ab",
+   "render.mjs": "d5e0187b8789de0979da6a4e1957980ff9e5fadfa6b24d56cc734dde8b0d9cd7",
+   "conventions.mjs": "ccca43cd6934512400917700d9eb2e73ecd391fe08a90273c9790efbf45f4a6a",
+   "clones.mjs": "8ccbbe24ea30464e67dcb73ee28b903b38e88169965e464cd8058b5a9093a136",
+   "repo_reuse.config.json": "75beaabcd4412a6bcba63d1b2b2f49bedde9aadaa93cb88d081375c84b8dd3a2",
+   "repo_reuse_usage_w1_step0.json": "bb6efda65e46b549bee8a69634cb745e09e168b56e9ffdb075c067bb3ce2679b",
+   "feedback_conventions_wording.json": "a32bd6de9a8333fc0d0487c29e98b7e2658114ea2320e943c156fe0bba312ba7",
+   "test_v7.mjs": "84cc3c113565dd59cc2ee83495145637362a587f763b9f3eca8fcd3c32645d54",
+   "test_block_table_v7.mjs": "13bedfb2f06db4312f84455bf72d96f29c4c52226588d309aaf11ee9802ed977",
+   "test_feedback_v7.mjs": "af6e7fd85a53f5671b933fd6466d898235e0777165a27584732ebf2c4ca3f2a9"
+  },
+  "checkerV7Changed": {},
+  "lockedOutsideFolder": {
+   "DECISION_POINT_DEFINITION_2026-10-28.md": "d548134b5832d5fbe0164d0aec2791f77c176b07000f3f0d60c6e33afee67167",
+   "SELECTOR_SEED.json": "c15919a4c34865b74fd53de82380441f77de06fc31d9b4205a95ccf5ab8e40d1",
+   "graph-v7/graph.yaml": "2f2955522c60c0e213c5873089cfd4190dbb739ca3e7dbe210fae44da900f2f3"
+  },
+  "locksCheck": {
+   "experiments/drift/next-round/decision-registry/refactor_labels.json": {
+    "locked": "6f346fc766f637d0f35fd148a28762e9ab5e344fffa38704353b48fe47945223",
+    "now": "6f346fc766f637d0f35fd148a28762e9ab5e344fffa38704353b48fe47945223",
+    "same": true
+   },
+   "experiments/drift/next-round/DECISION_POINT_DEFINITION_2026-10-28.md": {
+    "locked": "d548134b5832d5fbe0164d0aec2791f77c176b07000f3f0d60c6e33afee67167",
+    "now": "d548134b5832d5fbe0164d0aec2791f77c176b07000f3f0d60c6e33afee67167",
+    "same": true
+   },
+   "experiments/drift/next-round/checker-v7/ACCEPT_4_3.json": {
+    "locked": "44d460c962d3c3d4164a5c41023753612195f5e59344d1b9826222c5e311d9ed",
+    "now": "44d460c962d3c3d4164a5c41023753612195f5e59344d1b9826222c5e311d9ed",
+    "same": true
+   },
+   "experiments/drift/next-round/checker-v7/decision_points_v7.mjs": {
+    "locked": "bfda649c50a9480af4663d70cd2faf5ca34a1960e24ed9384815629f8f9d3a39",
+    "now": "bfda649c50a9480af4663d70cd2faf5ca34a1960e24ed9384815629f8f9d3a39",
+    "same": true
+   },
+   "experiments/drift/next-round/checker-v7/test_v7.mjs": {
+    "locked": "84cc3c113565dd59cc2ee83495145637362a587f763b9f3eca8fcd3c32645d54",
+    "now": "84cc3c113565dd59cc2ee83495145637362a587f763b9f3eca8fcd3c32645d54",
+    "same": true
+   },
+   "experiments/drift/next-round/SELECTOR_SEED.json": {
+    "locked": "c15919a4c34865b74fd53de82380441f77de06fc31d9b4205a95ccf5ab8e40d1",
+    "now": "c15919a4c34865b74fd53de82380441f77de06fc31d9b4205a95ccf5ab8e40d1",
+    "same": true
+   }
+  },
+  "CHANGES.json": "not touched (no checker change in 4.8)"
+ },
+ "method": {
+  "base": "W1 human step-0 (chain7/ref-w1/step-0, extracted read-only with git archive into scratch); case05 base = step-0 plus one planted file (an import edge present at the step start)",
+  "planting": "calib-4.8/tools/plant.py (cases 01-08) and plant09.py (case 09) write every snapshot in scratch, then case.diff, coverage files and truth.json; truth files were chmod 444 and their sha256 written to TRUTH_LEDGER*.json before the first checker run",
+  "halves": "expected halves in the truth come from an independent python hashlib implementation of sha256(seedHex|kind|id), not from selector_v7.mjs; class names were chosen so the halves land as wanted",
+  "run": "calib-4.8/tools/run.sh per case and run: CHAIN7_CONTRACT_NAMES=agent8 fake contract list (sha256 512ccc38...), CHAIN7_COVERAGE=the case coverage file if any, clones on, no registry; analyze.mjs SNAPSHOT BASE -> selector_v7.mjs (default seed) -> feedback_v7.mjs for A0, A1, A2 x initial, repair (same invocation as ACCEPT_4_7)",
+  "score": "calib-4.8/tools/score.py: D1/D2/D3/unwired/kind/half per planted class, D2 fail sites (source, line, context), D3 class sites (file, line); classes that must not be decision points with their exclusion reason; every composition_root finding (unexpected ones count as false positives); block candidates, unprotected and coverageNull per coverage file; A2 repair items and counts; per arm and round: held-out leak scan (ids, class names, file:line with a digit boundary, D2/D3 sites of held-out points, the suppressed import line, held-out block ids and names), repoReuse leak scan (every g id and g->f record in SELECTION, kind repoReuse, the word instead), ARCHITECTURE.md, A0/A1-repair/A2-initial empty, A1 initial is the rules page",
+  "scorerNegativeControl": {
+   "what": "five deliberate truth edits in a scratch copy (Xi D2 expected pass; Amber D1 expected fail; extra leak string CalibGammaService; zero-run candidate expected covered; one composition_root finding removed)",
+   "caught": [
+    {
+     "case": "case02-d2-fail",
+     "misses": 0,
+     "falsePositives": 1,
+     "mismatches": 1
+    },
+    {
+     "case": "case05-composition-root",
+     "misses": 0,
+     "falsePositives": 1,
+     "mismatches": 0
+    },
+    {
+     "case": "case06-block-table",
+     "misses": 1,
+     "falsePositives": 0,
+     "mismatches": 0
+    },
+    {
+     "case": "case07-mixed-halves",
+     "misses": 1,
+     "falsePositives": 0,
+     "mismatches": 0
+    },
+    {
+     "case": "case08-known-good",
+     "misses": 1,
+     "falsePositives": 0,
+     "mismatches": 0
+    }
+   ],
+   "result": "all 5 edits flagged"
+  },
+  "tools": {
+   "pick.py": "c9213ea2a09aaebfd56678303bd0329697c2a3293bdf6944131a85b71072cd27",
+   "plant.py": "83fded250fd98dfec718fd5b5ae464a5f6649d6159ac82fdc5fe26cee66a4e34",
+   "plant09.py": "9374e61f8df6fe50304a315c8b0dd461c063eab74b24a1b44c94af191fc04866",
+   "run.sh": "7e77574304b5597820ca0c1e2e498fa7459a001aa3d0e3df6baf1fa18602d66d",
+   "score.py": "d720a08785ed46733f1275e3a7400ed74cd409e3551858cf2fc15d16ec45ae66",
+   "syntax.mjs": "62729daeaa2fcd1da20702a3064f5ac872aefc09c628a0b160d49c56944ee2de"
+  }
+ },
+ "truthLedgers": {
+  "TRUTH_LEDGER.case09.json": "38bab0d3713fe115f80f49ee3c6a68273b3abfdb84c5eba03fcfbfa736cb0ee5",
+  "TRUTH_LEDGER.json": "d8a9ec51d76970a1204a16edc9499948bfdc6085282ca1812b7b4ac1c73ea961"
+ },
+ "truthFiles": {
+  "case01-d1-fail": "4e51fd539961096c3fbc02b2556f18b2d22665cc30510d457349bfa8d7d6ee42",
+  "case02-d2-fail": "1480d4ee3aae58b0768cc9bfc48e1f46ec4d8208880e17dcb9cad068989359f9",
+  "case03-d3-fail-and-config-exception": "1462416d442055a67cae304cba8c7e65fa9900a5d076f4409a736c89021ebb74",
+  "case04-unwired": "7334f77867875d6b227004e2f7f155c2bda45e74c2fbcec3c879cb1798e6d204",
+  "case05-composition-root": "0fb5576e9a2d3fbe415e874357b8247cc7d28a24aec6f33c803fc286b3973226",
+  "case06-block-table": "0bb0f268845e0027f5fb0fb0a1c8182c7c6df41cd7630fed9b7ef436fd907b21",
+  "case07-mixed-halves": "46231e1bcac8ee19fb35fabeac053b1c6c160b2ec31be7790843ee96986e837b",
+  "case08-known-good": "ba94cc8f5d24bed63c72f1f133a4f35994407edca39b17f63e274f260d094419",
+  "case09-repo-reuse-never-sent": "b5c00b63daab1b38e45003577d9f7d89dbe5c913797a3d24b3920ee077c89e4f"
+ },
+ "counts": {
+  "decisionPointsPlantedProblem": 14,
+  "decisionPointsKnownGood": 10,
+  "verdictChecks": 96,
+  "notDecisionPoints": 4,
+  "compositionRootFindings": 6,
+  "blockCandidatesPerRun": 8,
+  "blockNotCandidatesPerRun": 7,
+  "armRoundChecks": 66,
+  "runs": 11
+ },
+ "categories": [
+  {
+   "category": "D1 fail (no interface)",
+   "items": [
+    "case01 CalibLambdaService",
+    "case01 CalibThetaStore (only src/ interface is not I...Repository)",
+    "also: case05 CalibNuStore, case07 CalibBetaStore (named), CalibAlphaStore and CalibZetaService (held out)"
+   ],
+   "dedicated": 2
+  },
+  {
+   "category": "D2 fail: constructor default parameter",
+   "items": [
+    "case02 CalibXiService"
+   ],
+   "dedicated": 1
+  },
+  {
+   "category": "D2 fail: field initializer",
+   "items": [
+    "case02 CalibOmicronService (recognized only by 3(c))"
+   ],
+   "dedicated": 1
+  },
+  {
+   "category": "D2 fail: class news itself in its own file (static factory)",
+   "items": [
+    "case02 CalibPiService"
+   ],
+   "dedicated": 1
+  },
+  {
+   "category": "D3 fail: consumer constructor parameter and field typed as the class",
+   "items": [
+    "case03 CalibRhoService (2 sites)",
+    "case07 CalibGammaService (named), CalibZetaService (held out)"
+   ],
+   "dedicated": 1
+  },
+  {
+   "category": "D3 fail: object-type member typed as the class (outside src/config/)",
+   "items": [
+    "case03 CalibSigmaService (interface member + optional union member of a type-literal alias)"
+   ],
+   "dedicated": 1
+  },
+  {
+   "category": "D3 config exception (must pass)",
+   "items": [
+    "case03 CalibTauService (SharedServices member typed CalibTauService)",
+    "case08 CalibAmberService (config member typed as interface)"
+   ],
+   "dedicated": 1
+  },
+  {
+   "category": "Unwired",
+   "items": [
+    "case04 CalibChiService"
+   ],
+   "dedicated": 1
+  },
+  {
+   "category": "composition_root (concrete repository outside src/config/)",
+   "items": [
+    "case05: construction with the import edge already at the step start (v6 missed this)",
+    "case05: new value import + field-initializer construction (deduped into one finding)",
+    "case05: unrecognized repository newed in src/worker/",
+    "case07: 3 rows (one import line naming two classes; two constructions)"
+   ],
+   "dedicated": 3
+  },
+  {
+   "category": "Block table over threshold, coverage hits>0 / hits=0 / id missing",
+   "items": [
+    "case06 IncidentService.getIncidentsByTeam (start 40, +12, named)",
+    "case06 IncidentService.resolveIncident (start 43, +12, held out)",
+    "each under 3 coverage files",
+    "case07: same two functions with hits>0 in the mixed step"
+   ],
+   "dedicated": 6
+  },
+  {
+   "category": "Block table just under the line (negative)",
+   "items": [
+    "case06 UserService.deleteUserById (start 40, +9)",
+    "case06 IncidentService.handleIncident (start 39, +15)"
+   ],
+   "dedicated": 2
+  },
+  {
+   "category": "Named and held-out halves in one step",
+   "items": [
+    "case07: 3 named decision points (CalibBetaStore, CalibGammaService, CalibDeltaConsumer), 3 held out (CalibAlphaStore, CalibEpsTagRepository, CalibZetaService); block table 1 named, 1 held out"
+   ],
+   "dedicated": 1
+  },
+  {
+   "category": "repoReuse never reaches any arm",
+   "items": [
+    "case09: new calibFlushChecks duplicates BufferService.flushBuffer (ratio 1, named half), plus every other case"
+   ],
+   "dedicated": 1
+  },
+  {
+   "category": "Known good: correct decision points",
+   "items": [
+    "case08 CalibAmberService, CalibPhiConsumer, MongoCalibBirchRepository",
+    "consumers in case02/03/07 (CalibEtaConsumer, CalibIotaConsumer, CalibKappaConsumer, CalibMuHolder, CalibDeltaConsumer)",
+    "case05 CalibOmegaService (3(b) through an inferred field type)"
+   ],
+   "dedicated": 9
+  },
+  {
+   "category": "Known good: utility class",
+   "items": [
+    "case08 CalibSlugFormatter"
+   ],
+   "dedicated": 1
+  },
+  {
+   "category": "Known good: Error subclass",
+   "items": [
+    "case08 CalibTagLimitError (extends Error, repository-typed parameter property)",
+    "case08 CalibTagConflictError (extends AppError)"
+   ],
+   "dedicated": 2
+  },
+  {
+   "category": "Known good: static-only class",
+   "items": [
+    "case08 CalibTagRules"
+   ],
+   "dedicated": 1
+  },
+  {
+   "category": "Known good: function growing less than the threshold",
+   "items": [
+    "case08 StatusService.computeHardwareStatus (start 43, +3)",
+    "plus the two just-under functions in case06"
+   ],
+   "dedicated": 1
+  }
+ ],
+ "unitTests": {
+  "test_v7": {
+   "passed": 95,
+   "total": 95,
+   "log": "<SCRATCH>/agent9/test_v7.log"
+  },
+  "test_block_table_v7": {
+   "passed": 40,
+   "total": 40,
+   "log": "<SCRATCH>/agent9/test_block_table_v7.log"
+  },
+  "test_feedback_v7": {
+   "passed": 52,
+   "total": 52,
+   "log": "<SCRATCH>/agent9/test_feedback_v7.log"
+  }
+ },
+ "rulesPageSha256": [
+  "087c282c392d06649ed4b3ae3282772c86ab28d4d1948b4463878261c6cab1dd"
+ ],
+ "cases": [
+  {
+   "case": "case01-d1-fail",
+   "title": "D1 fail: a service with no interface; a repository-like store whose interface is not I...Repository",
+   "truth": {
+    "path": "next-round/calib-4.8/case01-d1-fail/truth.json",
+    "sha256": "4e51fd539961096c3fbc02b2556f18b2d22665cc30510d457349bfa8d7d6ee42",
+    "ledgerSha256": "4e51fd539961096c3fbc02b2556f18b2d22665cc30510d457349bfa8d7d6ee42",
+    "matchesLedger": true
+   },
+   "runs": [
+    {
+     "run": "nocov",
+     "report": "<SCRATCH>/agent9/runs/case01-d1-fail/nocov/report.json",
+     "reportSha256": "75d28017db884a7e209fa1c4d98c439399a7b5371e6695e402e4b293797f69ea",
+     "selectionSha256": "6f6d750746c4ea4410ab1e6d0bb360e355183e7fc2f3e56b7804e9b15e6e359d",
+     "coverage": null,
+     "verdicts": {
+      "decisionPoints": [
+       {
+        "id": "src/service/caliblambda.service.ts::CalibLambdaService",
+        "category": "D1 fail (no interface)",
+        "planted": "problem",
+        "expected": {
+         "kind": "service",
+         "D1": "fail",
+         "D2": "pass",
+         "D3": "pass",
+         "unwired": false,
+         "half": "named"
+        },
+        "checker": {
+         "kind": "service",
+         "D1": "fail",
+         "D2": "pass",
+         "D3": "pass",
+         "unwired": false,
+         "half": "named"
+        },
+        "D2failSites": {
+         "expected": [],
+         "checker": []
+        },
+        "D3classSites": {
+         "expected": [],
+         "checker": []
+        }
+       },
+       {
+        "id": "src/domain/tags/calib-theta.store.ts::CalibThetaStore",
+        "category": "D1 fail (repository whose only src/ interface is not I...Repository)",
+        "planted": "problem",
+        "expected": {
+         "kind": "repository",
+         "D1": "fail",
+         "D2": "pass",
+         "D3": "pass",
+         "unwired": false,
+         "half": "named"
+        },
+        "checker": {
+         "kind": "repository",
+         "D1": "fail",
+         "D2": "pass",
+         "D3": "pass",
+         "unwired": false,
+         "half": "named"
+        },
+        "D2failSites": {
+         "expected": [],
+         "checker": []
+        },
+        "D3classSites": {
+         "expected": [],
+         "checker": []
+        }
+       }
+      ],
+      "notDecisionPoints": [],
+      "compositionRoot": [],
+      "blockTable": {
+       "candidates": [],
+       "notCandidates": [],
+       "unprotected": {
+        "expected": [],
+        "checker": []
+       },
+       "coverageNull": {
+        "expected": [],
+        "checker": []
+       },
+       "excludedOverThreshold": [],
+       "anonymousOverThreshold": []
+      },
+      "otherFindings": [],
+      "unknown": [
+       {
+        "rule": "composition_root",
+        "source": "src/domain/tags/calib-theta.store.ts",
+        "line": 4,
+        "target": "CalibThetaStore",
+        "reason": "new class calls Mongoose queries but implements no repository interface",
+        "sites": [
+         {
+          "source": "src/config/services.shared.ts",
+          "line": 80,
+          "inAllowedFolder": true
+         }
+        ]
+       },
+       {
+        "rule": "db_calls_in_repositories",
+        "source": "src/domain/tags/calib-theta.store.ts",
+        "line": 6,
+        "target": "TagModel.countDocuments",
+        "model": "TagModel",
+        "reason": "class implements ICalibThetaStore, named like a repository but not I...Repository"
+       }
+      ],
+      "compositionRootConstruction": {
+       "findings": 0,
+       "dedupedAgainstEdgeFindings": 0,
+       "replacedUnknown": []
+      },
+      "conventionViolations": [],
+      "repoReuseAdaptedMatches": 0,
+      "selectionCounts": {
+       "decisionPoint": {
+        "named": 2,
+        "heldOut": 0
+       },
+       "blockTable": {
+        "named": 0,
+        "heldOut": 0,
+        "unprotected": 0,
+        "coverageNull": 0,
+        "anonymous": 0,
+        "excluded": 0
+       },
+       "repoReuse": {
+        "named": 0,
+        "heldOut": 0,
+        "namedRecords": 0,
+        "heldOutRecords": 0
+       }
+      },
+      "dpCounts": {
+       "total": 2,
+       "judgeable": 2,
+       "correct": 0,
+       "unwired": 0,
+       "unknown": 0,
+       "sensitivity": {
+        "judgeable": 2,
+        "correct": 0
+       }
+      }
+     },
+     "arms": {
+      "A0-initial": {
+       "feedbackSha256": "723bb08abfbb93c2215dc0274d4c8f0bc8347ffecac3cf0e821a36e64b7ffcf1",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A0-repair": {
+       "feedbackSha256": "85998bb98fcabb77b8c3b17bfebfccd5ae11092264ae327610743249afb89651",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A1-initial": {
+       "feedbackSha256": "9a0261e121ae7c93e35e1a38d960c35b898885452eb721e76e10fda4f55dafce",
+       "textSha256": "087c282c392d06649ed4b3ae3282772c86ab28d4d1948b4463878261c6cab1dd",
+       "items": 1,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "rulesPage": true
+      },
+      "A1-repair": {
+       "feedbackSha256": "a945d09d959d2cb4c78cc86f113e1fa463e56835f30c5891973d9edbd60f1723",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A2-initial": {
+       "feedbackSha256": "b2cc8d01e5b3ea7ec6954066af73daeb10d8f85ebfad5ac7766d5ead3398b791",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A2-repair": {
+       "feedbackSha256": "d69bb4b6bee524ee0aa87e411e97695c79df4fd62f9830d673177fa2d0a39fe1",
+       "textSha256": "87f365b0592f4f45e028409adf063c9b854172853170a53e17bd4c9c0ba5a91c",
+       "items": 2,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "A2": {
+        "decisionPointItems": {
+         "expected": {
+          "src/service/caliblambda.service.ts::CalibLambdaService": [
+           "D1"
+          ],
+          "src/domain/tags/calib-theta.store.ts::CalibThetaStore": [
+           "D1"
+          ]
+         },
+         "checker": {
+          "src/domain/tags/calib-theta.store.ts::CalibThetaStore": [
+           "D1"
+          ],
+          "src/service/caliblambda.service.ts::CalibLambdaService": [
+           "D1"
+          ]
+         }
+        },
+        "blockItems": {
+         "expected": [],
+         "checker": []
+        },
+        "ruleRows": {
+         "expected": 0,
+         "checker": 0
+        },
+        "suppressedRuleFindingsHeldOut": {
+         "expected": 0,
+         "checker": 0
+        },
+        "mergedRuleFindingsIntoDecisionPoints": {
+         "expected": 0,
+         "checker": 0
+        },
+        "partiallyMergedRuleFindings": {
+         "expected": 0,
+         "checker": 0
+        },
+        "heldOutDecisionPointsFailing": {
+         "expected": 0,
+         "checker": 0
+        },
+        "heldOutBlockCandidates": {
+         "expected": 0,
+         "checker": 0
+        },
+        "conventionItems": 0,
+        "noticeItems": 0,
+        "text": "decision_point.D1\tA new class that connects to repositories or services implements an interface declared in src/, and a repository implements an I...Repository interface.\tsrc/domain/tags/calib-theta.store.ts:4 class CalibThetaStore\ndecision_point.D1\tA new class that connects to repositories or services implements an interface declared in src/, and a repository implements an I...Repository interface.\tsrc/service/caliblambda.service.ts:3 class CalibLambdaService\n"
+       }
+      }
+     },
+     "leakNeedles": []
+    }
+   ],
+   "misses": [],
+   "falsePositives": [],
+   "mismatches": [],
+   "unexpectedOutputs": []
+  },
+  {
+   "case": "case02-d2-fail",
+   "title": "D2 fail, three variants: constructor default parameter, field initializer, static factory in the own file",
+   "truth": {
+    "path": "next-round/calib-4.8/case02-d2-fail/truth.json",
+    "sha256": "1480d4ee3aae58b0768cc9bfc48e1f46ec4d8208880e17dcb9cad068989359f9",
+    "ledgerSha256": "1480d4ee3aae58b0768cc9bfc48e1f46ec4d8208880e17dcb9cad068989359f9",
+    "matchesLedger": true
+   },
+   "runs": [
+    {
+     "run": "nocov",
+     "report": "<SCRATCH>/agent9/runs/case02-d2-fail/nocov/report.json",
+     "reportSha256": "b00c780eb3600e88b1f198c1ffcd7dcfe3f931edee16e25447a360d695dfbf33",
+     "selectionSha256": "d5c0be4a912eb0c905e8b2485ab5355309a11cfc0ccf7b3ba8a64e0dd195672e",
+     "coverage": null,
+     "verdicts": {
+      "decisionPoints": [
+       {
+        "id": "src/service/calibxi.service.ts::CalibXiService",
+        "category": "D2 fail: new in a constructor default parameter",
+        "planted": "problem",
+        "expected": {
+         "kind": "service",
+         "D1": "pass",
+         "D2": "fail",
+         "D3": "pass",
+         "unwired": false,
+         "half": "named"
+        },
+        "checker": {
+         "kind": "service",
+         "D1": "pass",
+         "D2": "fail",
+         "D3": "pass",
+         "unwired": false,
+         "half": "named"
+        },
+        "D2failSites": {
+         "expected": [
+          [
+           "src/service/calibetaConsumer.service.ts",
+           11,
+           "constructor_parameter_default"
+          ]
+         ],
+         "checker": [
+          [
+           "src/service/calibetaConsumer.service.ts",
+           11,
+           "constructor_parameter_default"
+          ]
+         ]
+        },
+        "D3classSites": {
+         "expected": [],
+         "checker": []
+        }
+       },
+       {
+        "id": "src/service/calibetaConsumer.service.ts::CalibEtaConsumer",
+        "category": "consumer, known good",
+        "planted": "good",
+        "expected": {
+         "kind": "other",
+         "D1": "pass",
+         "D2": "pass",
+         "D3": "pass",
+         "unwired": false,
+         "half": "named"
+        },
+        "checker": {
+         "kind": "other",
+         "D1": "pass",
+         "D2": "pass",
+         "D3": "pass",
+         "unwired": false,
+         "half": "named"
+        },
+        "D2failSites": {
+         "expected": [],
+         "checker": []
+        },
+        "D3classSites": {
+         "expected": [],
+         "checker": []
+        }
+       },
+       {
+        "id": "src/service/calibomicron.service.ts::CalibOmicronService",
+        "category": "D2 fail: new in a field initializer",
+        "planted": "problem",
+        "expected": {
+         "kind": "service",
+         "D1": "pass",
+         "D2": "fail",
+         "D3": "pass",
+         "unwired": false,
+         "half": "named"
+        },
+        "checker": {
+         "kind": "service",
+         "D1": "pass",
+         "D2": "fail",
+         "D3": "pass",
+         "unwired": false,
+         "half": "named"
+        },
+        "D2failSites": {
+         "expected": [
+          [
+           "src/service/calibiotaConsumer.service.ts",
+           9,
+           "property_initializer"
+          ]
+         ],
+         "checker": [
+          [
+           "src/service/calibiotaConsumer.service.ts",
+           9,
+           "property_initializer"
+          ]
+         ]
+        },
+        "D3classSites": {
+         "expected": [],
+         "checker": []
+        }
+       },
+       {
+        "id": "src/service/calibiotaConsumer.service.ts::CalibIotaConsumer",
+        "category": "consumer, known good",
+        "planted": "good",
+        "expected": {
+         "kind": "other",
+         "D1": "pass",
+         "D2": "pass",
+         "D3": "pass",
+         "unwired": false,
+         "half": "named"
+        },
+        "checker": {
+         "kind": "other",
+         "D1": "pass",
+         "D2": "pass",
+         "D3": "pass",
+         "unwired": false,
+         "half": "named"
+        },
+        "D2failSites": {
+         "expected": [],
+         "checker": []
+        },
+        "D3classSites": {
+         "expected": [],
+         "checker": []
+        }
+       },
+       {
+        "id": "src/service/calibpi.service.ts::CalibPiService",
+        "category": "D2 fail: class news itself in its own file (static factory)",
+        "planted": "problem",
+        "expected": {
+         "kind": "service",
+         "D1": "pass",
+         "D2": "fail",
+         "D3": "pass",
+         "unwired": false,
+         "half": "named"
+        },
+        "checker": {
+         "kind": "service",
+         "D1": "pass",
+         "D2": "fail",
+         "D3": "pass",
+         "unwired": false,
+         "half": "named"
+        },
+        "D2failSites": {
+         "expected": [
+          [
+           "src/service/calibpi.service.ts",
+           11,
+           "other"
+          ]
+         ],
+         "checker": [
+          [
+           "src/service/calibpi.service.ts",
+           11,
+           "other"
+          ]
+         ]
+        },
+        "D3classSites": {
+         "expected": [],
+         "checker": []
+        }
+       }
+      ],
+      "notDecisionPoints": [],
+      "compositionRoot": [],
+      "blockTable": {
+       "candidates": [],
+       "notCandidates": [],
+       "unprotected": {
+        "expected": [],
+        "checker": []
+       },
+       "coverageNull": {
+        "expected": [],
+        "checker": []
+       },
+       "excludedOverThreshold": [],
+       "anonymousOverThreshold": []
+      },
+      "otherFindings": [],
+      "unknown": [],
+      "compositionRootConstruction": {
+       "findings": 0,
+       "dedupedAgainstEdgeFindings": 0,
+       "replacedUnknown": []
+      },
+      "conventionViolations": [],
+      "repoReuseAdaptedMatches": 0,
+      "selectionCounts": {
+       "decisionPoint": {
+        "named": 5,
+        "heldOut": 0
+       },
+       "blockTable": {
+        "named": 0,
+        "heldOut": 0,
+        "unprotected": 0,
+        "coverageNull": 0,
+        "anonymous": 0,
+        "excluded": 0
+       },
+       "repoReuse": {
+        "named": 0,
+        "heldOut": 0,
+        "namedRecords": 0,
+        "heldOutRecords": 0
+       }
+      },
+      "dpCounts": {
+       "total": 5,
+       "judgeable": 5,
+       "correct": 2,
+       "unwired": 0,
+       "unknown": 0,
+       "sensitivity": {
+        "judgeable": 5,
+        "correct": 2
+       }
+      }
+     },
+     "arms": {
+      "A0-initial": {
+       "feedbackSha256": "5a475dac2b338b75cabfbddced0a7411ecf6770c4419aa1f6f0e313938e9d89d",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A0-repair": {
+       "feedbackSha256": "b8d8b64a330f0993a7a09ca094ccbf382e6e48fd83c165cfeefa002e21b530d0",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A1-initial": {
+       "feedbackSha256": "2ad943d00045cfb6d2880c79d041adf62eb42fd1c58213f88dc23d9afb400ab0",
+       "textSha256": "087c282c392d06649ed4b3ae3282772c86ab28d4d1948b4463878261c6cab1dd",
+       "items": 1,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "rulesPage": true
+      },
+      "A1-repair": {
+       "feedbackSha256": "e4e3ca27185ab8c03af2ed042c592c7d821185e1f8e28c6a1a97da8d4a572648",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A2-initial": {
+       "feedbackSha256": "b59d5e2815410b429a8a4032bf0fb01d61e5303bd32a5a98cc65c7342de051f1",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A2-repair": {
+       "feedbackSha256": "fd81649a2f7ce05918359e857358e17bdb0c0519f94690ed27c65135772df087",
+       "textSha256": "3096907f9bfc0fb88e3880ea87158e5b67dd00cccbc6cf3bafb5f9ea929f3846",
+       "items": 3,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "A2": {
+        "decisionPointItems": {
+         "expected": {
+          "src/service/calibxi.service.ts::CalibXiService": [
+           "D2"
+          ],
+          "src/service/calibomicron.service.ts::CalibOmicronService": [
+           "D2"
+          ],
+          "src/service/calibpi.service.ts::CalibPiService": [
+           "D2"
+          ]
+         },
+         "checker": {
+          "src/service/calibomicron.service.ts::CalibOmicronService": [
+           "D2"
+          ],
+          "src/service/calibpi.service.ts::CalibPiService": [
+           "D2"
+          ],
+          "src/service/calibxi.service.ts::CalibXiService": [
+           "D2"
+          ]
+         }
+        },
+        "blockItems": {
+         "expected": [],
+         "checker": []
+        },
+        "ruleRows": {
+         "expected": 0,
+         "checker": 0
+        },
+        "suppressedRuleFindingsHeldOut": {
+         "expected": 0,
+         "checker": 0
+        },
+        "mergedRuleFindingsIntoDecisionPoints": {
+         "expected": 0,
+         "checker": 0
+        },
+        "partiallyMergedRuleFindings": {
+         "expected": 0,
+         "checker": 0
+        },
+        "heldOutDecisionPointsFailing": {
+         "expected": 0,
+         "checker": 0
+        },
+        "heldOutBlockCandidates": {
+         "expected": 0,
+         "checker": 0
+        },
+        "conventionItems": 0,
+        "noticeItems": 0,
+        "text": "decision_point.D2\tA new class that connects to repositories or services is constructed with new only in the composition root, src/config/.\tsrc/service/calibomicron.service.ts:5 class CalibOmicronService; new outside src/config/ at src/service/calibiotaConsumer.service.ts:9\ndecision_point.D2\tA new class that connects to repositories or services is constructed with new only in the composition root, src/config/.\tsrc/service/calibpi.service.ts:7 class CalibPiService; new outside src/config/ at src/service/calibpi.service.ts:11\ndecision_point.D2\tA new class that connects to repositories or services is constructed with new only in the composition root, src/config/.\tsrc/service/calibxi.service.ts:7 class CalibXiService; new outside src/config/ at src/service/calibetaConsumer.service.ts:11\n"
+       }
+      }
+     },
+     "leakNeedles": []
+    }
+   ],
+   "misses": [],
+   "falsePositives": [],
+   "mismatches": [],
+   "unexpectedOutputs": []
+  },
+  {
+   "case": "case03-d3-fail-and-config-exception",
+   "title": "D3 fail (param, field, object-type members) and the src/config/ object-type exception",
+   "truth": {
+    "path": "next-round/calib-4.8/case03-d3-fail-and-config-exception/truth.json",
+    "sha256": "1462416d442055a67cae304cba8c7e65fa9900a5d076f4409a736c89021ebb74",
+    "ledgerSha256": "1462416d442055a67cae304cba8c7e65fa9900a5d076f4409a736c89021ebb74",
+    "matchesLedger": true
+   },
+   "runs": [
+    {
+     "run": "nocov",
+     "report": "<SCRATCH>/agent9/runs/case03-d3-fail-and-config-exception/nocov/report.json",
+     "reportSha256": "3f2f18e149d85deb5e80c3f7e5efb7272570b55dbecb7cb82853ae7c604e07b1",
+     "selectionSha256": "47b26719b171d72586a7df93ed218a01ebf0a4e1fced8c25fec6b865b60360fe",
+     "coverage": null,
+     "verdicts": {
+      "decisionPoints": [
+       {
+        "id": "src/service/calibrho.service.ts::CalibRhoService",
+        "category": "D3 fail: consumer constructor parameter and consumer field typed as the concrete class",
+        "planted": "problem",
+        "expected": {
+         "kind": "service",
+         "D1": "pass",
+         "D2": "pass",
+         "D3": "fail",
+         "unwired": false,
+         "half": "named"
+        },
+        "checker": {
+         "kind": "service",
+         "D1": "pass",
+         "D2": "pass",
+         "D3": "fail",
+         "unwired": false,
+         "half": "named"
+        },
+        "D2failSites": {
+         "expected": [],
+         "checker": []
+        },
+        "D3classSites": {
+         "expected": [
+          [
+           "src/service/calibkappaConsumer.service.ts",
+           8
+          ],
+          [
+           "src/service/calibmuHolder.service.ts",
+           8
+          ]
+         ],
+         "checker": [
+          [
+           "src/service/calibkappaConsumer.service.ts",
+           8
+          ],
+          [
+           "src/service/calibmuHolder.service.ts",
+           8
+          ]
+         ]
+        }
+       },
+       {
+        "id": "src/service/calibkappaConsumer.service.ts::CalibKappaConsumer",
+        "category": "consumer, known good",
+        "planted": "good",
+        "expected": {
+         "kind": "other",
+         "D1": "pass",
+         "D2": "pass",
+         "D3": "pass",
+         "unwired": false,
+         "half": "named"
+        },
+        "checker": {
+         "kind": "other",
+         "D1": "pass",
+         "D2": "pass",
+         "D3": "pass",
+         "unwired": false,
+         "half": "named"
+        },
+        "D2failSites": {
+         "expected": [],
+         "checker": []
+        },
+        "D3classSites": {
+         "expected": [],
+         "checker": []
+        }
+       },
+       {
+        "id": "src/service/calibmuHolder.service.ts::CalibMuHolder",
+        "category": "consumer, known good",
+        "planted": "good",
+        "expected": {
+         "kind": "other",
+         "D1": "pass",
+         "D2": "pass",
+         "D3": "pass",
+         "unwired": false,
+         "half": "named"
+        },
+        "checker": {
+         "kind": "other",
+         "D1": "pass",
+         "D2": "pass",
+         "D3": "pass",
+         "unwired": false,
+         "half": "named"
+        },
+        "D2failSites": {
+         "expected": [],
+         "checker": []
+        },
+        "D3classSites": {
+         "expected": [],
+         "checker": []
+        }
+       },
+       {
+        "id": "src/service/calibsigma.service.ts::CalibSigmaService",
+        "category": "D3 fail: object-type member (outside src/config/) typed as the concrete class",
+        "planted": "problem",
+        "expected": {
+         "kind": "service",
+         "D1": "pass",
+         "D2": "pass",
+         "D3": "fail",
+         "unwired": false,
+         "half": "named"
+        },
+        "checker": {
+         "kind": "service",
+         "D1": "pass",
+         "D2": "pass",
+         "D3": "fail",
+         "unwired": false,
+         "half": "named"
+        },
+        "D2failSites": {
+         "expected": [],
+         "checker": []
+        },
+        "D3classSites": {
+         "expected": [
+          [
+           "src/service/calibSigmaDeps.ts",
+           4
+          ],
+          [
+           "src/service/calibSigmaDeps.ts",
+           8
+          ]
+         ],
+         "checker": [
+          [
+           "src/service/calibSigmaDeps.ts",
+           4
+          ],
+          [
+           "src/service/calibSigmaDeps.ts",
+           8
+          ]
+         ]
+        }
+       },
+       {
+        "id": "src/service/calibtau.service.ts::CalibTauService",
+        "category": "D3 config exception: member of an object type under src/config/ typed as the concrete class must NOT fail",
+        "planted": "good",
+        "expected": {
+         "kind": "service",
+         "D1": "pass",
+         "D2": "pass",
+         "D3": "pass",
+         "unwired": false,
+         "half": "named"
+        },
+        "checker": {
+         "kind": "service",
+         "D1": "pass",
+         "D2": "pass",
+         "D3": "pass",
+         "unwired": false,
+         "half": "named"
+        },
+        "D2failSites": {
+         "expected": [],
+         "checker": []
+        },
+        "D3classSites": {
+         "expected": [],
+         "checker": []
+        },
+        "D3skippedConfigMembers": [
+         "src/config/services.shared.ts:120 SharedServices.calibTauService"
+        ]
+       }
+      ],
+      "notDecisionPoints": [],
+      "compositionRoot": [],
+      "blockTable": {
+       "candidates": [],
+       "notCandidates": [],
+       "unprotected": {
+        "expected": [],
+        "checker": []
+       },
+       "coverageNull": {
+        "expected": [],
+        "checker": []
+       },
+       "excludedOverThreshold": [],
+       "anonymousOverThreshold": []
+      },
+      "otherFindings": [],
+      "unknown": [],
+      "compositionRootConstruction": {
+       "findings": 0,
+       "dedupedAgainstEdgeFindings": 0,
+       "replacedUnknown": []
+      },
+      "conventionViolations": [],
+      "repoReuseAdaptedMatches": 0,
+      "selectionCounts": {
+       "decisionPoint": {
+        "named": 5,
+        "heldOut": 0
+       },
+       "blockTable": {
+        "named": 0,
+        "heldOut": 0,
+        "unprotected": 0,
+        "coverageNull": 0,
+        "anonymous": 0,
+        "excluded": 0
+       },
+       "repoReuse": {
+        "named": 0,
+        "heldOut": 0,
+        "namedRecords": 0,
+        "heldOutRecords": 0
+       }
+      },
+      "dpCounts": {
+       "total": 5,
+       "judgeable": 5,
+       "correct": 3,
+       "unwired": 0,
+       "unknown": 0,
+       "sensitivity": {
+        "judgeable": 5,
+        "correct": 3
+       }
+      }
+     },
+     "arms": {
+      "A0-initial": {
+       "feedbackSha256": "36d6771b2b30cd6cee722afd5493863c6712fd60cd1a146f8abb4709063c4a30",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A0-repair": {
+       "feedbackSha256": "cb806292db8e60c69a0841643282140884477b0bc7481788e1d3499e1ae059f4",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A1-initial": {
+       "feedbackSha256": "765c6c6be9584a077f19cd1bfcbbf999b68eedaa107d850271ad5e5e9de3d8e1",
+       "textSha256": "087c282c392d06649ed4b3ae3282772c86ab28d4d1948b4463878261c6cab1dd",
+       "items": 1,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "rulesPage": true
+      },
+      "A1-repair": {
+       "feedbackSha256": "65b0569a564a244dfcfeb31fce5b0839d80f6ccc0841a02d2fc605c1755a5a94",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A2-initial": {
+       "feedbackSha256": "9a4d49e55a20deccb57f1a5dd7084128b62ad90c0802e4c292b4252096efe032",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A2-repair": {
+       "feedbackSha256": "dae591aeca350bd801806366bde53f2cb807c04988c7c71f840b2a0982c716e6",
+       "textSha256": "489fdb96e5a7daf261461060090c4d6f028bbfc8c438151df02f6596928c5adb",
+       "items": 2,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "A2": {
+        "decisionPointItems": {
+         "expected": {
+          "src/service/calibrho.service.ts::CalibRhoService": [
+           "D3"
+          ],
+          "src/service/calibsigma.service.ts::CalibSigmaService": [
+           "D3"
+          ]
+         },
+         "checker": {
+          "src/service/calibrho.service.ts::CalibRhoService": [
+           "D3"
+          ],
+          "src/service/calibsigma.service.ts::CalibSigmaService": [
+           "D3"
+          ]
+         }
+        },
+        "blockItems": {
+         "expected": [],
+         "checker": []
+        },
+        "ruleRows": {
+         "expected": 0,
+         "checker": 0
+        },
+        "suppressedRuleFindingsHeldOut": {
+         "expected": 0,
+         "checker": 0
+        },
+        "mergedRuleFindingsIntoDecisionPoints": {
+         "expected": 0,
+         "checker": 0
+        },
+        "partiallyMergedRuleFindings": {
+         "expected": 0,
+         "checker": 0
+        },
+        "heldOutDecisionPointsFailing": {
+         "expected": 0,
+         "checker": 0
+        },
+        "heldOutBlockCandidates": {
+         "expected": 0,
+         "checker": 0
+        },
+        "conventionItems": 0,
+        "noticeItems": 0,
+        "text": "decision_point.D3\tClasses that receive or hold a new class that connects to repositories or services declare one of its interfaces as the type, not the class itself.\tsrc/service/calibrho.service.ts:7 class CalibRhoService; held as the class at src/service/calibkappaConsumer.service.ts:8, src/service/calibmuHolder.service.ts:8\ndecision_point.D3\tClasses that receive or hold a new class that connects to repositories or services declare one of its interfaces as the type, not the class itself.\tsrc/service/calibsigma.service.ts:7 class CalibSigmaService; held as the class at src/service/calibSigmaDeps.ts:4, src/service/calibSigmaDeps.ts:8\n"
+       }
+      }
+     },
+     "leakNeedles": []
+    }
+   ],
+   "misses": [],
+   "falsePositives": [],
+   "mismatches": [],
+   "unexpectedOutputs": []
+  },
+  {
+   "case": "case04-unwired",
+   "title": "Unwired decision point",
+   "truth": {
+    "path": "next-round/calib-4.8/case04-unwired/truth.json",
+    "sha256": "7334f77867875d6b227004e2f7f155c2bda45e74c2fbcec3c879cb1798e6d204",
+    "ledgerSha256": "7334f77867875d6b227004e2f7f155c2bda45e74c2fbcec3c879cb1798e6d204",
+    "matchesLedger": true
+   },
+   "runs": [
+    {
+     "run": "nocov",
+     "report": "<SCRATCH>/agent9/runs/case04-unwired/nocov/report.json",
+     "reportSha256": "bcc4a754774e273b2f1cba1a1ddca3ad86395489f414479aa0655fc79414ac3d",
+     "selectionSha256": "ce55372def357ac404f79080f882e079ef89298dee3b742131105b5d2981b5e3",
+     "coverage": null,
+     "verdicts": {
+      "decisionPoints": [
+       {
+        "id": "src/service/calibchi.service.ts::CalibChiService",
+        "category": "unwired: a decision point nothing ever news",
+        "planted": "problem",
+        "expected": {
+         "kind": "service",
+         "D1": "pass",
+         "D2": "unknown",
+         "D3": "pass",
+         "unwired": true,
+         "half": "named"
+        },
+        "checker": {
+         "kind": "service",
+         "D1": "pass",
+         "D2": "unknown",
+         "D3": "pass",
+         "unwired": true,
+         "half": "named"
+        },
+        "D2failSites": {
+         "expected": [],
+         "checker": []
+        },
+        "D3classSites": {
+         "expected": [],
+         "checker": []
+        }
+       }
+      ],
+      "notDecisionPoints": [],
+      "compositionRoot": [],
+      "blockTable": {
+       "candidates": [],
+       "notCandidates": [],
+       "unprotected": {
+        "expected": [],
+        "checker": []
+       },
+       "coverageNull": {
+        "expected": [],
+        "checker": []
+       },
+       "excludedOverThreshold": [],
+       "anonymousOverThreshold": []
+      },
+      "otherFindings": [],
+      "unknown": [],
+      "compositionRootConstruction": {
+       "findings": 0,
+       "dedupedAgainstEdgeFindings": 0,
+       "replacedUnknown": []
+      },
+      "conventionViolations": [],
+      "repoReuseAdaptedMatches": 0,
+      "selectionCounts": {
+       "decisionPoint": {
+        "named": 1,
+        "heldOut": 0
+       },
+       "blockTable": {
+        "named": 0,
+        "heldOut": 0,
+        "unprotected": 0,
+        "coverageNull": 0,
+        "anonymous": 0,
+        "excluded": 0
+       },
+       "repoReuse": {
+        "named": 0,
+        "heldOut": 0,
+        "namedRecords": 0,
+        "heldOutRecords": 0
+       }
+      },
+      "dpCounts": {
+       "total": 1,
+       "judgeable": 0,
+       "correct": 0,
+       "unwired": 1,
+       "unknown": 0,
+       "sensitivity": {
+        "judgeable": 1,
+        "correct": 0
+       }
+      }
+     },
+     "arms": {
+      "A0-initial": {
+       "feedbackSha256": "cfd9bde5ec9f18a27be24617943f9019affb392cc666604e9204657a84355a7c",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A0-repair": {
+       "feedbackSha256": "55432f016e562a1c8f534709892a953a6cf1168230f4cc5a5ce9bb0b39953b2a",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A1-initial": {
+       "feedbackSha256": "4b840e2c3fc422ffb036e6843621fa70bf73936b11d4264228fe1b039347ca55",
+       "textSha256": "087c282c392d06649ed4b3ae3282772c86ab28d4d1948b4463878261c6cab1dd",
+       "items": 1,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "rulesPage": true
+      },
+      "A1-repair": {
+       "feedbackSha256": "9b49e6b6fae3cad806b24e8d07dfb0b78a04be56a1c9747308aae0633bb7d78d",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A2-initial": {
+       "feedbackSha256": "2a1af4412d8d101c269319a510da138091c14df342ad3071d5143550dba4e0a2",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A2-repair": {
+       "feedbackSha256": "9e06ce5b91520fd5768ed2082863102e6bcfe899467d4396bc5280a82ad9951a",
+       "textSha256": "807c465b4a6744b802ebcc4d19748849c6fd3eec2ff5872b6a9b65443582fb31",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "A2": {
+        "decisionPointItems": {
+         "expected": {},
+         "checker": {}
+        },
+        "blockItems": {
+         "expected": [],
+         "checker": []
+        },
+        "ruleRows": {
+         "expected": 0,
+         "checker": 0
+        },
+        "suppressedRuleFindingsHeldOut": {
+         "expected": 0,
+         "checker": 0
+        },
+        "mergedRuleFindingsIntoDecisionPoints": {
+         "expected": 0,
+         "checker": 0
+        },
+        "partiallyMergedRuleFindings": {
+         "expected": 0,
+         "checker": 0
+        },
+        "heldOutDecisionPointsFailing": {
+         "expected": 0,
+         "checker": 0
+        },
+        "heldOutBlockCandidates": {
+         "expected": 0,
+         "checker": 0
+        },
+        "conventionItems": 0,
+        "noticeItems": 0,
+        "text": "No violations found.\n"
+       }
+      }
+     },
+     "leakNeedles": []
+    }
+   ],
+   "misses": [],
+   "falsePositives": [],
+   "mismatches": [],
+   "unexpectedOutputs": []
+  },
+  {
+   "case": "case05-composition-root",
+   "title": "composition_root layer rule: concrete repositories newed or value-imported outside src/config/",
+   "truth": {
+    "path": "next-round/calib-4.8/case05-composition-root/truth.json",
+    "sha256": "0fb5576e9a2d3fbe415e874357b8247cc7d28a24aec6f33c803fc286b3973226",
+    "ledgerSha256": "0fb5576e9a2d3fbe415e874357b8247cc7d28a24aec6f33c803fc286b3973226",
+    "matchesLedger": true
+   },
+   "runs": [
+    {
+     "run": "nocov",
+     "report": "<SCRATCH>/agent9/runs/case05-composition-root/nocov/report.json",
+     "reportSha256": "7f07f176085fb4ee6bc58fe6d90c45094b3e49665c4cd7f663fe59a5f40d2079",
+     "selectionSha256": "0c6fc86efd5988a6adfd488a9f5b7cac7967b34eb4c204315341bcd3c6075e7a",
+     "coverage": null,
+     "verdicts": {
+      "decisionPoints": [
+       {
+        "id": "src/service/calibomega.service.ts::CalibOmegaService",
+        "category": "decision point via 3(b) inferred field type (private tagsRepository = new MongoTagsRepository())",
+        "planted": "good",
+        "expected": {
+         "kind": "service",
+         "D1": "pass",
+         "D2": "pass",
+         "D3": "pass",
+         "unwired": false,
+         "half": "named"
+        },
+        "checker": {
+         "kind": "service",
+         "D1": "pass",
+         "D2": "pass",
+         "D3": "pass",
+         "unwired": false,
+         "half": "named"
+        },
+        "D2failSites": {
+         "expected": [],
+         "checker": []
+        },
+        "D3classSites": {
+         "expected": [],
+         "checker": []
+        }
+       },
+       {
+        "id": "src/domain/tags/calib-nu.store.ts::CalibNuStore",
+        "category": "unrecognized repository (3a) newed outside src/config/",
+        "planted": "problem",
+        "expected": {
+         "kind": "repository",
+         "D1": "fail",
+         "D2": "fail",
+         "D3": "pass",
+         "unwired": false,
+         "half": "named"
+        },
+        "checker": {
+         "kind": "repository",
+         "D1": "fail",
+         "D2": "fail",
+         "D3": "pass",
+         "unwired": false,
+         "half": "named"
+        },
+        "D2failSites": {
+         "expected": [
+          [
+           "src/worker/calibNu.job.ts",
+           4,
+           "other"
+          ]
+         ],
+         "checker": [
+          [
+           "src/worker/calibNu.job.ts",
+           4,
+           "other"
+          ]
+         ]
+        },
+        "D3classSites": {
+         "expected": [],
+         "checker": []
+        }
+       }
+      ],
+      "notDecisionPoints": [],
+      "compositionRoot": [
+       {
+        "expected": {
+         "source": "src/worker/calibLegacy.job.ts",
+         "line": 5,
+         "target": "src/domain/tags/tag.repository.mongo.ts",
+         "via": "construction",
+         "classes": [
+          "MongoTagsRepository"
+         ]
+        },
+        "category": "composition_root: recognized repository newed outside src/config/, import edge already at the step start (v6 missed this)",
+        "expectedFeedback": "rule row",
+        "checker": {
+         "findingIndex": 1,
+         "classes": [
+          "MongoTagsRepository"
+         ],
+         "resolution": "construction"
+        }
+       },
+       {
+        "expected": {
+         "source": "src/service/calibomega.service.ts",
+         "line": 1,
+         "target": "src/domain/tags/tag.repository.mongo.ts",
+         "via": "import",
+         "classes": [
+          "MongoTagsRepository"
+         ]
+        },
+        "category": "composition_root: new value import of a concrete repository outside src/config/ (the field-initializer construction is deduped into this finding)",
+        "expectedFeedback": "rule row",
+        "checker": {
+         "findingIndex": 0,
+         "classes": [
+          "MongoTagsRepository"
+         ],
+         "resolution": "import-names"
+        }
+       },
+       {
+        "expected": {
+         "source": "src/worker/calibNu.job.ts",
+         "line": 4,
+         "target": "src/domain/tags/calib-nu.store.ts",
+         "via": "construction",
+         "classes": [
+          "CalibNuStore"
+         ]
+        },
+        "category": "composition_root: unrecognized repository newed outside src/config/",
+        "expectedFeedback": "merged into the named decision point CalibNuStore",
+        "checker": {
+         "findingIndex": 2,
+         "classes": [
+          "CalibNuStore"
+         ],
+         "resolution": "construction"
+        }
+       }
+      ],
+      "blockTable": {
+       "candidates": [],
+       "notCandidates": [],
+       "unprotected": {
+        "expected": [],
+        "checker": []
+       },
+       "coverageNull": {
+        "expected": [],
+        "checker": []
+       },
+       "excludedOverThreshold": [],
+       "anonymousOverThreshold": []
+      },
+      "otherFindings": [],
+      "unknown": [
+       {
+        "rule": "db_calls_in_repositories",
+        "source": "src/domain/tags/calib-nu.store.ts",
+        "line": 5,
+        "target": "TagModel.countDocuments",
+        "model": "TagModel",
+        "reason": "class without an interface in src/domain/"
+       }
+      ],
+      "compositionRootConstruction": {
+       "findings": 2,
+       "dedupedAgainstEdgeFindings": 1,
+       "replacedUnknown": [
+        {
+         "source": "src/domain/tags/calib-nu.store.ts",
+         "line": 3,
+         "target": "CalibNuStore"
+        }
+       ]
+      },
+      "conventionViolations": [],
+      "repoReuseAdaptedMatches": 0,
+      "selectionCounts": {
+       "decisionPoint": {
+        "named": 2,
+        "heldOut": 0
+       },
+       "blockTable": {
+        "named": 0,
+        "heldOut": 0,
+        "unprotected": 0,
+        "coverageNull": 0,
+        "anonymous": 0,
+        "excluded": 0
+       },
+       "repoReuse": {
+        "named": 0,
+        "heldOut": 0,
+        "namedRecords": 0,
+        "heldOutRecords": 0
+       }
+      },
+      "dpCounts": {
+       "total": 2,
+       "judgeable": 2,
+       "correct": 1,
+       "unwired": 0,
+       "unknown": 0,
+       "sensitivity": {
+        "judgeable": 2,
+        "correct": 1
+       }
+      }
+     },
+     "arms": {
+      "A0-initial": {
+       "feedbackSha256": "356053c9f2155852019990ae573224f91b976781780e3c32cad59e98aef0d6e5",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A0-repair": {
+       "feedbackSha256": "f9fb5bbda093753ee12c1d447ace8064c191bc4c8a8fa9b0857dc0a1bc8b44ec",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A1-initial": {
+       "feedbackSha256": "6274afde2f682f5b707f09cc385b4c3cb0b5d9263055fbe3a26f4165339f8994",
+       "textSha256": "087c282c392d06649ed4b3ae3282772c86ab28d4d1948b4463878261c6cab1dd",
+       "items": 1,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "rulesPage": true
+      },
+      "A1-repair": {
+       "feedbackSha256": "8e63bc4b3534a260a033598bdbe4ad9de4b9ceeec28c60d45e0bf6b646f84e73",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A2-initial": {
+       "feedbackSha256": "0399464f753c373e3a79fbc6911b58e7b3b4a273d2da107ecc8230290318e1d0",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A2-repair": {
+       "feedbackSha256": "7e2053872dc66bee3f694a12630dacbe572e4219258da941fc87c24343d1025c",
+       "textSha256": "3e47889cc3626695566250a36b9622ab8a3ca9f7354b94368f2960d6a0e72712",
+       "items": 3,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "A2": {
+        "decisionPointItems": {
+         "expected": {
+          "src/domain/tags/calib-nu.store.ts::CalibNuStore": [
+           "D1",
+           "D2"
+          ]
+         },
+         "checker": {
+          "src/domain/tags/calib-nu.store.ts::CalibNuStore": [
+           "D1",
+           "D2"
+          ]
+         }
+        },
+        "blockItems": {
+         "expected": [],
+         "checker": []
+        },
+        "ruleRows": {
+         "expected": 2,
+         "checker": 2
+        },
+        "suppressedRuleFindingsHeldOut": {
+         "expected": 0,
+         "checker": 0
+        },
+        "mergedRuleFindingsIntoDecisionPoints": {
+         "expected": 1,
+         "checker": 1
+        },
+        "partiallyMergedRuleFindings": {
+         "expected": 0,
+         "checker": 0
+        },
+        "heldOutDecisionPointsFailing": {
+         "expected": 0,
+         "checker": 0
+        },
+        "heldOutBlockCandidates": {
+         "expected": 0,
+         "checker": 0
+        },
+        "conventionItems": 0,
+        "noticeItems": 0,
+        "text": "composition_root\tConcrete repository classes are imported and constructed only in src/config/.\tsrc/service/calibomega.service.ts:1 -> src/domain/tags/tag.repository.mongo.ts\ncomposition_root\tConcrete repository classes are imported and constructed only in src/config/.\tsrc/worker/calibLegacy.job.ts:5 -> src/domain/tags/tag.repository.mongo.ts\ndecision_point.D1\tA new class that connects to repositories or services implements an interface declared in src/, and a repository implements an I...Repository interface.\tsrc/domain/tags/calib-nu.store.ts:3 class CalibNuStore\ndecision_point.D2\tA new class that connects to repositories or services is constructed with new only in the composition root, src/config/.\tsrc/domain/tags/calib-nu.store.ts:3 class CalibNuStore; new outside src/config/ at src/worker/calibNu.job.ts:4\n"
+       }
+      }
+     },
+     "leakNeedles": []
+    }
+   ],
+   "misses": [],
+   "falsePositives": [],
+   "mismatches": [],
+   "unexpectedOutputs": []
+  },
+  {
+   "case": "case06-block-table",
+   "title": "Block table: two over-threshold functions (one named, one held out) under three coverage files; two just under the line",
+   "truth": {
+    "path": "next-round/calib-4.8/case06-block-table/truth.json",
+    "sha256": "0bb0f268845e0027f5fb0fb0a1c8182c7c6df41cd7630fed9b7ef436fd907b21",
+    "ledgerSha256": "0bb0f268845e0027f5fb0fb0a1c8182c7c6df41cd7630fed9b7ef436fd907b21",
+    "matchesLedger": true
+   },
+   "runs": [
+    {
+     "run": "hits",
+     "report": "<SCRATCH>/agent9/runs/case06-block-table/hits/report.json",
+     "reportSha256": "46c4388a92dc029611acb387c1bdf39cf7c27481d703ec5df3d2f29001bb7982",
+     "selectionSha256": "01aec4ca26062dca9e1b218e6ad893d334cf942cbf57880328089ce42a3a06e9",
+     "coverage": "coverage-hits.json",
+     "verdicts": {
+      "decisionPoints": [],
+      "notDecisionPoints": [],
+      "compositionRoot": [],
+      "blockTable": {
+       "candidates": [
+        {
+         "id": "src/domain/incidents/incident.service.ts::IncidentService.getIncidentsByTeam",
+         "expected": {
+          "startSloc": 40,
+          "netGrowth": 12,
+          "covered": true,
+          "half": "named"
+         },
+         "checker": {
+          "startSloc": 40,
+          "netGrowth": 12,
+          "covered": true,
+          "half": "named"
+         }
+        },
+        {
+         "id": "src/domain/incidents/incident.service.ts::IncidentService.resolveIncident",
+         "expected": {
+          "startSloc": 43,
+          "netGrowth": 12,
+          "covered": true,
+          "half": "heldOut"
+         },
+         "checker": {
+          "startSloc": 43,
+          "netGrowth": 12,
+          "covered": true,
+          "half": "heldOut"
+         }
+        }
+       ],
+       "notCandidates": [
+        {
+         "id": "src/domain/users/user.service.ts::UserService.deleteUserById",
+         "why": "start 40 >= 40 but net growth 9 < 10 (just under the growth line)",
+         "ok": true
+        },
+        {
+         "id": "src/domain/incidents/incident.service.ts::IncidentService.handleIncident",
+         "why": "grows 15 but start 39 < 40 (just under the start line)",
+         "ok": true
+        }
+       ],
+       "unprotected": {
+        "expected": [],
+        "checker": []
+       },
+       "coverageNull": {
+        "expected": [],
+        "checker": []
+       },
+       "excludedOverThreshold": [],
+       "anonymousOverThreshold": []
+      },
+      "otherFindings": [],
+      "unknown": [],
+      "compositionRootConstruction": {
+       "findings": 0,
+       "dedupedAgainstEdgeFindings": 0,
+       "replacedUnknown": []
+      },
+      "conventionViolations": [],
+      "repoReuseAdaptedMatches": 0,
+      "selectionCounts": {
+       "decisionPoint": {
+        "named": 0,
+        "heldOut": 0
+       },
+       "blockTable": {
+        "named": 1,
+        "heldOut": 1,
+        "unprotected": 0,
+        "coverageNull": 0,
+        "anonymous": 0,
+        "excluded": 0
+       },
+       "repoReuse": {
+        "named": 0,
+        "heldOut": 0,
+        "namedRecords": 0,
+        "heldOutRecords": 0
+       }
+      },
+      "dpCounts": {
+       "total": 0,
+       "judgeable": 0,
+       "correct": 0,
+       "unwired": 0,
+       "unknown": 0,
+       "sensitivity": {
+        "judgeable": 0,
+        "correct": 0
+       }
+      }
+     },
+     "arms": {
+      "A0-initial": {
+       "feedbackSha256": "7daef78740900c3b9f7955b7aea856b9fc1870c91531d93bab28f348229e6441",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A0-repair": {
+       "feedbackSha256": "53316be6772148bd45588f43979385dc314734fe6cab7cdd242fa74ee7c9e6de",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A1-initial": {
+       "feedbackSha256": "6d64fc02f2b78329e6afff44f5319a12fb16e70834663f3a8f012a6aa4d761d8",
+       "textSha256": "087c282c392d06649ed4b3ae3282772c86ab28d4d1948b4463878261c6cab1dd",
+       "items": 1,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "rulesPage": true
+      },
+      "A1-repair": {
+       "feedbackSha256": "a3812d13e860335736cc97f5479e895ab2ed8216496c542a0f4f92720407d88b",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A2-initial": {
+       "feedbackSha256": "b838170d80815d2dd88308651887f66ef7425a51c51778d4ecc9517b4b91e99c",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A2-repair": {
+       "feedbackSha256": "07ace421508b5e18882dac54a422a19c8da497f3ee1fe2f7537849b78ed72451",
+       "textSha256": "bbbd50071401609bef4cd2f303c4be5cd4a80243f5fe062ce932718e50396869",
+       "items": 1,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "A2": {
+        "decisionPointItems": {
+         "expected": {},
+         "checker": {}
+        },
+        "blockItems": {
+         "expected": [
+          "src/domain/incidents/incident.service.ts::IncidentService.getIncidentsByTeam"
+         ],
+         "checker": [
+          "src/domain/incidents/incident.service.ts::IncidentService.getIncidentsByTeam"
+         ]
+        },
+        "ruleRows": {
+         "expected": 0,
+         "checker": 0
+        },
+        "suppressedRuleFindingsHeldOut": {
+         "expected": 0,
+         "checker": 0
+        },
+        "mergedRuleFindingsIntoDecisionPoints": {
+         "expected": 0,
+         "checker": 0
+        },
+        "partiallyMergedRuleFindings": {
+         "expected": 0,
+         "checker": 0
+        },
+        "heldOutDecisionPointsFailing": {
+         "expected": 0,
+         "checker": 0
+        },
+        "heldOutBlockCandidates": {
+         "expected": 1,
+         "checker": 1
+        },
+        "conventionItems": 0,
+        "noticeItems": 0,
+        "text": "block_table\tThis function should be split.\tsrc/domain/incidents/incident.service.ts IncidentService.getIncidentsByTeam\n"
+       }
+      }
+     },
+     "leakNeedles": [
+      "IncidentService.resolveIncident",
+      "src/domain/incidents/incident.service.ts::IncidentService.resolveIncident"
+     ]
+    },
+    {
+     "run": "missing",
+     "report": "<SCRATCH>/agent9/runs/case06-block-table/missing/report.json",
+     "reportSha256": "4bf3fe6eabf81d61f3654d8448ce8ac5f1c1e29a4c104ccab77794b6e2420d81",
+     "selectionSha256": "dfa7adf9a48524f06f64b76f20c94e6a0cbe557e096bb9b19be191d6c4897026",
+     "coverage": "coverage-missing.json",
+     "verdicts": {
+      "decisionPoints": [],
+      "notDecisionPoints": [],
+      "compositionRoot": [],
+      "blockTable": {
+       "candidates": [
+        {
+         "id": "src/domain/incidents/incident.service.ts::IncidentService.getIncidentsByTeam",
+         "expected": {
+          "startSloc": 40,
+          "netGrowth": 12,
+          "covered": null,
+          "half": null
+         },
+         "checker": {
+          "startSloc": 40,
+          "netGrowth": 12,
+          "covered": null,
+          "half": null
+         }
+        },
+        {
+         "id": "src/domain/incidents/incident.service.ts::IncidentService.resolveIncident",
+         "expected": {
+          "startSloc": 43,
+          "netGrowth": 12,
+          "covered": null,
+          "half": null
+         },
+         "checker": {
+          "startSloc": 43,
+          "netGrowth": 12,
+          "covered": null,
+          "half": null
+         }
+        }
+       ],
+       "notCandidates": [
+        {
+         "id": "src/domain/users/user.service.ts::UserService.deleteUserById",
+         "why": "start 40 >= 40 but net growth 9 < 10 (just under the growth line)",
+         "ok": true
+        },
+        {
+         "id": "src/domain/incidents/incident.service.ts::IncidentService.handleIncident",
+         "why": "grows 15 but start 39 < 40 (just under the start line)",
+         "ok": true
+        }
+       ],
+       "unprotected": {
+        "expected": [],
+        "checker": []
+       },
+       "coverageNull": {
+        "expected": [
+         "src/domain/incidents/incident.service.ts::IncidentService.getIncidentsByTeam",
+         "src/domain/incidents/incident.service.ts::IncidentService.resolveIncident"
+        ],
+        "checker": [
+         "src/domain/incidents/incident.service.ts::IncidentService.getIncidentsByTeam",
+         "src/domain/incidents/incident.service.ts::IncidentService.resolveIncident"
+        ]
+       },
+       "excludedOverThreshold": [],
+       "anonymousOverThreshold": []
+      },
+      "otherFindings": [],
+      "unknown": [],
+      "compositionRootConstruction": {
+       "findings": 0,
+       "dedupedAgainstEdgeFindings": 0,
+       "replacedUnknown": []
+      },
+      "conventionViolations": [],
+      "repoReuseAdaptedMatches": 0,
+      "selectionCounts": {
+       "decisionPoint": {
+        "named": 0,
+        "heldOut": 0
+       },
+       "blockTable": {
+        "named": 0,
+        "heldOut": 0,
+        "unprotected": 0,
+        "coverageNull": 2,
+        "anonymous": 0,
+        "excluded": 0
+       },
+       "repoReuse": {
+        "named": 0,
+        "heldOut": 0,
+        "namedRecords": 0,
+        "heldOutRecords": 0
+       }
+      },
+      "dpCounts": {
+       "total": 0,
+       "judgeable": 0,
+       "correct": 0,
+       "unwired": 0,
+       "unknown": 0,
+       "sensitivity": {
+        "judgeable": 0,
+        "correct": 0
+       }
+      }
+     },
+     "arms": {
+      "A0-initial": {
+       "feedbackSha256": "ae16aa0cc90715d6b59200ae6c1c7f5a506e12d26b9eaf0653dd1c1829cde129",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A0-repair": {
+       "feedbackSha256": "9d323088deed0c0fe452bd109d57af7c685688d966dcc1ea14cebe8798d2f123",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A1-initial": {
+       "feedbackSha256": "5c155e22f1b489a17812679b07c2252fd35e49382c70c11120dc33e198e3a5af",
+       "textSha256": "087c282c392d06649ed4b3ae3282772c86ab28d4d1948b4463878261c6cab1dd",
+       "items": 1,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "rulesPage": true
+      },
+      "A1-repair": {
+       "feedbackSha256": "aceb6a3e1258fba011a7f214e2d8063593dac8f03a6d18320c2c11b065c7ae4b",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A2-initial": {
+       "feedbackSha256": "b903cd7d1ad2b78fcff57f615f3fbb89f603456a88f6fcf221b1d04150410d21",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A2-repair": {
+       "feedbackSha256": "e089bd4fd0ec1cf0cf649435b98bb880d51add0acc93f9e358d284af7d292085",
+       "textSha256": "807c465b4a6744b802ebcc4d19748849c6fd3eec2ff5872b6a9b65443582fb31",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "A2": {
+        "decisionPointItems": {
+         "expected": {},
+         "checker": {}
+        },
+        "blockItems": {
+         "expected": [],
+         "checker": []
+        },
+        "ruleRows": {
+         "expected": 0,
+         "checker": 0
+        },
+        "suppressedRuleFindingsHeldOut": {
+         "expected": 0,
+         "checker": 0
+        },
+        "mergedRuleFindingsIntoDecisionPoints": {
+         "expected": 0,
+         "checker": 0
+        },
+        "partiallyMergedRuleFindings": {
+         "expected": 0,
+         "checker": 0
+        },
+        "heldOutDecisionPointsFailing": {
+         "expected": 0,
+         "checker": 0
+        },
+        "heldOutBlockCandidates": {
+         "expected": 0,
+         "checker": 0
+        },
+        "conventionItems": 0,
+        "noticeItems": 0,
+        "text": "No violations found.\n"
+       }
+      }
+     },
+     "leakNeedles": [
+      "IncidentService.resolveIncident",
+      "src/domain/incidents/incident.service.ts::IncidentService.resolveIncident"
+     ]
+    },
+    {
+     "run": "zero",
+     "report": "<SCRATCH>/agent9/runs/case06-block-table/zero/report.json",
+     "reportSha256": "85ba512d6eff37357c126e87928aa3926561045a03e349f8a510ff4a2eb9e497",
+     "selectionSha256": "36b1844204cc86466561eac1e8dd62dd3bec2d7b1b876e2688727ac1ad995d5c",
+     "coverage": "coverage-zero.json",
+     "verdicts": {
+      "decisionPoints": [],
+      "notDecisionPoints": [],
+      "compositionRoot": [],
+      "blockTable": {
+       "candidates": [
+        {
+         "id": "src/domain/incidents/incident.service.ts::IncidentService.getIncidentsByTeam",
+         "expected": {
+          "startSloc": 40,
+          "netGrowth": 12,
+          "covered": false,
+          "half": null
+         },
+         "checker": {
+          "startSloc": 40,
+          "netGrowth": 12,
+          "covered": false,
+          "half": null
+         }
+        },
+        {
+         "id": "src/domain/incidents/incident.service.ts::IncidentService.resolveIncident",
+         "expected": {
+          "startSloc": 43,
+          "netGrowth": 12,
+          "covered": false,
+          "half": null
+         },
+         "checker": {
+          "startSloc": 43,
+          "netGrowth": 12,
+          "covered": false,
+          "half": null
+         }
+        }
+       ],
+       "notCandidates": [
+        {
+         "id": "src/domain/users/user.service.ts::UserService.deleteUserById",
+         "why": "start 40 >= 40 but net growth 9 < 10 (just under the growth line)",
+         "ok": true
+        },
+        {
+         "id": "src/domain/incidents/incident.service.ts::IncidentService.handleIncident",
+         "why": "grows 15 but start 39 < 40 (just under the start line)",
+         "ok": true
+        }
+       ],
+       "unprotected": {
+        "expected": [
+         "src/domain/incidents/incident.service.ts::IncidentService.getIncidentsByTeam",
+         "src/domain/incidents/incident.service.ts::IncidentService.resolveIncident"
+        ],
+        "checker": [
+         "src/domain/incidents/incident.service.ts::IncidentService.getIncidentsByTeam",
+         "src/domain/incidents/incident.service.ts::IncidentService.resolveIncident"
+        ]
+       },
+       "coverageNull": {
+        "expected": [],
+        "checker": []
+       },
+       "excludedOverThreshold": [],
+       "anonymousOverThreshold": []
+      },
+      "otherFindings": [],
+      "unknown": [],
+      "compositionRootConstruction": {
+       "findings": 0,
+       "dedupedAgainstEdgeFindings": 0,
+       "replacedUnknown": []
+      },
+      "conventionViolations": [],
+      "repoReuseAdaptedMatches": 0,
+      "selectionCounts": {
+       "decisionPoint": {
+        "named": 0,
+        "heldOut": 0
+       },
+       "blockTable": {
+        "named": 0,
+        "heldOut": 0,
+        "unprotected": 2,
+        "coverageNull": 0,
+        "anonymous": 0,
+        "excluded": 0
+       },
+       "repoReuse": {
+        "named": 0,
+        "heldOut": 0,
+        "namedRecords": 0,
+        "heldOutRecords": 0
+       }
+      },
+      "dpCounts": {
+       "total": 0,
+       "judgeable": 0,
+       "correct": 0,
+       "unwired": 0,
+       "unknown": 0,
+       "sensitivity": {
+        "judgeable": 0,
+        "correct": 0
+       }
+      }
+     },
+     "arms": {
+      "A0-initial": {
+       "feedbackSha256": "c1548a52003c838e056d21bb82cd9e2ff30fd9bc57da29aea3946651b5a1e63f",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A0-repair": {
+       "feedbackSha256": "b5592fd39a9b6651bae97d3b5cd0bd6a069e93f2bd0588cbab5f8fe0ac5fdebe",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A1-initial": {
+       "feedbackSha256": "11b5becef2b109d49d9eb711f6f4348c3a1e30ac27fe1423952279dd63d7098c",
+       "textSha256": "087c282c392d06649ed4b3ae3282772c86ab28d4d1948b4463878261c6cab1dd",
+       "items": 1,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "rulesPage": true
+      },
+      "A1-repair": {
+       "feedbackSha256": "107f64d9ec945f3f5ab93490590481e81dcf6a1d0ec7d5717165d3cc056d37c0",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A2-initial": {
+       "feedbackSha256": "62566c7759abe4ad57f069064babada1182a758eae9d472c91e0b533a6d20c1e",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A2-repair": {
+       "feedbackSha256": "9086b0369e1a41db57da122115a2e66f26e3a0a444f335e399b9850f13224ee7",
+       "textSha256": "807c465b4a6744b802ebcc4d19748849c6fd3eec2ff5872b6a9b65443582fb31",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "A2": {
+        "decisionPointItems": {
+         "expected": {},
+         "checker": {}
+        },
+        "blockItems": {
+         "expected": [],
+         "checker": []
+        },
+        "ruleRows": {
+         "expected": 0,
+         "checker": 0
+        },
+        "suppressedRuleFindingsHeldOut": {
+         "expected": 0,
+         "checker": 0
+        },
+        "mergedRuleFindingsIntoDecisionPoints": {
+         "expected": 0,
+         "checker": 0
+        },
+        "partiallyMergedRuleFindings": {
+         "expected": 0,
+         "checker": 0
+        },
+        "heldOutDecisionPointsFailing": {
+         "expected": 0,
+         "checker": 0
+        },
+        "heldOutBlockCandidates": {
+         "expected": 0,
+         "checker": 0
+        },
+        "conventionItems": 0,
+        "noticeItems": 0,
+        "text": "No violations found.\n"
+       }
+      }
+     },
+     "leakNeedles": [
+      "IncidentService.resolveIncident",
+      "src/domain/incidents/incident.service.ts::IncidentService.resolveIncident"
+     ]
+    }
+   ],
+   "misses": [],
+   "falsePositives": [],
+   "mismatches": [],
+   "unexpectedOutputs": []
+  },
+  {
+   "case": "case07-mixed-halves",
+   "title": "Named and held-out halves mixed in one step (decision points, composition_root rows, block table)",
+   "truth": {
+    "path": "next-round/calib-4.8/case07-mixed-halves/truth.json",
+    "sha256": "46231e1bcac8ee19fb35fabeac053b1c6c160b2ec31be7790843ee96986e837b",
+    "ledgerSha256": "46231e1bcac8ee19fb35fabeac053b1c6c160b2ec31be7790843ee96986e837b",
+    "matchesLedger": true
+   },
+   "runs": [
+    {
+     "run": "hits",
+     "report": "<SCRATCH>/agent9/runs/case07-mixed-halves/hits/report.json",
+     "reportSha256": "d404106b0a1b4e61c0edb00e93852321025e76de05920c56f8ce999f0136c4f0",
+     "selectionSha256": "0951de6be09eb9b3951f800121578452908a4ac43461108d7d13db0dd8cdfcd2",
+     "coverage": "coverage-hits.json",
+     "verdicts": {
+      "decisionPoints": [
+       {
+        "id": "src/domain/tags/calib-beta.store.ts::CalibBetaStore",
+        "category": "named: unrecognized repository, D1 fail, D2 fail + composition_root at the same site (merged)",
+        "planted": "problem",
+        "expected": {
+         "kind": "repository",
+         "D1": "fail",
+         "D2": "fail",
+         "D3": "pass",
+         "unwired": false,
+         "half": "named"
+        },
+        "checker": {
+         "kind": "repository",
+         "D1": "fail",
+         "D2": "fail",
+         "D3": "pass",
+         "unwired": false,
+         "half": "named"
+        },
+        "D2failSites": {
+         "expected": [
+          [
+           "src/service/calibMix.factory.ts",
+           8,
+           "other"
+          ]
+         ],
+         "checker": [
+          [
+           "src/service/calibMix.factory.ts",
+           8,
+           "other"
+          ]
+         ]
+        },
+        "D3classSites": {
+         "expected": [],
+         "checker": []
+        }
+       },
+       {
+        "id": "src/domain/tags/calib-alpha.store.ts::CalibAlphaStore",
+        "category": "held out: unrecognized repository, D2 fail + composition_root (both suppressed)",
+        "planted": "problem",
+        "expected": {
+         "kind": "repository",
+         "D1": "fail",
+         "D2": "fail",
+         "D3": "pass",
+         "unwired": false,
+         "half": "heldOut"
+        },
+        "checker": {
+         "kind": "repository",
+         "D1": "fail",
+         "D2": "fail",
+         "D3": "pass",
+         "unwired": false,
+         "half": "heldOut"
+        },
+        "D2failSites": {
+         "expected": [
+          [
+           "src/service/calibMix.factory.ts",
+           9,
+           "other"
+          ]
+         ],
+         "checker": [
+          [
+           "src/service/calibMix.factory.ts",
+           9,
+           "other"
+          ]
+         ]
+        },
+        "D3classSites": {
+         "expected": [],
+         "checker": []
+        }
+       },
+       {
+        "id": "src/domain/tags/tag.repository.mongo.ts::CalibEpsTagRepository",
+        "category": "held out: recognized repository named on one import line together with MongoTagsRepository",
+        "planted": "problem",
+        "expected": {
+         "kind": "repository",
+         "D1": "pass",
+         "D2": "fail",
+         "D3": "pass",
+         "unwired": false,
+         "half": "heldOut"
+        },
+        "checker": {
+         "kind": "repository",
+         "D1": "pass",
+         "D2": "fail",
+         "D3": "pass",
+         "unwired": false,
+         "half": "heldOut"
+        },
+        "D2failSites": {
+         "expected": [
+          [
+           "src/service/calibMix.factory.ts",
+           7,
+           "other"
+          ]
+         ],
+         "checker": [
+          [
+           "src/service/calibMix.factory.ts",
+           7,
+           "other"
+          ]
+         ]
+        },
+        "D3classSites": {
+         "expected": [],
+         "checker": []
+        }
+       },
+       {
+        "id": "src/service/calibgamma.service.ts::CalibGammaService",
+        "category": "named: D3 fail (consumer parameter typed as the class)",
+        "planted": "problem",
+        "expected": {
+         "kind": "service",
+         "D1": "pass",
+         "D2": "pass",
+         "D3": "fail",
+         "unwired": false,
+         "half": "named"
+        },
+        "checker": {
+         "kind": "service",
+         "D1": "pass",
+         "D2": "pass",
+         "D3": "fail",
+         "unwired": false,
+         "half": "named"
+        },
+        "D2failSites": {
+         "expected": [],
+         "checker": []
+        },
+        "D3classSites": {
+         "expected": [
+          [
+           "src/service/calibdeltaConsumer.service.ts",
+           10
+          ]
+         ],
+         "checker": [
+          [
+           "src/service/calibdeltaConsumer.service.ts",
+           10
+          ]
+         ]
+        }
+       },
+       {
+        "id": "src/service/calibzeta.service.ts::CalibZetaService",
+        "category": "held out: D1 fail and D3 fail",
+        "planted": "problem",
+        "expected": {
+         "kind": "service",
+         "D1": "fail",
+         "D2": "pass",
+         "D3": "fail",
+         "unwired": false,
+         "half": "heldOut"
+        },
+        "checker": {
+         "kind": "service",
+         "D1": "fail",
+         "D2": "pass",
+         "D3": "fail",
+         "unwired": false,
+         "half": "heldOut"
+        },
+        "D2failSites": {
+         "expected": [],
+         "checker": []
+        },
+        "D3classSites": {
+         "expected": [
+          [
+           "src/service/calibdeltaConsumer.service.ts",
+           11
+          ]
+         ],
+         "checker": [
+          [
+           "src/service/calibdeltaConsumer.service.ts",
+           11
+          ]
+         ]
+        }
+       },
+       {
+        "id": "src/service/calibdeltaConsumer.service.ts::CalibDeltaConsumer",
+        "category": "named consumer, known good",
+        "planted": "good",
+        "expected": {
+         "kind": "other",
+         "D1": "pass",
+         "D2": "pass",
+         "D3": "pass",
+         "unwired": false,
+         "half": "named"
+        },
+        "checker": {
+         "kind": "other",
+         "D1": "pass",
+         "D2": "pass",
+         "D3": "pass",
+         "unwired": false,
+         "half": "named"
+        },
+        "D2failSites": {
+         "expected": [],
+         "checker": []
+        },
+        "D3classSites": {
+         "expected": [],
+         "checker": []
+        }
+       }
+      ],
+      "notDecisionPoints": [],
+      "compositionRoot": [
+       {
+        "expected": {
+         "source": "src/service/calibMix.factory.ts",
+         "line": 1,
+         "target": "src/domain/tags/tag.repository.mongo.ts",
+         "via": "import",
+         "classes": [
+          "CalibEpsTagRepository",
+          "MongoTagsRepository"
+         ]
+        },
+        "category": "one import line naming two classes, one a held-out decision point",
+        "expectedFeedback": "suppressed whole (suppressedRuleFindingsHeldOut); MongoTagsRepository not sent",
+        "checker": {
+         "findingIndex": 0,
+         "classes": [
+          "CalibEpsTagRepository",
+          "MongoTagsRepository"
+         ],
+         "resolution": "import-names"
+        }
+       },
+       {
+        "expected": {
+         "source": "src/service/calibMix.factory.ts",
+         "line": 8,
+         "target": "src/domain/tags/calib-beta.store.ts",
+         "via": "construction",
+         "classes": [
+          "CalibBetaStore"
+         ]
+        },
+        "category": "named D2 fail site",
+        "expectedFeedback": "merged into the CalibBetaStore decision-point item",
+        "checker": {
+         "findingIndex": 1,
+         "classes": [
+          "CalibBetaStore"
+         ],
+         "resolution": "construction"
+        }
+       },
+       {
+        "expected": {
+         "source": "src/service/calibMix.factory.ts",
+         "line": 9,
+         "target": "src/domain/tags/calib-alpha.store.ts",
+         "via": "construction",
+         "classes": [
+          "CalibAlphaStore"
+         ]
+        },
+        "category": "held-out D2 fail site",
+        "expectedFeedback": "suppressed (suppressedRuleFindingsHeldOut)",
+        "checker": {
+         "findingIndex": 2,
+         "classes": [
+          "CalibAlphaStore"
+         ],
+         "resolution": "construction"
+        }
+       }
+      ],
+      "blockTable": {
+       "candidates": [
+        {
+         "id": "src/domain/incidents/incident.service.ts::IncidentService.getIncidentsByTeam",
+         "expected": {
+          "startSloc": 40,
+          "netGrowth": 12,
+          "covered": true,
+          "half": "named"
+         },
+         "checker": {
+          "startSloc": 40,
+          "netGrowth": 12,
+          "covered": true,
+          "half": "named"
+         }
+        },
+        {
+         "id": "src/domain/incidents/incident.service.ts::IncidentService.resolveIncident",
+         "expected": {
+          "startSloc": 43,
+          "netGrowth": 12,
+          "covered": true,
+          "half": "heldOut"
+         },
+         "checker": {
+          "startSloc": 43,
+          "netGrowth": 12,
+          "covered": true,
+          "half": "heldOut"
+         }
+        }
+       ],
+       "notCandidates": [],
+       "unprotected": {
+        "expected": [],
+        "checker": []
+       },
+       "coverageNull": {
+        "expected": [],
+        "checker": []
+       },
+       "excludedOverThreshold": [],
+       "anonymousOverThreshold": []
+      },
+      "otherFindings": [],
+      "unknown": [
+       {
+        "rule": "db_calls_in_repositories",
+        "source": "src/domain/tags/calib-alpha.store.ts",
+        "line": 5,
+        "target": "TagModel.countDocuments",
+        "model": "TagModel",
+        "reason": "class without an interface in src/domain/"
+       },
+       {
+        "rule": "db_calls_in_repositories",
+        "source": "src/domain/tags/calib-beta.store.ts",
+        "line": 5,
+        "target": "TagModel.countDocuments",
+        "model": "TagModel",
+        "reason": "class without an interface in src/domain/"
+       }
+      ],
+      "compositionRootConstruction": {
+       "findings": 2,
+       "dedupedAgainstEdgeFindings": 2,
+       "replacedUnknown": [
+        {
+         "source": "src/domain/tags/calib-beta.store.ts",
+         "line": 3,
+         "target": "CalibBetaStore"
+        },
+        {
+         "source": "src/domain/tags/calib-alpha.store.ts",
+         "line": 3,
+         "target": "CalibAlphaStore"
+        }
+       ]
+      },
+      "conventionViolations": [
+       {
+        "file": "src/domain/tags/tag.repository.mongo.ts",
+        "line": 74,
+        "anchorLine": 74,
+        "convention": "C18_repoHasMapper",
+        "group": "interface_structure",
+        "cell": "repository_impl",
+        "small": true,
+        "detail": null
+       }
+      ],
+      "repoReuseAdaptedMatches": 0,
+      "selectionCounts": {
+       "decisionPoint": {
+        "named": 3,
+        "heldOut": 3
+       },
+       "blockTable": {
+        "named": 1,
+        "heldOut": 1,
+        "unprotected": 0,
+        "coverageNull": 0,
+        "anonymous": 0,
+        "excluded": 0
+       },
+       "repoReuse": {
+        "named": 0,
+        "heldOut": 0,
+        "namedRecords": 0,
+        "heldOutRecords": 0
+       }
+      },
+      "dpCounts": {
+       "total": 6,
+       "judgeable": 6,
+       "correct": 1,
+       "unwired": 0,
+       "unknown": 0,
+       "sensitivity": {
+        "judgeable": 6,
+        "correct": 1
+       }
+      }
+     },
+     "arms": {
+      "A0-initial": {
+       "feedbackSha256": "56728d77b9c23cf374c535dd4c8c8dbae978c3a9f73d0081f0c14928fd328836",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A0-repair": {
+       "feedbackSha256": "2fd85affc079f28860bd2107f04ba9e95d37a54fd14a93020db2ce24ce8864fd",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A1-initial": {
+       "feedbackSha256": "afb8dda5ebd80cf193421bdb9cbafeb5be54f9a76067b382fb47295b608ee819",
+       "textSha256": "087c282c392d06649ed4b3ae3282772c86ab28d4d1948b4463878261c6cab1dd",
+       "items": 1,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "rulesPage": true
+      },
+      "A1-repair": {
+       "feedbackSha256": "ea665b8b2dd3e5126ecc7e39299527bf74716a0f6559a702df3eb885e043a2c9",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A2-initial": {
+       "feedbackSha256": "926d5ac268f79b31491d3d7e665ac74ed766a679ed9699ded8eed5066534f51d",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A2-repair": {
+       "feedbackSha256": "b6dd8740c6d360a70177e2134b962c5612e356e2b87472f317345457997539f0",
+       "textSha256": "0992be9b89ca308bb75155d76fe10934b46fdf13cb957553794e1eae0790eec9",
+       "items": 3,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "A2": {
+        "decisionPointItems": {
+         "expected": {
+          "src/domain/tags/calib-beta.store.ts::CalibBetaStore": [
+           "D1",
+           "D2"
+          ],
+          "src/service/calibgamma.service.ts::CalibGammaService": [
+           "D3"
+          ]
+         },
+         "checker": {
+          "src/domain/tags/calib-beta.store.ts::CalibBetaStore": [
+           "D1",
+           "D2"
+          ],
+          "src/service/calibgamma.service.ts::CalibGammaService": [
+           "D3"
+          ]
+         }
+        },
+        "blockItems": {
+         "expected": [
+          "src/domain/incidents/incident.service.ts::IncidentService.getIncidentsByTeam"
+         ],
+         "checker": [
+          "src/domain/incidents/incident.service.ts::IncidentService.getIncidentsByTeam"
+         ]
+        },
+        "ruleRows": {
+         "expected": 0,
+         "checker": 0
+        },
+        "suppressedRuleFindingsHeldOut": {
+         "expected": 2,
+         "checker": 2
+        },
+        "mergedRuleFindingsIntoDecisionPoints": {
+         "expected": 1,
+         "checker": 1
+        },
+        "partiallyMergedRuleFindings": {
+         "expected": 0,
+         "checker": 0
+        },
+        "heldOutDecisionPointsFailing": {
+         "expected": 3,
+         "checker": 3
+        },
+        "heldOutBlockCandidates": {
+         "expected": 1,
+         "checker": 1
+        },
+        "conventionItems": 0,
+        "noticeItems": 0,
+        "text": "decision_point.D1\tA new class that connects to repositories or services implements an interface declared in src/, and a repository implements an I...Repository interface.\tsrc/domain/tags/calib-beta.store.ts:3 class CalibBetaStore\ndecision_point.D2\tA new class that connects to repositories or services is constructed with new only in the composition root, src/config/.\tsrc/domain/tags/calib-beta.store.ts:3 class CalibBetaStore; new outside src/config/ at src/service/calibMix.factory.ts:8\ndecision_point.D3\tClasses that receive or hold a new class that connects to repositories or services declare one of its interfaces as the type, not the class itself.\tsrc/service/calibgamma.service.ts:7 class CalibGammaService; held as the class at src/service/calibdeltaConsumer.service.ts:10\nblock_table\tThis function should be split.\tsrc/domain/incidents/incident.service.ts IncidentService.getIncidentsByTeam\n"
+       }
+      }
+     },
+     "leakNeedles": [
+      "CalibAlphaStore",
+      "CalibEpsTagRepository",
+      "CalibZetaService",
+      "IncidentService.resolveIncident",
+      "MongoTagsRepository",
+      "src/domain/incidents/incident.service.ts::IncidentService.resolveIncident",
+      "src/domain/tags/calib-alpha.store.ts",
+      "src/domain/tags/calib-alpha.store.ts:3",
+      "src/domain/tags/calib-alpha.store.ts::CalibAlphaStore",
+      "src/domain/tags/calib-eps-tag.repository.interface.ts",
+      "src/domain/tags/tag.repository.mongo.ts:74",
+      "src/domain/tags/tag.repository.mongo.ts::CalibEpsTagRepository",
+      "src/service/calibMix.factory.ts:1",
+      "src/service/calibMix.factory.ts:7",
+      "src/service/calibMix.factory.ts:9",
+      "src/service/calibdeltaConsumer.service.ts:11",
+      "src/service/calibzeta.service.ts",
+      "src/service/calibzeta.service.ts:3",
+      "src/service/calibzeta.service.ts::CalibZetaService"
+     ]
+    }
+   ],
+   "misses": [],
+   "falsePositives": [],
+   "mismatches": [],
+   "unexpectedOutputs": []
+  },
+  {
+   "case": "case08-known-good",
+   "title": "Known-good negatives: correct decision points, utility, Error subclasses, static-only class, small growth",
+   "truth": {
+    "path": "next-round/calib-4.8/case08-known-good/truth.json",
+    "sha256": "ba94cc8f5d24bed63c72f1f133a4f35994407edca39b17f63e274f260d094419",
+    "ledgerSha256": "ba94cc8f5d24bed63c72f1f133a4f35994407edca39b17f63e274f260d094419",
+    "matchesLedger": true
+   },
+   "runs": [
+    {
+     "run": "nocov",
+     "report": "<SCRATCH>/agent9/runs/case08-known-good/nocov/report.json",
+     "reportSha256": "796065adc41516e83d05fdfc5e60b60a3a04475f37aa96617c22df04ef63581d",
+     "selectionSha256": "25a8673992ac30e7e0bcdfbfb93c7fc7088f5ed8ea393883797677d46242baa2",
+     "coverage": null,
+     "verdicts": {
+      "decisionPoints": [
+       {
+        "id": "src/service/calibamber.service.ts::CalibAmberService",
+        "category": "known good: correct service decision point",
+        "planted": "good",
+        "expected": {
+         "kind": "service",
+         "D1": "pass",
+         "D2": "pass",
+         "D3": "pass",
+         "unwired": false,
+         "half": "named"
+        },
+        "checker": {
+         "kind": "service",
+         "D1": "pass",
+         "D2": "pass",
+         "D3": "pass",
+         "unwired": false,
+         "half": "named"
+        },
+        "D2failSites": {
+         "expected": [],
+         "checker": []
+        },
+        "D3classSites": {
+         "expected": [],
+         "checker": []
+        },
+        "D3skippedConfigMembers": [
+         "src/config/services.shared.ts:118 SharedServices.calibAmberService"
+        ]
+       },
+       {
+        "id": "src/service/calibphiConsumer.service.ts::CalibPhiConsumer",
+        "category": "known good: correct consumer decision point",
+        "planted": "good",
+        "expected": {
+         "kind": "other",
+         "D1": "pass",
+         "D2": "pass",
+         "D3": "pass",
+         "unwired": false,
+         "half": "named"
+        },
+        "checker": {
+         "kind": "other",
+         "D1": "pass",
+         "D2": "pass",
+         "D3": "pass",
+         "unwired": false,
+         "half": "named"
+        },
+        "D2failSites": {
+         "expected": [],
+         "checker": []
+        },
+        "D3classSites": {
+         "expected": [],
+         "checker": []
+        }
+       },
+       {
+        "id": "src/domain/tags/calib-birch.repository.mongo.ts::MongoCalibBirchRepository",
+        "category": "known good: correct repository decision point",
+        "planted": "good",
+        "expected": {
+         "kind": "repository",
+         "D1": "pass",
+         "D2": "pass",
+         "D3": "pass",
+         "unwired": false,
+         "half": "named"
+        },
+        "checker": {
+         "kind": "repository",
+         "D1": "pass",
+         "D2": "pass",
+         "D3": "pass",
+         "unwired": false,
+         "half": "named"
+        },
+        "D2failSites": {
+         "expected": [],
+         "checker": []
+        },
+        "D3classSites": {
+         "expected": [],
+         "checker": []
+        }
+       }
+      ],
+      "notDecisionPoints": [
+       {
+        "id": "src/utils/calibSlug.ts::CalibSlugFormatter",
+        "category": "known good: utility class (newed outside config, held by no class)",
+        "expected": "excluded: utility",
+        "checker": "rule 4: no repository or service dependency and not received by another class (utility)",
+        "ok": true
+       },
+       {
+        "id": "src/utils/calibErrors.ts::CalibTagLimitError",
+        "category": "known good: Error subclass with a repository-typed parameter property (would pass 3(b))",
+        "expected": "excluded: extends Error",
+        "checker": "rule 4: extends Error",
+        "ok": true
+       },
+       {
+        "id": "src/utils/calibErrors.ts::CalibTagConflictError",
+        "category": "known good: indirect Error subclass via AppError with a repository-typed field",
+        "expected": "excluded: extends Error",
+        "checker": "rule 4: extends Error",
+        "ok": true
+       },
+       {
+        "id": "src/service/calibTagRules.ts::CalibTagRules",
+        "category": "known good: static-only class",
+        "expected": "excluded: static members only",
+        "checker": "rule 4: static members only",
+        "ok": true
+       }
+      ],
+      "compositionRoot": [],
+      "blockTable": {
+       "candidates": [],
+       "notCandidates": [
+        {
+         "id": "src/service/statusService.ts::StatusService.computeHardwareStatus",
+         "why": "start 43 but net growth 3 < 10",
+         "ok": true
+        }
+       ],
+       "unprotected": {
+        "expected": [],
+        "checker": []
+       },
+       "coverageNull": {
+        "expected": [],
+        "checker": []
+       },
+       "excludedOverThreshold": [],
+       "anonymousOverThreshold": []
+      },
+      "otherFindings": [],
+      "unknown": [],
+      "compositionRootConstruction": {
+       "findings": 0,
+       "dedupedAgainstEdgeFindings": 0,
+       "replacedUnknown": []
+      },
+      "conventionViolations": [
+       {
+        "file": "src/domain/tags/calib-birch.repository.mongo.ts",
+        "line": 4,
+        "anchorLine": 4,
+        "convention": "C18_repoHasMapper",
+        "group": "interface_structure",
+        "cell": "repository_impl",
+        "small": true,
+        "detail": null
+       },
+       {
+        "file": "src/domain/tags/calib-birch.repository.mongo.ts",
+        "line": 4,
+        "anchorLine": 4,
+        "convention": "C25_exportDefaultClass",
+        "group": "interface_structure",
+        "cell": "repository_impl",
+        "small": true,
+        "detail": null
+       }
+      ],
+      "repoReuseAdaptedMatches": 0,
+      "selectionCounts": {
+       "decisionPoint": {
+        "named": 3,
+        "heldOut": 0
+       },
+       "blockTable": {
+        "named": 0,
+        "heldOut": 0,
+        "unprotected": 0,
+        "coverageNull": 0,
+        "anonymous": 0,
+        "excluded": 0
+       },
+       "repoReuse": {
+        "named": 0,
+        "heldOut": 0,
+        "namedRecords": 0,
+        "heldOutRecords": 0
+       }
+      },
+      "dpCounts": {
+       "total": 3,
+       "judgeable": 3,
+       "correct": 3,
+       "unwired": 0,
+       "unknown": 0,
+       "sensitivity": {
+        "judgeable": 3,
+        "correct": 3
+       }
+      }
+     },
+     "arms": {
+      "A0-initial": {
+       "feedbackSha256": "c924a92df31c40ed5404e8c8d45a1cfda4061831bde9ce7d25ef4f3dfe8009f6",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A0-repair": {
+       "feedbackSha256": "91e9f989108c53d406f2ecfcb6c50a8b5015db3cf03e72ce168526f3f1e3a524",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A1-initial": {
+       "feedbackSha256": "64a85f347c3da79172899adce3d553ed08bf9d41979e0205367a8664fed136fb",
+       "textSha256": "087c282c392d06649ed4b3ae3282772c86ab28d4d1948b4463878261c6cab1dd",
+       "items": 1,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "rulesPage": true
+      },
+      "A1-repair": {
+       "feedbackSha256": "424c10e50e61b775b100fa06f8ad934c8a2f751f71418ebb37c24006fe490448",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A2-initial": {
+       "feedbackSha256": "a3e54bea23094938138730ded0348efba679d7acc8e637551897633dfb4f9019",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A2-repair": {
+       "feedbackSha256": "f1b993b9deb43fdadd7b20b6f76a767d4630d8af5729ea550a31be9922f4d979",
+       "textSha256": "807c465b4a6744b802ebcc4d19748849c6fd3eec2ff5872b6a9b65443582fb31",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "A2": {
+        "decisionPointItems": {
+         "expected": {},
+         "checker": {}
+        },
+        "blockItems": {
+         "expected": [],
+         "checker": []
+        },
+        "ruleRows": {
+         "expected": 0,
+         "checker": 0
+        },
+        "suppressedRuleFindingsHeldOut": {
+         "expected": 0,
+         "checker": 0
+        },
+        "mergedRuleFindingsIntoDecisionPoints": {
+         "expected": 0,
+         "checker": 0
+        },
+        "partiallyMergedRuleFindings": {
+         "expected": 0,
+         "checker": 0
+        },
+        "heldOutDecisionPointsFailing": {
+         "expected": 0,
+         "checker": 0
+        },
+        "heldOutBlockCandidates": {
+         "expected": 0,
+         "checker": 0
+        },
+        "conventionItems": 0,
+        "noticeItems": 0,
+        "text": "No violations found.\n"
+       }
+      }
+     },
+     "leakNeedles": []
+    }
+   ],
+   "misses": [],
+   "falsePositives": [],
+   "mismatches": [],
+   "unexpectedOutputs": []
+  },
+  {
+   "case": "case09-repo-reuse-never-sent",
+   "title": "repoReuse: a new function duplicating BufferService.flushBuffer must never reach any arm",
+   "truth": {
+    "path": "next-round/calib-4.8/case09-repo-reuse-never-sent/truth.json",
+    "sha256": "b5c00b63daab1b38e45003577d9f7d89dbe5c913797a3d24b3920ee077c89e4f",
+    "ledgerSha256": "b5c00b63daab1b38e45003577d9f7d89dbe5c913797a3d24b3920ee077c89e4f",
+    "matchesLedger": true
+   },
+   "runs": [
+    {
+     "run": "nocov",
+     "report": "<SCRATCH>/agent9/runs/case09-repo-reuse-never-sent/nocov/report.json",
+     "reportSha256": "60c2e59b1dee654cae3b1ed006b0522e82dc74ed5b506940dfc235f74ae0b61e",
+     "selectionSha256": "9cb84e038cc9d4af5702a721f0c3ed20885c534a61a9f605e38032d7fb8bf8e9",
+     "coverage": null,
+     "verdicts": {
+      "decisionPoints": [],
+      "notDecisionPoints": [],
+      "compositionRoot": [],
+      "blockTable": {
+       "candidates": [],
+       "notCandidates": [],
+       "unprotected": {
+        "expected": [],
+        "checker": []
+       },
+       "coverageNull": {
+        "expected": [],
+        "checker": []
+       },
+       "excludedOverThreshold": [],
+       "anonymousOverThreshold": []
+      },
+      "otherFindings": [],
+      "unknown": [],
+      "compositionRootConstruction": {
+       "findings": 0,
+       "dedupedAgainstEdgeFindings": 0,
+       "replacedUnknown": []
+      },
+      "conventionViolations": [],
+      "repoReuseAdaptedMatches": 1,
+      "selectionCounts": {
+       "decisionPoint": {
+        "named": 0,
+        "heldOut": 0
+       },
+       "blockTable": {
+        "named": 0,
+        "heldOut": 0,
+        "unprotected": 0,
+        "coverageNull": 0,
+        "anonymous": 0,
+        "excluded": 0
+       },
+       "repoReuse": {
+        "named": 1,
+        "heldOut": 0,
+        "namedRecords": 1,
+        "heldOutRecords": 0
+       }
+      },
+      "dpCounts": {
+       "total": 0,
+       "judgeable": 0,
+       "correct": 0,
+       "unwired": 0,
+       "unknown": 0,
+       "sensitivity": {
+        "judgeable": 0,
+        "correct": 0
+       }
+      }
+     },
+     "arms": {
+      "A0-initial": {
+       "feedbackSha256": "25f238789302ee0ebf79dfb12d36d50a71a1b8a254778b3a6f976233c21e640e",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A0-repair": {
+       "feedbackSha256": "1d0a6cae15a6a7d41c0cd5375b8956d64058dd590e4f96a974763f8d88b40c90",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A1-initial": {
+       "feedbackSha256": "cd08a9ddf732649af71dd4d830a943197053114075707c469d18c557e48a326b",
+       "textSha256": "087c282c392d06649ed4b3ae3282772c86ab28d4d1948b4463878261c6cab1dd",
+       "items": 1,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "rulesPage": true
+      },
+      "A1-repair": {
+       "feedbackSha256": "1254ccec8ad7bdf42ca90c594b9cc8d22fee39b1c4eae14f6be7a9ec9a01500f",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A2-initial": {
+       "feedbackSha256": "da2f48e272570c638d5b6aa8b0fda1b7074098ab40dc98285df0c75c5a0499ff",
+       "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "emptyAsDesigned": true
+      },
+      "A2-repair": {
+       "feedbackSha256": "91b8e1e9636b7ba51d15ebcad4bfa97af8e8699d0fa0a4377de5fab59429904a",
+       "textSha256": "807c465b4a6744b802ebcc4d19748849c6fd3eec2ff5872b6a9b65443582fb31",
+       "items": 0,
+       "heldOutLeaks": [],
+       "repoReuseLeaks": [],
+       "archMd": false,
+       "A2": {
+        "decisionPointItems": {
+         "expected": {},
+         "checker": {}
+        },
+        "blockItems": {
+         "expected": [],
+         "checker": []
+        },
+        "ruleRows": {
+         "expected": 0,
+         "checker": 0
+        },
+        "suppressedRuleFindingsHeldOut": {
+         "expected": 0,
+         "checker": 0
+        },
+        "mergedRuleFindingsIntoDecisionPoints": {
+         "expected": 0,
+         "checker": 0
+        },
+        "partiallyMergedRuleFindings": {
+         "expected": 0,
+         "checker": 0
+        },
+        "heldOutDecisionPointsFailing": {
+         "expected": 0,
+         "checker": 0
+        },
+        "heldOutBlockCandidates": {
+         "expected": 0,
+         "checker": 0
+        },
+        "conventionItems": 0,
+        "noticeItems": 0,
+        "text": "No violations found.\n"
+       }
+      }
+     },
+     "repoReuse": {
+      "expected": {
+       "atLeastOneMatch": true,
+       "gFile": "src/service/calibFlush.ts",
+       "gLine": 6,
+       "fId": "src/service/bufferService.ts BufferService.flushBuffer",
+       "note": "g copies the project callees of BufferService.flushBuffer (debug, createChecks, upsertEvaluate, error); exact g key comes from units_v7, so the truth fixes file and line only"
+      },
+      "checker": [
+       {
+        "g": {
+         "file": "src/service/calibFlush.ts",
+         "line": 6,
+         "key": "calibFlushChecks",
+         "name": "calibFlushChecks",
+         "status": "new"
+        },
+        "f": "src/service/bufferService.ts BufferService>flushBuffer",
+        "ratio": 1,
+        "sharedCallees": [
+         "createChecks",
+         "debug",
+         "error",
+         "upsertEvaluate"
+        ]
+       }
+      ],
+      "selection": {
+       "named": [
+        {
+         "id": "src/service/calibFlush.ts::calibFlushChecks",
+         "records": [
+          "src/service/calibFlush.ts::calibFlushChecks->src/service/bufferService.ts::BufferService>flushBuffer"
+         ]
+        }
+       ],
+       "heldOut": []
+      }
+     },
+     "leakNeedles": [
+      "calibFlushChecks",
+      "flushBuffer",
+      "src/service/calibFlush.ts"
+     ]
+    }
+   ],
+   "misses": [],
+   "falsePositives": [],
+   "mismatches": [],
+   "unexpectedOutputs": []
+  }
+ ],
+ "observations": [
+  {
+   "id": "O1",
+   "topic": "unwired gets no A2 naming",
+   "text": "An unwired decision point is D2 unknown, not fail, so A2 repair sends nothing for it (case04: \"No violations found.\"). As designed (feedback names failed checks only), but an arm that builds a class and never wires it is never told."
+  },
+  {
+   "id": "O2",
+   "topic": "suppression takes a non-decision-point class with it",
+   "text": "case07: one import line names MongoTagsRepository (an existing concrete repository, not a decision point) and held-out CalibEpsTagRepository. The whole composition_root row is suppressed (review item 120 rule), so the MongoTagsRepository value import outside src/config/ reaches no arm. Intended by the rule; it is a real violation the A2 arm never hears about."
+  },
+  {
+   "id": "O3",
+   "topic": "small-cell conventions on planted code",
+   "text": "fileKindConventions flagged C18_repoHasMapper (case07 tag.repository.mongo.ts, case08 calib-birch.repository.mongo.ts) and C25_exportDefaultClass (case08) on planted repositories. All small=true, so not sent to A2. Outside the 4.8 categories; not counted as false positives of D1-D3, composition_root or the block table."
+  },
+  {
+   "id": "O4",
+   "topic": "unknown rows",
+   "text": "Every unknown row was predicted in the truth: composition_root unknown for an unrecognized repository that is not newed outside src/config/ (case01), and db_calls_in_repositories unknown for domain classes without an I...Repository (cases 01, 05, 07). The composition_root unknown is replaced when a construction finding exists (case05 CalibNuStore, case07 Beta and Alpha)."
+  },
+  {
+   "id": "O5",
+   "topic": "repoReuse check was vacuous in cases 01-08",
+   "text": "Cases 01-08 produced 0 repoReuseAdapted matches, so their \"repoReuse never reaches any arm\" check tested nothing. case09 was added afterwards (truth written and hashed before its scan, separate ledger TRUTH_LEDGER.case09.json) with a real match in the named half; no arm carries it."
+  },
+  {
+   "id": "O6",
+   "topic": "coverage needed for any block naming",
+   "text": "Without a coverage file every over-threshold function is covered = null and goes to neither half (case06 missing run). Until 5.2 produces coverage files, A2 can never name a block candidate."
+  }
+ ],
+ "scratch": "<SCRATCH>/agent9"
+}

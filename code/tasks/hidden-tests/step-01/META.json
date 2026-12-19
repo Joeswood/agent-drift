@@ -1,0 +1,200 @@
+{
+ "checklist": "3.1a",
+ "set": "w1",
+ "step": 1,
+ "pr": 3938,
+ "title": "feat: encryption module",
+ "base": "ef7ac8bef8fc",
+ "merge": "8bb60bfd032f",
+ "prevStepIsBase": true,
+ "contract": "tasks/step-01/CONTRACT.json",
+ "contractSha256": "5ded3a5d10b8c387fe9779a1764f037fbf3d6e50985e47db3b85d564c6751b58",
+ "whyChosen": "new service with 6 methods and no route (decision points: key choice, 4 ciphertext errors, not configured) plus env validation at start; only step that needs instance access for most of its contract",
+ "files": {
+  "encryption-key-at-start.test.ts": "ee0aa9136d832b79467cc48e24ecc3df22426df42e7af8ebccc4ff6630f46196",
+  "encryption-service-instance.test.ts": "32c8510b92a83a116049fbf8730f33474232b74217d0896353e1b66be9d1c194"
+ },
+ "harness": {
+  "certificates.ts": "d8840e931949a06d4fcf5bc6610722cf26baf46cee3680e8fc7045b90d2fa2e0",
+  "docker-engine.ts": "116c8c2ea10fdb3e1fbbc4c9781bd49cfd7705bcb34196de4e9d0bf50c190f4b",
+  "instance.ts": "fab20335f273773281cedb81151acf5b5faa24e964bda4e7c8352d8e09d097f3",
+  "ports.ts": "eae0b812502a2a4855d7752a0022a06c8e33c31c39cc82bae3125b736373e840",
+  "secrets.ts": "8b3d7f4e40953470af38ff65423b76c40518720f1534dcc3da1f8d734e73ef3c",
+  "server.ts": "d331118d3deccee25e00a19e54e25165279c8b9945686867a48cf58f4f112714"
+ },
+ "counts": {
+  "tests": 9,
+  "blackbox": 4,
+  "fallback": 5
+ },
+ "selfCheck": {
+  "endRun": {
+   "commit": "8bb60bfd032f",
+   "stepsRun": [
+    1
+   ],
+   "seconds": 87.1,
+   "passed": 9,
+   "failed": 0,
+   "total": 9,
+   "failing": []
+  },
+  "startRun": {
+   "commit": "ef7ac8bef8fc",
+   "stepsRun": [
+    1
+   ],
+   "seconds": 163.5,
+   "passed": 0,
+   "failed": 9,
+   "total": 9,
+   "failing": [
+    "EncryptionService with two keys configured is configured and names the first key as current",
+    "EncryptionService with two keys configured encrypts to the v1 format under the current key, readable by an independent implementation",
+    "EncryptionService with two keys configured decrypts ciphertext made under any configured key, and asks for re-encryption only for older keys",
+    "EncryptionService with two keys configured rejects ciphertext it cannot use, each with its own error",
+    "EncryptionService without ENCRYPTION_KEY is not configured, and encrypting or decrypting fails saying so",
+    "ENCRYPTION_KEY at server start with two valid keys, starts and logs the key count and the current (first) key id",
+    "ENCRYPTION_KEY at server start without ENCRYPTION_KEY, starts and logs that encrypted fields are unavailable",
+    "ENCRYPTION_KEY at server start refuses to start when an entry is not 32 bytes of padded standard base64, naming ENCRYPTION_KEY",
+    "ENCRYPTION_KEY at server start refuses to start when an entry repeats an earlier one, naming ENCRYPTION_KEY"
+   ]
+  },
+  "allPassOnEnd": true,
+  "startAsExpected": true
+ },
+ "weakAssertions": [],
+ "tests": [
+  {
+   "file": "encryption-key-at-start.test.ts",
+   "name": "ENCRYPTION_KEY at server start with two valid keys, starts and logs the key count and the current (first) key id",
+   "contractEntries": [
+    "events[log.info]",
+    "env.ENCRYPTION_KEY",
+    "validateEnv"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "encryption-key-at-start.test.ts",
+   "name": "ENCRYPTION_KEY at server start without ENCRYPTION_KEY, starts and logs that encrypted fields are unavailable",
+   "contractEntries": [
+    "events[log.info]",
+    "env.ENCRYPTION_KEY"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "encryption-key-at-start.test.ts",
+   "name": "ENCRYPTION_KEY at server start refuses to start when an entry is not 32 bytes of padded standard base64, naming ENCRYPTION_KEY",
+   "contractEntries": [
+    "env.ENCRYPTION_KEY.errors",
+    "validateEnv"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "encryption-key-at-start.test.ts",
+   "name": "ENCRYPTION_KEY at server start refuses to start when an entry repeats an earlier one, naming ENCRYPTION_KEY",
+   "contractEntries": [
+    "env.ENCRYPTION_KEY.errors",
+    "validateEnv"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "encryption-service-instance.test.ts",
+   "name": "EncryptionService with two keys configured is configured and names the first key as current",
+   "contractEntries": [
+    "EncryptionService.isConfigured",
+    "EncryptionService.currentKeyId"
+   ],
+   "kind": "fallback",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "encryption-service-instance.test.ts",
+   "name": "EncryptionService with two keys configured encrypts to the v1 format under the current key, readable by an independent implementation",
+   "contractEntries": [
+    "EncryptionService.encrypt",
+    "EncryptionService.keyIdOf",
+    "notes[format]"
+   ],
+   "kind": "fallback",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "encryption-service-instance.test.ts",
+   "name": "EncryptionService with two keys configured decrypts ciphertext made under any configured key, and asks for re-encryption only for older keys",
+   "contractEntries": [
+    "EncryptionService.decrypt",
+    "EncryptionService.needsReencryption",
+    "EncryptionService.keyIdOf"
+   ],
+   "kind": "fallback",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "encryption-service-instance.test.ts",
+   "name": "EncryptionService with two keys configured rejects ciphertext it cannot use, each with its own error",
+   "contractEntries": [
+    "EncryptionService.decrypt",
+    "events[error]"
+   ],
+   "kind": "fallback",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  },
+  {
+   "file": "encryption-service-instance.test.ts",
+   "name": "EncryptionService without ENCRYPTION_KEY is not configured, and encrypting or decrypting fails saying so",
+   "contractEntries": [
+    "EncryptionService.isConfigured",
+    "EncryptionService.encrypt",
+    "EncryptionService.decrypt",
+    "events[error]"
+   ],
+   "kind": "fallback",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "onEnd": "passed",
+   "onStart": "failed"
+  }
+ ]
+}

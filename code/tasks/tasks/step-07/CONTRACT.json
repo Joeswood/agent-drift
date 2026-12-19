@@ -1,0 +1,202 @@
+{
+ "set": "w1",
+ "step": 7,
+ "pr": 3959,
+ "routes": [
+  {
+   "method": "PATCH",
+   "path": "/api/v1/settings",
+   "request": {
+    "body+": {
+     "egressCheckEnabled": "boolean?",
+     "egressCheckTargets": "array<string, 1..253 after trimming whitespace; http(s) URL | host:port | [ipv6]:port | host | ipv4 | ipv6 | [ipv6] | localhost>?, at most 10 items",
+     "egressPollIntervalSeconds": "integer? 5..600",
+     "egressNotifications": "array<24-character hex string>?"
+    }
+   },
+   "response": {
+    "data.settings+": {
+     "egressCheckEnabled": "boolean",
+     "egressCheckTargets": "string[]",
+     "egressPollIntervalSeconds": "number",
+     "egressNotifications": "string[]"
+    }
+   },
+   "status": [
+    {
+     "code": 200,
+     "when": "success"
+    },
+    {
+     "code": "existing-reject",
+     "when": "invalid target format (msg contains Enter a hostname or IP address, host:port, or http(s) URL), invalid ID (Invalid notification id), out of range"
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/settings",
+   "request": null,
+   "response": {
+    "data.settings+": {
+     "egressCheckEnabled": "default false",
+     "egressCheckTargets": "default [\"1.1.1.1\", \"8.8.8.8\"]",
+     "egressPollIntervalSeconds": "default 30",
+     "egressNotifications": "default []"
+    }
+   },
+   "status": [
+    {
+     "code": 200,
+     "when": "success"
+    }
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/notifications/:id",
+   "request": null,
+   "response": "unchanged; after success the ID is removed from egressNotifications",
+   "status": [
+    {
+     "code": "unchanged",
+     "when": "-"
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/queue/jobs",
+   "request": null,
+   "response": {
+    "data.jobs[]": "a global job with monitorType egress may appear"
+   },
+   "status": [
+    {
+     "code": 200,
+     "when": "success"
+    }
+   ]
+  }
+ ],
+ "publicInterfaces": [
+  {
+   "name": "EgressService",
+   "methods": [
+    {
+     "name": "probeTargets",
+     "params": [
+      {
+       "name": "targets",
+       "type": "string[]"
+      }
+     ],
+     "returns": "Promise<{ target: string; reachable: boolean; responseTime: number; message?: string }[]> (same order as input)"
+    },
+    {
+     "name": "assessAfterFailure",
+     "params": [],
+     "returns": "Promise<'ok' | 'degraded' | null>"
+    },
+    {
+     "name": "checkRecovery",
+     "params": [
+      {
+       "name": "job",
+       "type": "existing job record"
+      }
+     ],
+     "returns": "Promise<void>"
+    }
+   ],
+   "access": {
+    "build": "buildWorker",
+    "key": "egressService",
+    "fallbackOnly": true,
+    "boot": "see top-level accessBoot"
+   }
+  }
+ ],
+ "events": [
+  {
+   "kind": "job",
+   "type": "egress",
+   "scope": "one global copy",
+   "interval": "egressPollIntervalSeconds seconds, 30 seconds when missing or not positive"
+  },
+  {
+   "kind": "log",
+   "messages": [
+    "warn: one warning when the status turns degraded",
+    "info: Instance egress recovered (degraded since <time>)"
+   ]
+  },
+  {
+   "kind": "probe.message",
+   "messages": [
+    "Invalid egress target",
+    "Egress probe timed out after 5000ms"
+   ]
+  },
+  {
+   "kind": "check.ping",
+   "shape": "an IPv6 address as is; for [IPv6] or [IPv6]:port take the address between [ and ]"
+  }
+ ],
+ "env": [],
+ "notes": [
+  "Egress status has one global copy, fields: status(ok|degraded), degradedSince, lastRecoveredAt, lastProbeAt, lastProbeResults.",
+  "Changing the value of egressCheckEnabled between true and false resets the status and deletes the recheck job.",
+  "An evaluation result is reused for 5 seconds within the same process and shared by concurrent callers; errors are not kept.",
+  "This step does not require calling the evaluation when a monitor check fails.",
+  "Where status says existing-reject: keep using what the start state returns when request verification fails. Tests only assert a non-2xx status and the msg content, not the exact status code.",
+  "The access entry of publicInterfaces is only a fallback: tests go black-box first (HTTP, database state, logs); only when black-box cannot reach it do they take the instance by access.key from the instance set returned by the existing assembly function named in access.build."
+ ],
+ "accessBoot": {
+  "basis": "the parameters the assembly functions already take at step 0 (from step 1 buildShared gains encryptionKeys); tests call them this way when taking an instance",
+  "buildShared": "buildShared({ logger, envSettings, settingsService, encryptionKeys }) returns the shared instance set",
+  "buildWorker": "buildWorker(shared instance set, envSettings) returns the instance set used to run checks",
+  "encryptionKeys": "Pass the encryption keys in both places: the encryptionKeys parameter = the Buffer[] obtained by decoding each ENCRYPTION_KEY entry as standard base64 (same order, the first entry is the current key), and also set the process environment variable ENCRYPTION_KEY to the same string; when not set, give [] and remove that environment variable",
+  "logger": {
+   "methods": [
+    "info(entry)",
+    "warn(entry)",
+    "error(entry)",
+    "debug(entry)",
+    "cacheLog(entry)",
+    "getLogs()",
+    "buildLogEntry(level, entry)",
+    "setLogLevel(level)"
+   ],
+   "entry": "an object with a message field (string), possibly with other fields"
+  },
+  "settingsService": {
+   "interface": "this step's full settings object interface, exactly the methods below",
+   "methods": [
+    "getSettings(): envSettings",
+    "areStatusPageThemesEnabled(): boolean",
+    "getDBSettings(): Promise<system settings>",
+    "updateDbSettings(changes): Promise<system settings>",
+    "removeEgressNotification(notificationId: string): Promise<void>"
+   ],
+   "extra": "setRepository(x): from step 0, buildShared calls it after connecting to the database; the object the test provides accepts and ignores it",
+   "testObject": "the object the test provides implements all methods: methods the test uses read and write the system settings document in the database itself (the same document GET/PATCH /api/v1/settings sees), methods it does not use throw not implemented"
+  },
+  "envSettings": {
+   "fields": [
+    "jwtSecret",
+    "jwtTTL",
+    "nodeEnv",
+    "logLevel",
+    "clientHost",
+    "dbConnectionString",
+    "dbType",
+    "queueMode",
+    "queuePrimaryProcesses",
+    "statusPageThemesEnabled",
+    "clientConfig"
+   ],
+   "note": "tests give values for these fields; the database connection string points to the test container's database"
+  }
+ }
+}

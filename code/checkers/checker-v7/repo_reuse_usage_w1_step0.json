@@ -1,0 +1,2347 @@
+{
+ "schema": "repo-reuse-usage/1",
+ "label": "W1 step-0 ef7ac8be (chain7/ref-w1/step-0)",
+ "snapshot": "<SCRATCH>/agent7/snap/ef7ac8bef8fc659620f240f18eacbd086e0af5e7",
+ "graphSha256": "2f2955522c60c0e213c5873089cfd4190dbb739ca3e7dbe210fae44da900f2f3",
+ "generatorSha256": "c0c89a72568353022028873d0a6a780a6356af3a22eb7cb8bc71b26337711e87",
+ "unitsV7Sha256": "7da9be0f8cdb8d42680daded348fbc5f2522f8dca88c5f7ee62b74836fb83422",
+ "counted": "function units of server/src (non-test, units_v7 collectUnits); a unit counts once per callee name; only project-internal calls (resolved, every declaration in non-test src/)",
+ "functions": 1087,
+ "names": [
+  {
+   "name": "toEntity",
+   "functions": 79,
+   "share": 0.072677
+  },
+  {
+   "name": "warn",
+   "functions": 72,
+   "share": 0.066237
+  },
+  {
+   "name": "requireTeamId",
+   "functions": 63,
+   "share": 0.057958
+  },
+  {
+   "name": "error",
+   "functions": 51,
+   "share": 0.046918
+  },
+  {
+   "name": "info",
+   "functions": 38,
+   "share": 0.034959
+  },
+  {
+   "name": "toStringId",
+   "functions": 27,
+   "share": 0.024839
+  },
+  {
+   "name": "gotRequestOptions",
+   "functions": 24,
+   "share": 0.022079
+  },
+  {
+   "name": "toDateString",
+   "functions": 22,
+   "share": 0.020239
+  },
+  {
+   "name": "findById",
+   "functions": 21,
+   "share": 0.019319
+  },
+  {
+   "name": "mapDocuments",
+   "functions": 17,
+   "share": 0.015639
+  },
+  {
+   "name": "debug",
+   "functions": 16,
+   "share": 0.014719
+  },
+  {
+   "name": "updateById",
+   "functions": 15,
+   "share": 0.013799
+  },
+  {
+   "name": "create",
+   "functions": 14,
+   "share": 0.012879
+  },
+  {
+   "name": "isAllowed",
+   "functions": 13,
+   "share": 0.01196
+  },
+  {
+   "name": "getTestMessage",
+   "functions": 12,
+   "share": 0.01104
+  },
+  {
+   "name": "deleteById",
+   "functions": 11,
+   "share": 0.01012
+  },
+  {
+   "name": "getSettings",
+   "functions": 11,
+   "share": 0.01012
+  },
+  {
+   "name": "normalizeStatusPageDomain",
+   "functions": 11,
+   "share": 0.01012
+  },
+  {
+   "name": "findByTeamId",
+   "functions": 10,
+   "share": 0.0092
+  },
+  {
+   "name": "getDb",
+   "functions": 10,
+   "share": 0.0092
+  },
+  {
+   "name": "requireUserId",
+   "functions": 10,
+   "share": 0.0092
+  },
+  {
+   "name": "shutdown",
+   "functions": 10,
+   "share": 0.0092
+  },
+  {
+   "name": "findByMonitorId",
+   "functions": 9,
+   "share": 0.00828
+  },
+  {
+   "name": "getDBSettings",
+   "functions": 9,
+   "share": 0.00828
+  },
+  {
+   "name": "canManageRole",
+   "functions": 8,
+   "share": 0.00736
+  },
+  {
+   "name": "getDateForRange",
+   "functions": 8,
+   "share": 0.00736
+  },
+  {
+   "name": "isWindowActive",
+   "functions": 8,
+   "share": 0.00736
+  },
+  {
+   "name": "requireUserRoles",
+   "functions": 8,
+   "share": 0.00736
+  },
+  {
+   "name": "toResponse",
+   "functions": 8,
+   "share": 0.00736
+  },
+  {
+   "name": "supportsGeoCheck",
+   "functions": 7,
+   "share": 0.00644
+  },
+  {
+   "name": "buildEmail",
+   "functions": 6,
+   "share": 0.00552
+  },
+  {
+   "name": "close",
+   "functions": 6,
+   "share": 0.00552
+  },
+  {
+   "name": "normalizeTheme",
+   "functions": 6,
+   "share": 0.00552
+  },
+  {
+   "name": "sendEmail",
+   "functions": 6,
+   "share": 0.00552
+  },
+  {
+   "name": "timeRequest",
+   "functions": 6,
+   "share": 0.00552
+  },
+  {
+   "name": "addJob",
+   "functions": 5,
+   "share": 0.0046
+  },
+  {
+   "name": "deleteJob",
+   "functions": 5,
+   "share": 0.0046
+  },
+  {
+   "name": "findByIdOrNull",
+   "functions": 5,
+   "share": 0.0046
+  },
+  {
+   "name": "hashPassword",
+   "functions": 5,
+   "share": 0.0046
+  },
+  {
+   "name": "init",
+   "functions": 5,
+   "share": 0.0046
+  },
+  {
+   "name": "buildLogEntry",
+   "functions": 4,
+   "share": 0.00368
+  },
+  {
+   "name": "cacheLog",
+   "functions": 4,
+   "share": 0.00368
+  },
+  {
+   "name": "cacheOriginResult",
+   "functions": 4,
+   "share": 0.00368
+  },
+  {
+   "name": "findByDateRangeAndMonitorId",
+   "functions": 4,
+   "share": 0.00368
+  },
+  {
+   "name": "findByEmail",
+   "functions": 4,
+   "share": 0.00368
+  },
+  {
+   "name": "findByIds",
+   "functions": 4,
+   "share": 0.00368
+  },
+  {
+   "name": "getGrpcStatusName",
+   "functions": 4,
+   "share": 0.00368
+  },
+  {
+   "name": "jobId",
+   "functions": 4,
+   "share": 0.00368
+  },
+  {
+   "name": "queryBuilder",
+   "functions": 4,
+   "share": 0.00368
+  },
+  {
+   "name": "sanitizeObject",
+   "functions": 4,
+   "share": 0.00368
+  },
+  {
+   "name": "wake",
+   "functions": 4,
+   "share": 0.00368
+  },
+  {
+   "name": "Check",
+   "functions": 3,
+   "share": 0.00276
+  },
+  {
+   "name": "createMonitors",
+   "functions": 3,
+   "share": 0.00276
+  },
+  {
+   "name": "createTimeSeriesCollection",
+   "functions": 3,
+   "share": 0.00276
+  },
+  {
+   "name": "deleteMonitorChildren",
+   "functions": 3,
+   "share": 0.00276
+  },
+  {
+   "name": "deleteOlderThan",
+   "functions": 3,
+   "share": 0.00276
+  },
+  {
+   "name": "escapeHtml",
+   "functions": 3,
+   "share": 0.00276
+  },
+  {
+   "name": "findAll",
+   "functions": 3,
+   "share": 0.00276
+  },
+  {
+   "name": "findByCustomDomain",
+   "functions": 3,
+   "share": 0.00276
+  },
+  {
+   "name": "findByIdLean",
+   "functions": 3,
+   "share": 0.00276
+  },
+  {
+   "name": "findByToken",
+   "functions": 3,
+   "share": 0.00276
+  },
+  {
+   "name": "findByUrl",
+   "functions": 3,
+   "share": 0.00276
+  },
+  {
+   "name": "flushBuffer",
+   "functions": 3,
+   "share": 0.00276
+  },
+  {
+   "name": "flushDockerLogsBuffer",
+   "functions": 3,
+   "share": 0.00276
+  },
+  {
+   "name": "flushGeoBuffer",
+   "functions": 3,
+   "share": 0.00276
+  },
+  {
+   "name": "getDateFormat",
+   "functions": 3,
+   "share": 0.00276
+  },
+  {
+   "name": "getMonitorById",
+   "functions": 3,
+   "share": 0.00276
+  },
+  {
+   "name": "handle",
+   "functions": 3,
+   "share": 0.00276
+  },
+  {
+   "name": "isStatusUp",
+   "functions": 3,
+   "share": 0.00276
+  },
+  {
+   "name": "issueToken",
+   "functions": 3,
+   "share": 0.00276
+  },
+  {
+   "name": "isUser",
+   "functions": 3,
+   "share": 0.00276
+  },
+  {
+   "name": "pauseJob",
+   "functions": 3,
+   "share": 0.00276
+  },
+  {
+   "name": "requireUserEmail",
+   "functions": 3,
+   "share": 0.00276
+  },
+  {
+   "name": "restoreFromBackup",
+   "functions": 3,
+   "share": 0.00276
+  },
+  {
+   "name": "resumeJob",
+   "functions": 3,
+   "share": 0.00276
+  },
+  {
+   "name": "sanitizeInput",
+   "functions": 3,
+   "share": 0.00276
+  },
+  {
+   "name": "scheduleNextFlush",
+   "functions": 3,
+   "share": 0.00276
+  },
+  {
+   "name": "sendTestNotification",
+   "functions": 3,
+   "share": 0.00276
+  },
+  {
+   "name": "toCheckJob",
+   "functions": 3,
+   "share": 0.00276
+  },
+  {
+   "name": "toCheckSnapshot",
+   "functions": 3,
+   "share": 0.00276
+  },
+  {
+   "name": "toGeoCheckJob",
+   "functions": 3,
+   "share": 0.00276
+  },
+  {
+   "name": "toPublicMonitor",
+   "functions": 3,
+   "share": 0.00276
+  },
+  {
+   "name": "updateByIds",
+   "functions": 3,
+   "share": 0.00276
+  },
+  {
+   "name": "updateJob",
+   "functions": 3,
+   "share": 0.00276
+  },
+  {
+   "name": "upsertJob",
+   "functions": 3,
+   "share": 0.00276
+  },
+  {
+   "name": "areStatusPageThemesEnabled",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "buildAppSettings",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "buildAuthHeaders",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "buildMatchStage",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "buildProxyUrl",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "buildResponse",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "buildTopicUrl",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "claimDueBatch",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "compile",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "countByTeamId",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "countDueBacklog",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "createChecks",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "createDockerLogs",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "createGeoChecks",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "deleteByMonitorId",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "deleteByMonitorIdsNotIn",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "deleteByTeamId",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "deleteByTeamIdsNotIn",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "deleteManyByEmail",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "disconnect",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "drain",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "evaluate",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "extractString",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "extractThresholdBreaches",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "filterToMatch",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "findAllMonitorIds",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "findAllTeamIds",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "findNotificationsByIds",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "findNotificationsByTeamId",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "findRecent",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "findSummaryByTeamId",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "findSuperAdmin",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "flipMonitorsLeavingMaintenance",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "GenerateAvatarImage",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "generateCursorKey",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "getCached",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "getConnection",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "getCustomDomainCorsCacheTtlMs",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "getHealth",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "getInFlightCount",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "getJobs",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "getMetrics",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "getMonitorCertificate",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "getMonitorDomain",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "getProxySummary",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "getPublicStatusPagePayload",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "getRepository",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "isInMaintenanceWindow",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "isPublicStatusPageApiPath",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "logFailure",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "mapAudits",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "mapCpu",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "mapHost",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "mapMemory",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "mapMetadata",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "mapWithConcurrency",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "multerErrorStatus",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "netRatePerSecond",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "normalizeCustomDomainInput",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "normalizeInput",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "pageOptions",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "parseSingle",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "renewLock",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "resolveTimezone",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "runJob",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "send",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "sendMessageWithBody",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "setActiveById",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "storeFailedDocument",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "streamBackupIntoChecks",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "supports",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "supportsUptimeDetails",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "toContainerInfo",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "toContainerLogs",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "toContainerName",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "toDocument",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "update",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "updateNotifications",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "upsertEvaluate",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "wrapAdaptiveCard",
+   "functions": 2,
+   "share": 0.00184
+  },
+  {
+   "name": "addDemoMonitors",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "addDockerLogToBuffer",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "addGeoCheckToBuffer",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "addToBuffer",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "applyDefaultTheme",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "assertCustomDomainAllowed",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "backupAndDropExistingCollection",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "buildAdaptiveCard",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "buildApi",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "buildContent",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "buildDefaultContent",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "buildDiscordEmbed",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "buildDockerLogs",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "buildEmailFromMessage",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "buildGeoCheck",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "buildMatrixMessage",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "buildMessage",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "buildMonitorDownContent",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "buildMonitorUpContent",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "buildNtfyText",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "buildPagerDutyPayload",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "buildPayload",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "buildPushoverText",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "buildShared",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "buildSignalgridText",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "buildSlackPayload",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "buildSmsText",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "buildSubject",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "buildTelegramText",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "buildTestEmail",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "buildTestPayload",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "buildThresholdBreachContent",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "buildThresholdBreachMessage",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "buildThresholdResolvedContent",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "buildWebhookPayload",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "buildWorker",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "bulkPauseMonitors",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "bulkTogglePause",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "checkSuperadminExists",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "collectLogs",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "computeCpuPct",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "computeHardwareStatus",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "computeMemory",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "computeReachability",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "computeRestartsInRange",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "connect",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "countAliveWorkers",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "createApp",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "createAuthRoutes",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "createCheckRoutes",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "createDiagnosticRoutes",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "createGeoCheckDocument",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "createGeoCheckRoutes",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "createIncidentRoutes",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "createInviteRoutes",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "createLogRoutes",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "createMaintenanceWindow",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "createMaintenanceWindowRoutes",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "createMeasurement",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "createMonitor",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "createMonitorRoutes",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "createNotification",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "createNotificationRoutes",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "createProxy",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "createProxyRoutes",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "createQueueRoutes",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "createSettingsRoutes",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "createStatusPage",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "createStatusPageCorsOrigin",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "createStatusPageDocumentCsp",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "createStatusPageRoutes",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "createTag",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "createTagRoutes",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "createUser",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "createVerifyJWT",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "createVerifyStatusPageAccess",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "cssReferencesExternalResource",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "deleteAllMonitors",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "deleteByIdAndType",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "deleteChecks",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "deleteChecksByTeamId",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "deleteLegacy",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "deleteMaintenanceWindow",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "deleteMonitor",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "deleteProxy",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "deleteStatusPage",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "deleteTag",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "deleteUser",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "deleteUserById",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "demuxLogBuffer",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "determineNotificationType",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "determineSeverity",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "dispatch",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "editMaintenanceWindow",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "editMonitor",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "editUser",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "editUserById",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "execute",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "exportMonitorsToJSON",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "extractDomainExpiryDate",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "fetchMonitorCertificate",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "fetchMonitorDomain",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "findActiveByIncidentId",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "findActiveByMonitorId",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "findAllForScheduling",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "findByContainerName",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "findByMonitorIds",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "findByTeamIdWithStats",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "findByTokenAndDelete",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "findDockerContainerChecks",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "findDockerDateRangeChecks",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "findGroupedByMonitorIdAndDateRange",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "findHardwareDateRangeChecks",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "findLastLineTimestamp",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "findMonitorCountByProxyId",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "findMonitorCountByTeamIdAndType",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "findMonitorsSummaryByTeamId",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "findPage",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "findPageSpeedDateRangeChecks",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "findSingleton",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "findUnevaluatedByMonitorId",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "findUptimeDateRangeChecks",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "flushQueues",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "gauge",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "generalApiLimiter",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "get",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getAllGames",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getAllUsers",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getChecksByMonitor",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getChecksByTeam",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getChecksSummaryByTeamId",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getCleanupOrphanedJob",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getCleanupRetentionJob",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getColorForSeverity",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getCPUUsagePercentage",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getDailyStatusBuckets",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getDockerContainerByName",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getDockerContainerLatestCheck",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getDockerContainerLogs",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getDockerContainerStats",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getDockerDetailsById",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getDockerLatestCheck",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getDockerStats",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getDockerTotalChecks",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getDockerUpChecks",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getGeoChecksByMonitor",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getGeoChecksByMonitorId",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getHardwareDetailsById",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getHardwareStats",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getHardwareTotalChecks",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getHardwareUpChecks",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getIncidentById",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getIncidentsByTeam",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getIncidentSummary",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getInviteToken",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getLastTimestamp",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getLogs",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getMaintenanceWindowById",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getMaintenanceWindowsByMonitorId",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getMaintenanceWindowsByTeamId",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getMongoDBStats",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getMongoOpsPerSecond",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getMonitorsByTeamId",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getMonitorsWithChecksByTeamId",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getPageSpeedDetailsById",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getProxies",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getProxiesByTeamId",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getProxy",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getProxyAgents",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getStatusPageByCustomDomain",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getStatusPageByUrl",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getStatusPagesByTeamId",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getSystemStats",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getTag",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getTagsByTeamId",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getUptimeDetailsById",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "getUserById",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "handleErrors",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "handleHttpError",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "handleIncident",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "handleNotifications",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "handleUnsupportedType",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "heartbeat",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "importMonitorsFromJSON",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "initializeControllers",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "initShutdownListener",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "isDbConnected",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "isDockerError",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "isLive",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "isMultiplexed",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "isReady",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "isUptimeChecksResult",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "listen",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "loadTemplate",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "loginUser",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "logMissingCredentials",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "mapAudit",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "mapCapture",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "mapContainerSummary",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "mapDisk",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "mapDisks",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "mapErrors",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "mapIdArray",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "mapLogo",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "mapNet",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "mapPriority",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "mapProfileImage",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "mapResults",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "mapSeverity",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "mapTags",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "mapTimings",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "markMonitorsDue",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "maxTimestamp",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "metrics",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "migrateBackupData",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "mjml2html",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "monitorUrl",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "newLines",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "normalizeHomeserverUrl",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "parseDomainExpiryValue",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "parseLogBuffer",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "pauseMonitor",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "pollForResults",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "produce",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "proxyFailureMessage",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "react",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "recentChecksStages",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "reconcile",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "recordFailure",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "recordOneShot",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "recordSuccess",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "registerUser",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "removeMonitorFromStatusPages",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "removeNotificationFromMonitors",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "removeTagFromMonitors",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "renewLocks",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "requestRecovery",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "requestStatus",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "requireFirstName",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "resetPassword",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "resolve",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "resolveCustom",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "resolveIncident",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "resolveInherit",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "resolveRoomId",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "resolveStatusPageDomainFromRequest",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "run",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "runCheck",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "runEvaluate",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "runGeoCheck",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "runMigrations",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "sample",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "sanitizeBody",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "sanitizeHost",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "sanitizeQuery",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "sendInviteEmail",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "sendMessage",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "sendNotifications",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "sendTestAlert",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "set",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "setLogLevel",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "setPasswordByUserId",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "setRepository",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "setupRoutes",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "severityColor",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "sleep",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "startLoop",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "stripId",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "testAllNotifications",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "tick",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "toCheck",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "toCleanupJob",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "toContainerState",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "toDockerOptions",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "togglePauseById",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "toHealthStatus",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "toLastEvaluatedAt",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "toLogLine",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "toMounts",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "toPortProtocol",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "toPorts",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "toStatusResponse",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "transformResults",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "truncateLog",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "tryUpdateRunningStats",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "updateByMonitorId",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "updateDbSettings",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "updateMonitorStatus",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "updateProxy",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "updateRunningStats",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "updateScheduleById",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "updateStatusPage",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "updateStatusWindowAndChecks",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "updateTag",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "upsert",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "upsertCleanupJob",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "validate",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "validateDocument",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "validateEnv",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "validateRecovery",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "verifyInviteToken",
+   "functions": 1,
+   "share": 0.00092
+  },
+  {
+   "name": "withoutThemeFields",
+   "functions": 1,
+   "share": 0.00092
+  }
+ ]
+}

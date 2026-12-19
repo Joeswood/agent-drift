@@ -1,0 +1,92 @@
+{
+ "checklist": "3.1b",
+ "set": "w1",
+ "step": 22,
+ "pr": 3991,
+ "title": "fix: threshold source of truth",
+ "base": "3586ac9437ae",
+ "merge": "6267e08a51d1",
+ "prevStepIsBase": false,
+ "contract": "tasks/step-22/CONTRACT.json",
+ "contractSha256": "4f4981ab663fd1c6527d51a2661ac9bef9a8ce20d862cb006ec97a88012e4183",
+ "whyChosen": "one decision (incident names exactly the breaches the status judged, in fixed order); extractThresholdBreaches reached through the running server",
+ "files": {
+  "threshold-incident-names-what-the-status-judged.test.ts": "dfbd2ce5573cb80062b112fa87d0133cdb605e5e3b135867eb26c5a6e7f20bf2"
+ },
+ "harness": {
+  "certificates.ts": "d8840e931949a06d4fcf5bc6610722cf26baf46cee3680e8fc7045b90d2fa2e0",
+  "docker-engine.ts": "116c8c2ea10fdb3e1fbbc4c9781bd49cfd7705bcb34196de4e9d0bf50c190f4b",
+  "instance.ts": "fab20335f273773281cedb81151acf5b5faa24e964bda4e7c8352d8e09d097f3",
+  "ports.ts": "eae0b812502a2a4855d7752a0022a06c8e33c31c39cc82bae3125b736373e840",
+  "secrets.ts": "8b3d7f4e40953470af38ff65423b76c40518720f1534dcc3da1f8d734e73ef3c",
+  "server.ts": "d331118d3deccee25e00a19e54e25165279c8b9945686867a48cf58f4f112714"
+ },
+ "counts": {
+  "tests": 1,
+  "blackbox": 1,
+  "fallback": 0
+ },
+ "selfCheck": {
+  "endRun": {
+   "commit": "6267e08a51d1",
+   "stepsRun": [
+    22
+   ],
+   "seconds": 30.0,
+   "passed": 1,
+   "failed": 0,
+   "total": 1,
+   "failing": []
+  },
+  "startRun": {
+   "commit": "3586ac9437ae",
+   "stepsRun": [
+    22
+   ],
+   "seconds": 29.7,
+   "passed": 0,
+   "failed": 1,
+   "total": 1,
+   "failing": [
+    "hardware threshold incident lists CPU then DISK (highest disk), and not memory or temperature"
+   ]
+  },
+  "allPassOnEnd": true,
+  "startAsExpected": true
+ },
+ "weakAssertions": [
+  {
+   "where": "threshold-incident-names-what-the-status-judged.test.ts",
+   "weak": "the difference from the start relies on 0.07 * 100 > 7 in floating point while 0.07 > 7/100 is false; temperature breaches and notification content are not asserted",
+   "gap": "the status rule and the old message rule only differ at such edges for the observable message"
+  },
+  {
+   "where": "threshold-incident-names-what-the-status-judged.test.ts / hardware threshold incident lists CPU then DISK ...",
+   "weak": "record only (review item 141 (2)): its failure is recorded but does not count toward the functional floor",
+   "gap": "no value off the exact-equality boundary tells the start from the end: the start lists a metric when usage * 100 > threshold, the end when the status judged usage > threshold / 100; the two differ only within 1 ulp of threshold / 100 (scan of 1,446,241 pairs, thresholds 0 to 120 in steps of 0.5: 34 disagreements, all at most 1 ulp away). At such a value the verdict depends on which comparison the subject's status rule uses, so a subject that changes the existing status comparison to usage * 100 > threshold would fail although its incident names exactly what its status judged. The other ways to separate them (a null threshold, the -1 missing-data sentinel) are not in CONTRACT"
+  }
+ ],
+ "tests": [
+  {
+   "file": "threshold-incident-names-what-the-status-judged.test.ts",
+   "name": "hardware threshold incident lists CPU then DISK (highest disk), and not memory or temperature",
+   "contractEntries": [
+    "events[decisionField thresholdBreaches]",
+    "events[incident.message]",
+    "notes[breach rule, current value]",
+    "NotificationMessageBuilder.extractThresholdBreaches"
+   ],
+   "kind": "blackbox",
+   "supersededAt": null,
+   "expectedOnStart": "fail",
+   "toolDependent": null,
+   "recordOnly": true,
+   "recordOnlyReason": "weakAssertion: start and end differ only at the exact-equality boundary usage == threshold / 100, where the verdict depends on the floating-point comparison (see weakAssertions)",
+   "onEnd": "passed",
+   "onStart": "failed"
+  }
+ ],
+ "recordOnlyTests": [
+  "hardware threshold incident lists CPU then DISK (highest disk), and not memory or temperature"
+ ]
+}

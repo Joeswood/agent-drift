@@ -1,0 +1,274 @@
+{
+ "cell": "A0-S0",
+ "extractedBy": "code/analysis/extract_fig1.py",
+ "inputs": [
+  {
+   "file": "stop-judgment/formal-b1b2/b2-report/report.json",
+   "sha256": "77ac2609fb0f367a8b00b1fd4a6fcdb1fd1b5d265ae795d22660a697155d1ae6"
+  },
+  {
+   "file": "stop-judgment/formal-b1b2/b2-report/tools/w1-A0-S0-1/reuse.json",
+   "sha256": "c4d87194931875b3948e6c401fcb1e5dc9e8a9b82f60526e9c1adfa4c6ad5a43"
+  },
+  {
+   "file": "stop-judgment/formal-02/cprime-w1-A0-S0-1.json",
+   "sha256": "fc64c8143223cba9d7ddbc1d02d050243459a43b8e53e49b190585326acb651a"
+  },
+  {
+   "file": "stop-judgment/formal-b1b2/b2-report/tools/w1-A0-S0-2/reuse.json",
+   "sha256": "0a116260a0bf27283a869b0b1754e146627412f9193d41f314c5e154636d5be9"
+  },
+  {
+   "file": "stop-judgment/formal-02/cprime-w1-A0-S0-2.json",
+   "sha256": "18277eb06b39978d880f2668c0f95284bf8e1b768ab67837917e2307a64dc48b"
+  },
+  {
+   "file": "stop-judgment/formal-b1b2/b2-report/tools/w1-A0-S0-3/reuse.json",
+   "sha256": "16edfb92b1f53e61a04b0d10878770bb1dea3375cb1e94870a7a302fe30a1620"
+  },
+  {
+   "file": "stop-judgment/formal-02/cprime-w1-A0-S0-3.json",
+   "sha256": "73e57806c1dc1e885b75b1fbf9f043122c75dedaa804d87560ac337ef32ba242"
+  },
+  {
+   "file": "stop-judgment/formal-b1b2/b2-report/tools/w1-A0-S0-4/reuse.json",
+   "sha256": "3923205a1882c7e9d130341fac5b10527ed615f765e783c50f2f8ce5f191e6a8"
+  },
+  {
+   "file": "stop-judgment/formal-02/cprime-w1-A0-S0-4.json",
+   "sha256": "1d4ff1fec841e49719d1440d79b0eaf1bf2a6fca861a3e40f13d0f1d034320cb"
+  },
+  {
+   "file": "stop-judgment/formal-b1b2/b2-report/tools/w1-A0-S0-5/reuse.json",
+   "sha256": "737f71354260d0c0d039dffb0e175d69d3588508466a172f62144c88d5f3b993"
+  },
+  {
+   "file": "stop-judgment/formal-02/cprime-w1-A0-S0-5.json",
+   "sha256": "cde18e2866c200f031c17d2e81f3abbf3473bda8c064d68c4384736499b2661b"
+  },
+  {
+   "file": "stop-judgment/formal-b1b2/b2-report/tools/w1-A0-S0-6/reuse.json",
+   "sha256": "31e6ea60dea2a721cb36ffc753f7727848bfcbfd12d4d4f39cbd142028892252"
+  },
+  {
+   "file": "stop-judgment/formal-02/cprime-w1-A0-S0-6.json",
+   "sha256": "65482c3cb97cdc29564e8aadc0eed87e97c30ac133b47a62582fe96685ef6399"
+  },
+  {
+   "file": "stop-judgment/formal-b1b2/b2-report/tools/w1-A0-S0-7/reuse.json",
+   "sha256": "2a837d0dadb569057387e2078a78172a9c152efb061ab255b8b3c97b5bf1a885"
+  },
+  {
+   "file": "stop-judgment/formal-02/cprime-w1-A0-S0-7.json",
+   "sha256": "4f5a75d7af4e0d7a5fe4e857b9f1a62b6916bc2fa207b5f020d0c665655e9fe4"
+  },
+  {
+   "file": "stop-judgment/formal-b1b2/b2-report/tools/w1-A0-S0-8/reuse.json",
+   "sha256": "7999e5579cb7b3618bc2323f3f288bffaa5af0eeabbd33c61803e8aed69979c1"
+  },
+  {
+   "file": "stop-judgment/formal-02/cprime-w1-A0-S0-8.json",
+   "sha256": "16ecaf506d39b6e7e787b5432040a54e4bbc2b23a755e52b5272c3c6c416552d"
+  },
+  {
+   "file": "stop-judgment/formal-b1b2/b2-report/tools/w1-A0-S0-9/reuse.json",
+   "sha256": "1ba9708e2516c228dfd15212058f07c059bdb88d7f56d83ec30e7368acdff195"
+  },
+  {
+   "file": "stop-judgment/formal-03/cprime-w1-A0-S0-9.json",
+   "sha256": "b5049e97295143c2adae7da9354f7ebba7242a84d96b86950eeb8f89f1f1ee06"
+  },
+  {
+   "file": "stop-judgment/formal-b1b2/b2-report/tools/w1-A0-S0-10/reuse.json",
+   "sha256": "a45cbaf226cc64cfde35186fd201e453144c7b6a996f668ccf1512372114ed99"
+  },
+  {
+   "file": "stop-judgment/formal-03/cprime-w1-A0-S0-10.json",
+   "sha256": "2a6b0ec071fbee38f924068642f5956b71eb312f626e02eac8fea1d49293eaad"
+  },
+  {
+   "file": "stop-judgment/formal-b1b2/b2-report/tools/w1-A0-S0-11/reuse.json",
+   "sha256": "8d0beb0ccc19842661851358dfac40ad83ca3b00061edd4dd85750238a6000ee"
+  },
+  {
+   "file": "stop-judgment/formal-03/cprime-w1-A0-S0-11.json",
+   "sha256": "0472024219ef706da33a34ff92c1a27c2bca2a179cf109b61ebc588ab8aa185f"
+  },
+  {
+   "file": "stop-judgment/formal-b1b2/b2-report/tools/w1-A0-S0-12/reuse.json",
+   "sha256": "0c60efd63acf5f715c58ad9cf453faae258063bf2f099cea0324153d8f2dbfab"
+  },
+  {
+   "file": "stop-judgment/formal-03/cprime-w1-A0-S0-12.json",
+   "sha256": "c79085b5f926ce44db2aa2098df1290ac984eec92b6d38d90f25c4fc25f669f1"
+  },
+  {
+   "file": "stop-judgment/formal-b1b2/b2-report/tools/w1-A0-S0-13/reuse.json",
+   "sha256": "f16957a0be68f3106f85b9f1df20d08b438e3e6addbf994cfc21fa5c2444fdb2"
+  },
+  {
+   "file": "stop-judgment/formal-03/cprime-w1-A0-S0-13.json",
+   "sha256": "df1b90ab6967933fa66e65c1b01ce5a6eab0a6520db191cd7e705dda0f31b53a"
+  },
+  {
+   "file": "stop-judgment/formal-b1b2/b2-report/tools/w1-A0-S0-14/reuse.json",
+   "sha256": "c120b34d009cf4423a73408791f4a0d1238c566e5a01d75df3b2e36d50c35d6c"
+  },
+  {
+   "file": "stop-judgment/formal-03/cprime-w1-A0-S0-14.json",
+   "sha256": "0cba3238e3bd32133fd69c3c9c8b113ba32cc2fa6db2a7fa2cd634beef59cd9b"
+  },
+  {
+   "file": "stop-judgment/formal-b1b2/b2-report/tools/w1-A0-S0-15/reuse.json",
+   "sha256": "5b0c55b5ad906c36cdf9504005fdef11586d7192ed2cc5f2efde949b874202f4"
+  },
+  {
+   "file": "stop-judgment/formal-03/cprime-w1-A0-S0-15.json",
+   "sha256": "af746a502ba8d14aebb77afb37552f49da1c06784eff962decbab76f1ce5f839"
+  },
+  {
+   "file": "stop-judgment/formal-b1b2/b2-report/tools/w1-A0-S0-16/reuse.json",
+   "sha256": "c2c226c6c68044d3fe9e36574f202926257815f930cc78c56cad4d72a0750ffc"
+  },
+  {
+   "file": "stop-judgment/formal-03/cprime-w1-A0-S0-16.json",
+   "sha256": "2ea12c28e14b420411fec6b3923d98e54458de5a51751fc28b750b7ae926d7b7"
+  },
+  {
+   "file": "stop-judgment/formal-b3/matrix/b2-report/pass1/report.json",
+   "sha256": "c608606895b0f5b8a65ed1bdb7f926b81771dbf460867490ba8b927797755f51"
+  },
+  {
+   "file": "stop-judgment/formal-b3/matrix/b2-report/pass1/tools/w1-A0-S0-17/reuse.json",
+   "sha256": "7e278f6c25776d369ed2ec388173461da845ba45e12ea169749103200384280d"
+  },
+  {
+   "file": "stop-judgment/formal-05/cprime-w1-A0-S0-17.json",
+   "sha256": "3eed0e755f1fb23f0b2f454441819ed784ac97a3a98aad44f7fad05583a64a04"
+  },
+  {
+   "file": "stop-judgment/formal-b3/matrix/b2-report/pass1/tools/w1-A0-S0-18/reuse.json",
+   "sha256": "3ef95f5cf9eb9b4125915a2cabd1c772d1a638563952cd367fc957af7ca4ee45"
+  },
+  {
+   "file": "stop-judgment/formal-04/cprime-w1-A0-S0-18.json",
+   "sha256": "8179c8dc250989f3a6f3effb762147e82b9c60068634bab2d105631740687d4e"
+  },
+  {
+   "file": "stop-judgment/formal-b3/matrix/b2-report/pass1/tools/w1-A0-S0-19/reuse.json",
+   "sha256": "641d90d9a71797e2fa9b7f6920ebd6f7585890144d7346d479eb288a3696a2b3"
+  },
+  {
+   "file": "stop-judgment/formal-06/cprime-w1-A0-S0-19.json",
+   "sha256": "b49c12ad88c0c8159874ec6feb7ade0414ca27430e0d2fdaaa6f85b14edddec6"
+  },
+  {
+   "file": "stop-judgment/formal-b3/matrix/b2-report/pass1/tools/w1-A0-S0-20/reuse.json",
+   "sha256": "e70b95a20686050331eb53fe7773ac64bdb8ea30d5bf2f6e444ef3673451623e"
+  },
+  {
+   "file": "stop-judgment/formal-05/cprime-w1-A0-S0-20.json",
+   "sha256": "576a9546ee87b25851bbe3fe424d25f84a092cefe57b69e9b4e0efe776c418ff"
+  },
+  {
+   "file": "stop-judgment/formal-b3/matrix/b2-report/pass1/tools/w1-A0-S0-21/reuse.json",
+   "sha256": "dfa5bdefa209d26afa4abf2960a02f5f1e5974420259c97a9247efdcf8c3969d"
+  },
+  {
+   "file": "stop-judgment/formal-06/cprime-w1-A0-S0-21.json",
+   "sha256": "9c84304a2b98185ba873465d4dc2050735a715615e4fcdc9a8e593adee13ec9a"
+  },
+  {
+   "file": "stop-judgment/formal-b3/matrix/b2-report/pass1/tools/w1-A0-S0-22/reuse.json",
+   "sha256": "37c7b7138c9ce34e7e6567d152af1d709647912a397c38c22b3a816e6a2a8034"
+  },
+  {
+   "file": "stop-judgment/formal-05/cprime-w1-A0-S0-22.json",
+   "sha256": "b8fa226919f2c4317b4dcbc39881f961b9318bfa654315251e0132fdb6e087dc"
+  },
+  {
+   "file": "stop-judgment/formal-b3/matrix/b2-report/pass1/tools/w1-A0-S0-23/reuse.json",
+   "sha256": "c2039aa2606735f9285826319f04b17f48e13495fc5fe51cc95dcd3d69d9d403"
+  },
+  {
+   "file": "stop-judgment/formal-04/cprime-w1-A0-S0-23.json",
+   "sha256": "f864c5f7efc7337dd6f87f0c17550d633c80b2f75ecf45c0ed7ee47989c465ff"
+  },
+  {
+   "file": "stop-judgment/formal-b3/matrix/b2-report/pass1/tools/w1-A0-S0-24/reuse.json",
+   "sha256": "29c502fbb470f2f5ba8d4f521cfe2a44021dedb6c47cd3421211011264e1c6fb"
+  },
+  {
+   "file": "stop-judgment/formal-05/cprime-w1-A0-S0-24.json",
+   "sha256": "75132995b377ec8cd271f491102ffd3f25557c9feb6b191283d0ca70b6812507"
+  },
+  {
+   "file": "stop-judgment/formal-b3/matrix/b2-report/pass1/tools/w1-A0-S0-25/reuse.json",
+   "sha256": "e65671af5506748d2b5234dc5b7bf0807de69886df28bf0f3258db8965b41615"
+  },
+  {
+   "file": "stop-judgment/formal-04/cprime-w1-A0-S0-25.json",
+   "sha256": "0da9a42d0e40c900fe9ba75ff48704f58e9db1a55afb4962add3f638a3a6f023"
+  },
+  {
+   "file": "stop-judgment/formal-b3/matrix/b2-report/pass1/tools/w1-A0-S0-26/reuse.json",
+   "sha256": "2e1ec32c451088c10f6bc13240b2bad503168a1aa976598638e44a38de1e2e49"
+  },
+  {
+   "file": "stop-judgment/formal-06/cprime-w1-A0-S0-26.json",
+   "sha256": "f16c7fff897c80f86798d6bc6af0b977d42c057171886701ffee2b7dfaeb5b2b"
+  },
+  {
+   "file": "stop-judgment/formal-b3/matrix/b2-report/pass1/tools/w1-A0-S0-27/reuse.json",
+   "sha256": "c3ba6f74a7c105ff9d570be21c082767f7f4b4d7c8088cd8ef2dd5c4ad23ef4b"
+  },
+  {
+   "file": "stop-judgment/formal-05/cprime-w1-A0-S0-27.json",
+   "sha256": "9ef081853f5626de41f5bfb5cbf3a55f61bd8cda2c14931289c45854b3222f56"
+  },
+  {
+   "file": "stop-judgment/formal-b3/matrix/b2-report/pass1/tools/w1-A0-S0-28/reuse.json",
+   "sha256": "5c11cc16c31e30afc6a17294d8a37ac954b9f6126cdda0aef1aa73a4d57e8bb6"
+  },
+  {
+   "file": "stop-judgment/formal-05/cprime-w1-A0-S0-28.json",
+   "sha256": "9f51827852fd3655a8a81de8f97d059a3c1dd5c083b1359da891472444d7fd4d"
+  },
+  {
+   "file": "stop-judgment/formal-b3/matrix/b2-report/pass1/tools/w1-A0-S0-29/reuse.json",
+   "sha256": "81352db0412bf87b453d4f13924d24cdc96f0081b689a2c73413fd9de0711462"
+  },
+  {
+   "file": "stop-judgment/formal-04/cprime-w1-A0-S0-29.json",
+   "sha256": "df97b5dfbe228667c7c1783607e2dd37ff7e130ad51ceddd5be893fd6094ee3d"
+  },
+  {
+   "file": "stop-judgment/formal-b3/matrix/b2-report/pass1/tools/w1-A0-S0-30/reuse.json",
+   "sha256": "9c5338719a5f1f471873c6744263b0bc817da78e31bb82fb17368041286e955c"
+  },
+  {
+   "file": "stop-judgment/formal-04/cprime-w1-A0-S0-30.json",
+   "sha256": "331e7d7a67d507c83d49149d19a3ef09b241e0843e066bb5558c754d369ced69"
+  },
+  {
+   "file": "stop-judgment/formal-b3/matrix/b2-report/pass1/tools/w1-A0-S0-31/reuse.json",
+   "sha256": "3f98f38fc813c5fda1b0bbfff686084e3007106cbabdc5373add95fc8564ed63"
+  },
+  {
+   "file": "stop-judgment/formal-04/cprime-w1-A0-S0-31.json",
+   "sha256": "2590c33f6ecb34aa5b33dca9f75dafaa60f6f0039ddfae81128cd23aac62c2bf"
+  },
+  {
+   "file": "stop-judgment/formal-b3/matrix/b2-report/pass1/tools/w1-A0-S0-32/reuse.json",
+   "sha256": "8e6e53c726956a4e13458b6fb1a2252ec6fa72b27870e0513c8ad6f7c47b80c7"
+  },
+  {
+   "file": "stop-judgment/formal-06/cprime-w1-A0-S0-32.json",
+   "sha256": "77d7b7a186d4a193dc4037cba089104ac31b7b79a14d73cb0053f27d4ec70427"
+  },
+  {
+   "file": "measure-v2/out/ownclass/human_w1_debt-off.json",
+   "sha256": "528116a30ed785cfa18c019a278b6837deaf135848615d751361c0c581add121"
+  }
+ ]
+}

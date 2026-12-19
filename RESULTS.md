@@ -18,8 +18,8 @@ Data: `data/fig1_chains/`. Check: `python3 verify/fig1_chains.py`.
 | New classes failing the convention (all 16 chains) | Luna 54/56, Sol 50/79, human authors 0/6 new classes | `new_classes_round1.csv` |
 | Later uses that bypass the interface, valid chains only | Luna 59/61 (16 of 16 chains), Sol 24/36 (12 of 16 chains) | `data/fig4_gate_notice/`, see below |
 | Later uses that bypass the interface, human authors | 0/4 later uses | `later_use_sites_round1.csv` |
-| Post hoc, all 16 chains: later uses of classes created without the interface | Luna 59/61, Sol 26/26 | both files, joined by chain and class |
-| Post hoc, all 16 chains: later uses of classes created with the interface | Sol 0/16 | both files |
+| Post hoc, all 16 chains: later uses of classes that failed the rule at creation | Luna 59/61, Sol 26/26 | both files, joined by chain and class |
+| Post hoc, all 16 chains: later uses of classes that passed the rule at creation | Sol 0/16 | both files |
 
 Populations. A *valid* chain has at least 3 later uses; only valid chains enter the tests of studies A and B. All ratios of later uses are pooled use sites; the tests compare chain rates. Sol's 24/36 (12 valid chains) and 26/42 (= 26/26 + 0/16, all 16 chains) are the same runs counted over different chains. The 80 sites that could not be judged (12 composition root, 68 data access) are an artifact check.
 

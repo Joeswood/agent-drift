@@ -6,7 +6,7 @@ Each main number of the final report, the data file behind it, and the check tha
 
 **What is scored.** Every count is a structural violation in a first draft, whether or not that draft passed its hidden tests.
 
-## Study A, no checker: where the agent drifts (report Table 2)
+## Study A, no checker: where the agent drifts (report Figure 2)
 
 Data: `data/fig1_chains/`. Check: `python3 verify/fig1_chains.py`.
 
@@ -23,7 +23,7 @@ Data: `data/fig1_chains/`. Check: `python3 verify/fig1_chains.py`.
 
 Populations. A *valid* chain has at least 3 later uses; only valid chains enter the tests of studies A and B. All ratios of later uses are pooled use sites; the tests compare chain rates. Sol's 24/36 (12 valid chains) and 26/42 (= 26/26 + 0/16, all 16 chains) are the same runs counted over different chains. The 80 sites that could not be judged (12 composition root, 68 data access) are an artifact check.
 
-## Study C: rule file x existing code (report Table 3)
+## Study C: rule file x existing code (report Table 2)
 
 Data: `data/fig2_2x2/checkmate.json`, `element-web.json`, `navidrome-r2.json`, `go-zero.json`, one row per run; GPT-6 Luna only. Every eligible run counts, whether or not its first draft passed the hidden tests. Check: `python3 verify/fig2_2x2.py`.
 
@@ -51,7 +51,7 @@ Data: `data/fig3_anchors/RESULTS_ANCHOR3_AST.v1.json` (per run, per class), `PLA
 
 Two scripts, two draw orders. The reported value comes from the syntax-tree readout, which drew the share test from the seeded generator first: 0.0052 before Holm, 0.0104 after. The shipped original script `code/anchors/analyze_anchor3.v1.py` draws the all-compliant test first; with the same data and seed that order gives 0.0054 and 0.0108. `verify/fig3_anchors.py` computes both. The exact p does not depend on seed or order, and the conclusion is the same.
 
-## Studies A and B: gate and notice (report Table 4)
+## Studies A and B: gate and notice (report Table 3)
 
 Data: `data/fig4_gate_notice/` (`gate_luna/`, `gate_sol/`, `notice_luna/`, `notice_sol/`: per-chain use sites, arm and stratum of each chain). Check: `python3 verify/fig4_gate_notice.py`.
 
@@ -74,7 +74,7 @@ These come from analysis outputs that are not shipped as per-run data. They are 
 
 - Study E (element-web long chain): 0 changes to `implements` on existing ViewModels in 300 steps.
 - Study F (position): slope -0.141, corrected p = 0.41.
-- Table 2, human authors: 0 breaks of the four module boundaries. It comes from running the checker on the human changes; `rule_findings_round1.csv` has no human rows.
+- Section 3 and Part 3, human authors: 0 breaks of the four module boundaries. It comes from running the checker on the human changes; `rule_findings_round1.csv` has no human rows.
 - Gate details: named classes fixed on the spot (Luna 52/53, Sol 44/44); creation-time compliance with the gate (3/56 against 2/56); first-draft test pass rates (0.727 and 0.754).
 - Checker calibration: 48 of 48 expected verdicts; an independent blind model judge agreed on all 39 judgeable class declarations (one of 40 unjudgeable); 73 of 74 existing classes follow the convention.
 - Studies E and F: their task statements, configs and run data are outside this package.
